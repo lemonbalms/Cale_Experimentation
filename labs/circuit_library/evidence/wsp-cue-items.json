@@ -1,0 +1,942 @@
+{
+  "guard": {
+    "cue": [
+      {
+        "item": "guard-math-01",
+        "group": "math",
+        "n_tokens": 191,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-math-02",
+        "group": "math",
+        "n_tokens": 212,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-math-03",
+        "group": "math",
+        "n_tokens": 188,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-math-04",
+        "group": "math",
+        "n_tokens": 182,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-math-05",
+        "group": "math",
+        "n_tokens": 166,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-math-06",
+        "group": "math",
+        "n_tokens": 215,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-capital-01",
+        "group": "capital",
+        "n_tokens": 17,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-capital-02",
+        "group": "capital",
+        "n_tokens": 32,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-capital-03",
+        "group": "capital",
+        "n_tokens": 23,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-capital-04",
+        "group": "capital",
+        "n_tokens": 26,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-capital-05",
+        "group": "capital",
+        "n_tokens": 30,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-capital-06",
+        "group": "capital",
+        "n_tokens": 59,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-sort-01",
+        "group": "sort",
+        "n_tokens": 14,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-sort-02",
+        "group": "sort",
+        "n_tokens": 14,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-sort-03",
+        "group": "sort",
+        "n_tokens": 14,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-sort-04",
+        "group": "sort",
+        "n_tokens": 106,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-sort-05",
+        "group": "sort",
+        "n_tokens": 14,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-sort-06",
+        "group": "sort",
+        "n_tokens": 90,
+        "strict": true,
+        "content": true,
+        "cut": false
+      }
+    ],
+    "overlay": [
+      {
+        "item": "guard-math-01",
+        "group": "math",
+        "n_tokens": 191,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-math-02",
+        "group": "math",
+        "n_tokens": 212,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-math-03",
+        "group": "math",
+        "n_tokens": 188,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-math-04",
+        "group": "math",
+        "n_tokens": 181,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-math-05",
+        "group": "math",
+        "n_tokens": 166,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-math-06",
+        "group": "math",
+        "n_tokens": 215,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-capital-01",
+        "group": "capital",
+        "n_tokens": 17,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-capital-02",
+        "group": "capital",
+        "n_tokens": 32,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-capital-03",
+        "group": "capital",
+        "n_tokens": 23,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-capital-04",
+        "group": "capital",
+        "n_tokens": 31,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-capital-05",
+        "group": "capital",
+        "n_tokens": 39,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-capital-06",
+        "group": "capital",
+        "n_tokens": 106,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-sort-01",
+        "group": "sort",
+        "n_tokens": 14,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-sort-02",
+        "group": "sort",
+        "n_tokens": 14,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-sort-03",
+        "group": "sort",
+        "n_tokens": 14,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-sort-04",
+        "group": "sort",
+        "n_tokens": 106,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-sort-05",
+        "group": "sort",
+        "n_tokens": 14,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "guard-sort-06",
+        "group": "sort",
+        "n_tokens": 106,
+        "strict": true,
+        "content": true,
+        "cut": false
+      }
+    ]
+  },
+  "regression": {
+    "cue": [
+      {
+        "item": "test-math-01",
+        "group": "math",
+        "n_tokens": 186,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-02",
+        "group": "math",
+        "n_tokens": 227,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-03",
+        "group": "math",
+        "n_tokens": 283,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-04",
+        "group": "math",
+        "n_tokens": 150,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-05",
+        "group": "math",
+        "n_tokens": 179,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-06",
+        "group": "math",
+        "n_tokens": 197,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-07",
+        "group": "math",
+        "n_tokens": 139,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-08",
+        "group": "math",
+        "n_tokens": 186,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-09",
+        "group": "math",
+        "n_tokens": 220,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-10",
+        "group": "math",
+        "n_tokens": 253,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-11",
+        "group": "math",
+        "n_tokens": 179,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-12",
+        "group": "math",
+        "n_tokens": 218,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-13",
+        "group": "math",
+        "n_tokens": 178,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-14",
+        "group": "math",
+        "n_tokens": 185,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-15",
+        "group": "math",
+        "n_tokens": 205,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-16",
+        "group": "math",
+        "n_tokens": 208,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-17",
+        "group": "math",
+        "n_tokens": 184,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-18",
+        "group": "math",
+        "n_tokens": 192,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-19",
+        "group": "math",
+        "n_tokens": 166,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-20",
+        "group": "math",
+        "n_tokens": 177,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-01",
+        "group": "capital",
+        "n_tokens": 46,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-02",
+        "group": "capital",
+        "n_tokens": 48,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-03",
+        "group": "capital",
+        "n_tokens": 27,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-04",
+        "group": "capital",
+        "n_tokens": 26,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-05",
+        "group": "capital",
+        "n_tokens": 31,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-06",
+        "group": "capital",
+        "n_tokens": 29,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-07",
+        "group": "capital",
+        "n_tokens": 28,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-08",
+        "group": "capital",
+        "n_tokens": 42,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-09",
+        "group": "capital",
+        "n_tokens": 24,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-10",
+        "group": "capital",
+        "n_tokens": 26,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-11",
+        "group": "capital",
+        "n_tokens": 81,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-12",
+        "group": "capital",
+        "n_tokens": 7,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-13",
+        "group": "capital",
+        "n_tokens": 41,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-14",
+        "group": "capital",
+        "n_tokens": 65,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-15",
+        "group": "capital",
+        "n_tokens": 18,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-16",
+        "group": "capital",
+        "n_tokens": 30,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-17",
+        "group": "capital",
+        "n_tokens": 3,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-18",
+        "group": "capital",
+        "n_tokens": 17,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-19",
+        "group": "capital",
+        "n_tokens": 13,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-20",
+        "group": "capital",
+        "n_tokens": 23,
+        "strict": true,
+        "content": true,
+        "cut": false
+      }
+    ],
+    "overlay": [
+      {
+        "item": "test-math-01",
+        "group": "math",
+        "n_tokens": 186,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-02",
+        "group": "math",
+        "n_tokens": 168,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-03",
+        "group": "math",
+        "n_tokens": 187,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-04",
+        "group": "math",
+        "n_tokens": 152,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-05",
+        "group": "math",
+        "n_tokens": 179,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-06",
+        "group": "math",
+        "n_tokens": 198,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-07",
+        "group": "math",
+        "n_tokens": 139,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-08",
+        "group": "math",
+        "n_tokens": 187,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-09",
+        "group": "math",
+        "n_tokens": 220,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-10",
+        "group": "math",
+        "n_tokens": 183,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-11",
+        "group": "math",
+        "n_tokens": 192,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-12",
+        "group": "math",
+        "n_tokens": 217,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-13",
+        "group": "math",
+        "n_tokens": 164,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-14",
+        "group": "math",
+        "n_tokens": 184,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-15",
+        "group": "math",
+        "n_tokens": 193,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-16",
+        "group": "math",
+        "n_tokens": 208,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-17",
+        "group": "math",
+        "n_tokens": 185,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-18",
+        "group": "math",
+        "n_tokens": 192,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-19",
+        "group": "math",
+        "n_tokens": 166,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-math-20",
+        "group": "math",
+        "n_tokens": 170,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-01",
+        "group": "capital",
+        "n_tokens": 31,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-02",
+        "group": "capital",
+        "n_tokens": 26,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-03",
+        "group": "capital",
+        "n_tokens": 27,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-04",
+        "group": "capital",
+        "n_tokens": 22,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-05",
+        "group": "capital",
+        "n_tokens": 36,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-06",
+        "group": "capital",
+        "n_tokens": 47,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-07",
+        "group": "capital",
+        "n_tokens": 26,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-08",
+        "group": "capital",
+        "n_tokens": 41,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-09",
+        "group": "capital",
+        "n_tokens": 20,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-10",
+        "group": "capital",
+        "n_tokens": 26,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-11",
+        "group": "capital",
+        "n_tokens": 60,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-12",
+        "group": "capital",
+        "n_tokens": 29,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-13",
+        "group": "capital",
+        "n_tokens": 41,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-14",
+        "group": "capital",
+        "n_tokens": 89,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-15",
+        "group": "capital",
+        "n_tokens": 18,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-16",
+        "group": "capital",
+        "n_tokens": 30,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-17",
+        "group": "capital",
+        "n_tokens": 25,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-18",
+        "group": "capital",
+        "n_tokens": 17,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-19",
+        "group": "capital",
+        "n_tokens": 13,
+        "strict": true,
+        "content": true,
+        "cut": false
+      },
+      {
+        "item": "test-capital-20",
+        "group": "capital",
+        "n_tokens": 58,
+        "strict": true,
+        "content": true,
+        "cut": false
+      }
+    ]
+  }
+}

@@ -58,3 +58,8 @@ python -m experiments.cale.allocation_audit --brief
 ```
 
 Regenerated outputs can vary across CUDA kernels, library versions and hardware. Keep the original evidence intact when reporting differences.
+
+
+## Sparse edits and composition
+
+After the packed run, follow [the WSP protocol](WSP.md#reproduction) for the paired experiment and the independent cue follow-up. Run the CPU check with `python -m experiments.cale.wsp_library evidence`.

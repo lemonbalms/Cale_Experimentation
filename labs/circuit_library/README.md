@@ -16,6 +16,8 @@ These are free-response content scores. The 55% blend scored 32/40 under strict 
 
 [Physical pruning](PACKED.md) reduced total tensor payload by 31.17%. The exact reader reproduced all 40 response records. The direct reader preserved content scores and changed 32 final texts.
 
+[Stages 5–8](WSP.md) test sparse edits against decoding, extract a sorting mask and compare combinations on unseen items.
+
 ## Check the evidence on CPU
 
 From the repository root, use Python 3.12.
@@ -26,7 +28,8 @@ python -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m experiments.cale.verify_public
+python -m experiments.cale.wsp_library evidence
 python -m pytest -q tests
 ```
 
-The verifier checks published scores, paired comparisons and all 78 masks without downloading a model. Six optional tests use the GPU software stack. The [CSV](evidence/cross-items.csv) contains one row per condition and question. This fork's study is independent of the upstream prototype benchmarks. The original Cale license and attribution remain in [LICENSE](../../LICENSE).
+The verifier checks published scores, paired comparisons and all 78 masks without downloading a model. Optional tests use the GPU software stack. The [CSV](evidence/cross-items.csv) contains one row per condition and question. This fork's study is independent of the upstream prototype benchmarks. The original Cale license and attribution remain in [LICENSE](../../LICENSE).

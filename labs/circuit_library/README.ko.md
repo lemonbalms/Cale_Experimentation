@@ -31,6 +31,8 @@
 
 ## 직접 검산하기
 
+[5~8단계 결과](WSP.md)에는 가중치 편집과 생성 설정 비교, 숫자 정렬 회로 추출, 세 마스크 자동 조합과 별도 검증 결과가 있다.
+
 Python 3.12에서 저장소 루트 기준으로 실행한다.
 
 ```sh
@@ -39,6 +41,7 @@ python -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m experiments.cale.verify_public
+python -m experiments.cale.wsp_library evidence
 python -m pytest -q tests
 ```
 

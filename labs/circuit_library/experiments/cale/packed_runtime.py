@@ -118,6 +118,9 @@ class PackedExperts(nn.Module):
                 )
             gate, up = torch.cat(chunks).chunk(2, -1)
             z = nn.functional.silu(gate) * up
+            meter = getattr(self, "meter", None)
+            if meter is not None:
+                meter(z, ordered, perm, top_k_weights)
             y = _unsort(_grouped_linear(z, self.expand(None, True), ends), perm)
         return _weighted_sum(y.view(rows, k, -1), top_k_weights).to(x.dtype)
 
