@@ -67,3 +67,7 @@ After the packed run, follow [the WSP protocol](WSP.md#reproduction) for the pai
 ## Stages 9–15
 
 Follow [the 1,000-item protocol](LIBRARY.md#run-from-an-existing-study) to prepare the controls, evaluate the independent reader and reproduce the batch checks. Run `python -m experiments.cale.lab_verify evidence` to recalculate the scores on CPU.
+
+## Stage 16
+
+Use the [30-seed replication](REPLICATION.md#reproduce-on-gpu) to run an independent panel with the original, packed, arithmetic and prior random controls. The CPU command `python -m experiments.cale.replication_report evidence` reconstructs every mask and the paired confidence intervals.

@@ -1,0 +1,669 @@
+{
+  "plan": {
+    "rules": {
+      "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "panel_seed": 16422987,
+      "draws": [
+        16001,
+        16002,
+        16003,
+        16004,
+        16005,
+        16006,
+        16007,
+        16008,
+        16009,
+        16010,
+        16011,
+        16012,
+        16013,
+        16014,
+        16015,
+        16016,
+        16017,
+        16018,
+        16019,
+        16020,
+        16021,
+        16022,
+        16023,
+        16024,
+        16025,
+        16026,
+        16027,
+        16028,
+        16029,
+        16030
+      ],
+      "previous_seed": 702,
+      "previous_correct": 745,
+      "shards": 3,
+      "batch": 24,
+      "population": "Within the prior packed set, use the exact arithmetic channel count for every layer and expert. No compulsory core.",
+      "task": "Five 200-item English four-way tests, 50 keys per letter per subject. New geography pairs in both directions. Shuffle logic distractors.",
+      "primary": "Mean of 30 fresh masks minus original on this panel. Pass when the paired one-sided 95% lower bound is strictly above -2 percentage points.",
+      "secondary": "Report the mean against 74.5%, packed and arithmetic controls, plus the old seed on the new panel separately. No cherry-picking.",
+      "bootstrap": "4000 independent resamples of 30 masks and of items within domains. Resample geography in pairs separately for countries and states. Percentile intervals.",
+      "bootstrap_seed": 160897,
+      "resamples": 4000,
+      "margin_pp": 2
+    },
+    "panel": "d00ec4884cef3a78edde8e4d229e66df636c590180e8b446bfe7b7589034330b",
+    "masks": {
+      "packed": "1289cbebd966ce0086436eaf3fe557818ff57c24b1641944afe47c42464dc7c6",
+      "math": "9411717c59dedb630595b514c422432699e7d990b7deee76c18f2273abb6dcd2",
+      "previous": "6767f8ccc880dd296d1600f63967178130b30534e94afc21e63ded000a7838a1",
+      "draw-16001": "2b71529670d37ca85c37bd3f0266be9cb5daeb705abb43a69c15fafe6b9e44f8",
+      "draw-16002": "38061385c6b606ccf07ff455792c6c24316f8eed5cd43de31e3c2f28f4d2c6dc",
+      "draw-16003": "48aa46fedb175970acfc23e2efd5ce6966cb072ba65290b9ff103ee606d40c7e",
+      "draw-16004": "a568a2b27cafd67501af95719cea46f68b377a9e0004c06e3c4f5c0a7e3534d7",
+      "draw-16005": "8a156a3bd00a3ec8569822fb079fec5f04afab6cf0783cd47a220b544239d20d",
+      "draw-16006": "8cc4e19ca43fabd1a293adad0326454836e07ef086e0ab372011d2e18cd0c2c3",
+      "draw-16007": "ad308de5bb096a5d9ab4b6d5bf2a1e0cca9f642327738d4eff2918ecb9c0048f",
+      "draw-16008": "77500cbb8e24e5bf945d05f8099f7f609dffae7e03dccfdd850fc70e8bc7d21f",
+      "draw-16009": "5c782ee3f1de665c9ad9c9ae6b940e2ec6865a36a76115279963e636568e3498",
+      "draw-16010": "abaaaad1456fbbd142d3ea85ee947c7496039fc13b0a48f6c9eec32e06d01c7f",
+      "draw-16011": "a31f9ecc9cd8c6058b1468fb107c0b6084c5cc45ebfe81d9b68b9685cb9ae217",
+      "draw-16012": "6416a49cfc4aae6cddb6a3353132e75fcc8eee5adddcfb4f6e7ffbf2f4ff3c52",
+      "draw-16013": "597bcfb149b026aab9c733260f1d5e675a56ec2908e7a0c6bcdcf18dae072104",
+      "draw-16014": "fe569f9cd73302da091fe84fc1d5bc41c8a2b92badf7825b91118fa549077d0e",
+      "draw-16015": "7b5175d1e66dd782e9efe425e0491747ca8abeef171782b5954c6e640d16788e",
+      "draw-16016": "5fc1543d8fe8f46a0d24ebaae98d1c2ca6d8e7a2b2c7187e37cd64550869a987",
+      "draw-16017": "990376b9893a4b48a4699278c741e8bbcd04352adf024a327b9e17003317e660",
+      "draw-16018": "040a8092d3248388963478e943d7f71d51e6a54c112ac7a294beb23396309453",
+      "draw-16019": "e403bc5f913bfd331d858cd94a153a36b9facb09cae635b5861e90fa30435cb5",
+      "draw-16020": "b882a53f7d63e09b1073aee64a51e1cf1b2cc61f9fddca490aee06c27095cfdb",
+      "draw-16021": "96775ee244b6d75b012b06ea50838fbe45594969e5fd836b06470cf9b63b0f29",
+      "draw-16022": "3aaaabdd8a418de06ac8dbe38af87f8b71dc6c424b058b803873ac67b2bb19b6",
+      "draw-16023": "afa8900ac64aa8a99225332760c6ee1643defe49ea1969bab37b866b447abba9",
+      "draw-16024": "f90396355bdc3b0d3bf42d35e239eeff39d28ecce30c43f7ccb6a169c1b500d2",
+      "draw-16025": "52f9eee1a1e35b0cd71b31db9ae29f85fd7110a74f5511ff34ef287181717ce4",
+      "draw-16026": "db2534303bf38cd9bca453ca5f410ee7b7fe805942dcd348b89f41100994e582",
+      "draw-16027": "29f93cd0337427efb0f9caf8e3c8347e00ad5ebb7dd0ad5a618798400ae54819",
+      "draw-16028": "b71be81c9129328b1df3b3d23eef096ea5b810023e03daf317eaf61f0f814fd0",
+      "draw-16029": "6cbded490fbd68ca7369964ecc61845ed71889f0e82ff025157483d48a36cd41",
+      "draw-16030": "7253a2847d2e33167d6243b9ec5be3559a2d63aed9fc1276522eefb72611fd5c"
+    }
+  },
+  "shards": [
+    {
+      "items": 334,
+      "batches": 14,
+      "layout": "f95d2d365da33157085eb9009363a60b8115c10ed8fa7af44c7925fce8695ce0",
+      "seconds": 806.874,
+      "peak_bytes": 7613225984
+    },
+    {
+      "items": 333,
+      "batches": 14,
+      "layout": "7925d8b1b999240b9642f9a8b8e8d70dd3b0f623057fbdb0b2dca1cee3f41f64",
+      "seconds": 738.022,
+      "peak_bytes": 7273579520
+    },
+    {
+      "items": 333,
+      "batches": 14,
+      "layout": "ede822cc10c7a4bfe2c67f34d93b5ebef7e00224ada91f1aa8b73e8d07efa2de",
+      "seconds": 741.804,
+      "peak_bytes": 7575965696
+    }
+  ],
+  "analysis": {
+    "scores": {
+      "original": {
+        "math": 105,
+        "capital": 198,
+        "sort": 200,
+        "logic": 133,
+        "code": 101,
+        "country": 99,
+        "state": 99,
+        "total": 737
+      },
+      "packed": {
+        "math": 91,
+        "capital": 199,
+        "sort": 200,
+        "logic": 135,
+        "code": 82,
+        "country": 100,
+        "state": 99,
+        "total": 707
+      },
+      "math": {
+        "math": 94,
+        "capital": 173,
+        "sort": 200,
+        "logic": 123,
+        "code": 84,
+        "country": 90,
+        "state": 83,
+        "total": 674
+      },
+      "previous": {
+        "math": 84,
+        "capital": 175,
+        "sort": 200,
+        "logic": 142,
+        "code": 89,
+        "country": 88,
+        "state": 87,
+        "total": 690
+      },
+      "draw-16001": {
+        "math": 101,
+        "capital": 173,
+        "sort": 200,
+        "logic": 135,
+        "code": 89,
+        "country": 87,
+        "state": 86,
+        "total": 698
+      },
+      "draw-16002": {
+        "math": 88,
+        "capital": 170,
+        "sort": 200,
+        "logic": 147,
+        "code": 90,
+        "country": 90,
+        "state": 80,
+        "total": 695
+      },
+      "draw-16003": {
+        "math": 82,
+        "capital": 164,
+        "sort": 200,
+        "logic": 119,
+        "code": 77,
+        "country": 84,
+        "state": 80,
+        "total": 642
+      },
+      "draw-16004": {
+        "math": 68,
+        "capital": 175,
+        "sort": 200,
+        "logic": 115,
+        "code": 77,
+        "country": 89,
+        "state": 86,
+        "total": 635
+      },
+      "draw-16005": {
+        "math": 87,
+        "capital": 168,
+        "sort": 200,
+        "logic": 124,
+        "code": 90,
+        "country": 90,
+        "state": 78,
+        "total": 669
+      },
+      "draw-16006": {
+        "math": 91,
+        "capital": 163,
+        "sort": 200,
+        "logic": 128,
+        "code": 72,
+        "country": 83,
+        "state": 80,
+        "total": 654
+      },
+      "draw-16007": {
+        "math": 78,
+        "capital": 174,
+        "sort": 200,
+        "logic": 122,
+        "code": 76,
+        "country": 92,
+        "state": 82,
+        "total": 650
+      },
+      "draw-16008": {
+        "math": 83,
+        "capital": 165,
+        "sort": 200,
+        "logic": 127,
+        "code": 70,
+        "country": 86,
+        "state": 79,
+        "total": 645
+      },
+      "draw-16009": {
+        "math": 83,
+        "capital": 159,
+        "sort": 200,
+        "logic": 117,
+        "code": 66,
+        "country": 81,
+        "state": 78,
+        "total": 625
+      },
+      "draw-16010": {
+        "math": 86,
+        "capital": 174,
+        "sort": 200,
+        "logic": 124,
+        "code": 87,
+        "country": 89,
+        "state": 85,
+        "total": 671
+      },
+      "draw-16011": {
+        "math": 65,
+        "capital": 164,
+        "sort": 200,
+        "logic": 137,
+        "code": 82,
+        "country": 86,
+        "state": 78,
+        "total": 648
+      },
+      "draw-16012": {
+        "math": 102,
+        "capital": 172,
+        "sort": 200,
+        "logic": 135,
+        "code": 74,
+        "country": 90,
+        "state": 82,
+        "total": 683
+      },
+      "draw-16013": {
+        "math": 83,
+        "capital": 167,
+        "sort": 200,
+        "logic": 126,
+        "code": 75,
+        "country": 84,
+        "state": 83,
+        "total": 651
+      },
+      "draw-16014": {
+        "math": 92,
+        "capital": 169,
+        "sort": 200,
+        "logic": 135,
+        "code": 84,
+        "country": 88,
+        "state": 81,
+        "total": 680
+      },
+      "draw-16015": {
+        "math": 65,
+        "capital": 168,
+        "sort": 200,
+        "logic": 133,
+        "code": 94,
+        "country": 89,
+        "state": 79,
+        "total": 660
+      },
+      "draw-16016": {
+        "math": 55,
+        "capital": 172,
+        "sort": 200,
+        "logic": 138,
+        "code": 92,
+        "country": 87,
+        "state": 85,
+        "total": 657
+      },
+      "draw-16017": {
+        "math": 75,
+        "capital": 159,
+        "sort": 200,
+        "logic": 146,
+        "code": 85,
+        "country": 84,
+        "state": 75,
+        "total": 665
+      },
+      "draw-16018": {
+        "math": 69,
+        "capital": 145,
+        "sort": 200,
+        "logic": 117,
+        "code": 75,
+        "country": 73,
+        "state": 72,
+        "total": 606
+      },
+      "draw-16019": {
+        "math": 108,
+        "capital": 166,
+        "sort": 200,
+        "logic": 137,
+        "code": 79,
+        "country": 88,
+        "state": 78,
+        "total": 690
+      },
+      "draw-16020": {
+        "math": 76,
+        "capital": 155,
+        "sort": 200,
+        "logic": 125,
+        "code": 72,
+        "country": 76,
+        "state": 79,
+        "total": 628
+      },
+      "draw-16021": {
+        "math": 68,
+        "capital": 159,
+        "sort": 200,
+        "logic": 138,
+        "code": 98,
+        "country": 84,
+        "state": 75,
+        "total": 663
+      },
+      "draw-16022": {
+        "math": 76,
+        "capital": 167,
+        "sort": 200,
+        "logic": 152,
+        "code": 102,
+        "country": 88,
+        "state": 79,
+        "total": 697
+      },
+      "draw-16023": {
+        "math": 106,
+        "capital": 170,
+        "sort": 200,
+        "logic": 122,
+        "code": 80,
+        "country": 89,
+        "state": 81,
+        "total": 678
+      },
+      "draw-16024": {
+        "math": 93,
+        "capital": 171,
+        "sort": 200,
+        "logic": 134,
+        "code": 78,
+        "country": 88,
+        "state": 83,
+        "total": 676
+      },
+      "draw-16025": {
+        "math": 93,
+        "capital": 172,
+        "sort": 200,
+        "logic": 122,
+        "code": 69,
+        "country": 90,
+        "state": 82,
+        "total": 656
+      },
+      "draw-16026": {
+        "math": 96,
+        "capital": 174,
+        "sort": 200,
+        "logic": 126,
+        "code": 77,
+        "country": 89,
+        "state": 85,
+        "total": 673
+      },
+      "draw-16027": {
+        "math": 104,
+        "capital": 176,
+        "sort": 200,
+        "logic": 145,
+        "code": 77,
+        "country": 93,
+        "state": 83,
+        "total": 702
+      },
+      "draw-16028": {
+        "math": 83,
+        "capital": 159,
+        "sort": 200,
+        "logic": 101,
+        "code": 72,
+        "country": 80,
+        "state": 79,
+        "total": 615
+      },
+      "draw-16029": {
+        "math": 62,
+        "capital": 176,
+        "sort": 200,
+        "logic": 118,
+        "code": 87,
+        "country": 91,
+        "state": 85,
+        "total": 643
+      },
+      "draw-16030": {
+        "math": 73,
+        "capital": 173,
+        "sort": 200,
+        "logic": 146,
+        "code": 85,
+        "country": 88,
+        "state": 85,
+        "total": 677
+      }
+    },
+    "distribution": {
+      "math": {
+        "n": 200,
+        "mean": 83.0333,
+        "std": 13.9593,
+        "median": 83.0,
+        "range": [
+          55,
+          108
+        ]
+      },
+      "capital": {
+        "n": 200,
+        "mean": 167.3,
+        "std": 7.1446,
+        "median": 168.5,
+        "range": [
+          145,
+          176
+        ]
+      },
+      "sort": {
+        "n": 200,
+        "mean": 200.0,
+        "std": 0.0,
+        "median": 200.0,
+        "range": [
+          200,
+          200
+        ]
+      },
+      "logic": {
+        "n": 200,
+        "mean": 129.7,
+        "std": 11.5016,
+        "median": 127.5,
+        "range": [
+          101,
+          152
+        ]
+      },
+      "code": {
+        "n": 200,
+        "mean": 81.0333,
+        "std": 8.9384,
+        "median": 78.5,
+        "range": [
+          66,
+          102
+        ]
+      },
+      "country": {
+        "n": 100,
+        "mean": 86.5333,
+        "std": 4.5008,
+        "median": 88.0,
+        "range": [
+          73,
+          93
+        ]
+      },
+      "state": {
+        "n": 100,
+        "mean": 80.7667,
+        "std": 3.5006,
+        "median": 80.5,
+        "range": [
+          72,
+          86
+        ]
+      },
+      "total": {
+        "n": 1000,
+        "mean": 661.0667,
+        "std": 24.8512,
+        "median": 661.5,
+        "range": [
+          606,
+          702
+        ]
+      }
+    },
+    "mean_accuracy_pct": {
+      "estimate": 66.1067,
+      "ci95": [
+        64.1333,
+        68.097
+      ],
+      "one_sided_lower95": 64.4567
+    },
+    "mean_minus_control_pp": {
+      "original": {
+        "estimate": -7.5933,
+        "ci95": [
+          -10.0536,
+          -5.05
+        ],
+        "one_sided_lower95": -9.6902
+      },
+      "packed": {
+        "estimate": -4.5933,
+        "ci95": [
+          -6.8167,
+          -2.4065
+        ],
+        "one_sided_lower95": -6.4702
+      },
+      "math": {
+        "estimate": -1.2933,
+        "ci95": [
+          -3.45,
+          0.9868
+        ],
+        "one_sided_lower95": -3.0168
+      },
+      "previous": {
+        "estimate": -2.8933,
+        "ci95": [
+          -4.9803,
+          -0.7732
+        ],
+        "one_sided_lower95": -4.66
+      }
+    },
+    "exploratory_domain_vs_original_pp": {
+      "math": {
+        "estimate": -10.9833,
+        "ci95": [
+          -17.5171,
+          -4.6667
+        ],
+        "one_sided_lower95": -16.4333
+      },
+      "country": {
+        "estimate": -12.4667,
+        "ci95": [
+          -18.1,
+          -6.8667
+        ],
+        "one_sided_lower95": -17.2
+      },
+      "state": {
+        "estimate": -18.2333,
+        "ci95": [
+          -25.2,
+          -11.9325
+        ],
+        "one_sided_lower95": -24.0667
+      },
+      "sort": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "one_sided_lower95": 0.0
+      },
+      "logic": {
+        "estimate": -1.65,
+        "ci95": [
+          -8.7,
+          5.3688
+        ],
+        "one_sided_lower95": -7.5842
+      },
+      "code": {
+        "estimate": -9.9833,
+        "ci95": [
+          -15.8675,
+          -4.1329
+        ],
+        "one_sided_lower95": -15.0
+      },
+      "capital": {
+        "estimate": -15.35,
+        "ci95": [
+          -19.8338,
+          -11.0829
+        ],
+        "one_sided_lower95": -19.1175
+      }
+    },
+    "mean_minus_old_fixed_pp": {
+      "estimate": -8.3933,
+      "ci95": [
+        -10.3667,
+        -6.403
+      ],
+      "one_sided_lower95": -10.0433
+    },
+    "noninferior_to_original": false,
+    "previous_minus_original_pp": {
+      "estimate": -4.7,
+      "ci95": [
+        -7.7,
+        -1.6
+      ],
+      "one_sided_lower95": -7.2
+    },
+    "counts": {
+      "at_least_745": 0,
+      "at_least_previous": 5,
+      "at_least_original": 0,
+      "within_2pp_point_only": 0,
+      "above_packed": 0,
+      "above_math": 10
+    },
+    "stability": {
+      "all_right": 337,
+      "all_wrong": 29,
+      "mixed_correctness": 634,
+      "mean_pairwise_agreement_pct": 69.9451,
+      "same_letter_all": 339
+    }
+  }
+}

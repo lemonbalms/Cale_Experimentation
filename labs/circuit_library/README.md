@@ -20,6 +20,8 @@ These are free-response content scores. The 55% blend scored 32/40 under strict 
 
 [Stages 9–15](LIBRARY.md) compare the shared core, automatic routing, quantization and transplant controls on 1,000 new four-way questions. The independent runner scored 710/1,000 compared with 747/1,000 for the original. The release includes 18 masks, answer labels and reproduction code.
 
+[Stage 16](REPLICATION.md) tests 30 new random masks and the earlier seed on another 1,000 questions. The new masks averaged 66.11% against 73.7% for the original. The earlier mask scored 69.0% on this panel.
+
 ## Check the evidence on CPU
 
 From the repository root, use Python 3.12.
@@ -32,6 +34,7 @@ python -m pip install -r requirements.txt
 python -m experiments.cale.verify_public
 python -m experiments.cale.wsp_library evidence
 python -m experiments.cale.lab_verify evidence
+python -m experiments.cale.replication_report evidence
 python -m pytest -q tests
 ```
 

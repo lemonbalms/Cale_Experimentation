@@ -31,6 +31,8 @@
 
 ## 직접 검산하기
 
+[16단계 재현 실험](REPLICATION.md)에서는 새 1,000문항에서 무작위 회로 30개가 평균 66.11%, 원본이 73.7%를 기록했다. 이전 시험에서 74.5%였던 시드 702도 이번에는 69.0%였다.
+
 [9~15단계 결과](LIBRARY.md)에서는 영어 4지선다 1,000문항으로 공통 회로, 질문별 전환, 혼합 정밀도, 이식과 독립 실행을 점검했다. 원본은 747개, 최종 독립 실행본은 710개를 맞혔다. 원본 대비 2%p 이내로 성능을 유지한다는 기준은 통과하지 못했다. 새 마스크 18개와 문항별 선택을 공개했다.
 
 [5~8단계 결과](WSP.md)에는 가중치 편집과 생성 설정 비교, 숫자 정렬 회로 추출, 세 마스크 자동 조합과 별도 검증 결과가 있다.
@@ -45,6 +47,7 @@ python -m pip install -r requirements.txt
 python -m experiments.cale.verify_public
 python -m experiments.cale.wsp_library evidence
 python -m experiments.cale.lab_verify evidence
+python -m experiments.cale.replication_report evidence
 python -m pytest -q tests
 ```
 

@@ -201,13 +201,13 @@ def digest(data):
     return wsp_plan.digest(data)
 
 
-def generate():
+def generate(*, seed=RULES["seed"]):
     assert len(PLACES) == 115
     used = set()
     result = []
     for s, n, offset in (("practice", 10, 0), ("dev", 20, 5), ("test", 200, 15)):
         for j, g in enumerate(DOMAINS):
-            rng = random.Random(RULES["seed"] + offset * 100 + j)
+            rng = random.Random(seed + offset * 100 + j)
             labels = [i % 4 for i in range(n)]
             rng.shuffle(labels)
             for i in range(n):
