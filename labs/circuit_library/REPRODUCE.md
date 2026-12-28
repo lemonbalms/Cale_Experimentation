@@ -63,3 +63,7 @@ Regenerated outputs can vary across CUDA kernels, library versions and hardware.
 ## Sparse edits and composition
 
 After the packed run, follow [the WSP protocol](WSP.md#reproduction) for the paired experiment and the independent cue follow-up. Run the CPU check with `python -m experiments.cale.wsp_library evidence`.
+
+## Stages 9–15
+
+Follow [the 1,000-item protocol](LIBRARY.md#run-from-an-existing-study) to prepare the controls, evaluate the independent reader and reproduce the batch checks. Run `python -m experiments.cale.lab_verify evidence` to recalculate the scores on CPU.

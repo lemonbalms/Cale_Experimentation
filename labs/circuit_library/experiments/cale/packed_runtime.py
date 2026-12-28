@@ -135,8 +135,8 @@ def device_map():
     return mapping
 
 
-def load(path: Path, *, fast=False):
-    from accelerate import dispatch_model, init_empty_weights
+def skeleton(path: Path):
+    from accelerate import init_empty_weights
     from transformers import (
         AutoConfig,
         GenerationConfig,
@@ -184,6 +184,14 @@ def load(path: Path, *, fast=False):
     model.load_state_dict(state, strict=True, assign=True)
     del state
     print("PASS shared weights", flush=True)
+    return model, meta
+
+
+def load(path: Path, *, fast=False):
+    from accelerate import dispatch_model
+
+    model, meta = skeleton(path)
+    lm = model.model.language_model
     placements = device_map()
     # Place one layer at a time. Never accumulate an expanded copy of all layers.
     retained = np.zeros(protocol.SHAPE, dtype=bool)
