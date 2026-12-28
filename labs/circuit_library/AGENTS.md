@@ -9,6 +9,7 @@ This directory contains a standalone, zero-training intervention study. Keep the
 - `experiments/cale/cross_domain.py` generates held-out tasks, freezes the study and runs the fourth experiment.
 - `cross_masks.py` ranks channels, applies matched controls and packs the masks. `routed.py` scopes model interventions. Keep the router intact.
 - `heldout.py` defines grading. `cross_audit.py` reconciles raw runs. `verify_public.py` checks the published tables and masks without a model.
+- For the [packed run](PACKED.md), `pack_model.py` exports the snapshot and `packed_eval.py` runs both readers. Keep checkpoint verification, per-layer timings and end-to-end verdicts separate.
 - Treat `evidence/` as historical measurements. Keep new runs in `results/`. A changed prompt, scorer, checkpoint or mask budget requires a separate result set.
 
 ## Checks

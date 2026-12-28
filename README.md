@@ -1,6 +1,6 @@
 # Cale Experimentation
 
-> **In this fork · [Qwen4 circuit library](labs/circuit_library/README.md)** · [한국어](labs/circuit_library/README.ko.md) · [Results](labs/circuit_library/RESULTS.md) · [78 masks](labs/circuit_library/evidence/qwen4-cross-masks.zip)
+> **In this fork · [Qwen4 circuit library](labs/circuit_library/README.md)** · [한국어](labs/circuit_library/README.ko.md) · [Results](labs/circuit_library/RESULTS.md) · [Physical pruning](labs/circuit_library/PACKED.md) · [78 masks](labs/circuit_library/evidence/qwen4-cross-masks.zip)
 >
 > Five examples per subject produced masks with different arithmetic and capital-city scores. At 65% of routed channels disabled, the arithmetic mask scored 18/20 and 2/20 respectively. The capital mask scored 0/20 and 19/20. [Verify the item scores on CPU](labs/circuit_library/README.md#check-the-evidence-on-cpu). The original project's introduction follows.
 

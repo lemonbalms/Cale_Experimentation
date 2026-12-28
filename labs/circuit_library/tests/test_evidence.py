@@ -9,6 +9,20 @@ def test_published_evidence_reconciles():
     verify_public.verify()
 
 
+@pytest.mark.parametrize("change", ["digest", "payload", "scores"])
+def test_packed_audit_rejects_changed_evidence(change):
+    root = verify_public.EVIDENCE
+    study = preflight.read(root / "physical-audit.json")
+    if change == "digest":
+        study["exact"]["outputs"]["choice.json"] = "bad"
+    elif change == "payload":
+        study["packed_bytes"] += 1
+    else:
+        study["direct"]["cases"]["math"]["content"] -= 1
+    with pytest.raises(ValueError):
+        verify_public.verify_packed(study, preflight.read(root / "cross-audit.json"))
+
+
 def test_duplicate_item_is_rejected(tmp_path):
     path = tmp_path / "items.csv"
     root = verify_public.EVIDENCE

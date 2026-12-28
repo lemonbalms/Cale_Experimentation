@@ -62,12 +62,52 @@ def verify_items(path, audit):
     return sum(map(len, pairs.values()))
 
 
+def verify_packed(run, cross):
+    mask = run["mask"]
+    size = cross["masks"][mask]["kept"]
+    base = run["shared_bytes"] + run["lookup_bytes"]
+    if (
+        mask != "55-blend"
+        or run["sha256"] != cross["masks"][mask]["sha256"]
+        or run["revision"] != preflight.REVISION
+        or run["reference_plan"] != cross["plan"]
+        or run["kept"] != size
+        or run["packed_bytes"] != size * (3 * 2048 * 2 + 4)
+        or run["source_payload"] != base + 40 * 256 * 512 * 3 * 2048 * 2
+        or run["payload"] != base + run["packed_bytes"]
+    ):
+        raise ValueError("inconsistent physical mask or payload")
+    if (
+        run["reference"] != cross["cases"][mask]
+        or run["exact"]["cases"] != run["reference"]
+    ):
+        raise ValueError("different baseline")
+    for name in ("choice.json", "free-0.json", "free-1.json"):
+        if run["exact"]["outputs"][name] != cross["outputs"][f"{mask}/{name}"]:
+            raise ValueError("packed replay digest mismatch")
+    for mode in ("exact", "direct"):
+        for metric in ("content", "strict", "limit", "both"):
+            delta = run[mode]["changes"][metric]
+            for group in masks.DOMAINS:
+                change = sum(
+                    k.startswith(f"test-{group}-") for k in delta["gains"]
+                ) - sum(k.startswith(f"test-{group}-") for k in delta["losses"])
+                if (
+                    change
+                    != run[mode]["cases"][group][metric]
+                    - run["reference"][group][metric]
+                ):
+                    raise ValueError("inconsistent per-subject score")
+    print(f"PASS packed payload {run['payload']:,} bytes and three reference digests")
+
+
 def verify(root=EVIDENCE):
     for line in (root / "SHA256SUMS").read_text().splitlines():
         digest, name = line.split("  ")
         if Path(name).name != name or geometry.digest(root / name) != digest:
             raise ValueError("checksum mismatch")
     data = preflight.read(root / "cross-audit.json")
+    verify_packed(preflight.read(root / "physical-audit.json"), data)
     n = verify_items(root / "cross-items.csv", data)
     archive = root / circuit_library.FILENAME
     library = circuit_library.Library(archive)
