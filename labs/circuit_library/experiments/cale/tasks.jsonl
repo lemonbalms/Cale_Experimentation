@@ -1,0 +1,45 @@
+{"id": "trace-01", "split": "trace", "prompt": "What is the remainder of (26 * 19 + 85) divided by 23? Put only the integer on the last line.", "gold": "4"}
+{"id": "trace-02", "split": "trace", "prompt": "What is the remainder of (26 * 39 + 46) divided by 29? Put only the integer on the last line.", "gold": "16"}
+{"id": "trace-03", "split": "trace", "prompt": "What is the remainder of (43 * 23 + 95) divided by 19? Put only the integer on the last line.", "gold": "1"}
+{"id": "trace-04", "split": "trace", "prompt": "What is the remainder of (94 * 50 + 62) divided by 19? Put only the integer on the last line.", "gold": "12"}
+{"id": "trace-05", "split": "trace", "prompt": "What is the remainder of (89 * 80 + 60) divided by 17? Put only the integer on the last line.", "gold": "6"}
+{"id": "math-01", "split": "math", "prompt": "What is the remainder of (63 * 59 + 77) divided by 31? Put only the integer on the last line.", "gold": "12"}
+{"id": "math-02", "split": "math", "prompt": "What is the remainder of (22 * 93 + 73) divided by 31? Put only the integer on the last line.", "gold": "11"}
+{"id": "math-03", "split": "math", "prompt": "What is the remainder of (72 * 64 + 28) divided by 19? Put only the integer on the last line.", "gold": "0"}
+{"id": "math-04", "split": "math", "prompt": "What is the remainder of (42 * 98 + 39) divided by 29? Put only the integer on the last line.", "gold": "8"}
+{"id": "math-05", "split": "math", "prompt": "What is the remainder of (38 * 16 + 91) divided by 17? Put only the integer on the last line.", "gold": "2"}
+{"id": "math-06", "split": "math", "prompt": "What is the remainder of (45 * 97 + 58) divided by 19? Put only the integer on the last line.", "gold": "15"}
+{"id": "math-07", "split": "math", "prompt": "What is the remainder of (80 * 27 + 14) divided by 19? Put only the integer on the last line.", "gold": "8"}
+{"id": "math-08", "split": "math", "prompt": "What is the remainder of (86 * 38 + 41) divided by 19? Put only the integer on the last line.", "gold": "3"}
+{"id": "math-09", "split": "math", "prompt": "What is the remainder of (53 * 14 + 67) divided by 19? Put only the integer on the last line.", "gold": "11"}
+{"id": "math-10", "split": "math", "prompt": "What is the remainder of (20 * 30 + 15) divided by 31? Put only the integer on the last line.", "gold": "26"}
+{"id": "math-11", "split": "math", "prompt": "What is the remainder of (27 * 82 + 29) divided by 17? Put only the integer on the last line.", "gold": "16"}
+{"id": "math-12", "split": "math", "prompt": "What is the remainder of (38 * 82 + 33) divided by 23? Put only the integer on the last line.", "gold": "21"}
+{"id": "math-13", "split": "math", "prompt": "What is the remainder of (85 * 16 + 46) divided by 29? Put only the integer on the last line.", "gold": "14"}
+{"id": "math-14", "split": "math", "prompt": "What is the remainder of (96 * 46 + 31) divided by 17? Put only the integer on the last line.", "gold": "10"}
+{"id": "math-15", "split": "math", "prompt": "What is the remainder of (44 * 68 + 46) divided by 29? Put only the integer on the last line.", "gold": "22"}
+{"id": "math-16", "split": "math", "prompt": "What is the remainder of (36 * 39 + 99) divided by 19? Put only the integer on the last line.", "gold": "2"}
+{"id": "math-17", "split": "math", "prompt": "What is the remainder of (47 * 54 + 34) divided by 31? Put only the integer on the last line.", "gold": "30"}
+{"id": "math-18", "split": "math", "prompt": "What is the remainder of (44 * 65 + 42) divided by 19? Put only the integer on the last line.", "gold": "14"}
+{"id": "math-19", "split": "math", "prompt": "What is the remainder of (68 * 60 + 29) divided by 29? Put only the integer on the last line.", "gold": "20"}
+{"id": "math-20", "split": "math", "prompt": "What is the remainder of (78 * 80 + 42) divided by 19? Put only the integer on the last line.", "gold": "12"}
+{"id": "capital-01", "split": "capital", "prompt": "What is the capital of Japan? Put only the English city name on the last line.", "gold": "Tokyo"}
+{"id": "capital-02", "split": "capital", "prompt": "What is the capital of Italy? Put only the English city name on the last line.", "gold": "Rome"}
+{"id": "capital-03", "split": "capital", "prompt": "What is the capital of France? Put only the English city name on the last line.", "gold": "Paris"}
+{"id": "capital-04", "split": "capital", "prompt": "What is the capital of Spain? Put only the English city name on the last line.", "gold": "Madrid"}
+{"id": "capital-05", "split": "capital", "prompt": "What is the capital of Canada? Put only the English city name on the last line.", "gold": "Ottawa"}
+{"id": "capital-06", "split": "capital", "prompt": "What is the capital of Australia? Put only the English city name on the last line.", "gold": "Canberra"}
+{"id": "capital-07", "split": "capital", "prompt": "What is the capital of Brazil? Put only the English city name on the last line.", "gold": "Brasilia"}
+{"id": "capital-08", "split": "capital", "prompt": "What is the capital of Germany? Put only the English city name on the last line.", "gold": "Berlin"}
+{"id": "capital-09", "split": "capital", "prompt": "What is the capital of South Korea? Put only the English city name on the last line.", "gold": "Seoul"}
+{"id": "capital-10", "split": "capital", "prompt": "What is the capital of Portugal? Put only the English city name on the last line.", "gold": "Lisbon"}
+{"id": "capital-11", "split": "capital", "prompt": "What is the capital of Vietnam? Put only the English city name on the last line.", "gold": "Hanoi"}
+{"id": "capital-12", "split": "capital", "prompt": "What is the capital of Norway? Put only the English city name on the last line.", "gold": "Oslo"}
+{"id": "capital-13", "split": "capital", "prompt": "What is the capital of Austria? Put only the English city name on the last line.", "gold": "Vienna"}
+{"id": "capital-14", "split": "capital", "prompt": "What is the capital of Poland? Put only the English city name on the last line.", "gold": "Warsaw"}
+{"id": "capital-15", "split": "capital", "prompt": "What is the capital of Kenya? Put only the English city name on the last line.", "gold": "Nairobi"}
+{"id": "capital-16", "split": "capital", "prompt": "What is the capital of Sweden? Put only the English city name on the last line.", "gold": "Stockholm"}
+{"id": "capital-17", "split": "capital", "prompt": "What is the capital of Greece? Put only the English city name on the last line.", "gold": "Athens"}
+{"id": "capital-18", "split": "capital", "prompt": "What is the capital of Thailand? Put only the English city name on the last line.", "gold": "Bangkok"}
+{"id": "capital-19", "split": "capital", "prompt": "What is the capital of Peru? Put only the English city name on the last line.", "gold": "Lima"}
+{"id": "capital-20", "split": "capital", "prompt": "What is the capital of Finland? Put only the English city name on the last line.", "gold": "Helsinki"}

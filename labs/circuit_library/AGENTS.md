@@ -1,0 +1,18 @@
+# Circuit library contributor notes
+
+## Scope
+
+This directory contains a standalone, zero-training intervention study. Keep the upstream labs independent. Run commands from this directory so `experiments.cale` resolves locally. Keep [README.md](README.md), [README.ko.md](README.ko.md) and the [protocol](REPRODUCE.md) aligned.
+
+## Source and data
+
+- `experiments/cale/cross_domain.py` generates held-out tasks, freezes the study and runs the fourth experiment.
+- `cross_masks.py` ranks channels, applies matched controls and packs the masks. `routed.py` scopes model interventions. Keep the router intact.
+- `heldout.py` defines grading. `cross_audit.py` reconciles raw runs. `verify_public.py` checks the published tables and masks without a model.
+- Treat `evidence/` as historical measurements. Keep new runs in `results/`. A changed prompt, scorer, checkpoint or mask budget requires a separate result set.
+
+## Checks
+
+Use Python 3.12 with four-space indentation and snake_case. Run `python -m pytest -q tests` and `python -m experiments.cale.verify_public`. Add regression tests for malformed files, budget changes and mismatched pairings. Check full responses on new runs before interpreting scores. Report content, strict scores and truncation separately.
+
+Do not commit checkpoints, activation arrays, raw generations, credentials or host settings. Preserve the upstream license and keep third-party model terms separate.

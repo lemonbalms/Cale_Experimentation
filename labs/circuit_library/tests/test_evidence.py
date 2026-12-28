@@ -1,0 +1,34 @@
+import hashlib
+
+import pytest
+
+from experiments.cale import preflight, verify_public, verify_snapshot
+
+
+def test_published_evidence_reconciles():
+    verify_public.verify()
+
+
+def test_duplicate_item_is_rejected(tmp_path):
+    path = tmp_path / "items.csv"
+    root = verify_public.EVIDENCE
+    rows = (root / "cross-items.csv").read_text().splitlines()
+    path.write_text("\n".join([rows[0], rows[1], rows[1]]))
+    with pytest.raises(ValueError, match="duplicate"):
+        verify_public.verify_items(path, preflight.read(root / "cross-audit.json"))
+
+
+@pytest.mark.parametrize("large", [True, False])
+def test_snapshot_checks_content_before_loading(tmp_path, large):
+    (tmp_path / "test").write_bytes(b"abc")
+    entry = {"rfilename": "test", "size": 3}
+    if large:
+        entry["sha256"] = hashlib.sha256(b"abc").hexdigest()
+    else:
+        entry["blobId"] = hashlib.sha1(
+            b"blob 3\0abc", usedforsecurity=False
+        ).hexdigest()
+    verify_snapshot.check_file(tmp_path, entry)
+    (tmp_path / "test").write_bytes(b"xyz")
+    with pytest.raises(ValueError, match="checksum"):
+        verify_snapshot.check_file(tmp_path, entry)

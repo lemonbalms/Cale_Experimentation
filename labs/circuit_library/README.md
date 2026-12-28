@@ -1,0 +1,30 @@
+# Circuit library · Qwen4
+
+[한국어 요약](README.ko.md) · [Results and limitations](RESULTS.md) · [GPU reproduction](REPRODUCE.md) · [Mask archive](evidence/qwen4-cross-masks.zip)
+
+Can five examples identify useful channels in a mixture-of-experts model? We built masks from arithmetic or capital-city prompts, then swapped them on a separate test set. No gradient updates were made.
+
+| Channels disabled | Mask | Arithmetic /20 | Capitals /20 |
+|---|---|---:|---:|
+| 0% | Original | 20 | 20 |
+| 65% | Arithmetic A | 18 | 2 |
+| 65% | Capitals A | 0 | 19 |
+| 65% | Blend | 20 | 18 |
+| 55% | Blend | 20 | 20 |
+
+These are free-response content scores. The 55% blend scored 32/40 under strict formatting and generated 84% more tokens than the original. The test covers two narrow tasks. Masking alone establishes neither memory savings nor knowledge deletion.
+
+## Check the evidence on CPU
+
+From the repository root, use Python 3.12.
+
+```sh
+cd labs/circuit_library
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m experiments.cale.verify_public
+python -m pytest -q tests
+```
+
+The verifier checks published scores, paired comparisons and all 78 masks without downloading a model. Three optional tests require PyTorch. The [CSV](evidence/cross-items.csv) contains one row per condition and question. This fork's study is independent of the upstream prototype benchmarks. The original Cale license and attribution remain in [LICENSE](../../LICENSE).

@@ -1,0 +1,10 @@
+/models/
+/results/
+/logs/
+/out/
+/hf/
+/*.log
+*.tmp
+*.bits
+*.zip
+!evidence/qwen4-cross-masks.zip

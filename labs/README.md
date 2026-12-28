@@ -1,5 +1,7 @@
 # Active Research Labs
 
+**Fork study · [Circuit library](circuit_library/README.md)** — Cross-domain channel selection, expert allocation controls, and a CPU verifier for 78 masks. [한국어](circuit_library/README.ko.md)
+
 This folder holds all **active** code for extracting small, zero-training Reasoning Cores from `Qwen4-35B-A3B`.
 
 ## How the 3 Labs Fit Together

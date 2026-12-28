@@ -1,5 +1,9 @@
 # Cale Experimentation
 
+> **In this fork · [Qwen4 circuit library](labs/circuit_library/README.md)** · [한국어](labs/circuit_library/README.ko.md) · [Results](labs/circuit_library/RESULTS.md) · [78 masks](labs/circuit_library/evidence/qwen4-cross-masks.zip)
+>
+> Five examples per subject produced masks with different arithmetic and capital-city scores. At 65% of routed channels disabled, the arithmetic mask scored 18/20 and 2/20 respectively. The capital mask scored 0/20 and 19/20. [Verify the item scores on CPU](labs/circuit_library/README.md#check-the-evidence-on-cpu). The original project's introduction follows.
+
 > **MIT-Licensed Open-Source Research Lab** — Fork it, audit every number, or carve your own specialist in ~20 seconds. See [`LICENSE`](LICENSE).
 
 We went looking for a small, standalone **Reasoning Core** carved out of `Qwen4-35B-A3B` with **zero gradient training (zero SGD)**. Along the way we stumbled onto something weirder and more general: **a giant model is a library of separable circuits you can carve out on demand from 1–16 traces** — yielding `6B` specialist cartridges (`87.5%` routed neurons deleted) and `30–40 ms` System-1 classifiers (`99.5%–99.9%` routed neurons deleted).
