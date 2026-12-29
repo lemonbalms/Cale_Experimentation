@@ -149,10 +149,14 @@ Each file records A–D scores, control distances, input references and timings.
 
 ## Git provenance
 
-The [public input manifest](evidence/match-inputs.json) covers 382 Python modules and 20 files across four native panels at commit `433456d`. Verify it from this lab in a Git checkout with that commit in its history.
+The [public input manifest](evidence/match-inputs.json) covers 382 Python modules and 20 files across four native panels at commit `433456d`. To verify those exact files, run the first command at `c31a2e0`. The [secondary analysis](experiments/cale/match-factor-plan.json) adds one source module. Verify the [403-file manifest](evidence/match-factor-inputs.json) with the second command in the checkout containing the additional module. The manifest rejects any extra Python source in this directory.
 
 ```sh
+# At c31a2e0
 python -m experiments.cale.git_run verify evidence/match-inputs.json
+# With the secondary analysis
+python -m experiments.cale.git_run verify evidence/match-factor-inputs.json
+python -m experiments.cale.match_factor plan | cmp - experiments/cale/match-factor-plan.json
 ```
 
 To reproduce the full test count, install the GPU requirements including PyTorch, prepare the three files in `LOOPED_MAZE_DIR` as described in the [maze protocol](experiments/cale/LOOPED_WSP.md#재현), then run `CUDA_VISIBLE_DEVICES="" python -m pytest -q -rs tests`. The test suite runs without GPU inference. See the [verification record](experiments/cale/RESEARCH_PLAN.md#재현-검사-기록).
