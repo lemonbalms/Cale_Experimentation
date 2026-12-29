@@ -149,7 +149,15 @@ Each file records A–D scores, control distances, input references and timings.
 
 ## Git provenance
 
-Use a Git checkout. From `labs/circuit_library`, bind the current Python sources and the four native panels to the current commit before a rerun. The command checks both staged and unstaged changes. Each named panel must contain committed rules, predictions and all three original score shards. Output trials are excluded. Put new results in separate folders and commit only the reviewed evidence after the checks above.
+The [public input manifest](evidence/match-inputs.json) covers 382 Python modules and 20 files across four native panels at commit `433456d`. Verify it from this lab in a Git checkout with that commit in its history.
+
+```sh
+python -m experiments.cale.git_run verify evidence/match-inputs.json
+```
+
+To reproduce the full test count, install the GPU requirements including PyTorch, prepare the three files in `LOOPED_MAZE_DIR` as described in the [maze protocol](experiments/cale/LOOPED_WSP.md#재현), then run `CUDA_VISIBLE_DEVICES="" python -m pytest -q -rs tests`. The test suite runs without GPU inference. See the [verification record](experiments/cale/RESEARCH_PLAN.md#재현-검사-기록).
+
+From `labs/circuit_library`, bind the current Python sources and the four native panels to the current commit before a rerun. The command checks both staged and unstaged changes. Each named panel must contain committed rules, predictions and all three original score shards. Output trials are excluded. Put new results in separate folders and commit only the reviewed evidence after the checks above.
 
 ```sh
 set -e
