@@ -2,6 +2,54 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Value routing and projection edits
+
+[Studies 300–305](experiments/cale/PIVOT_VALUE.md) divide the value at the third-to-last token by post-convolution destination. They also include matched position and rotation controls, swaps between native trajectories, and rank-one edits to copies of six full V projections. Inspect every score in the [offline viewer](experiments/cale/pivot-value.html). The viewer needs no server or external scripts.
+
+Use the Python environment below. The saved score shards suffice for this recount. The Node.js check visits 73,728 first-token decisions and both scoring targets.
+
+```sh
+set -e
+OUT=$(mktemp -d)
+for pair in value:vsplit vcontrol:vcontrol rank:vrank; do
+  mod=${pair%:*}
+  key=${pair#*:}
+  python -m "experiments.cale.pivot_${mod}_report" > "$OUT/pivot-$key.json"
+  cmp "$OUT/pivot-$key.json" "experiments/cale/pivot-$key.json"
+done
+python -m experiments.cale.pivot_value_view > "$OUT/pivot-value.html"
+cmp "$OUT/pivot-value.html" experiments/cale/pivot-value.html
+node tests/test_cale_pivot_value_view.cjs
+python -m pytest -q tests/test_cale_pivot_route.py tests/test_cale_pivot_content.py tests/test_cale_pivot_value*.py tests/test_cale_pivot_vcontrol.py tests/test_cale_pivot_rank*.py
+```
+
+To run the model again, use the checkpoint and packed layers below. Each invocation uses one visible GPU and all 64 unpadded rows together. Finish all three calibration jobs before starting any weight edits. The private folder must be new and writable. Keep the direction arrays local. Published result files contain their digests.
+
+```sh
+set -e
+umask 077
+OUT=$(mktemp -d)
+mkdir "$OUT/private" "$OUT/pivot-300" "$OUT/pivot-302" "$OUT/pivot-304"
+for job in 0 1 2; do
+  python -m experiments.cale.pivot_value_gpu "$OUT/pivot-300" "$PACKED" "$SOURCE" "$OUT/private" "$job"
+  python -m experiments.cale.pivot_vcontrol_gpu "$OUT/pivot-302" "$PACKED" "$SOURCE" "$OUT/private" "$job"
+done
+for job in 0 1 2; do
+  python -m experiments.cale.pivot_rank_gpu "$OUT/pivot-304" "$PACKED" "$SOURCE" "$OUT/private" "$job"
+done
+python - "$OUT" <<'PY'
+from pathlib import Path
+import json, sys
+from experiments.cale import pivot_value_report, pivot_vcontrol_report, pivot_rank_report
+out = Path(sys.argv[1])
+for key, module in zip(("vsplit","vcontrol","vrank"),(pivot_value_report,pivot_vcontrol_report,pivot_rank_report)):
+    with (out / f"pivot-{key}.json").open("x") as f:
+        print(json.dumps(module.main(out), indent=2, allow_nan=False), file=f)
+PY
+```
+
+Each phase uses its own family (640, 256, 320 respectively), paired wins and strongest-rival margins. The matched control audit permits one float32 step between two reductions of the same reference length. All dose and orientation thresholds are unchanged. Projection edits affect every token of the six selected layers. Passing a routing test alone does not establish unique storage.
+
 ## Sender identity and late readers
 
 [Studies 294–299](experiments/cale/PIVOT_ROUTE.md) independently switch the two preceding inputs to the final-token computation. For the third-to-last position, split the last eight readers by interval (span), by attention type (kind) or by projected value versus other input (parts). The earlier read switch and the second-to-last position give four backgrounds. Each phase has two new 96-list panels. Inspect native gates, layer-level pre-repair changes and both directions before interpreting effects.

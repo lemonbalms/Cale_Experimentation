@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+**[Where the projected value takes effect](experiments/cale/PIVOT_VALUE.md)**　Six late linear layers transmit an induced right-to-left choice through earlier state updates. Moving the signal one position earlier can also switch the answer. Removing either calibrated direction from V weights did not produce a replicated loss beyond matched controls. [Inspect](experiments/cale/pivot-value.html) · [Replay](REPRODUCE.md#value-routing-and-projection-edits)
+
 **[Where the last token reads a direction](experiments/cale/PIVOT_ROUTE.md)**　Across six new panels the last token used the third-to-last position during layers 32–39 for the induced right-to-left change. Separate comparisons isolated a contribution from six linear layers and from projected values. Their intersection and necessity in unmodified inference remain open. [Inspect individual items](experiments/cale/pivot-route.html) · [Replay](REPRODUCE.md#sender-identity-and-late-readers)
 
 **[Final-token read paths](experiments/cale/PIVOT_READS.md)**　After a controlled change at two newline positions, the last token could recover the right-to-left switch by reading earlier positions again starting at layer 28. Keeping only the change already at the final token through layer 27 failed the transfer criterion. [Toggle the readers](experiments/cale/pivot-reads.html) · [Replay](REPRODUCE.md#final-token-reads-and-repairs).

@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+**[값 벡터가 선택에 영향을 주는 경로](experiments/cale/PIVOT_VALUE.md)**　오른쪽에서 왼쪽으로 전환을 유도했을 때 선형 어텐션 여섯 층의 앞 상태 갱신이 기여했다. 신호를 한 칸 앞에 옮겨도 전환이 나타났다. 가중치의 두 후보 방향을 각각 제거한 손실은 대조를 넘어 재현되지 않았다. [문항별 보기](experiments/cale/pivot-value.html) · [재현](REPRODUCE.md#value-routing-and-projection-edits)
+
 **[마지막 토큰이 방향을 읽는 위치와 연산](experiments/cale/PIVOT_ROUTE.md)**　6개 표본에서 오른쪽→왼쪽 전환에 32~39층이 끝에서 세 번째 위치를 읽는 경로가 기여했다. 선형 어텐션과 값 벡터의 효과는 별도 표본에서 재현됐다. 두 효과의 교집합과 원본에서의 필수성은 미확인이다. [문항별 비교](experiments/cale/pivot-route.html) · [재현](REPRODUCE.md#sender-identity-and-late-readers)
 
 **[마지막 토큰이 방향을 읽는 경로](experiments/cale/PIVOT_READS.md)**　두 줄바꿈 위치를 바꾼 뒤 마지막 토큰이 28층부터 앞 위치를 다시 읽게 하면 오른쪽에서 왼쪽으로의 전환 효과가 재현됐다. 27층까지 마지막 위치에 도착한 변화만 남기면 기준에 미달했다. [문항별 차단과 복원 비교](experiments/cale/pivot-reads.html) · [재현](REPRODUCE.md#final-token-reads-and-repairs)
