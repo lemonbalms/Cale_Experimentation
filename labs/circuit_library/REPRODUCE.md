@@ -2,6 +2,30 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Receiver factorial
+
+Studies 269 and 270 use 192 new lists. Each Korean prompt asks for the uppercase letter at the left or right end of a four-item list. The changed list states at layer 19 remain in place. Test linear and full attention reads under two backgrounds, controlling for seven delimiters. The whole-vocabulary first-step endpoint is scored separately in each direction. The joint receiver test failed in 270. Retain all five failed comparisons. The [receiver profile](experiments/cale/pivot-receiver-audit.json) also reuses 265 and 266 for an exploratory comparison. It adds no new trials. See the [results](experiments/cale/PIVOT_FACTOR.md).
+
+Use Python 3.12 and the same environment as for 261–268 below. Regenerate the CPU reports from the released scores.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_factor_report
+python -m experiments.cale.pivot_receiver_audit
+python -m pytest -q tests/test_cale_pivot_factor*.py tests/test_cale_pivot_receiver_audit.py
+```
+
+For a fresh checkpoint run, configure PACKED and SOURCE as below. Use one visible GPU with at least 13.25 GiB free. The fourth path is a compatibility argument. The factor report accepts Path(OUT) for a new run. The exploratory audit checks the original score hashes for both studies.
+
+```sh
+umask 077
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-269"
+for job in 0 1 2; do
+  python -m experiments.cale.pivot_factor_gpu "$OUT/pivot-269" "$PACKED" "$SOURCE" "$OUT" "$job"
+done
+```
+
 ## Directional reads and a scalar intervention
 
 Studies 261–268 use 768 fresh lists in four disjoint pairs of cohorts. They preserve all native errors. Each condition competes against the whole vocabulary at the first output position. Study 263 and 264 lexical variants share lists. Compare each group separately. See the [Korean results](experiments/cale/PIVOT_PATH.md) and [offline viewer](experiments/cale/pivot.html). Open the downloaded HTML in a browser. The viewer has no network dependencies.
