@@ -1,0 +1,65 @@
+{
+  "plan": "61229d80558da7a69efe1906f37b4becef47001205aaa129052ee0edd73c3cfb",
+  "meta": {
+    "ambiguous": {
+      "start": 37,
+      "length": 55,
+      "cue": -8,
+      "digest": "dfe32d59440cbd8c0d73cf038fce7069b31e93f3bc8a1f3568eb017cf5eca038"
+    },
+    "written": {
+      "start": 43,
+      "length": 61,
+      "cue": -8,
+      "digest": "f85dc0b13d22d8d162af7d638338006cd0937166677cf1f21ba02738b3001d7d"
+    },
+    "alphabetic": {
+      "start": 41,
+      "length": 59,
+      "cue": -8,
+      "digest": "36b0370aeab7ca890df501b43b82e9c69d97d50da55b37e7d03527f099d9b2a5"
+    },
+    "copy": {
+      "start": 43,
+      "length": 61,
+      "cue": -20,
+      "digest": "d22c89778f903f0604b7bbb8cfabd1868930da62643d4fc300a7d03bc7afd463"
+    },
+    "a": {
+      "start": 48,
+      "length": 66,
+      "cue": -8,
+      "digest": "6b00e3158b0dab66677a7d1ceb4df7aa3a03e80791b033203b2690ed12ffc089"
+    },
+    "x": {
+      "start": 48,
+      "length": 66,
+      "cue": -8,
+      "digest": "33741392500c0babc9a994a930d43e3e3bfb642376737ba3ae511db3d70dc188"
+    },
+    "z": {
+      "start": 48,
+      "length": 66,
+      "cue": -8,
+      "digest": "8843d3884700c1c4c85cd370d004dc00ee5a0a394bb617a1afa05378daade1e8"
+    },
+    "items": {
+      "start": 48,
+      "length": 66,
+      "cue": -8,
+      "digest": "9d523c5fe955a17e7c1a352cfe713861d4182e41f4a3c431aabdd39559e85289"
+    },
+    "koA": {
+      "start": 45,
+      "length": 63,
+      "cue": -8,
+      "digest": "04bb871858b731d7fe199f90c73191e002ab2e812175f81177b7831bc2946077"
+    },
+    "koB": {
+      "start": 46,
+      "length": 64,
+      "cue": -8,
+      "digest": "3aec83b3b72f7a45478824c3cf7cb3ecf66232c6acea08cc22e786bf19db3c5c"
+    }
+  }
+}

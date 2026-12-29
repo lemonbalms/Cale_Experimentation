@@ -2,6 +2,50 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Order and disjoint letter transfer
+
+[Studies 318–323](experiments/cale/PIVOT_ORDER.md) separate alphabetic order from position, exchange activations between disjoint lists, then move the selected letter while holding the donor cue fixed. The [offline viewer](experiments/cale/pivot-order.html) covers 57,600 first-token records including repeated controls on 960 distinct four-letter sets. From this directory, use the environment below to rebuild the three reports, check every displayed decision and print the post hoc intersection for each pair.
+
+```sh
+set -e
+OUT=$(mktemp -d)
+for key in order foreign permute; do
+  python -m "experiments.cale.pivot_${key}_report" > "$OUT/pivot-$key.json"
+  cmp "$OUT/pivot-$key.json" "experiments/cale/pivot-$key.json"
+done
+python -m experiments.cale.pivot_order_view > "$OUT/pivot-order.html"
+cmp "$OUT/pivot-order.html" experiments/cale/pivot-order.html
+node tests/test_cale_pivot_order_view.cjs
+python -m experiments.cale.pivot_order_joint
+python -m pytest -q tests/test_cale_pivot_order.py tests/test_cale_pivot_order_report.py tests/test_cale_pivot_foreign.py tests/test_cale_pivot_foreign_report.py tests/test_cale_pivot_order_view.py tests/test_cale_pivot_permute.py tests/test_cale_pivot_permute_report.py tests/test_cale_pivot_order_joint.py
+```
+
+For fresh runs use the same checkpoint and packed layers described below. Each process uses one visible GPU. The filter audit checks all six weight digests against the prior report. No separate calibration files are required.
+
+```sh
+set -e
+umask 077
+OUT=$(mktemp -d)
+cp experiments/cale/pivot-tap.json "$OUT/"
+mkdir "$OUT/unused" "$OUT/pivot-318" "$OUT/pivot-320" "$OUT/pivot-322"
+for job in 0 1 2; do
+  python -m experiments.cale.pivot_order_gpu "$OUT/pivot-318" "$PACKED" "$SOURCE" "$OUT/unused" "$job"
+  python -m experiments.cale.pivot_foreign_gpu "$OUT/pivot-320" "$PACKED" "$SOURCE" "$OUT/unused" "$job"
+  python -m experiments.cale.pivot_permute_gpu "$OUT/pivot-322" "$PACKED" "$SOURCE" "$OUT/unused" "$job"
+done
+python - "$OUT" <<'PY'
+from pathlib import Path
+import json, sys
+from experiments.cale import pivot_order_report, pivot_foreign_report, pivot_permute_report
+out = Path(sys.argv[1])
+for key, module in zip(("order","foreign","permute"),(pivot_order_report,pivot_foreign_report,pivot_permute_report)):
+    with (out / f"pivot-{key}.json").open("x") as f:
+        print(json.dumps(module.main(out), indent=2, allow_nan=False), file=f)
+PY
+```
+
+The later studies check the original order and foreign report hashes for the predeclared selection. Keep the committed files in the module directory and write new scores to a fresh directory. Compare original accuracy gates and matched controls before interpreting a new run. Pair intersections are descriptive. The last-letter transfer passed the predeclared tests for both recipient cues. The first-letter transfer did not pass every test. Changing other rows of the batch altered the winner in 28 of 768 repeated comparisons.
+
 ## Single temporal edges and propagation
 
 [Studies 312–317](experiments/cale/PIVOT_SPLICE.md) remove and reinstate a single use of a filter coefficient, separate two state updates, then test the same intervention under two other prompt formats. The [offline viewer](experiments/cale/pivot-splice.html) includes all six samples. Python recomputes the scores. Node.js checks the display for both targets of all 73,728 first-token decisions. Run from this directory with the environment below.

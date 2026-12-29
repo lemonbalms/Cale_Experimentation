@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+**[Which letter crosses lists?](experiments/cale/PIVOT_ORDER.md)**　Changing the donor’s selected endpoint changed the transferred letter. Both recipient cues passed for last-letter donors. [Explore all pairs](experiments/cale/pivot-order.html) · [Replay](REPRODUCE.md#order-and-disjoint-letter-transfer)
+
 **[A one-token delay in the answer path](experiments/cale/PIVOT_SPLICE.md)**　Two Korean prompts replicated a first-to-last shift through the next state update under both propagation settings. Joint changes attenuated that shift with a negative interaction in only one prompt. English and Python failed the original accuracy requirement. [Compare 312–317](experiments/cale/pivot-splice.html) · [Replay](REPRODUCE.md#single-temporal-edges-and-propagation)
 
 **[From a value to the next state update](experiments/cale/PIVOT_STATE.md)**　In both native directions, passing only the change one token later reduced original choices and increased opposite choices over matched controls. The local recurrence predicted all 48 grouped readout changes within 7.6% relative RMS error. [Explore 306–309](experiments/cale/pivot-state.html) · [Replay 306–311](REPRODUCE.md#state-writes-and-filter-coefficients)
