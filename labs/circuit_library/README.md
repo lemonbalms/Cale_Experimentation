@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+**[When head interventions change a choice](experiments/cale/PIVOT_TIMING.md)**　On fresh four-letter lists in Korean prompts, 16 heads changed right-to-left choices after an earlier signal. The reverse direction and a joint per-list prediction failed to replicate across conditions. [Replay the comparisons](REPRODUCE.md#timing-and-single-head-tests).
+
 **[Where the direction signal arrives](experiments/cale/PIVOT_FACTOR.md)**　On 192 fresh lists the layer-27 effect replicated. The seven trailing positions failed the joint test in the second cohort when changing left to right. [Reproduce the comparisons](REPRODUCE.md#receiver-factorial).
 
 **[Directional reads and a scalar intervention](experiments/cale/PIVOT_PATH.md)**　The layer-15 exchange still changed letter choices after removing pre-list changes at layer 27 on fresh lists. A frozen direction changed responses but missed a joint criterion on the second panel. [Viewer](experiments/cale/pivot.html) · [Replay](REPRODUCE.md#directional-reads-and-a-scalar-intervention).

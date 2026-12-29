@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+**[방향이 바뀌는 시점과 헤드](experiments/cale/PIVOT_TIMING.md)**　한국어 네 글자 목록에서 오른쪽 선택을 왼쪽으로 바꿀 때, 앞에서 전달된 신호가 있는 조건에서 16개 헤드를 통한 효과가 재현됐다. 반대 방향과 모든 문항에 같은 규칙을 적용할 수는 없었다. [재현 방법](REPRODUCE.md#timing-and-single-head-tests)
+
 **[방향 정보가 도착하는 위치](experiments/cale/PIVOT_FACTOR.md)**　새 192개 목록에서 27층까지 방향 정보가 전달되는 현상을 재현했다. 목록 뒤 일곱 위치의 우위는 두 번째 표본의 왼쪽→오른쪽에서 기준을 통과하지 못했다. [재현 방법](REPRODUCE.md#receiver-factorial)
 
 **[방향 신호와 읽기 경로](experiments/cale/PIVOT_PATH.md)**　새 목록에서 15층의 방향을 바꾼 효과가 27층 뒤까지 남았다. 방향값을 지정했을 때 한 표본의 공동 성공률 하한은 48.96%로 기준에 미달했다. [문항별 결과](experiments/cale/pivot.html) · [검증 방법](REPRODUCE.md#directional-reads-and-a-scalar-intervention)

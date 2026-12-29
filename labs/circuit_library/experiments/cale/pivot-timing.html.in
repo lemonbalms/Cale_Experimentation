@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cale · 방향이 바뀌는 경로</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.65 system-ui,sans-serif;margin:0;background:#f7f6f1;color:#18323c}
+main{max-width:930px;margin:auto;padding:24px 16px 45px}h1{font-size:clamp(25px,5vw,38px);line-height:1.2;letter-spacing:-.05em;margin:.5em 0}
+small{color:#4a6265}button,select{font:inherit;color:inherit;background:white;border:1px solid #b3c2c1;border-radius:8px;min-height:43px;padding:6px 11px;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#115c56}button:hover{border-color:#115c56}
+header,.items,nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}nav{margin-top:17px}h2{font-size:20px}
+section{background:white;border:1px solid #d2dcd7;border-radius:16px;padding:16px;margin-top:17px}
+b{font-variant-numeric:tabular-nums}strong{font-size:22px}#label{margin:0 0 0 auto}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+article{padding:13px;background:#f1f4f2;border-radius:12px}
+meter{width:100%;height:20px;accent-color:#116356}table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}th,td{padding:6px 2px;border-bottom:1px solid #dce3de}tr[aria-current=true]{background:#d8eee7;color:#084d42;font-weight:700}
+@media(max-width:610px){.grid{grid-template-columns:1fr}#label{margin:0}table{font-size:14px}main{padding:14px 9px}section{padding:12px}nav button{width:100%}}
+</style><main>
+<small>CALE　/　QWEN4　/　271 · 272</small>
+<h1>어느 경로를 열면 선택이 바뀔까?</h1>
+<p>목록 앞 여덟 위치에 반대 방향의 신호를 넣었습니다. 세 버튼으로 신호가 도착할 곳을 선택하세요. 같은 목록을 두 표현으로 물은 실제 결과가 함께 바뀝니다.</p>
+<header>
+<select id="panel" aria-label="표본"><option>271</option><option>272</option></select>
+<select id="direction" aria-label="방향"><option value="1">오른쪽 → 왼쪽</option><option value="0">왼쪽 → 오른쪽</option></select>
+<button id="prev" aria-label="이전 목록">←</button><button id="next" aria-label="다음 목록">→</button><b id="label"></b>
+</header>
+<section>
+<div class="items"><strong id="word"></strong><span id="goal"></span></div>
+<nav><button id="early"></button><button id="list"></button><button id="tail"></button></nav>
+<p><small>16~19층에서 목록과 뒤 서식 전체로 전달합니다. 20~27층에서는 네 글자와 구분 기호를 포함한 목록 11곳, 뒤의 대화 서식 7곳을 나누어 조작합니다.</small></p>
+<div class="grid" id="result" aria-live="polite"></div></section>
+<section><h2>여덟 조건에서 목표를 고른 수</h2>
+<table><thead><tr><th>앞 구간</th><th>목록</th><th>뒤 서식</th><th>문장 A</th><th>문장 B</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="paired"></p><small>각 표본은 같은 목록 96개를 씁니다. 수치는 목표 글자가 전체 어휘 중 첫 토큰 단독 1위인 경우입니다. 원래 오답인 문항도 포함합니다. 점수 차이는 목표에서 가장 강한 경쟁자의 로짓을 뺀 값입니다. 이 화면의 빈도만으로 유의성을 판정할 수 없습니다.</small>
+</section></main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const by=id=>document.getElementById(id),data=JSON.parse(by('data').textContent);
+const switches=['early','list','tail'],names=['16~19층 전체','20~27층 목록','20~27층 뒤 서식'];
+let row=0,gate=7;
+function render(){
+ const d=data[by('panel').value],t=Number(by('direction').value),w=d.words[row],a=d.rows.A[t],b=d.rows.B[t];
+ by('label').textContent=(row+1)+' / 96';
+ by('word').textContent=w.split('').join('　');
+ by('goal').textContent='원래 지시 '+w[3*t]+'　→　개입 목표 '+w[3-3*t];
+ switches.forEach((id,j)=>{const on=!!(gate&(4>>j));by(id).setAttribute('aria-pressed',String(on));by(id).textContent=names[j]+(on?' · 열림':' · 닫힘')});
+ const hit=(v,k)=>v[1][k][1]>0, count=(x,k)=>x.filter(v=>hit(v,k)).length;
+ by('result').innerHTML=[a,b].map((group,i)=>{
+  const [native,out]=group[row],[winner,gap]=out[gate],n=count(group,gate);
+  return '<article><b>'+(i?'B　가져올 원소':'A　선택 위치')+'</b><br>원본 '+native+'　→　선택 <strong>'+winner+'</strong><br>목표 점수 차이 '+(gap>0?'+':'')+gap.toFixed(2)+'<meter min="0" max="96" value="'+n+'"></meter>목표 도달 '+n+' / 96</article>'
+ }).join('');
+ by('rows').innerHTML=Array.from({length:8},(_,k)=>'<tr aria-current="'+(k===gate)+'">'+[4,2,1].map(bit=>'<td>'+((k&bit)?'열림':'닫힘')+'</td>').join('')+'<td>'+count(a,k)+'</td><td>'+count(b,k)+'</td></tr>').join('');
+ const both=a.filter((v,j)=>hit(v,gate)&&hit(b[j],gate)).length;
+ by('paired').textContent='두 문장 모두 성공 '+both+'개　·　A만 '+(count(a,gate)-both)+'개　·　B만 '+(count(b,gate)-both)+'개';
+}
+switches.forEach((id,j)=>by(id).onclick=()=>{gate^=(4>>j);render()});
+by('prev').onclick=()=>{row=(row+95)%96;render()};by('next').onclick=()=>{row=(row+1)%96;render()};
+by('panel').onchange=by('direction').onchange=render;render();
+</script></html>

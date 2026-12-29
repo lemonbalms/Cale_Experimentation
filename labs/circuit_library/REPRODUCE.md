@@ -2,6 +2,51 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Timing and single-head tests
+
+Studies 271–277 test the first answer token on paired Korean left and right instructions. Each of three confirmation phases uses two independent sets of 96 lists. Both phrases use every list. The screen in 273 reuses six lists. See the [results and limits](experiments/cale/PIVOT_TIMING.md). Keep the original errors, both directions, both phrases, failed comparisons and recovery checks.
+
+Use the Python 3.12 environment described below. Regenerate the reports from the released scores. The offline viewer needs no model.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+out=$(mktemp -d)
+for phase in timing headscan subset block; do
+  python -m "experiments.cale.pivot_${phase}_report" > "$out/$phase.json"
+  cmp "$out/$phase.json" "experiments/cale/pivot-$phase.json"
+done
+python -m experiments.cale.pivot_timing_view > "$out/timing.html"
+cmp "$out/timing.html" experiments/cale/pivot-timing.html
+node tests/test_cale_pivot_timing_view.cjs
+python -m pytest -q tests/test_cale_pivot*.py
+```
+
+For a fresh run use the checkpoint and packed files below. Keep the released input identities, timing and head rankings under experiments/cale as fixed references. The workers check their prerequisites there. Use one visible GPU per job with at least 13.25 GiB free. Run one job at a time per device. The private directory holds checkpoint tensors. Keep it out of Git.
+
+```sh
+umask 077
+OUT=$(mktemp -d)
+PRIVATE="$OUT/archive"
+python -m experiments.cale.pivot_projection "$SOURCE" "$PACKED" "$PRIVATE"
+cp experiments/cale/pivot-timing.json experiments/cale/pivot-headscan.json "$OUT/"
+for pair in 271-timing 273-headscan 274-subset 276-block; do
+  study=${pair%-*}
+  phase=${pair#*-}
+  mkdir "$OUT/pivot-$study"
+  for job in 0 1 2; do
+    python -m "experiments.cale.pivot_${phase}_gpu" "$OUT/pivot-$study" "$PACKED" "$SOURCE" "$PRIVATE" "$job"
+  done
+  python - "$phase" "$OUT" > "$OUT/replay-$phase.json" <<'PY'
+import importlib, json, sys
+from pathlib import Path
+module = importlib.import_module(f"experiments.cale.pivot_{sys.argv[1]}_report")
+print(json.dumps(module.main(Path(sys.argv[2])), indent=2, allow_nan=False))
+PY
+done
+```
+
+Keep replay results separate. Identical results on other accelerators are not assumed. Compare the projected block identity and the recovered scores before interpreting any effect.
+
 ## Receiver factorial
 
 Studies 269 and 270 use 192 new lists. Each Korean prompt asks for the uppercase letter at the left or right end of a four-item list. The changed list states at layer 19 remain in place. Test linear and full attention reads under two backgrounds, controlling for seven delimiters. The whole-vocabulary first-step endpoint is scored separately in each direction. The joint receiver test failed in 270. Retain all five failed comparisons. The [receiver profile](experiments/cale/pivot-receiver-audit.json) also reuses 265 and 266 for an exploratory comparison. It adds no new trials. See the [results](experiments/cale/PIVOT_FACTOR.md).
