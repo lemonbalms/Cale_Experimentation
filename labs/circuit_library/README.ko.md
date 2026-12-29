@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+**[방향 신호와 읽기 경로](experiments/cale/PIVOT_PATH.md)**　새 목록에서 15층의 방향을 바꾼 효과가 27층 뒤까지 남았다. 방향값을 지정했을 때 한 표본의 공동 성공률 하한은 48.96%로 기준에 미달했다. [문항별 결과](experiments/cale/pivot.html) · [검증 방법](REPRODUCE.md#directional-reads-and-a-scalar-intervention)
+
 **[목록의 왼쪽과 오른쪽을 고르는 신호](experiments/cale/PIVOT.md)**　15층에서 첫 글자 앞 여덟 위치를 교환하자 한국어 목록 두 표본에서 선택이 양방향으로 바뀌었다. 16~19층의 어텐션 출력만 전달하는 조건은 실패했다. 같은 목록을 다시 검사한 27층 결과는 탐색이다. [가중치 교환](experiments/cale/CROSSING.md) · [후보 네 개와 열 과목 검사](experiments/cale/SHELF.md)
 
 **[글자 신호를 읽는 위치](experiments/cale/LOCUS.md)**　독립 표본 두 개에서 첫째 괄호의 값만 교체하자 공동 성공이 89→1개, 85→3개로 줄었다. 이 위치만 원복해서는 원래 선호가 완전히 돌아오지 않았다. 가중치 교환 시험은 기존 문항에서 따로 수행했다. [문항별 그림](experiments/cale/locus.html) · [재현](REPRODUCE.md#causal-tests-of-value-weights-and-positions).

@@ -1,6 +1,8 @@
 # Circuit library · Qwen4
 
-**[How a left or right instruction changes a letter choice](experiments/cale/PIVOT.md)**　Swapping eight states before the first item after layer 15 reversed the choice on two Korean panels. Transferring attention outputs from layers 16–19 alone failed the two-way criterion. A later cutoff at layer 27 is exploratory. [Weight exchanges](experiments/cale/CROSSING.md) · [Ten-task screen](experiments/cale/SHELF.md) · [Replay](REPRODUCE.md#endpoint-signals-and-component-screens)
+**[Directional reads and a scalar intervention](experiments/cale/PIVOT_PATH.md)**　The layer-15 exchange still changed letter choices after removing pre-list changes at layer 27 on fresh lists. A frozen direction changed responses but missed a joint criterion on the second panel. [Viewer](experiments/cale/pivot.html) · [Replay](REPRODUCE.md#directional-reads-and-a-scalar-intervention).
+
+**[How a left or right instruction changes a letter choice](experiments/cale/PIVOT.md)**　Swapping eight states before the first item after layer 15 reversed the choice on two Korean panels. Transferring attention outputs from layers 16–19 alone failed the two-way criterion. The earlier layer-27 observation used the same lists. Its independent test appears above. [Weight exchanges](experiments/cale/CROSSING.md) · [Ten-task screen](experiments/cale/SHELF.md) · [Replay](REPRODUCE.md#endpoint-signals-and-component-screens)
 
 **[Causal tests of value weights and positions](experiments/cale/LOCUS.md)**　On two new 96-list panels, changing the first closing bracket alone lowered joint success from 89 to 1 and 85 to 3. Restoring that position alone did not reproduce every original preference. See the separate tests of key interactions and historical relabeling. [Viewer](experiments/cale/locus.html) · [Replay](REPRODUCE.md#causal-tests-of-value-weights-and-positions).
 

@@ -2,6 +2,46 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Directional reads and a scalar intervention
+
+Studies 261–268 use 768 fresh lists in four disjoint pairs of cohorts. They preserve all native errors. Each condition competes against the whole vocabulary at the first output position. Study 263 and 264 lexical variants share lists. Compare each group separately. See the [Korean results](experiments/cale/PIVOT_PATH.md) and [offline viewer](experiments/cale/pivot.html). Open the downloaded HTML in a browser. The viewer has no network dependencies.
+
+### Audit scores on CPU
+
+Use Python 3.12 with `requirements.txt`. The tests reproduce the counts, corrected bounds and decisions. Node.js is needed only for the viewer interaction test.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+for study in relay dial edge writer; do
+  python -m "experiments.cale.pivot_${study}_report"
+done
+python -m pytest -q tests/test_cale_pivot*.py
+python -m experiments.cale.pivot_figure > reproduced.html
+cmp reproduced.html experiments/cale/pivot.html
+node tests/test_cale_pivot_viewer.cjs
+```
+
+The four pairs test different interventions. Keep the failed joint tests and lexical variant. The 265/266 reads start from an already altered post-list state at layer 19. The all-position input reruns reconstruct the layer-19 and layer-27 reference conditions exactly. They do not certify a unique mediator. The one-coordinate writer did not meet its joint threshold in study 268. Do not count this vector as a certified independent skill.
+
+### Recompute with the checkpoint
+
+Use the matching BF16 checkpoint in `SOURCE`, the packed trunk and tokenizer in `PACKED`, and the GPU environment below. Choose one visible GPU with at least 13.25 GiB free per job. Use a fresh output directory and run all three shards per phase. These four workers accept the shared folder argument for CLI compatibility and do not load the older component bank. The calibration prompt and fingerprint are fixed. Changes in the numerical environment can invalidate exact checks. Keep any new model-derived tensors outside the repository.
+
+```sh
+umask 077
+OUT=$(mktemp -d)
+for spec in 261-relay 263-dial 265-edge 267-writer; do
+  phase=${spec#*-}
+  dir="$OUT/pivot-${spec%-*}"
+  mkdir "$dir"
+  for job in 0 1 2; do
+    python -m "experiments.cale.pivot_${phase}_gpu" "$dir" "$PACKED" "$SOURCE" "$OUT" "$job"
+  done
+done
+```
+
+Pass `Path(OUT)` to each report's `main` to score the new shards. The last worker also writes a private direction and scalar intercept inside its output directory. Share numeric reports only. Keep the private safetensors and checkpoint local.
+
 ## Endpoint signals and component screens
 
 Studies 251 and 252 varied source and destination labels. Study 254 identified three sets of expert channels and one projection edit. The 255 screen used existing problems across ten tasks. No combination passed its registration criteria. Studies 256–259 used unforced vocabulary scores to test the selection of one letter from four. Only the Korean prompts cleared both native panels. Read [the interpretation and its limits](experiments/cale/PIVOT.md) before treating any change as a transferable skill.

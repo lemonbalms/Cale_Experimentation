@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>Cale · 방향 신호와 글자 선택</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f5f1;color:#172e33;margin:0;font:16px/1.65 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:32px 24px 80px}h1,h2,p{margin:.5em 0}h1{font-size:clamp(26px,4.5vw,46px);letter-spacing:-.055em;line-height:1.2}h2{font-size:19px;letter-spacing:-.03em}
+header{border-top:4px solid #173b43;padding:14px 0 20px}header div{display:flex;justify-content:space-between;font-weight:650;letter-spacing:.08em;font-size:13px}a{color:#17685b}p,small{color:#405961}
+nav{display:flex;gap:16px;align-items:end;flex-wrap:wrap;padding-bottom:20px}label{display:grid;gap:5px;font-size:14px;font-weight:600}
+select,input,button{font:inherit;color:inherit;background:#fff;border:1px solid #a9babb;padding:9px 12px;border-radius:7px;min-height:43px}button{cursor:pointer}button:hover,button:focus-visible{background:#dcefe9}input{width:5.4em}
+section{background:white;padding:20px 24px;border:1px solid #dae2df;border-radius:12px;margin:14px 0}
+#word{display:flex;gap:10px;margin:12px 0}#word strong{display:grid;place-items:center;height:62px;width:66px;border:1px solid #ccd8d5;background:#f2f4f3;border-radius:8px;font-size:26px}#word .from{background:#20404a;color:white}#word .to{background:#c0f0d7;border-color:#298562;color:#124430}
+.grid{display:grid;grid-template-columns:minmax(260px,1fr) 1.5fr;gap:24px;align-items:center}#note{padding:10px 14px;border-left:3px solid #468970;background:#edf6f0}#note.warn{background:#fff1de;border-color:#bf6f07}
+.row{padding:10px 0;display:grid;gap:14px;grid-template-columns:1.6fr 1fr 66px 76px 70px;align-items:center;border-bottom:1px solid #e4eae8;font-size:15px}
+.row:first-child{color:#627780;font-size:13px}.row span:nth-child(n+3),.row b{text-align:right}.bar{display:block;background:#edf1f0;border-radius:4px;overflow:hidden}.bar i{display:block;background:#2f8a68;height:13px}.win{color:#146348;font-weight:700}.neg{color:#804134}#badge{font-size:13px;color:#33735e;font-weight:650}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:21px;font-size:14px}
+@media(max-width:700px){main{padding:16px 12px 60px}.grid{grid-template-columns:1fr;gap:3px}section{padding:14px}nav{gap:9px}.row{grid-template-columns:1fr 55px 55px 55px;gap:5px;font-size:13px}.row span:nth-child(2){display:none}header div{font-size:11px}#word strong{width:54px;height:52px}select{max-width:90vw}}
+</style>
+<main>
+<header><div><span>CALE / QWEN4</span><span>261–268 · 768개 목록</span></div>
+<h1>방향을 바꾸면 어떤 글자가 나올까?</h1>
+<p>질문과 네 글자는 그대로 두고 모델 안에서 전달되는 신호를 바꿨습니다. 색으로 표시한 두 끝을 보고 원본과 각 개입의 결과를 비교하세요.</p></header>
+<nav>
+<label>실험과 질문 형식<select id="group">
+<option value="261">261 · 전달 A</option><option value="262">262 · 전달 B</option>
+<option value="263">263 · 방향값 A</option><option value="264">264 · 방향값 B</option>
+<option value="263-o">263 · 처음과 마지막 A</option><option value="264-o">264 · 처음과 마지막 B</option>
+<option value="265">265 · 입력 읽기 A</option><option value="266">266 · 입력 읽기 B</option>
+<option value="267">267 · 저장한 방향 A</option><option value="268">268 · 저장한 방향 B</option>
+</select></label>
+<label>원래 요청<select id="side"><option value="0">첫 글자 선택</option><option value="1">끝 글자 선택</option></select></label>
+<label>문항 번호<input id="index" type="number" min="1" max="96" value="1"></label>
+<button id="prev" aria-label="이전 목록">←</button><button id="next" aria-label="다음 목록">→</button><button id="miss">원본 오답 찾기</button>
+</nav>
+<section class="grid" aria-live="polite">
+<div><div id="badge"></div><div id="word"></div><b id="label"></b></div>
+<div><h2 id="title"></h2><p id="meaning"></p><div id="note"></div></div>
+</section>
+<section>
+<h2>반대편 글자를 선택한 횟수</h2>
+<p id="legend"></p>
+<div class="row"><span>개입</span><span>96개 목록</span><span>횟수</span><span>이 문항</span><span>점수차</span></div>
+<div id="rows"></div>
+<p><small>점수차는 반대편 글자의 점수에서 그 외 가장 강한 토큰의 점수를 뺀 값입니다. 양수일 때만 전환으로 셉니다. 동점은 실패이며 ‘기타’는 대문자가 아닌 토큰입니다. 원본 오답도 분모에 포함합니다.</small></p>
+</section>
+<p>막대는 한 방향의 관측 횟수입니다. 가설 판정은 두 방향, 독립 표본, 대조군과 보정한 하한을 함께 사용합니다. 263·264번의 두 질문 형식은 같은 목록을 공유합니다.</p>
+<footer><a href="PIVOT_PATH.md">설계와 전체 판정</a><a href="PIVOT.md">선행 연구 256–260</a><span>첫 출력 한 토큰 · 층 번호는 0부터</span></footer>
+</main>
+<script id="data" type="application/json">__JSON__</script>
+<script>
+const el=id=>document.getElementById(id), data=JSON.parse(el("data").textContent);
+const names={clean:"원본",prefix:"15층 뒤 목록 앞 8곳 교환",swap:"같은 질문의 방향 교환",post19:"19층 뒤 앞부분 원복",post23:"23층 뒤 앞부분 원복",post27:"27층 뒤 앞부분 원복",
+"send.all":"20~27층 출력 전달","hold.all":"20~27층 출력 차단","send.tail":"서식 7곳에 전달","send.data":"목록 11곳에 전달","send.linear":"선형 어텐션 전달","send.full":"전체 어텐션 전달",
+mirror:"방향값 부호 반전",erase:"방향값 0",first:"첫째로 지정",last:"마지막으로 지정",sites:"위치마다 부호 반전",
+"add.all":"모든 읽기 추가","block.all":"모든 읽기 차단","add.ltail":"선형 → 서식 추가","block.ltail":"선형 → 서식 차단","add.tail":"서식 쪽 읽기 추가","block.tail":"서식 쪽 읽기 차단","add.data":"목록 쪽 읽기 추가","block.data":"목록 쪽 읽기 차단",
+mid:"중심값 0",small:"지정 크기 0.125",medium:"지정 크기 0.25",large:"지정 크기 0.375",set:"지정 크기 0.5",plus:"90° 회전 대조",minus:"−90° 회전 대조",send_tail:"선형 → 서식 전달",hold_tail:"선형 → 서식 차단",send_seps:"선형 → 구분 기호 전달",hold_seps:"선형 → 구분 기호 차단"};
+const intro={
+relay:["어디까지 신호가 전달될까?","15층에서 방향을 교환한 뒤 목록 앞 상태를 되돌립니다. 전달은 변경된 어텐션 출력을 원본에 넣고, 차단은 원본 출력을 변경 조건에 넣습니다."],
+dial:["숫자 하나로 바꿀 수 있을까?","다른 예문에서 방향 벡터를 구했습니다. 첫째와 마지막의 지정값은 각각 −0.5와 +0.5입니다. 27층 원복은 부호 반전 뒤 적용합니다."],
+edge:["무엇을 읽어야 할까?","19층까지 이미 목록 쪽에 도착한 신호는 남깁니다. 이후 방향 쪽 상태를 다시 읽도록 하거나 그 읽기만 막습니다."],
+writer:["저장한 방향을 다시 쓰면?","반대편을 향하는 값으로 지정합니다. 두 회전 대조는 같은 변화량을 다른 방향으로 줍니다. 전달과 차단은 여섯 선형 어텐션 층에서 비교합니다."]};
+function update(step=0){
+ const key=el("group").value, g=data[key], dir=Number(el("side").value), n=Math.max(1,Math.min(96,Math.round(Number(el("index").value)||1)));
+ let i=(n-1+step+96)%96;
+ if(step===100){i=n-1;for(let k=1;k<=96;k++){const j=(i+k)%96;if(g.arms.clean[dir][j][0]!==g.words[j][3*dir]){i=j;break}}}
+ el("index").value=i+1;
+ const w=g.words[i], left=w[3*dir], right=w[3-3*dir];
+ el("badge").textContent="목록 "+(i+1)+" / 96";
+ el("word").innerHTML=Array.from(w,(v,j)=>'<strong class="'+(j===3*dir?"from":j===3-3*dir?"to":"")+'">'+v+'</strong>').join("");
+ el("label").textContent="원래 정답 "+left+" → 반대편 "+right;
+ el("title").textContent=intro[g.study][0];el("meaning").textContent=intro[g.study][1];
+ const wrong=g.arms.clean[dir].filter((x,j)=>x[0]!==g.words[j][3*dir]).length;
+ el("miss").disabled=!wrong;
+ el("note").className=g.pass?"":"warn";
+ el("note").textContent="원본 정답 "+(96-wrong)+"/96 · "+(g.pass?"원본 기준 통과":"원본 미달 · 이 질문으로 가설 판정 보류");
+ el("legend").textContent="전체 96개에서 각 목록의 반대편을 선택한 횟수와 현재 문항에서 "+right+"의 점수차를 표시합니다.";
+ el("rows").innerHTML=Object.entries(g.arms).map(([k,z])=>{
+   const a=z[dir], count=a.filter(v=>v[1]>0).length, [v,gap]=a[i];
+   return '<div class="row"><span>'+names[k]+'</span><span class="bar"><i style="width:'+count/96*100+'%"></i></span><span>'+count+'</span><b class="'+(gap>0?"win":"")+'">'+v+'</b><span class="'+(gap>0?"win":"neg")+'">'+(gap>0?"+":"")+gap.toFixed(2)+'</span></div>';
+ }).join("");
+}
+for(const id of ["index","side","group"])el(id).onchange=()=>update();
+el("next").onclick=()=>update(1);el("prev").onclick=()=>update(-1);el("miss").onclick=()=>update(100);update();
+</script>
+</html>
