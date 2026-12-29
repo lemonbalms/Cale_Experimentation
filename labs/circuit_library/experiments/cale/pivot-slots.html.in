@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cale · 두 위치의 역할</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f0;color:#132f35;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+main{max-width:980px;margin:auto;padding:36px 20px 48px}header,nav,.between,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{font-size:.82rem;letter-spacing:.12em;font-weight:680;border-bottom:1px solid #c0d0c9;padding-bottom:14px;color:#356365}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-.05em;margin:25px 0 6px}h2{font-size:1.13rem;margin:0}p{margin:4px 0 16px;color:#466264}
+nav{flex-wrap:wrap;justify-content:start;margin:24px 0 16px}select,button{color:inherit;background:white;border:1px solid #b9cdc8;border-radius:9px;font:inherit;cursor:pointer;padding:.55em .86em}button:hover,select:hover{border-color:#297171}button:focus-visible,select:focus-visible{outline:3px solid #df9928}label{display:grid;font-size:13px;gap:5px;color:#315550}select{font-size:15px}
+section{background:white;padding:22px 26px;border:1px solid #d5dfda;border-radius:14px;margin:12px 0}
+#word{display:flex;gap:7px}#word b{background:#f1f3ef;min-width:42px;text-align:center;font:600 23px/44px ui-monospace,monospace;border-radius:8px}
+#word .dest{background:#12695c;color:white}#word .origin{background:#fce8c1;color:#754900}#info{margin:14px 0 0;font-size:.94rem}
+#question{font-size:.96rem;margin-bottom:12px}.between,footer{flex-wrap:wrap}.turn{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-variant-numeric:tabular-nums}
+.row{display:grid;align-items:center;grid-template-columns:minmax(155px,1fr) 1.3fr 68px 92px;gap:14px;padding:10px 0;border-top:1px solid #e1eae6;font-size:.95rem;font-variant-numeric:tabular-nums}
+.row>span:nth-child(n+3){text-align:right}.legend{font-size:13px;color:#4a6368;border:0}
+.track{height:12px;background:#e9f0ed;border-radius:5px;overflow:hidden;flex:1}.track i{display:block;height:100%;background:#499b8c}.bar b{min-width:26px;text-align:right}
+.good{color:#08776a;font-weight:710}.other{color:#73480a}.muted,footer{color:#516b70;font-size:.9rem}.small{font-size:.81rem;color:#587379}
+[hidden]{display:none!important}#help{font-size:.95rem;margin:8px 0}#gate{font-size:.87rem;color:#80501c}footer{align-items:start;margin-top:18px}a{color:#15675c}
+@media(max-width:620px){main{padding:16px 11px}header{font-size:.7rem}section{padding:15px 12px}.row{grid-template-columns:1.2fr .86fr 40px 58px;font-size:.8rem;gap:7px}.legend{font-size:11px}.bar{gap:4px}.track{height:9px}label{flex-grow:1}nav{gap:7px}select{font-size:.84rem;padding:.5em}#word b{min-width:34px;line-height:38px}.between{gap:10px}#word{gap:5px}.turn{font-size:13px}.turn button{padding:.45em .6em}#info{font-size:.84rem}.small{font-size:.75rem}}
+</style>
+<main>
+<header><span>CALE　/　경로 실험</span><span>QWEN4 · 35B A3B</span></header>
+<h1>줄바꿈을 옮겨도 선택이 바뀔까?</h1>
+<p>24층 3번 헤드에서 두 곳을 바꿨습니다. 첫째는 사용자 메시지 끝, 둘째는 assistant 뒤입니다. 같은 글자 목록에서 지시와 반대쪽을 고르게 할 수 있는지 비교합니다.</p>
+<div class="turn"><button id="example">둘을 합쳐야 성공 · AUNO</button><button id="counter">둘째만으로 성공 · FSLA</button></div>
+<nav>
+<label>비교<select id="mode"><option value="0">두 위치의 역할</option><option value="1">원본에서 손상</option><option value="2">줄바꿈과 탭</option><option value="3">문자와 순서</option></select></label>
+<label id="pairing">첫째 · 둘째<select id="layout"><option value="0">00</option><option value="1">01</option><option value="2">10</option><option value="3">11</option></select></label>
+<label>표본<select id="panel"><option value="0">첫째 묶음</option><option value="1">둘째 묶음</option></select></label>
+<label>문장<select id="prompt"><option>A</option><option>B</option></select></label>
+<label>지시와 반대 방향<select id="turn"><option value="1">오른쪽 → 왼쪽</option><option value="0">왼쪽 → 오른쪽</option></select></label>
+</nav>
+<section><div id="question"></div>
+<div class="between"><div id="word"></div><div class="turn"><button id="prev" aria-label="이전 목록">←</button><span id="number"></span><button id="next" aria-label="다음 목록">→</button></div></div>
+<div id="info" aria-live="polite"></div>
+</section>
+<section><h2 id="title"></h2><p id="help"></p>
+<div class="row legend"><span>조건</span><span>성공 / 96</span><span>1위</span><span>목표 격차</span></div>
+<div id="rows"></div>
+<div id="gate"></div></section>
+<footer><div>막대는 원본 오답을 포함한 96개의 합계입니다. 1위와 격차는 선택한 목록 한 개의 값입니다.<br>격차는 첫 출력에서 목표 글자의 로짓에서 가장 강한 경쟁자 로짓을 뺀 값입니다. 양수면 목표가 단독 1위입니다.</div><a href="PIVOT_SLOTS.md">판정과 한계 ↗</a></footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const el=id=>document.getElementById(id), data=JSON.parse(el("data").textContent);
+const labels=["원본","앞 신호 교환","앞 신호 회전 +","앞 신호 회전 −","교환 원복","19층 뒤 원복","23층 뒤 원복","27층 뒤 원복"];
+const pair=labels.concat(["추가 없음","첫째만","둘째만","두 위치","나머지 다섯 곳","둘째 제외","첫째 제외","전체 일곱 곳","두 위치 재결합","다른 곳으로 이동","90° 회전","−90° 회전","두 위치 교환","첫째만 교환","둘째만 교환","앞 이웃 교환","뒤 이웃 교환","양방향 평균","앞 이웃 평균","뒤 이웃 평균","두 위치 제거","앞 이웃 제거","뒤 이웃 제거","제거 후 복원"]);
+const common=["개입 전","27층 뒤 원복","19층 뒤 원복","전체 위치"];
+const fixed=common.concat(["첫째만","둘째만","두 위치","나머지 다섯 곳"]);
+const shifted=common.concat(["줄바꿈 두 곳","공백 두 곳","앞 순서 두 곳","뒤 순서 두 곳"]);
+const layout=["00","01","10","11"];
+const titles=["두 위치가 따로, 또 함께 하는 일","원래 선택이 유지될까?","위치를 고정하고 문자 바꾸기","같은 줄바꿈을 앞뒤로 옮기기"];
+const details=[
+ "19층 뒤 앞부분을 원래대로 돌려놓고, 24층에서 뒤 일곱 곳 중 일부의 신호만 더합니다. 성공은 반대쪽 글자가 단독 1위인 경우입니다.",
+ "방향을 미리 바꾸지 않습니다. 이 표에서만 원래 지시한 글자를 성공으로 셉니다. 이웃은 두 자리를 한 칸씩 앞이나 뒤로 옮긴 대조입니다.",
+ "0은 줄바꿈, 1은 탭입니다. 두 경계의 문자를 독립적으로 바꿉니다. 개입 전 행도 반대쪽 글자의 선택 횟수입니다.",
+ "0은 줄바꿈 다음에 폭 없는 공백, 1은 공백 다음에 줄바꿈입니다. 각 경계의 두 문자 중 앞 순서와 뒤 순서를 나눴습니다."
+];
+let index=0;
+function show(){
+ const mode=Number(el("mode").value), nat=mode===1, pos=mode<2?0:Number(el("layout").value);
+ const base=[284,284,286,288][mode],g=base+Number(el("panel").value),label=el("prompt").value,t=Number(el("turn").value);
+ const cohort=data[g],block=cohort.prompts[label][t],word=cohort.words[index],orig=word[3*t],goal=nat?orig:word[3*(1-t)];
+ const start=pos*8,keys=mode===0?[0,5,9,10,11,12,13,14,15,16,17,18,19,8,1,2,3,4,6,7]:nat?[0,20,21,22,23,24,25,26,27,28,29,30,31]:Array.from({length:8},(_,i)=>start+i);
+ const names=[pair,pair,fixed,shifted][mode],gap=cell=>nat?cell[1]:cell[0][1];
+ const symbols=mode===2?["줄바꿈","탭"]:["줄바꿈 → 공백","공백 → 줄바꿈"];
+ el("pairing").hidden=mode<2;
+ el("number").textContent=(index+1)+" / 96";
+ el("question").textContent=g+"번　·　"+(label==="A"?"선택 위치":"가져올 원소")+"　·　맨 "+(t?"오른쪽":"왼쪽");
+ el("word").innerHTML=[...word].map(x=>'<b class="'+(x===goal?"dest":x===orig?"origin":"")+'">'+x+'</b>').join("");
+ el("info").textContent=(nat?"원래 정답 유지 "+orig:"원래 정답 "+orig+"　 →　 목표 "+goal)+"　 ·　 개입 전 1위 "+block[index][start][0][0];
+ el("title").textContent=titles[mode]+(mode<2?"":"　·　"+layout[pos]);
+ el("help").textContent=details[mode]+(mode<2?"":" 현재 첫째는 "+symbols[layout[pos][0]]+", 둘째는 "+symbols[layout[pos][1]]+"입니다.");
+ el("gate").textContent=cohort.gate[label][pos]?"":"이 서식의 원본이 사전 기준에 미달했습니다. 이 조건을 포함한 인과 판정은 보류합니다.";
+ el("rows").innerHTML=keys.map(k=>{
+  const choice=block[index][k][0][0],value=gap(block[index][k]),count=block.filter(r=>gap(r[k])>0).length;
+  return '<div class="row" data-arm="'+k+'"><span>'+names[k-start]+'</span><div class="bar"><div class="track"><i style="width:'+count/96*100+'%"></i></div><b>'+count+'</b></div><span class="'+(value>0?"good":"other")+'">'+choice+'</span><span>'+(value>0?"+":"")+value.toFixed(3)+'</span></div>';
+ }).join("");
+}
+for(const key of ["mode","layout","panel","prompt","turn"])el(key).onchange=show;
+el("prev").onclick=()=>{index=(index+95)%96;show()};
+el("next").onclick=()=>{index=(index+1)%96;show()};
+function example(n){
+ el("mode").value="0";el("prompt").value="A";el("panel").value="0";el("turn").value="1";index=n;show();
+}
+el("example").onclick=()=>example(0);
+el("counter").onclick=()=>example(27);
+show();
+</script></html>

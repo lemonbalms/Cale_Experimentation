@@ -2,6 +2,49 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Two boundaries and delimiter order
+
+[Studies 284–289](experiments/cale/PIVOT_SLOTS.md) test an individual head at two locations, then change the character and its order at each boundary. Use the same three shards per phase. The four formats share a list within a phase. The three phases have separate lists. Inspect both native gates and effects before drawing inferences.
+
+With the Python 3.12 environment below and Node.js, check the [offline viewer](experiments/cale/pivot-slots.html) and published scores from the lab root.
+
+```sh
+OUT=$(mktemp -d)
+python -m experiments.cale.pivot_pair_report > "$OUT/pivot-pair.json"
+for key in fixed shift; do
+  python -m experiments.cale.pivot_format_report "$key" > "$OUT/pivot-$key.json"
+done
+python -m experiments.cale.pivot_slots_view > "$OUT/pivot-slots.html"
+cmp "$OUT/pivot-slots.html" experiments/cale/pivot-slots.html
+node tests/test_cale_pivot_slots_view.cjs
+python -m pytest -q tests/test_cale_pivot_pair*.py tests/test_cale_pivot_format*.py tests/test_cale_pivot_slots_view.py
+```
+
+With the checkpoint and pack below, run each job with a single visible GPU. Keep the 64-row unpadded batches. The fourth argument is an unused common CLI slot. The original experts are streamed layer by layer. These runs need no direction file.
+
+```sh
+umask 077
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-284" "$OUT/pivot-286" "$OUT/pivot-288"
+for job in 0 1 2; do
+  python -m experiments.cale.pivot_pair_gpu "$OUT/pivot-284" "$PACKED" "$SOURCE" "$OUT/unused" "$job"
+  python -m experiments.cale.pivot_format_gpu "$OUT/pivot-286" "$PACKED" "$SOURCE" "$OUT/unused" "$job" fixed
+  python -m experiments.cale.pivot_format_gpu "$OUT/pivot-288" "$PACKED" "$SOURCE" "$OUT/unused" "$job" shift
+done
+python - "$OUT" <<'PY'
+from experiments.cale import pivot_pair_report as pair, pivot_format_report as fmt
+from pathlib import Path
+import sys, json
+out = Path(sys.argv[1])
+for key in ("pair", "fixed", "shift"):
+    report = pair.main(out) if key == "pair" else fmt.main(key, out)
+    with (out / f"pivot-{key}.json").open("x") as f:
+        print(json.dumps(report, indent=2, allow_nan=False), file=f)
+PY
+```
+
+Fixed formatting has no duplicate intervention replay. The shifted design has four duplicate pairs in two aligned layouts. Require exact equality for these replays, including the saved first-step outputs, and numerical partition checks for each edited slice. Count first-token ties as failures. The results do not establish a general token code or an independently deployable circuit.
+
 ## Overlapping routes and a fixed signal
 
 [Studies 278–283](experiments/cale/PIVOT_BRANCHES.md) use 576 new four-letter lists across three phases. Each has two panels of 96. Every list is asked in both directions with both Korean phrasings. Keep original misses, preserve the native gate failure in 279 B and report all interventions within their own batches. Inspect the [offline viewer](experiments/cale/pivot-branches.html) locally.

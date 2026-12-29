@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+**[Two boundary sites and their order](experiments/cale/PIVOT_SLOTS.md)**　Layer 24 head 3 at the site after `assistant` contributed to switching the last letter to the first after an upstream edit. Native deletion failed the specificity test. Changing delimiters also broke some native gates. [Inspect individual decisions](experiments/cale/pivot-slots.html) · [Replay](REPRODUCE.md#two-boundaries-and-delimiter-order).
+
 **[Two paths and a directional signal](experiments/cale/PIVOT_BRANCHES.md)**　After an earlier direction swap, two trailing newline sites in layer 24 head 3 helped switch the selected letter from right to left across two Korean prompt forms. Removing just column 406 failed the specificity test. [Replay](REPRODUCE.md#overlapping-routes-and-a-fixed-signal).
 
 **[When head interventions change a choice](experiments/cale/PIVOT_TIMING.md)**　On fresh four-letter lists in Korean prompts, 16 heads changed right-to-left choices after an earlier signal. The reverse direction and a joint per-list prediction failed to replicate across conditions. [Replay the comparisons](REPRODUCE.md#timing-and-single-head-tests).

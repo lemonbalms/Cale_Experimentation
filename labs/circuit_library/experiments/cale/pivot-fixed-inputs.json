@@ -1,0 +1,181 @@
+{
+  "plan": "1b4013c503efe6f64221cfdedc9ea1b5dabb58bd70d98a527aad2a3b4f5b4509",
+  "meta": [
+    {
+      "rules": "be9491c44ef7e824c32766351faa4bd0b852ef1f923adff990f1cc5842dd59c0",
+      "tasks": "be4107bb89140f532a0565a3d646da286c4802268228d46594ad8be166198e28",
+      "items": "c3a62e9b35515cf13483c0603c967625bcc91b2ef41b44e1fb028a223664bc38",
+      "tokens": "c5fe55f9611342932773512be5e33ebb420bb9770f6d91e0cddcd79c58f89f9c",
+      "letters": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "start": [
+        45,
+        45
+      ],
+      "length": [
+        63,
+        63
+      ],
+      "layout_tokens": "699634e7315c90ca8c542b4f7a175bde880047146176634707a94a5f146a3b61",
+      "layout_length": 63
+    },
+    {
+      "rules": "be9491c44ef7e824c32766351faa4bd0b852ef1f923adff990f1cc5842dd59c0",
+      "tasks": "8a2022c9f4a400b1a34234af81e476b0ea8769ea11c1426af45e90d6f5199234",
+      "items": "c3a62e9b35515cf13483c0603c967625bcc91b2ef41b44e1fb028a223664bc38",
+      "tokens": "2fd8cf58b563eb06835a78ebc390cb9e38d9d500ebe7d1dede529badaab13bbb",
+      "letters": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "start": [
+        46,
+        46
+      ],
+      "length": [
+        64,
+        64
+      ],
+      "layout_tokens": "2db468744e20e2511c62599383d233f6a7b7633764880a1d28fdccf66325c020",
+      "layout_length": 64
+    },
+    {
+      "rules": "be9491c44ef7e824c32766351faa4bd0b852ef1f923adff990f1cc5842dd59c0",
+      "tasks": "be4107bb89140f532a0565a3d646da286c4802268228d46594ad8be166198e28",
+      "items": "cef99ae140697d6d96ce93e9c6a7e02831a00d029e261b789a8dfae43961734a",
+      "tokens": "425a487ede70645a995e3257ffb103f2b213b997907dc395b8d38b8edd977763",
+      "letters": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "start": [
+        45,
+        45
+      ],
+      "length": [
+        63,
+        63
+      ],
+      "layout_tokens": "3811c0b5a796b0f39a1f435911086cd609d94e81f44874dd8edce84b6d055313",
+      "layout_length": 63
+    },
+    {
+      "rules": "be9491c44ef7e824c32766351faa4bd0b852ef1f923adff990f1cc5842dd59c0",
+      "tasks": "8a2022c9f4a400b1a34234af81e476b0ea8769ea11c1426af45e90d6f5199234",
+      "items": "cef99ae140697d6d96ce93e9c6a7e02831a00d029e261b789a8dfae43961734a",
+      "tokens": "0d8d7436a271ffcb3b547873d4306862101621606b197c795ce1364f1566a069",
+      "letters": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "start": [
+        46,
+        46
+      ],
+      "length": [
+        64,
+        64
+      ],
+      "layout_tokens": "9483d69e88523bd8639e5dcb77a6da47816e3c7cb9d761c161ebb514193241e3",
+      "layout_length": 64
+    }
+  ]
+}
