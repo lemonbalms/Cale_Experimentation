@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[WSP timing review](experiments/cale/WSP_REVIEW.md) · [Programmed maze controls and intervention tests](experiments/cale/LOOPED_WSP.md) · [Track a run with Git](REPRODUCE.md#git-provenance)
+
 **[Where does the answer change?](experiments/cale/RESEARCH_PLAN.md)** Studies 201–205 trace an answer choice through two layers. Study 205 recovered the earlier choice in 218 of 240 reversals after blocking two positions. The effect depends on the source layout. [Recompute the scores](REPRODUCE.md#paired-choices) or inspect the [paired intervention protocol](experiments/cale/match_plan.py) for 206–207.
 
 [한국어 요약](README.ko.md) · [Results and limitations](RESULTS.md) · [GPU reproduction](REPRODUCE.md) · [Mask archive](evidence/qwen4-cross-masks.zip)

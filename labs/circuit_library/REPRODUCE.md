@@ -130,3 +130,18 @@ done
 ```
 
 Each file records A–D scores, control distances, input references and timings. Compare scores and paired effects across new executions. Wall times and hashes of files containing wall times may vary. Keep independent trials separate from this snapshot.
+
+## Git provenance
+
+Use a Git checkout. From `labs/circuit_library`, bind the current Python sources and the four native panels to the current commit before a rerun. The command checks both staged and unstaged changes. Each named panel must contain committed rules, predictions and all three original score shards. Output trials are excluded. Put new results in separate folders and commit only the reviewed evidence after the checks above.
+
+```sh
+set -e
+mkdir -p results
+python -m experiments.cale.git_run freeze match-206a match-206b match-207a match-207b > results/inputs.json
+python -m experiments.cale.git_run verify results/inputs.json
+```
+
+Keep the manifest with the run. To verify it later, use the recorded revision or a descendant with the same Python files and inputs. The manifest covers this checkout and excludes external weights, packages and hardware. It cannot prove when a historical run occurred. Record result commits separately and compare the remote branch tip with the intended local commit after publication.
+
+[LoopedWSP](experiments/cale/LOOPED_WSP.md) provides a separate CPU check using the research team's public weights and source data. Only the analysis, predictions, results and offline viewers are included here. The [timing review](experiments/cale/WSP_REVIEW.md) is a calculation from public records.

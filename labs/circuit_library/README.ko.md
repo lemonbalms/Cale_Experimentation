@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[WSP 가속 근거 검토](experiments/cale/WSP_REVIEW.md) · [미로의 편집·복원 검증](experiments/cale/LOOPED_WSP.md) · [Git 버전 확인](REPRODUCE.md#git-provenance)
+
 **[선택이 바뀌는 위치와 전달 경로](experiments/cale/RESEARCH_PLAN.md)** 205번에서 후보 글자 두 곳을 복구하자 뒤바뀐 240쌍 중 218쌍이 원래 선택으로 돌아왔다. 후보 배치를 유지하면 효과가 작아진다. [검산 방법](REPRODUCE.md#paired-choices) · [206·207번 사전 계획](experiments/cale/match_plan.py)
 
 [English](README.md) · [실험별 결과와 한계](RESULTS.md) · [GPU 재현 방법](REPRODUCE.md)
