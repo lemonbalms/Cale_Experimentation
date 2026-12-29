@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<title>24층의 첫 괄호와 뒤쪽 경로 · Cale</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4ee;color:#1b3440;font:16px/1.58 system-ui,sans-serif;word-break:keep-all}
+main{width:min(1050px,94%);margin:auto;padding:34px 0 64px}
+header,.toolbar,.switch,.presets,.route{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+header{justify-content:space-between;font-size:.9rem;letter-spacing:.05em}a{color:#146962}
+h1{font-size:clamp(1.6rem,5vw,2.55rem);line-height:1.25;letter-spacing:-.05em;margin:25px 0 8px}
+h2{font-size:1.15rem;margin:0 0 .5rem}p,small{color:#425c65}p{margin:.5rem 0}
+section{background:white;border-radius:16px;border:1px solid #d9e0dc;padding:clamp(14px,2.7vw,28px);margin-top:15px}
+button,select,input{font:inherit;background:white;color:inherit;border:1px solid #a1b5b4;border-radius:8px;padding:6px 12px;min-height:40px}
+button,select,summary{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+input{width:72px}:focus-visible{outline:3px solid #c15124;outline-offset:3px}
+#checks{display:flex;flex-wrap:wrap;gap:4px 24px;padding:12px 18px;background:#143c46;color:#fff;border-radius:10px;margin:16px 0}
+#prompt{white-space:pre-line;font-size:1.05rem}
+.option{display:inline-block;margin-right:16px;font:600 1.05rem/1.9 ui-monospace,monospace}
+mark{color:#78310b;background:#ffdfb5;padding:3px}em{font-style:normal;border-bottom:3px solid #118177}
+.switch{margin:16px 0;justify-content:space-between;flex-wrap:nowrap}
+.switch button{flex:1 1 0;padding:10px 5px;min-width:0;background:#e4f2ef;border:1px solid #79b6ac;color:#0c5b56}
+.switch button[aria-pressed="true"]{background:#ffebd8;border-color:#d6864d;color:#8e390d}
+.switch b{display:block;font:700 1.65rem ui-monospace,monospace}
+.switch span{display:block;font-size:.85rem}.switch i{font-style:normal;font-size:1.25rem}
+.presets{margin:14px 0}.presets button{font-size:.9rem}
+.layout{display:grid;grid-template-columns:1.1fr 1fr;gap:15px}
+.box{background:#f3f6f6;border-radius:12px;padding:14px 18px}
+#outcome{font-size:1.2rem;font-weight:700}#score,#caption{color:#385360}
+.line{display:grid;grid-template-columns:24px 1fr 100px;align-items:center;gap:8px;margin:5px 0}
+.line i{display:block;background:#acbfca;height:10px;border-radius:4px}.line i.top{background:#08776b}
+.line b{text-align:right;font:600 .9rem/1.6 ui-monospace,monospace}
+.masks{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:12px 0}
+.masks button{font-size:.85rem;padding:6px 0;border-color:#d7dfde;background:#eef2f3}
+.masks button.active{outline:2px solid #173d45;background:#d1ecdf}
+.masks strong{display:block;font-size:1.12rem}
+.route{align-items:stretch}
+.route article{flex:1 1 180px;border-radius:8px;background:#f4f6f7;border-top:4px solid #00796e;padding:13px}
+.route article.changed{border-color:#c15c25}
+.route strong{display:block;font-size:1.42rem;margin:3px 0}.route small{display:block}
+.frame{overflow:auto}table{width:100%;text-align:right;border-collapse:collapse;white-space:nowrap;font: .92rem/1.5 ui-monospace,monospace}
+td,th{padding:7px 10px;border-bottom:1px solid #e2e8e7}td:first-child,th:first-child{text-align:left}
+td.top{background:#dff2e9;font-weight:bold}summary{font-weight:650;margin-top:14px}
+@media(max-width:680px){body{font-size:15px}.switch{gap:4px}.switch b{font-size:1.25rem}.switch span{font-size:.72rem}.switch i{font-size:1rem}.layout{grid-template-columns:1fr}.masks{grid-template-columns:repeat(4,1fr)}.route article{flex-basis:42%}.toolbar{gap:6px}.switch button{padding:9px 1px}}
+.sweep{display:grid;grid-template-columns:repeat(15,1fr);min-width:610px;gap:6px;margin-top:12px}
+.sweep button{display:flex;flex-direction:column;align-items:center;padding:5px 1px;border-color:#dce2e1;font-size:.88rem}
+.sweep button[aria-pressed="true"]{outline:2px solid #146962}
+.sweep span{display:flex;align-items:end;justify-content:center;background:#edf1f0;height:96px;width:76%}
+.sweep i{width:100%;background:#147970}
+.sweep b{margin-bottom:6px}
+</style>
+<main>
+<header><b>CALE　/　227 – 230　/　QWEN4</b><a href="LIMB.md">보고서와 판정 기준</a></header>
+<h1>첫 괄호의 어느 값이 답을 바꿀까?</h1>
+<p>두 글자 위치만 맞바꾼 조건을 L, 여기에 고정한 글자 벡터를 더한 조건을 L+Δ로 표시합니다. 아래 버튼으로 24층의 각 성분을 어느 조건에서 가져올지 고를 수 있습니다. 모든 점수는 실제 측정값입니다.</p>
+<div id="checks"></div>
+<div class="toolbar">
+<select id="group" aria-label="표본"><option value="228">228번 · 첫 검증</option><option value="229">229번 · 독립 검증</option></select>
+<button id="prev" aria-label="이전 문항">←</button>
+<label><input id="number" type="number" min="1" max="96" value="1"> / 96</label>
+<button id="next" aria-label="다음 문항">→</button>
+<button id="miss">다음 잔차 경로 반례</button>
+</div>
+<section>
+<header><h2>검증 질문</h2><small id="location"></small></header>
+<div id="prompt"></div><div id="options"></div><p id="goal"></p>
+</section>
+<section>
+<h2>첫 닫는 괄호 U에서 다섯 성분 조합하기</h2>
+<p>각 버튼을 누르면 원래 값 L과 벡터가 들어간 값 L+Δ가 바뀝니다. 나머지 93개 위치는 L로 고정합니다. 두 곱셈은 출력이 잔차의 각 부분에 얼마나 더해지는지를 나타냅니다.</p>
+<div class="switch">
+<button id="R"><b>R</b><span>입력 잔차</span><span id="sR"></span></button><i>+</i>
+<button id="A"><b>A</b><span>어텐션</span><span id="sA"></span></button><i>×</i>
+<button id="G"><b>G</b><span>계수</span><span id="sG"></span></button><i>+</i>
+<button id="E"><b>E</b><span>전문가</span><span id="sE"></span></button><i>×</i>
+<button id="H"><b>H</b><span>계수</span><span id="sH"></span></button>
+</div>
+<div class="presets"><button id="none">모두 L</button><button id="only">잔차만 바꾸기</button><button id="except">잔차만 남기기</button><button id="every">모두 L+Δ</button></div>
+<div class="layout" aria-live="polite">
+<div class="box"><div id="outcome"></div><div id="bars"></div><small>막대 길이는 이 문항에서 가장 낮은 점수와의 차이입니다.</small></div>
+<div class="box"><h2 id="mix"></h2><p id="score"></p><p id="caption"></p></div>
+</div>
+<details><summary>32개 조합의 새 글자 선택 수 · 각 96개 중</summary>
+<div class="masks" id="grid"></div><small>조합 번호는 R=1, A=2, G=4, E=8, H=16 중 L+Δ에서 가져온 값들을 더한 수입니다. 숫자를 누르면 그 조합의 문항별 점수를 봅니다.</small></details>
+</section>
+<section>
+<h2>첫 괄호와 이후 38개 위치를 구별하기</h2>
+<p>뒤쪽 어텐션 출력만 교환하고 전문가 출력을 다시 계산했습니다. 첫 괄호가 어느 쪽 값인지에 따라 선택이 어떻게 달라지는지 비교합니다.</p>
+<div class="route" id="route"></div>
+<p id="count"></p>
+<h2>잔차의 전달과 차단</h2>
+<div class="route" id="residual"></div>
+<p id="joint"></p>
+<details><summary>대조 조건과 복원 점수 전체</summary>
+<p>u는 나머지 위치를 L에, t는 L+Δ에 고정한 조건입니다. pass와 cut은 잔차 전달과 차단의 대조입니다. second는 둘째 보기가 정답인 조건입니다. 동점은 단독 선택에서 제외합니다.</p>
+<div id="full" class="frame"></div></details>
+</section>
+<section>
+<h2>어느 층에서 뒤쪽으로 전달될까?</h2>
+<p>230번은 선택한 표본의 처음 24개 문항을 재사용한 탐색입니다. 24층에서 U의 잔차만 바꾼 뒤, 바뀐 U의 정보를 뒤쪽 위치로 넘길 수 있는 층을 제한했습니다. 이후 층은 이미 넘어간 정보를 계속 처리합니다.</p>
+<label>전달을 허용할 범위　
+<select id="mode"><option value="only">해당 층만</option><option value="skip">해당 층만 제외</option><option value="until">해당 층까지</option><option value="after">해당 층 다음부터</option></select></label>
+<p id="reference"></p>
+<div class="frame"><div class="sweep" id="curve"></div></div>
+<p id="detail" aria-live="polite"></p>
+<small>가로축은 0부터 센 층 번호입니다. 막대를 눌러 새 글자 선택 수와 다른 글자 중 최고점 대비 평균 점수 차이를 확인하세요. 특정 층만으로 충분한 것과 그 층이 꼭 필요한 것은 따로 검사합니다.</small>
+</section>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $=key=>document.getElementById(key),data=JSON.parse($("data").textContent);
+const letters="ABCD",bits="RAGEH";
+const group=()=>data.rows.filter(r=>r.group===$("group").value);
+const index=()=>Math.min(95,Math.max(0,(Math.trunc(+$("number").value)||1)-1));
+const winner=z=>[...letters].filter((_,i)=>z[i]===Math.max(...z)).join("·");
+const wins=(r,k,i=1)=>winner(r.scores[k])===r.letters[i];
+const both=r=>wins(r,"l",0)&&wins(r,"plus")&&wins(r,"u1")&&wins(r,"t30",0);
+const pattern=["l","u1","plus","t30"];
+let mask=1,layer=25;
+const totals={};
+function trace(){
+ const c=data.curves[$("group").value],mode=$("mode").value;
+ $("reference").textContent="새 글자 선택 수　잔차를 그대로 두면 "+c.l.new+"/24개, 잔차를 바꾸고 전 층을 허용하면 "+c.u1.new+"/24개입니다.";
+ $("curve").innerHTML=Array.from({length:15},(_,i)=>{
+   const j=i+25,n=c[mode+"."+j].new;
+   return '<button data-layer="'+j+'" aria-pressed="'+(j===layer)+'" aria-label="'+j+'층 '+n+'개"><b>'+n+'</b><span><i style="height:'+n*4+'px"></i></span>'+j+'</button>';
+ }).join("");
+ const m=c[mode+"."+layer];
+ $("detail").textContent=layer+"층　새 글자 "+m.new+"개 · 원래 글자 "+m.old+"개 · 1위 동점 "+m.tie+"개 · 새 글자 평균 점수 차이 "+m.margin.toFixed(3);
+}
+function select(code){
+ mask=code;
+ const rows=group(),r=rows[index()],key="u"+mask,z=r.scores[key],labels=[];
+ [...bits].forEach((b,i)=>{
+  const on=!!(mask&(1<<i));
+  $(b).setAttribute("aria-pressed",String(on));$("s"+b).textContent=on?"L+Δ":"L";
+  if(on)labels.push(b);
+ });
+ $("mix").textContent="조합"+" "+mask+"　"+(labels.join(" · ")||"모두 L");
+ $("outcome").textContent="이 문항의 1위　"+winner(z);
+ const high=Math.max(...z),low=Math.min(...z);
+ $("bars").innerHTML=z.map((v,i)=>'<div class="line"><span>'+letters[i]+'</span><i class="'+(v===high?"top":"")+'" style="width:'+(100*(v-low)/(high-low||1))+'%"></i><b>'+v+'</b></div>').join("");
+ const counts=totals[r.group]??=Array.from({length:32},(_,i)=>rows.filter(q=>wins(q,"u"+i)).length);
+ const n=counts[mask];
+ $("score").textContent="이 표본에서 새 글자를 단독으로 고른 문항은 "+n+"/96개입니다.";
+ const off="u"+(mask&30),on="u"+(mask|1);
+ const moved=rows.filter(q=>wins(q,on)&&!wins(q,off)).length,back=rows.filter(q=>wins(q,off)&&!wins(q,on)).length;
+ $("caption").textContent="다른 네 성분을 이대로 두고 R만 L에서 L+Δ로 바꾸면 "+moved+"개가 새 글자를 고르게 되고 "+back+"개는 새 글자에서 이탈합니다.";
+ $("grid").innerHTML=counts.map((v,i)=>'<button data-mask="'+i+'" class="'+(mask===i?"active":"")+'">조합 '+i+'<strong>'+v+'</strong></button>').join("");
+}
+function render(){
+ const rows=group(),i=index(),r=rows[i],z=r.scores;
+ $("number").value=i+1;$("prev").disabled=!i;$("next").disabled=i===95;
+ $("prompt").textContent=r.question;
+ $("options").innerHTML=r.options.map((n,k)=>'<span class="option">['+r.letters[k]+(k?"] ":"<mark>]</mark> ")+(k?n:"<em>"+n+"</em>")+"</span>").join("");
+ $("goal").textContent="첫째 보기의 원래 글자 "+r.letters[0]+"　→　새 글자 "+r.letters[1]+"　·　주황색은 U, 밑줄은 정답 숫자입니다.";
+ $("location").textContent="목록 "+(r.k+1)+" · 시드 "+r.seed;
+ function cards(keys,titles,targets){
+   return keys.map((k,j)=>'<article class="'+(targets[j]?"changed":"")+'">'+titles[j]+'<strong>'+winner(z[k])+'</strong><small>표본에서 '+(targets[j]?"새":"원래")+' 글자 선택 '+rows.filter(q=>wins(q,k,targets[j])).length+'/96</small></article>').join("");
+ }
+ $("route").innerHTML=cards(["l","late.on","late.off","plus"],["모두 L","뒤쪽만 변경","U만 변경","모두 L+Δ"],[0,0,1,1]);
+ $("count").textContent="이 문항에서 뒤쪽 어텐션 출력은 "+r.changed.a[2]+"/38개 위치에서 달라졌습니다. 전문가 출력은 "+r.changed.e[2]+"개 위치에서 달라졌습니다.";
+ $("residual").innerHTML=cards(pattern,["모두 L","U의 잔차만 전달","모두 L+Δ","U의 잔차만 차단"],[0,1,1,0]);
+ const n=rows.filter(both).length;
+ $("joint").textContent="원래 → 새 → 새 → 원래 글자를 모두 고른 문항은 "+n+"/96개입니다. 이 문항은 "+(both(r)?"네 조건을 충족합니다.":"한 가지 이상 예상과 다릅니다.");
+ $("miss").disabled=n===96;
+ $("full").innerHTML="<table><thead><tr><th>조건</th><th>1위</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody>"+Object.entries(z).map(([k,v])=>"<tr><td>"+k+"</td><td>"+winner(v)+"</td>"+v.map(x=>'<td class="'+(x===Math.max(...v)?"top":"")+'">'+x+'</td>').join("")+"</tr>").join("")+"</tbody></table>";
+ select(mask);
+ trace();
+}
+$("mode").onchange=trace;
+$("curve").onclick=e=>{const b=e.target.closest("button");if(b){layer=Number(b.dataset.layer);trace()}};
+$("checks").innerHTML=Object.entries({suffix_transport:"뒤쪽 전달",selective:"첫 괄호 선택 효과",residual:"잔차 전체 검정"}).map(([k,v])=>"<span>"+v+"　"+(data.verdict[k]?"통과":"미통과")+"</span>").join("");
+[...bits].forEach((b,i)=>$(b).onclick=()=>select(mask^(1<<i)));
+for(const [k,n] of Object.entries({none:0,only:1,except:30,every:31}))$(k).onclick=()=>select(n);
+$("grid").onclick=e=>{const b=e.target.closest("button");if(b)select(Number(b.dataset.mask))};
+$("prev").onclick=()=>{$("number").value=index();render()};
+$("next").onclick=()=>{$("number").value=index()+2;render()};
+$("miss").onclick=()=>{const rows=group();for(let j=1;j<=96;j++){const k=(index()+j)%96;if(!both(rows[k])){$("number").value=k+1;render();break}}};
+$("number").onchange=render;$("group").onchange=render;
+render();
+</script>
+</html>

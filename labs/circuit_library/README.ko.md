@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+**[첫 괄호의 잔차와 이후 위치로의 전달](experiments/cale/LIMB.md)**　두 글자 상태를 교환한 뒤 24층의 첫 괄호에서 입력 잔차만 바꾸면 새 글자를 92/96개와 94/96개가 골랐다. 같은 문항에서 전환·전달·차단을 모두 만족한 수는 77개와 82개다. 첫째 보기가 정답인 고정 문형에서 확인했다. [32개 조합과 문항별 점수](experiments/cale/limb.html) · [재현](REPRODUCE.md#five-factors-and-later-attention)
+
 **[첫 글자 변화량의 재사용과 합성](experiments/cale/ATLAS.md)**　두 글자 위치를 교환한 뒤 첫 괄호에 고정 벡터를 더하자 독립 표본 93/96개가 새 답을 골랐다. A 기준 벡터로 합성하면 해당 부분집합에서 48/48개였다. 차단과 유지까지 모두 맞은 경우는 각 84/96개와 40/48개였다. 둘째 보기에서는 효과가 달랐다. [문항별 비교](experiments/cale/atlas.html) · [재현](REPRODUCE.md#frozen-first-letter-vectors)
 
 **[다른 질문에서 가져온 글자 정보](experiments/cale/BANK.md)**　두 글자 위치를 바꾼 뒤 제공 문장의 첫 괄호에서 측정한 변화를 더했다. 제공 문장의 정답과 첫 글자는 서로 반대였다. 독립 표본 96쌍에서 더하면 90개, 빼면 1개가 새 답을 선택했다. 차단과 유지까지 네 조건을 모두 만족한 경우는 88개다. [문항별 비교](experiments/cale/bank.html) · [재현](REPRODUCE.md#fixed-expert-grid-and-cross-list-transfer)

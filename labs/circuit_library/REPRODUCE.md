@@ -652,3 +652,54 @@ done
 ```
 
 Rows 0 and 1 are the recipient and its label swap. The primary study runs donor rows 12 and 13 for the per-question benchmark only. In the replay, only rows 0 and 1 are constructed. The two label states still come from row 1. `direct.add` uses a frozen mean, `star.add` uses two differences from A and `paired` is the per-question benchmark. Each prefix bit records a mismatch at a layer. Check both restoration directions and the same-start, wrong-end control before interpreting any success rate.
+
+## Five factors and later attention
+
+[Studies 227–230](experiments/cale/LIMB.md) · [offline explorer](experiments/cale/limb.html) · [fixed comparisons](experiments/cale/limb_plan.py) · [crossing schedules](experiments/cale/limb_trace.py). Only 228 and 229 are fresh cohorts. Study 227 checks reconstruction on old lists. Study 230 reuses the first 24 lists from each cohort to explore transport across layers.
+
+```bash
+set -eo pipefail
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m experiments.cale.limb_audit | cmp - experiments/cale/limb-audit.json
+python -m experiments.cale.limb_data | cmp - experiments/cale/limb-native.json
+python -m experiments.cale.limb_report | cmp - experiments/cale/limb-report.json
+python -m experiments.cale.limb_trace | cmp - experiments/cale/limb-trace.json
+python -m experiments.cale.limb_figure | cmp - experiments/cale/limb.html
+node tests/cale_limb_viewer.cjs
+python -m pytest -q tests/test_cale_limb*.py
+```
+
+For model replay, use the [fixed expert grid](#fixed-expert-grid-and-cross-list-transfer) with the same versions, hardware and precision. Make one GPU visible per process. Start in a fresh output parent and complete the [224 calibration](#frozen-first-letter-vectors) there first. Leave the private tensors under `$ROOT/atlas-224`. The probe compares against archived 225a. Both main cohorts must pass native file checks before any edit. If checks fail, retain the run separately.
+
+```bash
+set -eo pipefail
+: "${ROOT:?output parent}" "${PACK:?backbone}" "${MODEL_DIR:?source}"
+umask 077
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+mkdir "$ROOT/limb-227"
+for j in 0 1 2; do
+  python -m experiments.cale.limb_probe "$ROOT/limb-227" "$PACK" "$MODEL_DIR" "$j"
+  cmp "$ROOT/limb-227/probe-$j.json" "experiments/cale/limb-227/probe-$j.json"
+done
+python -m experiments.cale.limb_plan "$PACK" | cmp - experiments/cale/limb-inputs.json
+for phase in base edit; do
+  for pair in limb-228a:280439 limb-228b:280440 limb-229a:280442 limb-229b:280444; do
+    name=${pair%:*}
+    if test "$phase" = base; then mkdir "$ROOT/$name"; fi
+    for j in 0 1 2; do
+      python -m experiments.cale.limb_gpu "$ROOT/$name" "$PACK" "$MODEL_DIR" "${pair##*:}" "$j" "$phase"
+      cmp "$ROOT/$name/$phase-$j.json" "experiments/cale/$name/$phase-$j.json"
+    done
+  done
+done
+for pair in limb-230a:280439 limb-230b:280442; do
+  name=${pair%:*}
+  mkdir "$ROOT/$name"
+  for j in 0 1 2; do
+    python -m experiments.cale.limb_sweep "$ROOT/$name" "$PACK" "$MODEL_DIR" "${pair##*:}" "$j"
+    cmp "$ROOT/$name/trace-$j.json" "experiments/cale/$name/trace-$j.json"
+  done
+done
+```
+
+A mask selects realized operands at position 55 in decoder block 24, indexed from zero. Bits 1, 2, 4, 8 and 16 denote the incoming residual, attention output, attention injection coefficient, expert output and expert injection coefficient. The other positions use L for u and L+Δ for t. The late swaps recompute the expert block. The sweep compares allowing U to influence the suffix through layer i, strictly after i, only at i or everywhere except i. It still permits downstream computation on information already transmitted. See the per-list four-way scores for ties and individual failures.
