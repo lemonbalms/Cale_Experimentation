@@ -1,0 +1,545 @@
+{
+  "hashes": {
+    "duet-234a/head-0.json": "fda76e30c772d843d7daca2e743c74d752cea2e2a788928101668f196b6b29a2",
+    "duet-234a/head-1.json": "08d206d3adbfe5c6c34148973d39a5cb497caafd4d6180d00471008c9b312312",
+    "duet-234a/head-2.json": "4df6f2acb8fd4aa40b01adf2ecb56f7ce21711fc213f3dc3571d700f33452985",
+    "duet-234b/head-0.json": "51a4ed2198258c0d82fb0825d0f78e39b496ebe636e6af4102677ee2301f83a7",
+    "duet-234b/head-1.json": "1f5b63c4f9d850c53176cd251e17d3a81711e706881d3b16dc11805e4a3cb164",
+    "duet-234b/head-2.json": "386cf7516b23aca7f0b4917bed2a9ab116e2e36c47904ff7036524290d8da5f5"
+  },
+  "rules": "ffe0944f2b7cb1c03d022242eeb42bca08c18d37d3bf1cbb107fe43ec20b20b2",
+  "groups": {
+    "duet-234a": {
+      "pass.00": {
+        "old": 24,
+        "new": 0,
+        "ties": 0,
+        "new_margin": -7.41927083
+      },
+      "pass.0k": {
+        "old": 24,
+        "new": 0,
+        "ties": 0,
+        "new_margin": -6.47786458
+      },
+      "pass.0v": {
+        "old": 3,
+        "new": 20,
+        "ties": 0,
+        "new_margin": 3.39322917
+      },
+      "pass.0b": {
+        "old": 4,
+        "new": 18,
+        "ties": 1,
+        "new_margin": 2.30208333
+      },
+      "pass.k0": {
+        "old": 24,
+        "new": 0,
+        "ties": 0,
+        "new_margin": -7.56510417
+      },
+      "pass.kk": {
+        "old": 24,
+        "new": 0,
+        "ties": 0,
+        "new_margin": -7.27083333
+      },
+      "pass.kv": {
+        "old": 3,
+        "new": 20,
+        "ties": 0,
+        "new_margin": 3.6796875
+      },
+      "pass.kb": {
+        "old": 4,
+        "new": 19,
+        "ties": 0,
+        "new_margin": 3.4375
+      },
+      "pass.v0": {
+        "old": 4,
+        "new": 19,
+        "ties": 0,
+        "new_margin": 3.84895833
+      },
+      "pass.vk": {
+        "old": 3,
+        "new": 20,
+        "ties": 0,
+        "new_margin": 4.56510417
+      },
+      "pass.vv": {
+        "old": 2,
+        "new": 21,
+        "ties": 0,
+        "new_margin": 6.95963542
+      },
+      "pass.vb": {
+        "old": 1,
+        "new": 22,
+        "ties": 0,
+        "new_margin": 6.52864583
+      },
+      "pass.b0": {
+        "old": 8,
+        "new": 15,
+        "ties": 0,
+        "new_margin": 2.765625
+      },
+      "pass.bk": {
+        "old": 4,
+        "new": 19,
+        "ties": 0,
+        "new_margin": 4.10677083
+      },
+      "pass.bv": {
+        "old": 1,
+        "new": 22,
+        "ties": 0,
+        "new_margin": 7.15364583
+      },
+      "pass.bb": {
+        "old": 1,
+        "new": 22,
+        "ties": 0,
+        "new_margin": 6.875
+      },
+      "pass.digits": {
+        "old": 24,
+        "new": 0,
+        "ties": 0,
+        "new_margin": -7.31184896
+      },
+      "pass.rest": {
+        "old": 1,
+        "new": 22,
+        "ties": 0,
+        "new_margin": 6.96354167
+      },
+      "pass.last": {
+        "old": 24,
+        "new": 0,
+        "ties": 0,
+        "new_margin": -6.99414062
+      },
+      "pass.earlier": {
+        "old": 1,
+        "new": 22,
+        "ties": 0,
+        "new_margin": 6.73958333
+      },
+      "pass.all": {
+        "old": 1,
+        "new": 22,
+        "ties": 0,
+        "new_margin": 6.875
+      },
+      "pass.undo": {
+        "old": 24,
+        "new": 0,
+        "ties": 0,
+        "new_margin": -7.41927083
+      },
+      "cut.00": {
+        "old": 0,
+        "new": 24,
+        "ties": 0,
+        "new_margin": 8.6796875
+      },
+      "cut.0k": {
+        "old": 0,
+        "new": 24,
+        "ties": 0,
+        "new_margin": 8.7265625
+      },
+      "cut.0v": {
+        "old": 0,
+        "new": 24,
+        "ties": 0,
+        "new_margin": 7.28125
+      },
+      "cut.0b": {
+        "old": 0,
+        "new": 24,
+        "ties": 0,
+        "new_margin": 6.34635417
+      },
+      "cut.k0": {
+        "old": 0,
+        "new": 24,
+        "ties": 0,
+        "new_margin": 8.2734375
+      },
+      "cut.kk": {
+        "old": 0,
+        "new": 23,
+        "ties": 0,
+        "new_margin": 8.43359375
+      },
+      "cut.kv": {
+        "old": 1,
+        "new": 23,
+        "ties": 0,
+        "new_margin": 7.10677083
+      },
+      "cut.kb": {
+        "old": 1,
+        "new": 23,
+        "ties": 0,
+        "new_margin": 6.609375
+      },
+      "cut.v0": {
+        "old": 0,
+        "new": 24,
+        "ties": 0,
+        "new_margin": 6.8046875
+      },
+      "cut.vk": {
+        "old": 2,
+        "new": 22,
+        "ties": 0,
+        "new_margin": 6.68489583
+      },
+      "cut.vv": {
+        "old": 12,
+        "new": 11,
+        "ties": 0,
+        "new_margin": -0.234375
+      },
+      "cut.vb": {
+        "old": 14,
+        "new": 9,
+        "ties": 0,
+        "new_margin": -1.03125
+      },
+      "cut.b0": {
+        "old": 0,
+        "new": 24,
+        "ties": 0,
+        "new_margin": 6.21875
+      },
+      "cut.bk": {
+        "old": 1,
+        "new": 22,
+        "ties": 0,
+        "new_margin": 6.234375
+      },
+      "cut.bv": {
+        "old": 10,
+        "new": 12,
+        "ties": 1,
+        "new_margin": 0.1796875
+      },
+      "cut.bb": {
+        "old": 13,
+        "new": 10,
+        "ties": 0,
+        "new_margin": -0.99739583
+      },
+      "cut.digits": {
+        "old": 0,
+        "new": 24,
+        "ties": 0,
+        "new_margin": 8.70572917
+      },
+      "cut.rest": {
+        "old": 14,
+        "new": 9,
+        "ties": 1,
+        "new_margin": -1.0703125
+      },
+      "cut.last": {
+        "old": 0,
+        "new": 24,
+        "ties": 0,
+        "new_margin": 8.56770833
+      },
+      "cut.earlier": {
+        "old": 13,
+        "new": 11,
+        "ties": 0,
+        "new_margin": -0.7734375
+      },
+      "cut.all": {
+        "old": 13,
+        "new": 10,
+        "ties": 0,
+        "new_margin": -0.99739583
+      },
+      "cut.undo": {
+        "old": 0,
+        "new": 24,
+        "ties": 0,
+        "new_margin": 8.6796875
+      }
+    },
+    "duet-234b": {
+      "pass.00": {
+        "old": 22,
+        "new": 0,
+        "ties": 0,
+        "new_margin": -7.72460938
+      },
+      "pass.0k": {
+        "old": 21,
+        "new": 1,
+        "ties": 0,
+        "new_margin": -6.92578125
+      },
+      "pass.0v": {
+        "old": 4,
+        "new": 18,
+        "ties": 1,
+        "new_margin": 2.5859375
+      },
+      "pass.0b": {
+        "old": 10,
+        "new": 12,
+        "ties": 0,
+        "new_margin": 0.44010417
+      },
+      "pass.k0": {
+        "old": 21,
+        "new": 1,
+        "ties": 0,
+        "new_margin": -7.39322917
+      },
+      "pass.kk": {
+        "old": 20,
+        "new": 1,
+        "ties": 0,
+        "new_margin": -6.79166667
+      },
+      "pass.kv": {
+        "old": 1,
+        "new": 22,
+        "ties": 0,
+        "new_margin": 4.0390625
+      },
+      "pass.kb": {
+        "old": 5,
+        "new": 17,
+        "ties": 0,
+        "new_margin": 2.30338542
+      },
+      "pass.v0": {
+        "old": 6,
+        "new": 17,
+        "ties": 0,
+        "new_margin": 2.33333333
+      },
+      "pass.vk": {
+        "old": 4,
+        "new": 19,
+        "ties": 0,
+        "new_margin": 3.26692708
+      },
+      "pass.vv": {
+        "old": 1,
+        "new": 23,
+        "ties": 0,
+        "new_margin": 7.18098958
+      },
+      "pass.vb": {
+        "old": 1,
+        "new": 23,
+        "ties": 0,
+        "new_margin": 6.40885417
+      },
+      "pass.b0": {
+        "old": 9,
+        "new": 14,
+        "ties": 0,
+        "new_margin": 1.35677083
+      },
+      "pass.bk": {
+        "old": 6,
+        "new": 16,
+        "ties": 0,
+        "new_margin": 3.13802083
+      },
+      "pass.bv": {
+        "old": 1,
+        "new": 23,
+        "ties": 0,
+        "new_margin": 7.3828125
+      },
+      "pass.bb": {
+        "old": 1,
+        "new": 23,
+        "ties": 0,
+        "new_margin": 6.69661458
+      },
+      "pass.digits": {
+        "old": 22,
+        "new": 0,
+        "ties": 1,
+        "new_margin": -7.63151042
+      },
+      "pass.rest": {
+        "old": 2,
+        "new": 22,
+        "ties": 0,
+        "new_margin": 6.71744792
+      },
+      "pass.last": {
+        "old": 21,
+        "new": 1,
+        "ties": 1,
+        "new_margin": -7.19759115
+      },
+      "pass.earlier": {
+        "old": 2,
+        "new": 22,
+        "ties": 0,
+        "new_margin": 6.47005208
+      },
+      "pass.all": {
+        "old": 1,
+        "new": 23,
+        "ties": 0,
+        "new_margin": 6.69661458
+      },
+      "pass.undo": {
+        "old": 22,
+        "new": 0,
+        "ties": 0,
+        "new_margin": -7.72460938
+      },
+      "cut.00": {
+        "old": 0,
+        "new": 24,
+        "ties": 0,
+        "new_margin": 8.37369792
+      },
+      "cut.0k": {
+        "old": 0,
+        "new": 24,
+        "ties": 0,
+        "new_margin": 8.49479167
+      },
+      "cut.0v": {
+        "old": 2,
+        "new": 22,
+        "ties": 0,
+        "new_margin": 6.25260417
+      },
+      "cut.0b": {
+        "old": 3,
+        "new": 21,
+        "ties": 0,
+        "new_margin": 5.1640625
+      },
+      "cut.k0": {
+        "old": 0,
+        "new": 24,
+        "ties": 0,
+        "new_margin": 8.22786458
+      },
+      "cut.kk": {
+        "old": 0,
+        "new": 24,
+        "ties": 0,
+        "new_margin": 8.17708333
+      },
+      "cut.kv": {
+        "old": 2,
+        "new": 22,
+        "ties": 0,
+        "new_margin": 5.93880208
+      },
+      "cut.kb": {
+        "old": 3,
+        "new": 20,
+        "ties": 0,
+        "new_margin": 5.33333333
+      },
+      "cut.v0": {
+        "old": 2,
+        "new": 20,
+        "ties": 0,
+        "new_margin": 5.76041667
+      },
+      "cut.vk": {
+        "old": 1,
+        "new": 22,
+        "ties": 0,
+        "new_margin": 6.19140625
+      },
+      "cut.vv": {
+        "old": 13,
+        "new": 9,
+        "ties": 1,
+        "new_margin": -0.66666667
+      },
+      "cut.vb": {
+        "old": 15,
+        "new": 8,
+        "ties": 0,
+        "new_margin": -1.4453125
+      },
+      "cut.b0": {
+        "old": 2,
+        "new": 20,
+        "ties": 1,
+        "new_margin": 5.140625
+      },
+      "cut.bk": {
+        "old": 1,
+        "new": 22,
+        "ties": 0,
+        "new_margin": 5.69270833
+      },
+      "cut.bv": {
+        "old": 12,
+        "new": 11,
+        "ties": 0,
+        "new_margin": -0.18489583
+      },
+      "cut.bb": {
+        "old": 15,
+        "new": 8,
+        "ties": 0,
+        "new_margin": -1.38671875
+      },
+      "cut.digits": {
+        "old": 0,
+        "new": 24,
+        "ties": 0,
+        "new_margin": 8.37369792
+      },
+      "cut.rest": {
+        "old": 15,
+        "new": 8,
+        "ties": 0,
+        "new_margin": -1.47005208
+      },
+      "cut.last": {
+        "old": 0,
+        "new": 24,
+        "ties": 0,
+        "new_margin": 8.22526042
+      },
+      "cut.earlier": {
+        "old": 13,
+        "new": 8,
+        "ties": 2,
+        "new_margin": -1.02864583
+      },
+      "cut.all": {
+        "old": 15,
+        "new": 8,
+        "ties": 0,
+        "new_margin": -1.38671875
+      },
+      "cut.undo": {
+        "old": 0,
+        "new": 24,
+        "ties": 0,
+        "new_margin": 8.37369792
+      }
+    }
+  }
+}

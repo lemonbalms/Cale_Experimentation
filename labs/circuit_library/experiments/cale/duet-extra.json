@@ -1,0 +1,603 @@
+{
+  "hashes": {
+    "duet-235a/extra-0.json": "f4d911c77eee98145462d5408d3981e2a83f28ec149beeff4b82e803eee9b76f",
+    "duet-235a/extra-1.json": "b26432fa9196a58b8fe21296ee80ff6acf83b37342d652bc8db58693be9610ee",
+    "duet-235a/extra-2.json": "f8360c366bad038c890268b12268b16622fea741f74a1cb2b55735896b48ef90",
+    "duet-235b/extra-0.json": "349b47993d118c66e95d99feca57c20f1cc1dd751b8e3e88a183397d82471329",
+    "duet-235b/extra-1.json": "d233e302372820f0b4507781bee3ade6b90dad040a4b06d324aadead0f326d88",
+    "duet-235b/extra-2.json": "c79a2081903fdac0fa16b2730634086c63ec0bba26eb4e6fd23aac31c789904a",
+    "duet-235c/extra-0.json": "cb6ba2c9bcb01a1121a9a6238822cfd12dc953261def7ea86350e833c5b037f8",
+    "duet-235c/extra-1.json": "b57d9b3a1f32cfd55d857485870b3c74b1f8aac1626879b572c4abd03563103f",
+    "duet-235c/extra-2.json": "76eb61eb940f6c92539e79e2c0fb3c05c3dc11ab9cf51e9e78c0ebb42ed1229d",
+    "duet-235d/extra-0.json": "14e7821181f7ebe46694e17679ea169714d58423748a0c0efbbc8b9c55002431",
+    "duet-235d/extra-1.json": "92bd7ccd2f8f3ac52cb0bf3010965f7d902d2cfe09e67b15e306630db1c3014d",
+    "duet-235d/extra-2.json": "c1833f659929c08f8429609998c4ba42554a9c1f77f850996b385fd161ca481d"
+  },
+  "rules": "4013e418bf0bad5920f11255b6facfeccf366aeace091f76075b81592190a74b",
+  "groups": {
+    "232": {
+      "n": 33,
+      "changes": {
+        "l": {
+          "lost": 34,
+          "gained": 0,
+          "still_new": 0,
+          "back_to_old": 33,
+          "neither": 0
+        },
+        "u1": {
+          "lost": 0,
+          "gained": 59,
+          "still_new": 33,
+          "back_to_old": 0,
+          "neither": 0
+        },
+        "cut.pair": {
+          "lost": 0,
+          "gained": 0,
+          "still_new": 33,
+          "back_to_old": 0,
+          "neither": 0
+        },
+        "pass.pair": {
+          "lost": 1,
+          "gained": 49,
+          "still_new": 32,
+          "back_to_old": 0,
+          "neither": 1
+        },
+        "pass.35": {
+          "lost": 15,
+          "gained": 0,
+          "still_new": 18,
+          "back_to_old": 14,
+          "neither": 1
+        },
+        "pass.later": {
+          "lost": 15,
+          "gained": 0,
+          "still_new": 18,
+          "back_to_old": 15,
+          "neither": 0
+        },
+        "drop.25": {
+          "lost": 14,
+          "gained": 1,
+          "still_new": 19,
+          "back_to_old": 12,
+          "neither": 2
+        },
+        "drop.26": {
+          "lost": 4,
+          "gained": 1,
+          "still_new": 29,
+          "back_to_old": 2,
+          "neither": 2
+        },
+        "drop.28": {
+          "lost": 2,
+          "gained": 0,
+          "still_new": 31,
+          "back_to_old": 2,
+          "neither": 0
+        },
+        "drop.29": {
+          "lost": 3,
+          "gained": 1,
+          "still_new": 30,
+          "back_to_old": 2,
+          "neither": 1
+        },
+        "drop.30": {
+          "lost": 9,
+          "gained": 0,
+          "still_new": 24,
+          "back_to_old": 8,
+          "neither": 1
+        },
+        "drop.32": {
+          "lost": 0,
+          "gained": 0,
+          "still_new": 33,
+          "back_to_old": 0,
+          "neither": 0
+        },
+        "drop.33": {
+          "lost": 1,
+          "gained": 0,
+          "still_new": 32,
+          "back_to_old": 1,
+          "neither": 0
+        },
+        "drop.34": {
+          "lost": 2,
+          "gained": 0,
+          "still_new": 31,
+          "back_to_old": 0,
+          "neither": 2
+        },
+        "drop.35": {
+          "lost": 33,
+          "gained": 0,
+          "still_new": 1,
+          "back_to_old": 32,
+          "neither": 0
+        },
+        "drop.36": {
+          "lost": 0,
+          "gained": 0,
+          "still_new": 33,
+          "back_to_old": 0,
+          "neither": 0
+        },
+        "drop.37": {
+          "lost": 1,
+          "gained": 1,
+          "still_new": 32,
+          "back_to_old": 1,
+          "neither": 0
+        },
+        "drop.38": {
+          "lost": 0,
+          "gained": 0,
+          "still_new": 33,
+          "back_to_old": 0,
+          "neither": 0
+        },
+        "drop.39": {
+          "lost": 0,
+          "gained": 1,
+          "still_new": 33,
+          "back_to_old": 0,
+          "neither": 0
+        },
+        "pass.three": {
+          "lost": 1,
+          "gained": 56,
+          "still_new": 32,
+          "back_to_old": 0,
+          "neither": 1
+        },
+        "drop.four": {
+          "lost": 33,
+          "gained": 0,
+          "still_new": 1,
+          "back_to_old": 32,
+          "neither": 0
+        }
+      },
+      "counts": {
+        "l": {
+          "old": 88,
+          "new": 3,
+          "ties": 0,
+          "new_margin": -7.40751139
+        },
+        "u1": {
+          "old": 0,
+          "new": 96,
+          "ties": 0,
+          "new_margin": 8.1702474
+        },
+        "cut.pair": {
+          "old": 53,
+          "new": 37,
+          "ties": 0,
+          "new_margin": -1.07096354
+        },
+        "pass.pair": {
+          "old": 9,
+          "new": 85,
+          "ties": 1,
+          "new_margin": 6.41666667
+        },
+        "pass.35": {
+          "old": 67,
+          "new": 22,
+          "ties": 3,
+          "new_margin": -2.03320312
+        },
+        "pass.later": {
+          "old": 69,
+          "new": 22,
+          "ties": 0,
+          "new_margin": -2.12109375
+        },
+        "drop.25": {
+          "old": 64,
+          "new": 24,
+          "ties": 2,
+          "new_margin": -1.84277344
+        },
+        "drop.26": {
+          "old": 54,
+          "new": 34,
+          "ties": 3,
+          "new_margin": -1.1171875
+        },
+        "drop.28": {
+          "old": 55,
+          "new": 35,
+          "ties": 0,
+          "new_margin": -1.11751302
+        },
+        "drop.29": {
+          "old": 54,
+          "new": 35,
+          "ties": 1,
+          "new_margin": -1.05240885
+        },
+        "drop.30": {
+          "old": 60,
+          "new": 28,
+          "ties": 2,
+          "new_margin": -1.3046875
+        },
+        "drop.32": {
+          "old": 53,
+          "new": 37,
+          "ties": 1,
+          "new_margin": -1.02083333
+        },
+        "drop.33": {
+          "old": 54,
+          "new": 36,
+          "ties": 0,
+          "new_margin": -1.06054688
+        },
+        "drop.34": {
+          "old": 53,
+          "new": 35,
+          "ties": 2,
+          "new_margin": -1.06705729
+        },
+        "drop.35": {
+          "old": 87,
+          "new": 4,
+          "ties": 0,
+          "new_margin": -6.39396159
+        },
+        "drop.36": {
+          "old": 53,
+          "new": 37,
+          "ties": 1,
+          "new_margin": -1.05696615
+        },
+        "drop.37": {
+          "old": 54,
+          "new": 37,
+          "ties": 0,
+          "new_margin": -1.05436198
+        },
+        "drop.38": {
+          "old": 52,
+          "new": 37,
+          "ties": 2,
+          "new_margin": -1.0374349
+        },
+        "drop.39": {
+          "old": 51,
+          "new": 38,
+          "ties": 3,
+          "new_margin": -0.99511719
+        },
+        "pass.three": {
+          "old": 3,
+          "new": 92,
+          "ties": 0,
+          "new_margin": 7.828125
+        },
+        "drop.four": {
+          "old": 87,
+          "new": 4,
+          "ties": 1,
+          "new_margin": -6.34155273
+        },
+        "undo.l": {
+          "old": 88,
+          "new": 3,
+          "ties": 0,
+          "new_margin": -7.40751139
+        },
+        "undo.u1": {
+          "old": 0,
+          "new": 96,
+          "ties": 0,
+          "new_margin": 8.1702474
+        }
+      }
+    },
+    "233": {
+      "n": 27,
+      "changes": {
+        "l": {
+          "lost": 29,
+          "gained": 0,
+          "still_new": 0,
+          "back_to_old": 27,
+          "neither": 0
+        },
+        "u1": {
+          "lost": 0,
+          "gained": 63,
+          "still_new": 27,
+          "back_to_old": 0,
+          "neither": 0
+        },
+        "cut.pair": {
+          "lost": 0,
+          "gained": 0,
+          "still_new": 27,
+          "back_to_old": 0,
+          "neither": 0
+        },
+        "pass.pair": {
+          "lost": 2,
+          "gained": 55,
+          "still_new": 25,
+          "back_to_old": 2,
+          "neither": 0
+        },
+        "pass.35": {
+          "lost": 10,
+          "gained": 1,
+          "still_new": 17,
+          "back_to_old": 10,
+          "neither": 0
+        },
+        "pass.later": {
+          "lost": 11,
+          "gained": 0,
+          "still_new": 16,
+          "back_to_old": 10,
+          "neither": 1
+        },
+        "drop.25": {
+          "lost": 10,
+          "gained": 0,
+          "still_new": 17,
+          "back_to_old": 10,
+          "neither": 0
+        },
+        "drop.26": {
+          "lost": 3,
+          "gained": 2,
+          "still_new": 24,
+          "back_to_old": 2,
+          "neither": 1
+        },
+        "drop.28": {
+          "lost": 2,
+          "gained": 1,
+          "still_new": 25,
+          "back_to_old": 1,
+          "neither": 1
+        },
+        "drop.29": {
+          "lost": 2,
+          "gained": 2,
+          "still_new": 25,
+          "back_to_old": 2,
+          "neither": 0
+        },
+        "drop.30": {
+          "lost": 2,
+          "gained": 2,
+          "still_new": 25,
+          "back_to_old": 1,
+          "neither": 1
+        },
+        "drop.32": {
+          "lost": 2,
+          "gained": 2,
+          "still_new": 25,
+          "back_to_old": 0,
+          "neither": 2
+        },
+        "drop.33": {
+          "lost": 0,
+          "gained": 0,
+          "still_new": 27,
+          "back_to_old": 0,
+          "neither": 0
+        },
+        "drop.34": {
+          "lost": 0,
+          "gained": 0,
+          "still_new": 27,
+          "back_to_old": 0,
+          "neither": 0
+        },
+        "drop.35": {
+          "lost": 26,
+          "gained": 0,
+          "still_new": 3,
+          "back_to_old": 24,
+          "neither": 0
+        },
+        "drop.36": {
+          "lost": 0,
+          "gained": 0,
+          "still_new": 27,
+          "back_to_old": 0,
+          "neither": 0
+        },
+        "drop.37": {
+          "lost": 0,
+          "gained": 0,
+          "still_new": 27,
+          "back_to_old": 0,
+          "neither": 0
+        },
+        "drop.38": {
+          "lost": 0,
+          "gained": 0,
+          "still_new": 27,
+          "back_to_old": 0,
+          "neither": 0
+        },
+        "drop.39": {
+          "lost": 0,
+          "gained": 0,
+          "still_new": 27,
+          "back_to_old": 0,
+          "neither": 0
+        },
+        "pass.three": {
+          "lost": 0,
+          "gained": 62,
+          "still_new": 27,
+          "back_to_old": 0,
+          "neither": 0
+        },
+        "drop.four": {
+          "lost": 26,
+          "gained": 0,
+          "still_new": 3,
+          "back_to_old": 24,
+          "neither": 0
+        }
+      },
+      "counts": {
+        "l": {
+          "old": 88,
+          "new": 3,
+          "ties": 0,
+          "new_margin": -7.48746745
+        },
+        "u1": {
+          "old": 0,
+          "new": 95,
+          "ties": 0,
+          "new_margin": 7.88997396
+        },
+        "cut.pair": {
+          "old": 59,
+          "new": 32,
+          "ties": 0,
+          "new_margin": -1.34082031
+        },
+        "pass.pair": {
+          "old": 9,
+          "new": 85,
+          "ties": 0,
+          "new_margin": 6.10839844
+        },
+        "pass.35": {
+          "old": 68,
+          "new": 23,
+          "ties": 0,
+          "new_margin": -2.22363281
+        },
+        "pass.later": {
+          "old": 69,
+          "new": 21,
+          "ties": 1,
+          "new_margin": -2.2906901
+        },
+        "drop.25": {
+          "old": 69,
+          "new": 22,
+          "ties": 0,
+          "new_margin": -2.0406901
+        },
+        "drop.26": {
+          "old": 59,
+          "new": 31,
+          "ties": 2,
+          "new_margin": -1.41861979
+        },
+        "drop.28": {
+          "old": 60,
+          "new": 31,
+          "ties": 1,
+          "new_margin": -1.40950521
+        },
+        "drop.29": {
+          "old": 60,
+          "new": 32,
+          "ties": 0,
+          "new_margin": -1.37630208
+        },
+        "drop.30": {
+          "old": 58,
+          "new": 32,
+          "ties": 1,
+          "new_margin": -1.61816406
+        },
+        "drop.32": {
+          "old": 58,
+          "new": 32,
+          "ties": 2,
+          "new_margin": -1.34114583
+        },
+        "drop.33": {
+          "old": 58,
+          "new": 32,
+          "ties": 1,
+          "new_margin": -1.36230469
+        },
+        "drop.34": {
+          "old": 59,
+          "new": 32,
+          "ties": 0,
+          "new_margin": -1.36621094
+        },
+        "drop.35": {
+          "old": 84,
+          "new": 6,
+          "ties": 0,
+          "new_margin": -6.53580729
+        },
+        "drop.36": {
+          "old": 58,
+          "new": 32,
+          "ties": 1,
+          "new_margin": -1.32942708
+        },
+        "drop.37": {
+          "old": 59,
+          "new": 32,
+          "ties": 0,
+          "new_margin": -1.33333333
+        },
+        "drop.38": {
+          "old": 59,
+          "new": 32,
+          "ties": 1,
+          "new_margin": -1.31608073
+        },
+        "drop.39": {
+          "old": 59,
+          "new": 32,
+          "ties": 0,
+          "new_margin": -1.25325521
+        },
+        "pass.three": {
+          "old": 1,
+          "new": 94,
+          "ties": 0,
+          "new_margin": 7.55696615
+        },
+        "drop.four": {
+          "old": 84,
+          "new": 6,
+          "ties": 0,
+          "new_margin": -6.46972656
+        },
+        "undo.l": {
+          "old": 88,
+          "new": 3,
+          "ties": 0,
+          "new_margin": -7.48746745
+        },
+        "undo.u1": {
+          "old": 0,
+          "new": 95,
+          "ties": 0,
+          "new_margin": 7.88997396
+        }
+      }
+    }
+  }
+}

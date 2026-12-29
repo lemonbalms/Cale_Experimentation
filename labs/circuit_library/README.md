@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+**[Joint transfers in layers 27 and 31](experiments/cale/DUET.md)**　Opening just these two crossings led to 85/96 new-label wins in each fresh cohort. Closing both left 37 and 32 such wins. The prespecified substitution test failed. Key and value probes and the additional layer cuts reuse measured lists. [Viewer](experiments/cale/duet.html) · [Replay](REPRODUCE.md#joint-crossings-and-attention-projections).
+
 **[The first bracket and the residual stream](experiments/cale/LIMB.md)**　After exchanging two label states, replacing only the incoming residual at the first bracket in block 24 led to the new label on 92/96 and 94/96 fresh lists. The switch, pass and cut predictions held jointly on 77/96 and 82/96. Both cohorts used the same first-slot Korean template. The later-layer sweep reuses 24 lists per cohort. [Inspect the 32 combinations](experiments/cale/limb.html) · [Replay](REPRODUCE.md#five-factors-and-later-attention).
 
 **[Frozen first-letter vectors](experiments/cale/ATLAS.md)**　In the second cohort, a stored difference applied at the first closing bracket after swapping two label states led to the new answer on 93/96 lists. Combining differences measured from A reached 48/48 on the non-A subset. The full switch, block and keep sequence held on 84/96 and 40/48 respectively. This remains conditional on the first slot and a fixed question format. [Inspect individual trials](experiments/cale/atlas.html) · [Replay](REPRODUCE.md#frozen-first-letter-vectors).

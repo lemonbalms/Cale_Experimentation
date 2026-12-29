@@ -1,0 +1,15 @@
+{
+  "probe": "b1996fa67746b87dbff1b8ee7a1e19500bb0d2335dd1858d767bd81887378484",
+  "hashes": {
+    "duet-231a/probe-0.json": "42c7eb82d4d02a3c46c3fc3efa44d532517436152cc882f521fe0b7dba57a16c",
+    "duet-231a/probe-1.json": "af7fb36544d7b656b90a16cca3a3b2f27992754c64353af6a6a842514441f91b",
+    "duet-231a/probe-2.json": "44814bcb8dadd29f591d929796f2208ccd026964b20e68a0c4961012102515f9",
+    "duet-231b/probe-0.json": "7b05c27c8bd1c36ddb634ee96dd149f1663d129e548db1f67b7ad01f97e3a7e4",
+    "duet-231b/probe-1.json": "5dd17ff5a0f84a6d340981e3eb45edcab882f526894df1b41606bc7ba17ec84b",
+    "duet-231b/probe-2.json": "80af900656edba07662b8ad15b939f9623caaef93e8ea3a4141ed96a25d47748"
+  },
+  "reused": 48,
+  "vectors": 3072,
+  "scores": 12288,
+  "eligible": true
+}

@@ -703,3 +703,70 @@ done
 ```
 
 A mask selects realized operands at position 55 in decoder block 24, indexed from zero. Bits 1, 2, 4, 8 and 16 denote the incoming residual, attention output, attention injection coefficient, expert output and expert injection coefficient. The other positions use L for u and L+Δ for t. The late swaps recompute the expert block. The sweep compares allowing U to influence the suffix through layer i, strictly after i, only at i or everywhere except i. It still permits downstream computation on information already transmitted. See the per-list four-way scores for ties and individual failures.
+
+## Joint crossings and attention projections
+
+[Studies 231–235](experiments/cale/DUET.md) · [offline selector](experiments/cale/duet.html) · [fixed hypotheses](experiments/cale/duet_plan.py) · [exploratory projection design](experiments/cale/duet_read.py). Study 231 replays the 48 examples of 230. The next two studies use two fresh 96-list cohorts. Study 234 uses the first 24 examples from each of these. Study 235 reuses all 192 after observing both joint closure results, searching for other crossings one layer at a time. The second-slot prompts and repeated projection measurements do not increase the number of independent lists.
+
+```bash
+set -eo pipefail
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m experiments.cale.duet_route | cmp - experiments/cale/duet-probe.json
+python -m experiments.cale.duet_data | cmp - experiments/cale/duet-native.json
+python -m experiments.cale.duet_report | cmp - experiments/cale/duet-report.json
+python -m experiments.cale.duet_read | cmp - experiments/cale/duet-read.json
+python -m experiments.cale.duet_extra | cmp - experiments/cale/duet-extra.json
+python -m experiments.cale.duet_figure | cmp - experiments/cale/duet.html
+node tests/cale_duet_viewer.cjs
+python -m pytest -q tests/test_cale_duet*.py
+```
+
+Use the [previous environment](#five-factors-and-later-attention) and a fresh output parent with [the six locally regenerated vectors](#frozen-first-letter-vectors) under `$ROOT/atlas-224`. Make one GPU visible per process. The probe accepts the exact archived 230 shards copied below, or use a separately reproduced 230 run with matching digests. Keep any diverging result in its own directory. All model calculations use the single-input fixed expert grid.
+
+```bash
+set -eo pipefail
+: "${ROOT:?fresh parent}" "${PACK:?backbone}" "${MODEL_DIR:?source}"
+umask 077
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+for panel in limb-230a limb-230b; do
+  mkdir "$ROOT/$panel"
+  cp experiments/cale/"$panel"/trace-*.json "$ROOT/$panel/"
+done
+for pair in duet-231a:280439 duet-231b:280442; do
+  name=${pair%:*}
+  mkdir "$ROOT/$name"
+  for j in 0 1 2; do
+    python -m experiments.cale.duet_probe "$ROOT/$name" "$PACK" "$MODEL_DIR" "${pair##*:}" "$j"
+    cmp "$ROOT/$name/probe-$j.json" "experiments/cale/$name/probe-$j.json"
+  done
+done
+python -m experiments.cale.duet_plan "$PACK" | cmp - experiments/cale/duet-inputs.json
+for phase in base edit; do
+  for pair in duet-232a:280446 duet-232b:280449 duet-233a:280450 duet-233b:280455; do
+    name=${pair%:*}
+    if test "$phase" = base; then mkdir "$ROOT/$name"; fi
+    for j in 0 1 2; do
+      python -m experiments.cale.duet_gpu "$ROOT/$name" "$PACK" "$MODEL_DIR" "${pair##*:}" "$j" "$phase"
+      cmp "$ROOT/$name/$phase-$j.json" "experiments/cale/$name/$phase-$j.json"
+    done
+  done
+done
+for pair in duet-234a:280446 duet-234b:280450; do
+  name=${pair%:*}
+  mkdir "$ROOT/$name"
+  for j in 0 1 2; do
+    python -m experiments.cale.duet_head "$ROOT/$name" "$PACK" "$MODEL_DIR" "${pair##*:}" "$j"
+    cmp "$ROOT/$name/head-$j.json" "experiments/cale/$name/head-$j.json"
+  done
+done
+for pair in duet-235a:280446 duet-235b:280449 duet-235c:280450 duet-235d:280455; do
+  name=${pair%:*}
+  mkdir "$ROOT/$name"
+  for j in 0 1 2; do
+    python -m experiments.cale.duet_extra_gpu "$ROOT/$name" "$PACK" "$MODEL_DIR" "${pair##*:}" "$j"
+    cmp "$ROOT/$name/extra-$j.json" "experiments/cale/$name/extra-$j.json"
+  done
+done
+```
+
+Intervene immediately before each of layers 25–39 at position 55. Each node represents one unique partial schedule. The rest of the sequence continues from that node's parent. Compare the 27 and 31 factorial on both backgrounds. A cut at 27 leaves 31 available, and vice versa. For the projection analysis, in each two-character code the first symbol denotes 27, the second 31. Zero leaves the receiver unchanged, k replaces only keys, v only values, and b both. Check K+V against live state transfers at every downstream position. Destination tests restrict the input to the attention output projection under the same prefix and suffix. All layer numbers start at zero.
