@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>첫째 닫는 괄호를 따라가기 · Cale 219–220</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ee;color:#192e39;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}main{width:min(1040px,94%);margin:0 auto;padding:32px 0 64px}
+nav,.bar,.pair,header,.flow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}nav{justify-content:space-between;color:#476069;font-size:.84rem;letter-spacing:.04em}a{color:#145e58}
+h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.045em;line-height:1.22;margin:22px 0 8px}h2{font-size:1.18rem;margin:0 0 6px}p{margin:.4em 0;color:#425661}
+.bar{padding:16px 0 10px;gap:8px}button,select,input{color:inherit;background:white;border:1px solid #a8b6b5;min-height:40px;border-radius:7px;padding:6px 10px;font:inherit}button,select{cursor:pointer}input{width:70px}button:hover{background:#e0ece9}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #cf682e;outline-offset:2px}
+section{margin-top:16px;border:1px solid #d3dad7;background:#fff;border-radius:14px;padding:clamp(14px,2.6vw,26px)}
+header{justify-content:space-between}#idline,small{color:#536871;font-size:.88rem}#question{white-space:pre-line;margin:6px 0 14px}
+.pair>div{flex:1 1 285px;background:#f1f6f6;padding:14px;border-radius:9px}.pair>div+div{background:#fcf3e9}
+code{font:600 1.05rem/2 ui-monospace,monospace;white-space:nowrap}mark{background:#ffddaf;color:#663209;border-bottom:2px solid #ad540d}
+.flow{gap:9px;margin:14px 0;align-items:stretch}.card{flex:1 1 130px;background:#f6f6f5;border-top:4px solid #8c999c;border-radius:5px;padding:12px}
+.card b{display:block;font-size:1.65rem}.old{color:#005c62;border-color:#08777a}.new{color:#97420b;border-color:#b9500f}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;font:.94rem/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:8px 10px;border-bottom:1px solid #e0e4e3}th:first-child,td:first-child{text-align:left}th{color:#435865}td.hit{font-weight:bold;background:#f1f3ef}tr.main{background:#f6fafa}
+summary{cursor:pointer;font-weight:650;padding:10px 0}details{margin-top:8px}.note{font-size:.93rem;margin-top:10px}
+#totals{font-weight:600}#verdict{background:#193844;color:#fff;padding:12px 16px;border-radius:8px;margin-top:16px}
+@media(max-width:560px){.card{flex-basis:43%}th,td{padding:6px}.bar>*{font-size:14px}code{font-size:.95rem}}
+</style>
+<main>
+<nav><strong>CALE　 /　 QWEN4　 /　 219–220</strong><a href="HINGE.md">판정과 한계 읽기</a></nav>
+<h1>첫째 닫는 괄호를 따라가기</h1>
+<p>같은 숫자에 붙은 글자가 바뀔 때, 어느 위치의 내부 상태가 답을 바꾸는지 한 문항씩 확인합니다.</p>
+<div id="verdict"></div>
+<div class="bar">
+<select id="group" aria-label="독립 표본"><option value="219">219번 · 첫 검증</option><option value="220">220번 · 독립 재현</option></select>
+<select id="mode" aria-label="실행 조건"><option value="solo">단독 실행</option><option value="split">전문가 계산 분리</option><option value="batch">기존 묶음 · 참고용</option></select>
+<button id="prev" type="button" aria-label="이전 문항">←</button>
+<label><input type="number" id="number" min="1" max="96" value="1"> / 96</label>
+<button id="next" type="button" aria-label="다음 문항">→</button>
+<button id="miss" type="button">다음 미충족 사례</button>
+</div>
+<p id="totals" aria-live="polite"></p>
+<section>
+<header><h2>같은 질문에 두 가지 보기</h2><small id="idline"></small></header>
+<div id="question"></div>
+<div class="pair"><div id="orig"></div><div id="swap"></div></div>
+<p class="note">왼쪽 문장이 개입 대상입니다. 오른쪽 문장에서는 앞 두 글자만 바꾸었습니다. 강조한 기호의 입력 글자는 양쪽에서 같아도 그 위치의 내부 상태는 달라질 수 있습니다.</p>
+</section>
+<section>
+<header><h2>23층에서 바꾸고 24층에서 되돌리면</h2><strong id="match"></strong></header>
+<div class="flow" id="cards"></div>
+<p>①과 ②를 각각 24층까지 계산합니다. ③은 ②에서 첫째 괄호 한 곳만 ①의 상태로 되돌립니다. ④는 반대로 ①에 ②의 첫째 괄호 상태만 넣습니다. ③과 ④는 서로 독립입니다.</p>
+<p id="outside" class="note"></p>
+</section>
+<section>
+<h2>각 조건의 A~D 점수</h2>
+<p>높은 점수가 우선입니다. 공동 1위는 모두 표시하고 단독 선택에서 제외합니다.</p>
+<div class="scroll" id="mainTable"></div>
+<details id="extra"><summary>위치 대조, 방향 대조, 복원 및 보조 문항</summary>
+<p>V와 W는 둘째와 셋째 닫는 괄호입니다. 방향 대조는 변화량의 길이를 유지하며 성분을 재배열합니다. 역방향은 두 문장의 역할을 바꾸고, 둘째 보기는 첫 두 숫자의 위치를 바꿉니다.</p>
+<div class="scroll" id="extraTable"></div></details>
+<p class="note">판정은 표본별로 점수 차이와 단독 선택을 함께 검사합니다. 개별 사례에서 네 조건이 모두 맞아도 전체 검정은 실패할 수 있습니다.</p>
+</section>
+</main>
+<script id="source" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("source").textContent);
+const letters="ABCD";
+const names={"0":"원문","1":"앞 글자 교환 원문","2":"뒤 글자 교환 원문","4":"둘째 보기 원문","5":"둘째 보기 교환 원문",
+l:"① 글자 두 곳 L",lu:"② 글자와 첫 괄호 LU",lv:"글자와 둘째 괄호 LV",lw:"글자와 셋째 괄호 LW",u:"첫 괄호 U",v:"둘째 괄호 V",
+"u.block":"③ 첫 괄호 차단","u.keep":"④ 첫 괄호 유지","v.block":"V 차단","v.keep":"V 유지","w.block":"W 차단","w.keep":"W 유지",
+"u.rescue":"차단 후 복원","u.revert":"유지 후 복원","rot0":"23층 방향 대조 1","rot1":"23층 방향 대조 2",
+"u.keep0":"유지 방향 대조 1","u.keep1":"유지 방향 대조 2","u.block0":"차단 방향 대조 1","u.block1":"차단 방향 대조 2",
+suffix:"앞 글자 교환 문장 뒷부분",neutral:"뒤 글자 교환 문장 뒷부분"};
+for(const k of ["l","lu","lv"]){names["reverse."+k]="역방향 "+k.toUpperCase(); names["second."+k]="둘째 보기 "+k.toUpperCase()}
+const core=["l","lu","u.block","u.keep"],main=["0","1",...core,"lv"];
+const win=z=>Array.from(letters).filter((_,i)=>z[i]===Math.max(...z)).join("·");
+const trace=(r,m)=>core.map(k=>win(r.scores[m][k]));
+function classify(r,m){
+  const [a,b]=r.letters,t=trace(r,m),sw=t[0]===a&&t[1]===b;
+  return {sw,all:sw&&t[2]===a&&t[3]===b};
+}
+function list(){return data.rows.filter(r=>r.group===$("group").value)}
+function index(){return Math.max(0,Math.min(95,(Math.trunc(Number($("number").value))||1)-1))}
+function table(z,keys){
+  let out="<table><thead><tr><th>조건</th><th>1위</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody>";
+  for(const k of keys){
+    let v=z[k];
+    out+='<tr class="'+(core.includes(k)?"main":"")+'"><td>'+names[k]+"</td><td>"+win(v)+"</td>"+v.map(x=>'<td class="'+(x===Math.max(...v)?"hit":"")+'">'+x+"</td>").join("")+"</tr>";
+  }
+  return out+"</tbody></table>";
+}
+function render(){
+  const rows=list(),i=index(),r=rows[i],m=$("mode").value,z=r.scores[m],a=r.letters[0],b=r.letters[1];
+  const n=rows.filter(v=>classify(v,m).all).length,sw=rows.filter(v=>classify(v,m).sw).length;
+  $("number").value=i+1;
+  $("prev").disabled=i===0;$("next").disabled=i===95;$("miss").disabled=n===96;
+  $("totals").textContent="96개 중 글자만 바꿀 때 원래 답, 괄호까지 바꿀 때 새 답을 고른 문항 "+sw+"개  ·  차단과 유지까지 함께 맞은 문항 "+n+"개";
+  $("idline").textContent="시드 "+r.seed+" · 목록 "+(r.k+1);
+  $("question").textContent=r.question;
+  function options(s){return r.options.map((x,j)=>"<code>["+s[j]+(j?"]":"<mark>]</mark>")+" "+x+"</code>").join("　")}
+  $("orig").innerHTML="<b>원래 정답 "+a+"</b><br>"+options(r.letters);
+  $("swap").innerHTML="<b>바뀐 정답 "+b+"</b><br>"+options(b+a+r.letters.slice(2));
+  $("match").textContent=classify(r,m).all?"네 조건 충족":"일부 조건 미충족";
+  $("cards").innerHTML=trace(r,m).map((t,j)=>'<div class="card '+(t===a?"old":t===b?"new":"")+'">'+names[core[j]]+"<b>"+t+"</b>"+(t===a?"원래 답":t===b?"바뀐 답":t.length>1?"공동 1위":"다른 답")+"</div>").join("");
+  const [before,after]=r.outside[m];
+  const [front,tail]=r.prefix[m];
+  $("outside").textContent="23층에서 앞 두 글자를 바꾼 문장과 원문을 비교하면 글자보다 앞선 54곳 중 "+front+"곳의 수치가 다릅니다. 뒤 두 글자만 바꾼 경우에는 앞선 68곳 중 "+tail+"곳입니다. 24층에서 ①과 ②를 비교하면 첫 괄호 앞 55곳 중 "+before+"곳, 뒤 38곳 중 "+after+"곳에서 차이가 납니다. 수치 차이만으로 정보의 전달 방향을 알 수는 없습니다.";
+  $("mainTable").innerHTML=table(z,main);
+  $("extra").hidden=m==="batch";
+  $("extraTable").innerHTML=table(z,Object.keys(z).filter(k=>!main.includes(k)));
+}
+$("verdict").textContent="두 표본과 두 주 실행 방식의 공동 판정　23층 위치 "+(data.decision.site?"통과":"미통과")+"　·　24층 경로 "+(data.decision.path?"통과":"미통과");
+for(const id of ["mode","group","number"])$(id).onchange=render;
+$("prev").onclick=()=>{$("number").value=index();render()};
+$("next").onclick=()=>{$("number").value=index()+2;render()};
+$("miss").onclick=()=>{const rows=list(),i=index();for(let j=1;j<=96;j++){const k=(i+j)%96;if(!classify(rows[k],$("mode").value).all){$("number").value=k+1;render();break}}};
+render();
+</script>
+</html>

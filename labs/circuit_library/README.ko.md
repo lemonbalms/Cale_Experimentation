@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+**[첫째 닫는 괄호의 경로](experiments/cale/HINGE.md)**　앞 두 글자가 오름차순이고 첫째 보기가 정답인 독립 표본 96개에서 23층 글자만 옮기면 단독 실행 4개, 첫째 괄호까지 옮기면 92개가 새 답을 골랐다. 24층 차단·유지까지 모두 맞은 문항은 단독 86개, 전문가 분리 89개다. 둘째 보기는 다르게 작동했다. [문항별 비교](experiments/cale/hinge.html) · [재현](REPRODUCE.md#single-recipient-bracket-tests)
+
 **[같은 질문의 답이 바뀌는 이유](experiments/cale/DRIFT.md)**　함께 계산하는 일곱 문장을 바꿨다. 다른 문장 대신 각 전문가에 같은 수의 0행을 채우면 기존 목록 768회 모두에서 상대편의 40개 층과 최종 점수가 재현됐다. 0층 출력만 옮겨 네 점수를 재현한 경우는 없었다. [문항별 보기](experiments/cale/drift.html) · [새 목록 192개의 검산](experiments/cale/loads-audit.json) · [재현 방법](REPRODUCE.md#routing-count-replay)
 
 **[어느 쪽 괄호의 상태가 영향을 줬는가](experiments/cale/SPACING.md)**　215번의 첫 보기 오름차순 192쌍에서 글자 두 곳만 옮기면 2쌍이 새 답을 골랐다. 첫째 닫는 괄호를 더하면 187쌍, 둘째 닫는 괄호를 더하면 3쌍이었다. 24층에서 두 괄호를 함께 검증한 경로는 원문에서 통과했고 95토큰 네 조건 평균에서는 통과하지 못했다. [문항과 반례](experiments/cale/single.html) · [재현](REPRODUCE.md#matched-token-boundaries)

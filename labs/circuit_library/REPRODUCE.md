@@ -528,3 +528,40 @@ done
 ```
 
 For each mode the three integer masks compare the target output after layers 0–39 with its own baseline, the other baseline and the opposite side of the same mode. Side a uses ordinary peer cuts in 216 and 217 or the same cue in 218. Side b changes those cuts or reverses the peer question and changes the peer options. A set bit means that some target value differed. The layer zero probe triples count differing elements and rows and give the peak absolute difference. The load triples instead count routes with altered expert load, changed rows with altered load and changed rows at constant load. Exact replay here is conditional on implementation and hardware. Preserve discrepancies on other systems as separate evidence.
+
+## Single-recipient bracket tests
+
+Use the [study note](experiments/cale/HINGE.md) with the [frozen design](experiments/cale/hinge_plan.py) and [item viewer](experiments/cale/hinge.html). The tests use 96 lists for 219 and another 96 for 220. Treat the two primary execution modes as repeated measurements of the same lists. The ordinary eight-row batch has only five interventions and is descriptive. Do not drop errors or ties.
+
+From `labs/circuit_library`, the score checks require NumPy. Install the existing test dependencies including PyTorch for the synthetic tensor checks. No model is needed for these commands.
+
+```bash
+set -eo pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.hinge_data | cmp - experiments/cale/hinge-native.json
+python -m experiments.cale.hinge_report | cmp - experiments/cale/hinge-audit.json
+python -m experiments.cale.hinge_figure | cmp - experiments/cale/hinge.html
+node tests/cale_hinge_viewer.cjs
+python -m pytest -q tests/test_cale_hinge*.py
+```
+
+To recompute the activations, start with the [same full text model and backend](#routing-count-replay) and one visible GPU per process. The packed directory supplies the backbone, and all 40 sets of full expert tensors come from the original checkpoint. Use a new result parent. Run all 12 baseline shards before any edit. The gate compares the original hashes across both cohorts. A different arithmetic backend may produce different logits. Preserve any such results separately and do not change the signature to force a match.
+
+```bash
+set -eo pipefail
+: "${ROOT:?fresh result parent}" "${PACK:?backbone}" "${MODEL_DIR:?full source}"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -m experiments.cale.hinge_plan "$PACK" | cmp - experiments/cale/hinge-inputs.json
+for phase in base edit; do
+  for pair in hinge-219a:280394 hinge-219b:280396 hinge-220a:280397 hinge-220b:280405; do
+    name=${pair%:*}
+    if test "$phase" = base; then mkdir "$ROOT/$name"; fi
+    for j in 0 1 2; do
+      python -m experiments.cale.hinge_gpu "$ROOT/$name" "$PACK" "$MODEL_DIR" "${pair##*:}" "$j" "$phase"
+      cmp "$ROOT/$name/$phase-$j.json" "experiments/cale/$name/$phase-$j.json"
+    done
+  done
+done
+```
+
+Each shard contains 16 lists in steps of three. Keys 0, 1, 2, 4 and 5 denote the original target, swapped labels, swapped irrelevant labels, second slot and its label swap. Each entry stores logits in A–D order. The `checks` fields count changed positions before the first changed label in two pairs at output 23, and before and after the first closing bracket comparing L with LU at output 24. Permutation diagnostics measure change length, relative error and cosines. The GPU run checks the restored tensors in memory. CPU replay independently checks the saved logits and summaries. No activation tensors are distributed.
