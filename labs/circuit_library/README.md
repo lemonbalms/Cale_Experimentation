@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+**[Question and label crossover](experiments/cale/RECOMBINE.md)** In 209, moving two label states from a different question produced the answer for the original question under the new labels in 2,296 of 3,072 trials. Only four choices copied the donor answer. The first slot showed a directional bias. A separate joint-necessity test missed its 90% lower bound. [Inspect individual cases](experiments/cale/recombine.html) or [compare digit and context positions](experiments/cale/split-context.html).
+
 **[Where does a printed letter enter the model?](REPRODUCE.md#input-tables)** Fixed exchanges of token and n-gram rows reproduced the exact BF16 table outputs of the corresponding letter-swapped prompts in all 6,144 inputs. The contribution to final choices and the layer 23 path remain untested.
 
 **[What crosses layer 24?](experiments/cale/WRITE24.md)** In study 207, the incoming residual controlled the choice under all four combinations of the recorded attention and expert additions on 2,257 of 3,072 inputs. The same rule failed on 26 inputs that passed both endpoint checks. [Explore all eight combinations](experiments/cale/write24.html) · [Reproduce](REPRODUCE.md#layer-24-additions)

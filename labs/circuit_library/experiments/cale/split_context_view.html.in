@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글자와 숫자 사이 · Cale</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f1;color:#182b2e;font:16px/1.6 system-ui,sans-serif;word-break:keep-all}
+main{margin:auto;max-width:970px;padding:32px 4vw 64px}
+h1{font-size:clamp(25px,4vw,39px);line-height:1.3;letter-spacing:-.04em;margin:14px 0}
+small,a{color:#285e54}nav,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}nav{justify-content:space-between}
+.tools{margin:16px 0;padding:16px 0;border-block:1px solid #c7d5cd}
+button,select,input{font:inherit;color:inherit;background:white;border:1px solid #9fb7ae;border-radius:6px;padding:6px}
+button{cursor:pointer}button:hover,button:focus{background:#d3efdf}input{width:76px}
+#info{font-weight:600}#case{padding:13px 18px;background:#fff;border-left:4px solid #286859;overflow-wrap:anywhere}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}section{border:1px solid #cdd8d0;padding:14px;border-radius:10px;background:white}
+h2{font-size:18px;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:center}td,th{padding:9px;border:3px solid white}th{font-size:14px;font-weight:600}
+td b{display:block;font-size:24px}.pos{background:#dcedde}.neg{background:#ffe2c3}.tie{background:#e8ecee}
+#detail{overflow-x:auto}#detail table{white-space:nowrap}#detail td{font-size:14px;border:0;border-bottom:1px solid #ced8d3}
+@media(max-width:750px){.cards{grid-template-columns:1fr}main{padding:20px 3vw}.tools{font-size:14px}section{padding:9px}td,th{padding:7px 4px}}
+</style>
+<main>
+<nav><small>CALE　/　QWEN4　·　206–207 탐색</small><a href="SPLIT_CONTEXT.md">근거와 한계 ↗</a></nav>
+<h1>숫자를 그대로 두고 글자만 바꾸면</h1>
+<p>두 보기의 글자 순서가 다른 두 문장을 비교한다. 23층을 지난 값 중 글자 두 자리, 그 숫자 네 자리, 나머지 위치의 출처를 따로 골라 여덟 가지 조합을 만들었다. 숫자 네 자리에는 앞 글자를 읽은 흔적이 남을 수 있다.</p>
+<div class="tools">
+<label>묶음 <select id="group"><option>206</option><option>207</option></select></label>
+<label>묻는 보기 <select id="slot"><option value="0">첫째 A → B</option><option value="1">둘째 B → A</option><option value="2">셋째 C → D</option><option value="3">넷째 D → C</option></select></label>
+<button id="average">평균 보기</button>
+<label>개별 쌍 <input type="number" value="1" id="pair" min="1" max="384"></label>
+<button id="hit">가설에 맞는 예</button><button id="miss">반례</button>
+</div>
+<p id="info"></p><p id="case"></p>
+<p id="caption"></p>
+<div class="cards" id="cells"></div>
+<p id="note" aria-live="polite"></p>
+<details><summary>여덟 조합의 원점수</summary><div id="detail"></div></details>
+<p><small>96개 목록 × 4쌍. 모든 문항의 마지막 층을 다시 계산했다. 원본 오답과 동점을 포함한다. 206·207번은 이미 살펴본 자료로, 이번 가설의 독립 검증에는 쓰지 않는다.</small></p>
+</main>
+<script type="application/json" id="data">{{RAW}}</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),data=JSON.parse(el("data").textContent),letters="ABCD";
+let average=true;
+function winner(z){const m=Math.max(...z),j=z.indexOf(m);return j===z.lastIndexOf(m)?j:4}
+function exact(arr,s){return arr.every((v,k)=>winner(v)===(s^Number((k&5)===5)))}
+function pick(g,s,index){
+ const {scores,examples}=data[g][s];
+ const z=index===null?scores[0].map((v,k)=>v.map((x,j)=>scores.reduce((sum,t)=>sum+t[k][j],0)/scores.length)):scores[index];
+ return {z,meta:index===null?null:examples[index],counts:z.map((v,k)=>scores.filter(t=>winner(t[k])===(s^1)).length),
+  margins:z.map((v,k)=>index===null?scores.reduce((sum,t)=>sum+(t[k][s]-t[k][s^1]),0)/scores.length:v[s]-v[s^1]),hits:scores.filter(t=>exact(t,s)).length}
+}
+function render(){
+ const s=Number(el("slot").value),g=el("group").value,i=Math.max(0,Math.min(383,Math.trunc(Number(el("pair").value)||1)-1));
+ el("pair").value=i+1;
+ const {z,meta,counts,margins,hits}=pick(g,s,average?null:i);
+ const a=letters[s],b=letters[s^1],name=j=>j?"교환":"원래";
+ el("info").textContent="글자와 나머지가 모두 바뀌면 숫자 위치의 출처에 관계없이 "+b+", 그 외에는 항상 "+a+"가 1위인 쌍　"+hits+" / 384";
+ el("case").textContent=meta?("목록 "+meta[1].join(", ")+"의 "+(meta[4]?"맨 뒤":"맨 앞")+" 수를 묻는다.　"+meta[3].map((x,j)=>"["+meta[2][j]+"] "+x).join("　")+"　·　"+meta[0]):"384쌍의 평균 점수와 실제 선택 횟수다. 개별 쌍 번호를 변경하면 같은 질문에서 어떤 답을 골랐는지 볼 수 있다.";
+ el("caption").textContent="각 칸은 "+a+" − "+b+" 점수다. 초록색은 "+a+" 우세, 주황색은 "+b+" 우세다. 실제 1위는 A~D 모두 비교한다.";
+ function cell(k){
+   const v=margins[k],label=average?b+" 선택 "+counts[k]+"회":"1위 "+(letters[winner(z[k])]||"동점");
+   return '<td class="'+(v>0?"pos":v<0?"neg":"tie")+'"><b>'+(v>0?"+":"")+v.toFixed(2)+'</b>'+label+'</td>';
+ }
+ el("cells").innerHTML=[0,4].map(k=>"<section><h2>나머지 위치 · "+name(k)+" 문장</h2><table><tr><th></th><th>원래 숫자 위치</th><th>교환 숫자 위치</th></tr><tr><th>원래 글자</th>"+cell(k)+cell(k+2)+"</tr><tr><th>교환 글자</th>"+cell(k+1)+cell(k+3)+"</tr></table></section>").join("");
+ el("note").textContent="교환 문장에서 출발해 글자 두 자리만 원래대로 되돌리면 점수 차이가 "+(margins[6]-margins[7]).toFixed(2)+"점, 숫자 네 자리만 되돌리면 "+(margins[5]-margins[7]).toFixed(2)+"점 변한다.";
+ el("detail").innerHTML="<table><tr><th>교환 문장에서 가져온 위치</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>"+z.map((v,k)=>"<tr><th>"+(["글자","숫자","나머지"].filter((x,t)=>k&(1<<t)).join(" + ")||"없음")+"</th>"+v.map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("")+"</table>";
+}
+function jump(hit){
+ const s=Number(el("slot").value),p=data[el("group").value][s],offset=average?0:Number(el("pair").value);
+ for(let j=0;j<p.scores.length;j++){const k=(offset+j)%p.scores.length;if(exact(p.scores[k],s)===hit){el("pair").value=k+1;average=false;render();return}}
+}
+el("hit").onclick=()=>jump(true);el("miss").onclick=()=>jump(false);
+el("average").onclick=()=>{average=true;render()};
+el("pair").onchange=()=>{average=false;render()};
+el("group").onchange=el("slot").onchange=render;
+render();
+</script>
+</html>

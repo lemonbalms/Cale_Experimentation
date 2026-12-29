@@ -155,3 +155,100 @@ def test_native_failure_prevents_reading_intervention_scores(monkeypatch):
     monkeypatch.setattr(r, "cohort", lambda *_: pytest.fail("premature scoring"))
     with pytest.raises(ValueError, match="native gate"):
         r.build()
+
+
+def test_same_receiver_must_pass_every_stage_and_both_layouts():
+    from experiments.cale import recombine_joint as j
+
+    trials, gold = fixture()
+    y = gold["original"]
+    _, live = j.paired(trials, "live", gold)
+    assert live.all()
+    z = r.prepare(trials, "fixed", gold)
+    for index, arm in enumerate(
+        (
+            "queried.cross.edit",
+            "queried.cross.keep",
+            "queried.aligned.block",
+            "other.cue.edit",
+        )
+    ):
+        z[arm] = z[arm].copy()
+        z[arm][index, 0, 0] = 0
+    _, steps = j.collect(z, gold)
+    assert j.counts(live & steps, y)["all"]["remaining"] == [
+        3072,
+        3071,
+        3071,
+        3070,
+        3069,
+        3068,
+    ]
+    assert j.counts(steps, y)["left"]["total"] == 1536
+    live[:, 4, 0, 0] = False
+    assert j.counts(live & steps, y)["all"]["remaining"][-1] == 3067
+
+
+def test_incorrect_real_cross_donor_removes_the_paired_receiver_at_stage_three():
+    from experiments.cale import recombine_joint as j
+
+    trials, gold = fixture()
+    z = r.prepare(trials, "fixed", gold)
+    z["base"] = z["base"].copy()
+    z["base"][0, 0, 7] = 0
+    _, steps = j.collect(z, gold)
+    assert steps[:, 0, 0, 0].tolist() == [True, True, False, False, False, False]
+    assert j.counts(steps, gold["original"])["all"]["remaining"][:3] == [
+        3071,
+        3071,
+        3070,
+    ]
+    with pytest.raises(ValueError, match="answer identity"):
+        j.collect(z, gold | {"cross": gold["swapped"]})
+
+
+def test_exact_natural_relabelling_has_no_excess_canonical_choice():
+    from experiments.cale import recombine_order as ordinal
+
+    trials, gold = fixture()
+    slots = np.asarray([r["slot"] for r in p.generate(280340)] * 2).reshape(d.SHAPE)
+    scores = r.prepare(trials, "live", gold)
+    terms, counts = ordinal.contrasts(scores, slots, gold)
+    assert len(terms) == 40 and all(np.max(abs(v)) == 0 for v in terms.values())
+    assert sum(c["total"] for c in counts["cross"]) == 3072
+    for name in r.CHANGED:
+        for arm in ("keep", "edit"):
+            scores[f"queried.{name}.{arm}"] = np.where(
+                (slots < 2)[..., None],
+                np.eye(4)[slots],
+                scores[f"queried.{name}.{arm}"],
+            )
+    terms, _ = ordinal.contrasts(scores, slots, gold)
+    assert all(np.all(v > 0) for v in terms.values())
+    assert all(
+        ordinal.decision(
+            ordinal.summarize(
+                {
+                    k + "." + layout: v
+                    for layout in ordinal.LAYOUTS
+                    for k, v in terms.items()
+                },
+                True,
+            )
+        ).values()
+    )
+    scores["queried.reference"] = scores["base"]
+    with pytest.raises(ValueError, match="wrong native peer"):
+        ordinal.contrasts(scores, slots, gold)
+
+
+def test_short_panel_and_incomplete_results_cannot_confirm_an_order_effect():
+    from experiments.cale import recombine_order as ordinal
+
+    with pytest.raises(ValueError, match="confirmation"):
+        ordinal.summarize({"x": np.ones(48)}, True)
+    with pytest.raises(ValueError, match="incomplete"):
+        ordinal.decision({})
+    assert not ordinal.summarize({"x": np.r_[np.ones(72), np.zeros(24)]}, True)["x"][
+        "passed"
+    ]

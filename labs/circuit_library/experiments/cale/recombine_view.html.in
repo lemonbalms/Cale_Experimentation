@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>보기 글자와 질문을 교차하면 · Cale</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f1;color:#182b2e;font:16px/1.6 system-ui,sans-serif;word-break:keep-all}
+main{margin:auto;padding:38px 5vw 70px;max-width:1050px}
+h1{font-size:clamp(26px,4vw,39px);letter-spacing:-.045em;line-height:1.25;margin:.45em 0}
+h2{font-size:21px;margin:6px 0 14px}
+a,small{color:#256359}
+nav,header,.strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav{justify-content:space-between;font-size:14px}
+button,select,input{padding:8px;border-radius:6px;border:1px solid #afbfba;background:white;color:inherit;font:inherit}
+button{cursor:pointer}button:hover,button:focus{background:#d3efdf}input{width:80px}
+header{border-block:1px solid #c9d3d0;padding:16px 0;margin:22px 0}
+section{border:1px solid #ced8d3;border-radius:10px;background:white;margin:18px 0;padding:20px}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #dde5df;padding:10px;font-size:15px}
+td b{display:inline-block;font-size:21px;text-align:center;min-width:36px;border-radius:5px}
+.orig{background:#cce9df;color:#17483f}.swap{background:#ffe4c3;color:#7b350c}
+.muted{font-size:14px;color:#475e62}.scroll{overflow:auto}
+summary{cursor:pointer;color:#20574f}
+code{overflow-wrap:anywhere;font-size:13px}#state{font-weight:650}
+@media(max-width:600px){main{padding:20px 3vw}section{padding:12px}td,th{padding:8px 4px;font-size:13px}button,select,input{font-size:14px}}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:7px 0 16px}
+.choices div{padding:10px 4px;border-radius:5px;background:#f4f6f6;text-align:center}
+.choices .edited{box-shadow:inset 0 0 0 2px #ce8143;background:#fff5e8}
+.choices strong{color:#006551;font-size:20px}.choices i{font-style:normal;font-weight:750}
+#state{color:#145849}#slotgrid button{padding:7px;background:#f4f8f7;border:0;border-radius:4px}
+#slotgrid button:hover{background:#e3eee8}#slotgrid th,#slotgrid td{white-space:nowrap}
+#scores th:last-child{min-width:56px}#scores td{text-align:right}#scores th{font-size:14px}#scores tr td:nth-child(2){text-align:center}
+#square td,#square th{white-space:nowrap}#square td:not(:first-child){text-align:right}
+#square tr:last-child{background:#f4f6f6}#explain{font-weight:650;color:#145849}
+</style>
+<main>
+<nav><small>CALE　/　QWEN4　·　208–209</small><a href="RESEARCH_PLAN.md">실험 설계와 한계 ↗</a></nav>
+<h1>다른 질문에서 가져온 글자로<br>원래 질문에 답할 수 있을까?</h1>
+<p>같은 숫자 목록에서 두 질문을 만든다. 출처에서 23층 글자 두 곳의 값만 가져온다. 모델이 원래 질문과 새 글자를 조합하면 원래 답도, 출처의 답도 아닌 세 번째 글자를 골라야 한다.</p>
+<header>
+<label>분할 <select id="group"></select></label>
+<label>마지막 층 <select id="layout"><option value="live">다시 계산</option><option value="fixed">다른 위치의 입력 고정</option></select></label>
+<label>문항 <input id="index" type="number" min="1" max="1536" step="1" value="1"></label>
+<button id="prev" aria-label="이전 문항">←</button><button id="next" aria-label="다음 문항">→</button>
+<button id="hit">경로가 맞은 사례</button><button id="miss">예측과 다른 사례</button>
+</header>
+<p id="count" class="muted"></p>
+<section><h2>어떤 정보를 바꿨나</h2><div id="compare"></div>
+<div class="strip"><button id="mirror">해당 쌍의 글자 순서를 바꿔 비교</button><button id="reverse">목록의 반대쪽 질문</button></div>
+<p id="state" aria-live="polite"></p>
+<small>주황색 테두리는 두 글자를 옮긴 위치다. 세 번째 줄은 글자를 실제로 바꿔 쓴 비교 문장이다. 이식할 때 입력 문장은 그대로 둔다.</small></section>
+<section><h2>차단하면 돌아오는가</h2>
+<div class="scroll"><table id="scores"></table></div>
+<p class="muted">점수는 다음 글자 A~D에 대한 모델의 원래 출력이다. 확률로 변환하지 않았다. 단독 1위만 선택으로 세며 공동 1위는 동점이다. 고정 방식은 마지막 층의 전문가 계산에서 답변 직전 이외 위치의 입력을 원본으로 되돌린다. 층은 0부터 센다. 차단은 24층 두 자리를 원본으로 바꾸고, 유지는 그 두 자리에만 이식 효과를 남긴다.</p>
+<code id="ids"></code></section>
+<section><h2>같은 자리에서 순서를 바꾸면</h2>
+<p>예측한 새 글자가 단독 1위인 횟수를 센다. 표의 숫자를 누르면 해당 조건의 예시로 이동한다.</p>
+<div class="scroll"><table id="slotgrid"></table></div>
+<p class="muted">보기 위치, 글자 종류, 대괄호가 글자와 합쳐지는 방식이 함께 다르다. 이 표로 어느 하나가 원인이라고 단정할 수 없다.</p>
+</section>
+<section><h2>두 글자만 바꿔도 답이 바뀔까?</h2>
+<p>이번에는 질문을 고정한다. 첫 두 보기를 AB와 BA로 쓴 두 문장에서 23층의 글자 두 자리와 나머지 자리를 따로 가져온다. 두 효과가 단순히 더해진다면 마지막 줄의 예측과 네 번째 줄의 실측이 같아야 한다.</p>
+<div class="strip"><button id="joint">두 쪽을 모두 바꿔야 한 사례</button><button id="single">한쪽만으로 바뀐 사례</button><button id="wrong">덧셈 예측이 틀린 사례</button></div>
+<p id="explain" aria-live="polite"></p>
+<div class="scroll"><table id="square"></table></div>
+<p id="path" class="muted"></p>
+<p class="muted">AB를 항상 출발점으로 삼는다. 앞 두 보기 중 하나를 물었을 때만 표시한다. 1위가 같은 경우에도 점수에는 차이가 있을 수 있다. <a href="CORNERS.md">계산 방법과 대조 실험 ↗</a></p></section>
+</main>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),data=JSON.parse(el("data").textContent);
+const labels="ABCD", keys=Object.keys(data.groups), n=1536, stride=data.arms.length;
+const buffers=Object.fromEntries(keys.map(k=>[k,Uint8Array.from(atob(data.groups[k].scores),c=>c.charCodeAt(0))]));
+const bits=new DataView(new ArrayBuffer(4));
+function read(g,l,i,mode,arm){
+ const j=(((i*2+data.layouts.indexOf(l))*data.modes.length+data.modes.indexOf(mode))*stride+data.arms.indexOf(arm))*8;
+ return [0,2,4,6].map(d=>{const b=buffers[g];bits.setUint32(0,(b[j+d]+256*b[j+d+1])*65536);return bits.getFloat32(0)});
+}
+function winner(z){const best=Math.max(...z);return z.indexOf(best)===z.lastIndexOf(best)?labels[z.indexOf(best)]:"동점"}
+function classify(g,l,i){
+ const row=data.groups[g].rows[i],s=row[4],side=s<2?"left":"right",mode="cross-"+side;
+ const original=row[2][s], target=row[2][s^1], j=i^7, donor=data.groups[g].rows[j];
+ const w=(a,k=i,m=mode)=>winner(read(g,l,k,m,a));
+ const valid=w("base")===original && w("base",j)===donor[2][donor[4]];
+ const path=m=>w("edit",i,m)===target && w("block",i,m)===original && w("keep",i,m)===target;
+ const success=valid && path(mode) && path("aligned-"+side) && ["cross-"+side,"aligned-"+side,"cue-"+side].every(m=>w("other",i,m)===original) && w("edit",i,"cue-"+side)===original;
+ return {original,target,side,mode,peer:i^(s<2?1:2),j,s,selected:w("edit"),success}
+}
+function line(title,r,site){
+ const [id,list,letters,options,s,cue]=r;
+ return "<div>"+title+" · "+(cue?"맨 뒤":"맨 앞")+" 수 "+options[s]+"의 글자는?</div><div class=choices>"+options.map((v,k)=>'<div class="'+((k>>1)===(site>>1)?"edited":"")+'"><i>['+letters[k]+']</i> '+(s===k?"<strong>"+v+"</strong>":v)+'</div>').join("")+"</div>";
+}
+function jump(fn){
+ const g=el("group").value,l=el("layout").value,i=Number(el("index").value)-1;
+ for(let d=1;d<=n;d++){const k=(i+d)%n;if(fn(classify(g,l,k),k)){go(k);return}}
+}
+function go(i){el("index").value=(i+n)%n+1;render()}
+function corners(g,l,i){
+ const a=i&~1,s=data.groups[g].rows[a][4];
+ if(s>1)return null;
+ const z=(k,arm)=>read(g,l,k,"aligned-left",arm);
+ const first=z(a,"base"),last=z(a+1,"base");
+ const states=arm=>[first,z(a,arm),z(a+1,arm),last];
+ const raw=states("edit"),orders=arm=>states(arm).map(winner);
+ const guess=first.map((x,k)=>raw[1][k]+raw[2][k]-x);
+ const w=orders("edit"),c=labels[s],b=labels[s^1];
+ const valid=w[0]===c&&w[3]===b;
+ const margin=v=>v[s]-v[s^1];
+ return {raw,guess,s,w,c,b,margin,keep:orders("keep"),block:orders("block"),
+   joint:valid&&w[1]===c&&w[2]===c,single:valid&&(w[1]===b||w[2]===b),
+   wrong:winner(guess)!==w[3],gap:margin(guess)-margin(last)};
+}
+function renderCorners(g,l,i){
+ const v=corners(g,l,i);
+ el("square").innerHTML="";el("path").textContent="";
+ if(!v){el("explain").textContent="이 문항은 뒤 두 보기를 묻는다. 위 사례 버튼으로 앞 두 보기를 묻는 문항을 열 수 있다.";return}
+ const {raw,guess,w,s,c,b,margin,keep,block}=v;
+ const verb=v.joint?"두 쪽을 함께 바꿨을 때만 "+b+"가 1위였다.":v.single?"한쪽의 변화만으로도 "+b+"가 1위였다.":"동점, 다른 글자 또는 원본 오류가 있다.";
+ el("explain").textContent=(s+1)+"번째 보기　·　"+verb+" 덧셈 예측 "+winner(guess)+" / 실제 "+w[3];
+ const names=["① AB / AB","② BA / AB","③ AB / BA","④ BA / BA","예측 ② + ③ − ①"];
+ el("square").innerHTML="<tr><th>글자 / 나머지</th><th>선택</th><th>"+c+" − "+b+"</th>"+[...labels].map(x=>"<th>"+x+"</th>").join("")+"</tr>"+[...raw,guess].map((z,k)=>{
+   const win=winner(z);
+   return "<tr><th>"+names[k]+"</th><td><b class="+(win===c?"orig":win===b?"swap":"other")+">"+win+"</b></td>"+[margin(z),...z].map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+ }).join("");
+ el("path").textContent="예측과 실측의 점수 차이 ("+c+" − "+b+")　"+v.gap+"　·　①~④ 순서로 24층 두 자리만 유지하면 "+keep.join(" → ")+", 차단하면 "+block.join(" → ")+".";
+}
+function render(){
+ const g=el("group").value,l=el("layout").value,i=Math.min(n,Math.max(1,Math.trunc(Number(el("index").value)||1)))-1;
+ el("index").value=i+1;
+ const panel=data.groups[g],rows=panel.rows,r=rows[i],c=classify(g,l,i),s=c.s;
+ el("count").textContent="수록 분할 "+keys.length+"/4 · "+g+"의 48개 목록 × 32가지 조건. 두 실행 방식 모두에서 이식·차단·유지와 대조를 함께 충족한 문항 "+panel.counts.all.remaining[5]+"/1,536. 분할 단위 관찰이며 전체 판정은 별도다.";
+ el("compare").innerHTML="<p>숫자 목록　<b>"+r[1].join("　")+"</b></p>"+line("원래 질문",r,s)+line("출처 질문",rows[c.j],s)+line("실제 글자를 바꾼 기준",rows[c.peer],s);
+ el("state").textContent="원래 정답 "+c.original+"　·　출처 정답 "+rows[c.j][2][rows[c.j][4]]+"　·　조합 예측 "+c.target+"　·　이식 후 "+c.selected;
+ el("mirror").onclick=()=>go(c.peer);el("reverse").onclick=()=>go(i^4);
+ const steps=[["원본","base"],["출처","base",c.j],["실제 글자 교환","base",c.peer],["23층 이식","edit"],["24층 차단","block"],["두 곳만 유지","keep"],["재삽입","rescue"],["원복","revert"],["다른 쌍","other"],["방향 대조 1","edit.n0"],["방향 대조 2","edit.n1"],["질문만 바꾼 출처","edit",i,"cue-"+c.side],["질문이 같은 출처","edit",i,"aligned-"+c.side]];
+ el("scores").innerHTML="<tr><th>조건</th><th>선택</th>"+[...labels].map(k=>"<th>"+k+"</th>").join("")+"</tr>"+steps.map(([name,a,k=i,m=c.mode])=>{
+ const z=read(g,l,k,m,a),w=winner(z);
+ return "<tr><th>"+name+'</th><td><b class="'+(w===c.original?"orig":w===c.target?"swap":"")+'">'+w+"</b></td>"+z.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+ }).join("");
+ el("ids").textContent=r[0]+" ← "+rows[c.j][0];
+ renderCorners(g,l,i);
+ const bins=Array.from({length:8},()=>[0,0]);
+ for(let k=0;k<n;k++){const a=rows[k],slot=a[4],old=a[2][slot],v=bins[2*slot+(slot!==labels.indexOf(old)?1:0)];
+ const z=read(g,l,k,slot<2?"cross-left":"cross-right","edit");v[1]++;v[0]+=Number(winner(z)===a[2][slot^1]);}
+ el("slotgrid").innerHTML="<tr><th>대상 위치</th><th>앞 글자 → 뒤 글자</th><th>반대 방향</th></tr>"+[0,1,2,3].map(slot=>{
+ const a=slot&2;return "<tr><th>"+(slot+1)+"번째</th>"+[a,a+1].map(t=>{
+ const bin=2*slot+(slot!==t?1:0);return '<td><button data-bin="'+bin+'">'+labels[t]+" → "+labels[t^1]+"　"+bins[bin].join("/")+"</button></td>";
+ }).join("")+"</tr>"}).join("");
+}
+el("slotgrid").onclick=e=>{if(e.target.dataset.bin!==undefined)jump(c=>2*c.s+Number(c.original!==labels[c.s])===Number(e.target.dataset.bin))};
+el("group").innerHTML=keys.map(k=>"<option>"+k+"</option>").join("");el("group").value=keys[0];
+for(const id of ["group","layout","index"])el(id).onchange=render;
+el("prev").onclick=()=>go(Number(el("index").value)-2);el("next").onclick=()=>go(Number(el("index").value));
+el("hit").onclick=()=>jump(c=>c.success);el("miss").onclick=()=>jump(c=>c.selected!==c.target);
+for(const id of ["joint","single","wrong"])el(id).onclick=()=>jump((c,k)=>k%2===0&&corners(el("group").value,el("layout").value,k)?.[id]);
+render();
+</script>
+</html>

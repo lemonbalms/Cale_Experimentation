@@ -1,0 +1,13 @@
+{
+  "timing": "While 208b runs, before inspecting any intervention winners. Descriptive only. No changes to the 112 preregistered contrasts or pooled decision.",
+  "unit": "One receiver in one layout. All 32 per list, including ties and native errors. Report counts within the same receivers, separately for each side and for both live and fixed together.",
+  "steps": [
+    "native correct",
+    "cross edit uniquely selects the predicted third letter",
+    "both observed native and cross donor winners correct and different from that third letter",
+    "cross block restores original and keep recovers third letter",
+    "aligned edit, block and keep reproduce the same three winners",
+    "other-pair cross and aligned plus both cue-only edits preserve original"
+  ],
+  "limits": "No claim about general reasoning or a unique mechanism. The final count is a conjunction, not a replacement for a matched-control test. Every stage is cumulative."
+}

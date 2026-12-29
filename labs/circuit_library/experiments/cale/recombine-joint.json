@@ -1,0 +1,885 @@
+{
+  "protocol": {
+    "timing": "While 208b runs, before inspecting any intervention winners. Descriptive only. No changes to the 112 preregistered contrasts or pooled decision.",
+    "unit": "One receiver in one layout. All 32 per list, including ties and native errors. Report counts within the same receivers, separately for each side and for both live and fixed together.",
+    "steps": [
+      "native correct",
+      "cross edit uniquely selects the predicted third letter",
+      "both observed native and cross donor winners correct and different from that third letter",
+      "cross block restores original and keep recovers third letter",
+      "aligned edit, block and keep reproduce the same three winners",
+      "other-pair cross and aligned plus both cue-only edits preserve original"
+    ],
+    "limits": "No claim about general reasoning or a unique mechanism. The final count is a conjunction, not a replacement for a matched-control test. Every stage is cumulative."
+  },
+  "halves": [
+    {
+      "seed": 280340,
+      "sources": "1908cf189a63bc75c099af9c91bb0d24094bf79ee9ab3b451acb913704ea5617",
+      "layouts": {
+        "live": {
+          "choices": {
+            "original": 380,
+            "swapped": 1151,
+            "reversed": 2,
+            "cross": 2,
+            "ties": 1
+          },
+          "steps": {
+            "all": {
+              "total": 1536,
+              "remaining": [
+                1525,
+                1140,
+                1133,
+                1115,
+                1088,
+                1084
+              ]
+            },
+            "left": {
+              "total": 768,
+              "remaining": [
+                762,
+                429,
+                426,
+                413,
+                401,
+                398
+              ]
+            },
+            "right": {
+              "total": 768,
+              "remaining": [
+                763,
+                711,
+                707,
+                702,
+                687,
+                686
+              ]
+            }
+          }
+        },
+        "fixed": {
+          "choices": {
+            "original": 379,
+            "swapped": 1151,
+            "reversed": 2,
+            "cross": 2,
+            "ties": 2
+          },
+          "steps": {
+            "all": {
+              "total": 1536,
+              "remaining": [
+                1525,
+                1140,
+                1133,
+                1115,
+                1088,
+                1084
+              ]
+            },
+            "left": {
+              "total": 768,
+              "remaining": [
+                762,
+                429,
+                426,
+                413,
+                401,
+                398
+              ]
+            },
+            "right": {
+              "total": 768,
+              "remaining": [
+                763,
+                711,
+                707,
+                702,
+                687,
+                686
+              ]
+            }
+          }
+        },
+        "lock": {
+          "choices": {
+            "original": 377,
+            "swapped": 1151,
+            "reversed": 3,
+            "cross": 4,
+            "ties": 1
+          },
+          "steps": {
+            "all": {
+              "total": 1536,
+              "remaining": [
+                1525,
+                1141,
+                1134,
+                1116,
+                1082,
+                1077
+              ]
+            },
+            "left": {
+              "total": 768,
+              "remaining": [
+                762,
+                431,
+                428,
+                416,
+                401,
+                398
+              ]
+            },
+            "right": {
+              "total": 768,
+              "remaining": [
+                763,
+                710,
+                706,
+                700,
+                681,
+                679
+              ]
+            }
+          }
+        },
+        "lock_fixed": {
+          "choices": {
+            "original": 377,
+            "swapped": 1152,
+            "reversed": 3,
+            "cross": 4,
+            "ties": 0
+          },
+          "steps": {
+            "all": {
+              "total": 1536,
+              "remaining": [
+                1525,
+                1142,
+                1135,
+                1116,
+                1082,
+                1077
+              ]
+            },
+            "left": {
+              "total": 768,
+              "remaining": [
+                762,
+                432,
+                429,
+                416,
+                401,
+                398
+              ]
+            },
+            "right": {
+              "total": 768,
+              "remaining": [
+                763,
+                710,
+                706,
+                700,
+                681,
+                679
+              ]
+            }
+          }
+        }
+      },
+      "live_and_fixed": {
+        "all": {
+          "total": 1536,
+          "remaining": [
+            1525,
+            1140,
+            1133,
+            1115,
+            1088,
+            1084
+          ]
+        },
+        "left": {
+          "total": 768,
+          "remaining": [
+            762,
+            429,
+            426,
+            413,
+            401,
+            398
+          ]
+        },
+        "right": {
+          "total": 768,
+          "remaining": [
+            763,
+            711,
+            707,
+            702,
+            687,
+            686
+          ]
+        }
+      }
+    },
+    {
+      "seed": 280342,
+      "sources": "92d9d1c1f6f510101771cb5d6acb77a2718e7aae469021201a5db01dd8991b2c",
+      "layouts": {
+        "live": {
+          "choices": {
+            "original": 390,
+            "swapped": 1140,
+            "reversed": 2,
+            "cross": 3,
+            "ties": 1
+          },
+          "steps": {
+            "all": {
+              "total": 1536,
+              "remaining": [
+                1523,
+                1131,
+                1125,
+                1109,
+                1078,
+                1073
+              ]
+            },
+            "left": {
+              "total": 768,
+              "remaining": [
+                765,
+                432,
+                429,
+                423,
+                404,
+                400
+              ]
+            },
+            "right": {
+              "total": 768,
+              "remaining": [
+                758,
+                699,
+                696,
+                686,
+                674,
+                673
+              ]
+            }
+          }
+        },
+        "fixed": {
+          "choices": {
+            "original": 390,
+            "swapped": 1140,
+            "reversed": 2,
+            "cross": 3,
+            "ties": 1
+          },
+          "steps": {
+            "all": {
+              "total": 1536,
+              "remaining": [
+                1523,
+                1131,
+                1125,
+                1109,
+                1079,
+                1074
+              ]
+            },
+            "left": {
+              "total": 768,
+              "remaining": [
+                765,
+                432,
+                429,
+                423,
+                405,
+                401
+              ]
+            },
+            "right": {
+              "total": 768,
+              "remaining": [
+                758,
+                699,
+                696,
+                686,
+                674,
+                673
+              ]
+            }
+          }
+        },
+        "lock": {
+          "choices": {
+            "original": 392,
+            "swapped": 1138,
+            "reversed": 2,
+            "cross": 3,
+            "ties": 1
+          },
+          "steps": {
+            "all": {
+              "total": 1536,
+              "remaining": [
+                1523,
+                1129,
+                1123,
+                1110,
+                1079,
+                1072
+              ]
+            },
+            "left": {
+              "total": 768,
+              "remaining": [
+                765,
+                430,
+                427,
+                423,
+                404,
+                399
+              ]
+            },
+            "right": {
+              "total": 768,
+              "remaining": [
+                758,
+                699,
+                696,
+                687,
+                675,
+                673
+              ]
+            }
+          }
+        },
+        "lock_fixed": {
+          "choices": {
+            "original": 392,
+            "swapped": 1138,
+            "reversed": 2,
+            "cross": 3,
+            "ties": 1
+          },
+          "steps": {
+            "all": {
+              "total": 1536,
+              "remaining": [
+                1523,
+                1129,
+                1123,
+                1110,
+                1079,
+                1072
+              ]
+            },
+            "left": {
+              "total": 768,
+              "remaining": [
+                765,
+                430,
+                427,
+                423,
+                404,
+                399
+              ]
+            },
+            "right": {
+              "total": 768,
+              "remaining": [
+                758,
+                699,
+                696,
+                687,
+                675,
+                673
+              ]
+            }
+          }
+        }
+      },
+      "live_and_fixed": {
+        "all": {
+          "total": 1536,
+          "remaining": [
+            1523,
+            1131,
+            1125,
+            1109,
+            1078,
+            1073
+          ]
+        },
+        "left": {
+          "total": 768,
+          "remaining": [
+            765,
+            432,
+            429,
+            423,
+            404,
+            400
+          ]
+        },
+        "right": {
+          "total": 768,
+          "remaining": [
+            758,
+            699,
+            696,
+            686,
+            674,
+            673
+          ]
+        }
+      }
+    },
+    {
+      "seed": 280343,
+      "sources": "2776905fab87e9c6a9bd3bcd4fb09af9448f2b95b75b07189d07675a1256edd2",
+      "layouts": {
+        "live": {
+          "choices": {
+            "original": 380,
+            "swapped": 1146,
+            "reversed": 4,
+            "cross": 3,
+            "ties": 3
+          },
+          "steps": {
+            "all": {
+              "total": 1536,
+              "remaining": [
+                1528,
+                1140,
+                1137,
+                1107,
+                1090,
+                1084
+              ]
+            },
+            "left": {
+              "total": 768,
+              "remaining": [
+                765,
+                434,
+                433,
+                417,
+                409,
+                405
+              ]
+            },
+            "right": {
+              "total": 768,
+              "remaining": [
+                763,
+                706,
+                704,
+                690,
+                681,
+                679
+              ]
+            }
+          }
+        },
+        "fixed": {
+          "choices": {
+            "original": 380,
+            "swapped": 1146,
+            "reversed": 4,
+            "cross": 3,
+            "ties": 3
+          },
+          "steps": {
+            "all": {
+              "total": 1536,
+              "remaining": [
+                1528,
+                1140,
+                1137,
+                1107,
+                1090,
+                1084
+              ]
+            },
+            "left": {
+              "total": 768,
+              "remaining": [
+                765,
+                434,
+                433,
+                417,
+                409,
+                405
+              ]
+            },
+            "right": {
+              "total": 768,
+              "remaining": [
+                763,
+                706,
+                704,
+                690,
+                681,
+                679
+              ]
+            }
+          }
+        },
+        "lock": {
+          "choices": {
+            "original": 380,
+            "swapped": 1142,
+            "reversed": 4,
+            "cross": 4,
+            "ties": 6
+          },
+          "steps": {
+            "all": {
+              "total": 1536,
+              "remaining": [
+                1528,
+                1136,
+                1133,
+                1103,
+                1090,
+                1084
+              ]
+            },
+            "left": {
+              "total": 768,
+              "remaining": [
+                765,
+                433,
+                432,
+                416,
+                407,
+                405
+              ]
+            },
+            "right": {
+              "total": 768,
+              "remaining": [
+                763,
+                703,
+                701,
+                687,
+                683,
+                679
+              ]
+            }
+          }
+        },
+        "lock_fixed": {
+          "choices": {
+            "original": 380,
+            "swapped": 1142,
+            "reversed": 4,
+            "cross": 4,
+            "ties": 6
+          },
+          "steps": {
+            "all": {
+              "total": 1536,
+              "remaining": [
+                1528,
+                1136,
+                1133,
+                1103,
+                1090,
+                1084
+              ]
+            },
+            "left": {
+              "total": 768,
+              "remaining": [
+                765,
+                433,
+                432,
+                416,
+                407,
+                405
+              ]
+            },
+            "right": {
+              "total": 768,
+              "remaining": [
+                763,
+                703,
+                701,
+                687,
+                683,
+                679
+              ]
+            }
+          }
+        }
+      },
+      "live_and_fixed": {
+        "all": {
+          "total": 1536,
+          "remaining": [
+            1528,
+            1140,
+            1137,
+            1107,
+            1090,
+            1084
+          ]
+        },
+        "left": {
+          "total": 768,
+          "remaining": [
+            765,
+            434,
+            433,
+            417,
+            409,
+            405
+          ]
+        },
+        "right": {
+          "total": 768,
+          "remaining": [
+            763,
+            706,
+            704,
+            690,
+            681,
+            679
+          ]
+        }
+      }
+    },
+    {
+      "seed": 280344,
+      "sources": "a43d84e913f75f0b6d1fdd7e4ab4170c30ac193c0418191ad286ab0f560b28d2",
+      "layouts": {
+        "live": {
+          "choices": {
+            "original": 375,
+            "swapped": 1150,
+            "reversed": 1,
+            "cross": 1,
+            "ties": 9
+          },
+          "steps": {
+            "all": {
+              "total": 1536,
+              "remaining": [
+                1528,
+                1142,
+                1138,
+                1118,
+                1099,
+                1098
+              ]
+            },
+            "left": {
+              "total": 768,
+              "remaining": [
+                767,
+                439,
+                435,
+                426,
+                415,
+                415
+              ]
+            },
+            "right": {
+              "total": 768,
+              "remaining": [
+                761,
+                703,
+                703,
+                692,
+                684,
+                683
+              ]
+            }
+          }
+        },
+        "fixed": {
+          "choices": {
+            "original": 375,
+            "swapped": 1151,
+            "reversed": 1,
+            "cross": 1,
+            "ties": 8
+          },
+          "steps": {
+            "all": {
+              "total": 1536,
+              "remaining": [
+                1528,
+                1143,
+                1139,
+                1120,
+                1100,
+                1099
+              ]
+            },
+            "left": {
+              "total": 768,
+              "remaining": [
+                767,
+                439,
+                435,
+                426,
+                415,
+                415
+              ]
+            },
+            "right": {
+              "total": 768,
+              "remaining": [
+                761,
+                704,
+                704,
+                694,
+                685,
+                684
+              ]
+            }
+          }
+        },
+        "lock": {
+          "choices": {
+            "original": 379,
+            "swapped": 1153,
+            "reversed": 1,
+            "cross": 1,
+            "ties": 2
+          },
+          "steps": {
+            "all": {
+              "total": 1536,
+              "remaining": [
+                1528,
+                1145,
+                1141,
+                1124,
+                1104,
+                1101
+              ]
+            },
+            "left": {
+              "total": 768,
+              "remaining": [
+                767,
+                441,
+                437,
+                425,
+                414,
+                412
+              ]
+            },
+            "right": {
+              "total": 768,
+              "remaining": [
+                761,
+                704,
+                704,
+                699,
+                690,
+                689
+              ]
+            }
+          }
+        },
+        "lock_fixed": {
+          "choices": {
+            "original": 379,
+            "swapped": 1153,
+            "reversed": 1,
+            "cross": 1,
+            "ties": 2
+          },
+          "steps": {
+            "all": {
+              "total": 1536,
+              "remaining": [
+                1528,
+                1145,
+                1141,
+                1124,
+                1104,
+                1101
+              ]
+            },
+            "left": {
+              "total": 768,
+              "remaining": [
+                767,
+                441,
+                437,
+                425,
+                414,
+                412
+              ]
+            },
+            "right": {
+              "total": 768,
+              "remaining": [
+                761,
+                704,
+                704,
+                699,
+                690,
+                689
+              ]
+            }
+          }
+        }
+      },
+      "live_and_fixed": {
+        "all": {
+          "total": 1536,
+          "remaining": [
+            1528,
+            1142,
+            1138,
+            1118,
+            1099,
+            1098
+          ]
+        },
+        "left": {
+          "total": 768,
+          "remaining": [
+            767,
+            439,
+            435,
+            426,
+            415,
+            415
+          ]
+        },
+        "right": {
+          "total": 768,
+          "remaining": [
+            761,
+            703,
+            703,
+            692,
+            684,
+            683
+          ]
+        }
+      }
+    }
+  ]
+}

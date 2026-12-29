@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+**[질문과 글자를 교차한 결과](experiments/cale/RECOMBINE.md)**　209번의 3,072건 중 2,296건에서 새 글자를 원래 질문에 적용했고, 4건은 출처의 답을 골랐다. 첫 번째 보기의 방향 편향은 재현됐다. 두 부분이 함께 필요하다는 별도 검정은 하한이 90%에 미달했다. [문항별 비교](experiments/cale/recombine.html)와 [숫자 위치 분리](experiments/cale/split-context.html)에서 반례를 확인할 수 있다.
+
 **[글자를 읽는 두 입력 표](experiments/cale/LEXICAL.md)**　Qwen4의 일부 가중치 행을 맞바꿔 6,144문장에서 실제 글자를 바꿔 쓴 입력과 동일한 값을 읽었다. 최종 선택 및 23층 전달 여부는 미측정이다.
 
 **[24층에서 선택을 전달한 값](experiments/cale/WRITE24.md)**　207번 3,072건 중 2,257건에서 어텐션과 전문가 출력의 네 조합 모두 선택이 입력 잔차를 따랐다. 양 끝 조건만 보면 놓치는 반례도 26건이었다. [여덟 조합 비교](experiments/cale/write24.html) · [재현](REPRODUCE.md#layer-24-additions)

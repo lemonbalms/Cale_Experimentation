@@ -30,8 +30,13 @@ def combine(a, b, left):
 
 def prepare(trials, layout, gold):
     """Pair by receiver identity. Never choose the transplanted site by model scores."""
-    original = gold["original"]
-    check(original.shape == d.SHAPE, "input shape")
+    check(gold["original"].shape == d.SHAPE, "input shape")
+    return partition(trials, layout, gold["original"])
+
+
+def partition(trials, layout, original):
+    """Construct exactly the same arms for a complete cohort or one sealed half."""
+    check(original.shape in (d.SHAPE, (48, 4, 8)), "partition shape")
     left = original < 2
     base = trials["cross-left"]["base"]
     samples = {"base": base}

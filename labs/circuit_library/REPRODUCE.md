@@ -242,6 +242,24 @@ AUDIT
 
 The reference flips only the transplanted pair, keeping the receiver's question. A margin compares that answer with its strongest competitor. Block preference instead compares the original answer with its strongest competitor. The 112 contrasts retain all 96 lists. Each list contributes 32 cells, averaged before resampling. Results for each queried pair must agree with pooled tests in both cohorts under ordinary and fixed final expert evaluation. Prefix locking is a separate sensitivity check. The 90% preservation test uses a stricter subset where the receiver, reference and donor were all correct. The output also gives the actual count of reversals where both blocking and keeping behaved as predicted.
 
+### Published crossover checks
+
+Use the recorded scores in this checkout for the following CPU checks. The 72 trial files preserve all four candidate scores, controls, positions by ID, and replay diagnostics. No generated text or hidden-state arrays are needed. The signed comparison uses 96 lists per cohort and four stratified panels. In study 209 the crossover test passed for both placements, but the first-slot A to B change succeeded on only 10 of 384 attempts. The separate [joint requirement](experiments/cale/CORNERS.md) missed the preregistered 90% bound. Its first-slot point estimate was 363/384. The eight-way calculation uses previously analyzed 206 and 207 and is exploratory.
+
+```sh
+python -m experiments.cale.recombine_report | cmp - experiments/cale/recombine-audit.json
+python -m experiments.cale.recombine_joint | cmp - experiments/cale/recombine-joint.json
+python -m experiments.cale.recombine_order | cmp - experiments/cale/recombine-order.json
+python -m experiments.cale.corners_report | cmp - experiments/cale/corners.json
+python -m experiments.cale.split_context | cmp - experiments/cale/split-context.json
+python -m experiments.cale.recombine_figure --panels 4 | cmp - experiments/cale/recombine.html
+python -m experiments.cale.split_context_figure | cmp - experiments/cale/split-context.html
+node tests/cale_recombine_viewer.cjs
+node tests/cale_split_context_viewer.cjs
+```
+
+The offline viewers expose all four logits and the counterexamples. The JavaScript checks independently locate each row by ID in the published trial files. The two-position route test and a successful natural relabelling test are distinct. The observed asymmetry limits generalization to new prompts.
+
 ## Git provenance
 
 The [public input manifest](evidence/match-inputs.json) covers 382 Python modules and 20 files across four native panels at commit `433456d`. To verify those exact files, run the first command at `c31a2e0`. The [secondary analysis](experiments/cale/match-factor-plan.json) adds one source module. Verify the [403-file manifest](evidence/match-factor-inputs.json) with the second command at revision `8542808`. The manifest rejects any extra Python source in this directory.
