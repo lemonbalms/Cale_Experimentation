@@ -1,0 +1,4037 @@
+{
+  "protocol": "7d36451f8dbc00db27a9c13c7ba2185f46e01e7c162e49888bffaa565ea231b7",
+  "studies": {
+    "214": {
+      "targets": {
+        "0": {
+          "trace": {
+            "a.first": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.fixed.down": [
+              83,
+              270,
+              181,
+              0.00048828125
+            ],
+            "a.fixed.out": [
+              13,
+              13,
+              13,
+              0.0001220703125
+            ],
+            "a.row.down": [
+              96,
+              57640910,
+              68015,
+              0.015625
+            ],
+            "a.row.gate": [
+              96,
+              8306865,
+              60838,
+              0.015625
+            ],
+            "a.row.out": [
+              96,
+              8185366,
+              9120,
+              0.0078125
+            ],
+            "a.row.product": [
+              96,
+              11846219,
+              66652,
+              0.09375
+            ],
+            "a.row.silu": [
+              96,
+              7319381,
+              60283,
+              0.03125
+            ],
+            "a.row.up": [
+              96,
+              8833771,
+              61340,
+              0.015625
+            ],
+            "a.row.weighted": [
+              96,
+              54192069,
+              67416,
+              0.00390625
+            ],
+            "a.strict.down": [
+              96,
+              56340447,
+              45295,
+              0.015625
+            ],
+            "a.strict.gate": [
+              96,
+              8283770,
+              45295,
+              0.015625
+            ],
+            "a.strict.out": [
+              96,
+              8147510,
+              9119,
+              0.0078125
+            ],
+            "a.strict.product": [
+              96,
+              11805666,
+              45295,
+              0.09375
+            ],
+            "a.strict.silu": [
+              96,
+              7297400,
+              45295,
+              0.03125
+            ],
+            "a.strict.up": [
+              96,
+              8810607,
+              45295,
+              0.015625
+            ],
+            "a.strict.weighted": [
+              96,
+              53019874,
+              45295,
+              0.00390625
+            ],
+            "a.zero.down": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.gate": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.out": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.product": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.silu": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.up": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.weighted": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.first": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.fixed.down": [
+              88,
+              262,
+              175,
+              0.0009765625
+            ],
+            "b.fixed.out": [
+              11,
+              11,
+              11,
+              0.000244140625
+            ],
+            "b.row.down": [
+              96,
+              56992039,
+              67572,
+              0.015625
+            ],
+            "b.row.gate": [
+              96,
+              8197782,
+              60488,
+              0.015625
+            ],
+            "b.row.out": [
+              96,
+              8141866,
+              9120,
+              0.0078125
+            ],
+            "b.row.product": [
+              96,
+              11711642,
+              66273,
+              0.09375
+            ],
+            "b.row.silu": [
+              96,
+              7219359,
+              59922,
+              0.03125
+            ],
+            "b.row.up": [
+              96,
+              8733016,
+              60885,
+              0.015625
+            ],
+            "b.row.weighted": [
+              96,
+              53557714,
+              66952,
+              0.00390625
+            ],
+            "b.strict.down": [
+              96,
+              55703331,
+              44941,
+              0.015625
+            ],
+            "b.strict.gate": [
+              96,
+              8174621,
+              44941,
+              0.015625
+            ],
+            "b.strict.out": [
+              96,
+              8103417,
+              9120,
+              0.0078125
+            ],
+            "b.strict.product": [
+              96,
+              11671485,
+              44941,
+              0.09375
+            ],
+            "b.strict.silu": [
+              96,
+              7197505,
+              44941,
+              0.03125
+            ],
+            "b.strict.up": [
+              96,
+              8709998,
+              44941,
+              0.015625
+            ],
+            "b.strict.weighted": [
+              96,
+              52393587,
+              44941,
+              0.00390625
+            ],
+            "b.zero.down": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.gate": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.out": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.product": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.silu": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.up": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.weighted": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "down": [
+              96,
+              9300242,
+              7347,
+              0.015625
+            ],
+            "first.down": [
+              96,
+              9300242,
+              7347,
+              0.015625
+            ],
+            "first.gate": [
+              96,
+              1496309,
+              7264,
+              0.015625
+            ],
+            "first.out": [
+              96,
+              1869771,
+              4857,
+              0.0078125
+            ],
+            "first.product": [
+              96,
+              2070057,
+              7336,
+              0.0625
+            ],
+            "first.silu": [
+              96,
+              1338509,
+              7254,
+              0.015625
+            ],
+            "first.up": [
+              96,
+              1560630,
+              7300,
+              0.015625
+            ],
+            "first.weighted": [
+              96,
+              8785126,
+              7336,
+              0.001953125
+            ],
+            "gate": [
+              96,
+              1496309,
+              7264,
+              0.015625
+            ],
+            "out": [
+              96,
+              1869771,
+              4857,
+              0.0078125
+            ],
+            "product": [
+              96,
+              2070057,
+              7336,
+              0.0625
+            ],
+            "row.down": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.gate": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.out": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.product": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.silu": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.up": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.weighted": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "silu": [
+              96,
+              1338509,
+              7254,
+              0.015625
+            ],
+            "strict.down": [
+              96,
+              166107,
+              2375,
+              0.00390625
+            ],
+            "strict.gate": [
+              96,
+              2514,
+              1940,
+              0.0078125
+            ],
+            "strict.out": [
+              96,
+              14557,
+              1295,
+              0.0009765625
+            ],
+            "strict.product": [
+              96,
+              4813,
+              2890,
+              0.0078125
+            ],
+            "strict.silu": [
+              96,
+              2311,
+              1784,
+              0.00390625
+            ],
+            "strict.up": [
+              96,
+              3097,
+              2218,
+              0.0078125
+            ],
+            "strict.weighted": [
+              96,
+              150987,
+              2343,
+              0.00048828125
+            ],
+            "up": [
+              96,
+              1560630,
+              7300,
+              0.015625
+            ],
+            "weighted": [
+              96,
+              8785126,
+              7336,
+              0.001953125
+            ],
+            "loads": {
+              "gate": [
+                39798,
+                7264,
+                0
+              ],
+              "up": [
+                39798,
+                7300,
+                0
+              ],
+              "product": [
+                39798,
+                7336,
+                0
+              ],
+              "down": [
+                39798,
+                7347,
+                0
+              ]
+            },
+            "initial": 96
+          },
+          "comparisons": {
+            "peer": {
+              "score_changes": 96,
+              "winner_set_changes": 2,
+              "unique_to_unique_changes": 1,
+              "D_margin_change": 0.20833333333333334,
+              "absolute_D_margin_change": 2.4348958333333335
+            },
+            "zero": {
+              "score_changes": 192,
+              "winner_set_changes": 8,
+              "unique_to_unique_changes": 7,
+              "D_margin_change": 0.248046875,
+              "absolute_D_margin_change": 2.2799479166666665
+            },
+            "zero_to_opposite": {
+              "score_changes": 192,
+              "winner_set_changes": 8,
+              "unique_to_unique_changes": 7,
+              "D_margin_change": 0.248046875,
+              "absolute_D_margin_change": 2.3385416666666665
+            },
+            "later": {
+              "score_changes": 192,
+              "winner_set_changes": 7,
+              "unique_to_unique_changes": 6,
+              "D_margin_change": 0.3987630208333333,
+              "absolute_D_margin_change": 2.3102213541666665
+            },
+            "fixed_zero": {
+              "score_changes": 192,
+              "winner_set_changes": 7,
+              "unique_to_unique_changes": 6,
+              "D_margin_change": -0.3987630208333333,
+              "absolute_D_margin_change": 2.1266276041666665
+            },
+            "all": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0,
+              "D_margin_change": 0.0,
+              "absolute_D_margin_change": 0.0
+            },
+            "back": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0,
+              "D_margin_change": 0.0,
+              "absolute_D_margin_change": 0.0
+            },
+            "undo": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0,
+              "D_margin_change": 0.0,
+              "absolute_D_margin_change": 0.0
+            },
+            "alone": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0,
+              "D_margin_change": 0.0,
+              "absolute_D_margin_change": 0.0
+            },
+            "solo": {
+              "score_changes": 96,
+              "winner_set_changes": 3,
+              "unique_to_unique_changes": 3,
+              "D_margin_change": -0.07096354166666667,
+              "absolute_D_margin_change": 2.7063802083333335
+            }
+          },
+          "hidden": {
+            "zero": {
+              "exact_all_layers": 0,
+              "differences_by_layer": [
+                0,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192
+              ]
+            },
+            "all": {
+              "exact_all_layers": 192,
+              "differences_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "back": {
+              "exact_all_layers": 192,
+              "differences_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "undo": {
+              "exact_all_layers": 192,
+              "differences_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "alone": {
+              "exact_all_layers": 192,
+              "differences_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "later": {
+              "exact_all_layers": 0,
+              "differences_by_layer": [
+                0,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192
+              ]
+            }
+          },
+          "performance": {
+            "a": {
+              "native": {
+                "D": 92,
+                "B": 3,
+                "ties": 1,
+                "mean_D_margin": 6.828776041666667
+              },
+              "zero": {
+                "D": 92,
+                "B": 4,
+                "ties": 0,
+                "mean_D_margin": 7.235677083333333
+              },
+              "undo": {
+                "D": 92,
+                "B": 3,
+                "ties": 1,
+                "mean_D_margin": 6.828776041666667
+              },
+              "later": {
+                "D": 95,
+                "B": 1,
+                "ties": 0,
+                "mean_D_margin": 7.115885416666667
+              },
+              "all": {
+                "D": 94,
+                "B": 2,
+                "ties": 0,
+                "mean_D_margin": 7.037109375
+              },
+              "back": {
+                "D": 92,
+                "B": 3,
+                "ties": 1,
+                "mean_D_margin": 6.828776041666667
+              },
+              "alone": {
+                "D": 94,
+                "B": 2,
+                "ties": 0,
+                "mean_D_margin": 7.674479166666667
+              }
+            },
+            "b": {
+              "native": {
+                "D": 94,
+                "B": 2,
+                "ties": 0,
+                "mean_D_margin": 7.037109375
+              },
+              "zero": {
+                "D": 94,
+                "B": 2,
+                "ties": 0,
+                "mean_D_margin": 7.126302083333333
+              },
+              "undo": {
+                "D": 94,
+                "B": 2,
+                "ties": 0,
+                "mean_D_margin": 7.037109375
+              },
+              "later": {
+                "D": 94,
+                "B": 2,
+                "ties": 0,
+                "mean_D_margin": 7.547526041666667
+              },
+              "all": {
+                "D": 92,
+                "B": 3,
+                "ties": 1,
+                "mean_D_margin": 6.828776041666667
+              },
+              "back": {
+                "D": 94,
+                "B": 2,
+                "ties": 0,
+                "mean_D_margin": 7.037109375
+              },
+              "alone": {
+                "D": 94,
+                "B": 2,
+                "ties": 0,
+                "mean_D_margin": 7.674479166666667
+              }
+            }
+          },
+          "strict": {
+            "projection": true,
+            "load_association": true,
+            "zero_sufficient": false,
+            "counts": true,
+            "isolation": true
+          }
+        },
+        "3": {
+          "trace": {
+            "a.first": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.fixed.down": [
+              83,
+              198,
+              134,
+              0.0009765625
+            ],
+            "a.fixed.out": [
+              13,
+              13,
+              13,
+              0.00048828125
+            ],
+            "a.row.down": [
+              96,
+              56563946,
+              67632,
+              0.015625
+            ],
+            "a.row.gate": [
+              96,
+              8148143,
+              60280,
+              0.015625
+            ],
+            "a.row.out": [
+              96,
+              8158665,
+              9120,
+              0.0078125
+            ],
+            "a.row.product": [
+              96,
+              11614565,
+              66241,
+              0.09375
+            ],
+            "a.row.silu": [
+              96,
+              7181694,
+              59715,
+              0.03125
+            ],
+            "a.row.up": [
+              96,
+              8655932,
+              60779,
+              0.015625
+            ],
+            "a.row.weighted": [
+              96,
+              53207351,
+              67015,
+              0.00390625
+            ],
+            "a.strict.down": [
+              96,
+              55224308,
+              44395,
+              0.015625
+            ],
+            "a.strict.gate": [
+              96,
+              8124609,
+              44395,
+              0.015625
+            ],
+            "a.strict.out": [
+              96,
+              8118881,
+              9120,
+              0.0078125
+            ],
+            "a.strict.product": [
+              96,
+              11573177,
+              44395,
+              0.09375
+            ],
+            "a.strict.silu": [
+              96,
+              7159334,
+              44395,
+              0.03125
+            ],
+            "a.strict.up": [
+              96,
+              8632171,
+              44395,
+              0.015625
+            ],
+            "a.strict.weighted": [
+              96,
+              52000068,
+              44395,
+              0.00390625
+            ],
+            "a.zero.down": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.gate": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.out": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.product": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.silu": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.up": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.weighted": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.first": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.fixed.down": [
+              85,
+              210,
+              140,
+              0.0009765625
+            ],
+            "b.fixed.out": [
+              15,
+              17,
+              16,
+              0.000244140625
+            ],
+            "b.row.down": [
+              96,
+              56167704,
+              67713,
+              0.015625
+            ],
+            "b.row.gate": [
+              96,
+              8048190,
+              60335,
+              0.015625
+            ],
+            "b.row.out": [
+              96,
+              8149123,
+              9120,
+              0.0078125
+            ],
+            "b.row.product": [
+              96,
+              11493485,
+              66325,
+              0.09375
+            ],
+            "b.row.silu": [
+              96,
+              7087525,
+              59781,
+              0.03125
+            ],
+            "b.row.up": [
+              96,
+              8557363,
+              60742,
+              0.015625
+            ],
+            "b.row.weighted": [
+              96,
+              52804980,
+              67078,
+              0.00390625
+            ],
+            "b.strict.down": [
+              96,
+              54832264,
+              44263,
+              0.015625
+            ],
+            "b.strict.gate": [
+              96,
+              8024234,
+              44263,
+              0.015625
+            ],
+            "b.strict.out": [
+              96,
+              8109781,
+              9120,
+              0.0078125
+            ],
+            "b.strict.product": [
+              96,
+              11451997,
+              44263,
+              0.09375
+            ],
+            "b.strict.silu": [
+              96,
+              7064935,
+              44263,
+              0.03125
+            ],
+            "b.strict.up": [
+              96,
+              8533410,
+              44263,
+              0.015625
+            ],
+            "b.strict.weighted": [
+              96,
+              51598497,
+              44263,
+              0.00390625
+            ],
+            "b.zero.down": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.gate": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.out": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.product": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.silu": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.up": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.weighted": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "down": [
+              96,
+              10757953,
+              8466,
+              0.015625
+            ],
+            "first.down": [
+              96,
+              10757953,
+              8466,
+              0.015625
+            ],
+            "first.gate": [
+              96,
+              1699608,
+              8397,
+              0.015625
+            ],
+            "first.out": [
+              96,
+              2106146,
+              5537,
+              0.0078125
+            ],
+            "first.product": [
+              96,
+              2359428,
+              8455,
+              0.0625
+            ],
+            "first.silu": [
+              96,
+              1524869,
+              8391,
+              0.015625
+            ],
+            "first.up": [
+              96,
+              1764476,
+              8413,
+              0.015625
+            ],
+            "first.weighted": [
+              96,
+              10140873,
+              8463,
+              0.001953125
+            ],
+            "gate": [
+              96,
+              1699608,
+              8397,
+              0.015625
+            ],
+            "out": [
+              96,
+              2106146,
+              5537,
+              0.0078125
+            ],
+            "product": [
+              96,
+              2359428,
+              8455,
+              0.0625
+            ],
+            "row.down": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.gate": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.out": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.product": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.silu": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.up": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.weighted": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "silu": [
+              96,
+              1524869,
+              8391,
+              0.015625
+            ],
+            "strict.down": [
+              96,
+              158099,
+              2282,
+              0.00390625
+            ],
+            "strict.gate": [
+              96,
+              2455,
+              1902,
+              0.0078125
+            ],
+            "strict.out": [
+              96,
+              14656,
+              1252,
+              0.0009765625
+            ],
+            "strict.product": [
+              96,
+              4606,
+              2792,
+              0.001953125
+            ],
+            "strict.silu": [
+              96,
+              2276,
+              1765,
+              0.00390625
+            ],
+            "strict.up": [
+              96,
+              2942,
+              2112,
+              0.0078125
+            ],
+            "strict.weighted": [
+              96,
+              143670,
+              2262,
+              0.00048828125
+            ],
+            "up": [
+              96,
+              1764476,
+              8413,
+              0.015625
+            ],
+            "weighted": [
+              96,
+              10140873,
+              8463,
+              0.001953125
+            ],
+            "loads": {
+              "gate": [
+                39836,
+                8397,
+                0
+              ],
+              "up": [
+                39836,
+                8413,
+                0
+              ],
+              "product": [
+                39836,
+                8455,
+                0
+              ],
+              "down": [
+                39836,
+                8466,
+                0
+              ]
+            },
+            "initial": 96
+          },
+          "comparisons": {
+            "peer": {
+              "score_changes": 96,
+              "winner_set_changes": 45,
+              "unique_to_unique_changes": 41,
+              "D_margin_change": 0.6744791666666666,
+              "absolute_D_margin_change": 3.17578125
+            },
+            "zero": {
+              "score_changes": 192,
+              "winner_set_changes": 75,
+              "unique_to_unique_changes": 70,
+              "D_margin_change": -0.23177083333333334,
+              "absolute_D_margin_change": 2.9069010416666665
+            },
+            "zero_to_opposite": {
+              "score_changes": 192,
+              "winner_set_changes": 56,
+              "unique_to_unique_changes": 51,
+              "D_margin_change": -0.23177083333333334,
+              "absolute_D_margin_change": 2.6041666666666665
+            },
+            "later": {
+              "score_changes": 192,
+              "winner_set_changes": 59,
+              "unique_to_unique_changes": 54,
+              "D_margin_change": 0.111328125,
+              "absolute_D_margin_change": 2.548828125
+            },
+            "fixed_zero": {
+              "score_changes": 192,
+              "winner_set_changes": 73,
+              "unique_to_unique_changes": 68,
+              "D_margin_change": -0.111328125,
+              "absolute_D_margin_change": 2.9388020833333335
+            },
+            "all": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0,
+              "D_margin_change": 0.0,
+              "absolute_D_margin_change": 0.0
+            },
+            "back": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0,
+              "D_margin_change": 0.0,
+              "absolute_D_margin_change": 0.0
+            },
+            "undo": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0,
+              "D_margin_change": 0.0,
+              "absolute_D_margin_change": 0.0
+            },
+            "alone": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0,
+              "D_margin_change": 0.0,
+              "absolute_D_margin_change": 0.0
+            },
+            "solo": {
+              "score_changes": 96,
+              "winner_set_changes": 33,
+              "unique_to_unique_changes": 28,
+              "D_margin_change": 0.17903645833333334,
+              "absolute_D_margin_change": 2.7884114583333335
+            }
+          },
+          "hidden": {
+            "zero": {
+              "exact_all_layers": 0,
+              "differences_by_layer": [
+                0,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192
+              ]
+            },
+            "all": {
+              "exact_all_layers": 192,
+              "differences_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "back": {
+              "exact_all_layers": 192,
+              "differences_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "undo": {
+              "exact_all_layers": 192,
+              "differences_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "alone": {
+              "exact_all_layers": 192,
+              "differences_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "later": {
+              "exact_all_layers": 0,
+              "differences_by_layer": [
+                0,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192
+              ]
+            }
+          },
+          "performance": {
+            "a": {
+              "native": {
+                "D": 39,
+                "B": 55,
+                "ties": 2,
+                "mean_D_margin": -0.5983072916666666
+              },
+              "zero": {
+                "D": 38,
+                "B": 57,
+                "ties": 1,
+                "mean_D_margin": -0.7135416666666666
+              },
+              "undo": {
+                "D": 39,
+                "B": 55,
+                "ties": 2,
+                "mean_D_margin": -0.5983072916666666
+              },
+              "later": {
+                "D": 43,
+                "B": 52,
+                "ties": 1,
+                "mean_D_margin": -0.12760416666666666
+              },
+              "all": {
+                "D": 48,
+                "B": 45,
+                "ties": 2,
+                "mean_D_margin": 0.076171875
+              },
+              "back": {
+                "D": 39,
+                "B": 55,
+                "ties": 2,
+                "mean_D_margin": -0.5983072916666666
+              },
+              "alone": {
+                "D": 42,
+                "B": 52,
+                "ties": 2,
+                "mean_D_margin": -0.18424479166666666
+              }
+            },
+            "b": {
+              "native": {
+                "D": 48,
+                "B": 45,
+                "ties": 2,
+                "mean_D_margin": 0.076171875
+              },
+              "zero": {
+                "D": 42,
+                "B": 54,
+                "ties": 0,
+                "mean_D_margin": -0.2721354166666667
+              },
+              "undo": {
+                "D": 48,
+                "B": 45,
+                "ties": 2,
+                "mean_D_margin": 0.076171875
+              },
+              "later": {
+                "D": 47,
+                "B": 49,
+                "ties": 0,
+                "mean_D_margin": -0.171875
+              },
+              "all": {
+                "D": 39,
+                "B": 55,
+                "ties": 2,
+                "mean_D_margin": -0.5983072916666666
+              },
+              "back": {
+                "D": 48,
+                "B": 45,
+                "ties": 2,
+                "mean_D_margin": 0.076171875
+              },
+              "alone": {
+                "D": 42,
+                "B": 52,
+                "ties": 2,
+                "mean_D_margin": -0.18424479166666666
+              }
+            }
+          },
+          "strict": {
+            "projection": true,
+            "load_association": true,
+            "zero_sufficient": false,
+            "counts": true,
+            "isolation": true
+          }
+        }
+      },
+      "tests": {
+        "0.zero": {
+          "mean": 0.041666667,
+          "lower": 0.0,
+          "panels": [
+            0.0625,
+            0.041666667,
+            0.020833333,
+            0.041666667
+          ],
+          "pass": false
+        },
+        "0.fixed_zero": {
+          "mean": 0.036458333,
+          "lower": 0.0,
+          "panels": [
+            0.0,
+            0.041666667,
+            0.020833333,
+            0.083333333
+          ],
+          "pass": false
+        },
+        "0.later": {
+          "mean": 0.036458333,
+          "lower": 0.0,
+          "panels": [
+            0.0,
+            0.041666667,
+            0.020833333,
+            0.083333333
+          ],
+          "pass": false
+        },
+        "3.zero": {
+          "mean": 0.390625,
+          "lower": 0.240732765,
+          "panels": [
+            0.375,
+            0.395833333,
+            0.354166667,
+            0.4375
+          ],
+          "pass": true
+        },
+        "3.fixed_zero": {
+          "mean": 0.380208333,
+          "lower": 0.221048864,
+          "panels": [
+            0.395833333,
+            0.354166667,
+            0.354166667,
+            0.416666667
+          ],
+          "pass": true
+        },
+        "3.later": {
+          "mean": 0.307291667,
+          "lower": 0.177083333,
+          "panels": [
+            0.229166667,
+            0.333333333,
+            0.291666667,
+            0.375
+          ],
+          "pass": true
+        },
+        "native.a.D": {
+          "mean": 0.552083333,
+          "lower": 0.34375,
+          "panels": [
+            0.458333333,
+            0.625,
+            0.625,
+            0.5
+          ],
+          "pass": true
+        },
+        "native.a.margin": {
+          "mean": 7.427083333,
+          "lower": 5.70933466,
+          "panels": [
+            7.270833333,
+            6.848958333,
+            8.953125,
+            6.635416667
+          ],
+          "pass": true
+        },
+        "native.b.D": {
+          "mean": 0.479166667,
+          "lower": 0.26271553,
+          "panels": [
+            0.291666667,
+            0.541666667,
+            0.541666667,
+            0.541666667
+          ],
+          "pass": true
+        },
+        "native.b.margin": {
+          "mean": 6.9609375,
+          "lower": 4.855046805,
+          "panels": [
+            5.265625,
+            6.432291667,
+            7.583333333,
+            8.5625
+          ],
+          "pass": true
+        },
+        "alone.a.D": {
+          "mean": 0.541666667,
+          "lower": 0.333333333,
+          "panels": [
+            0.333333333,
+            0.583333333,
+            0.666666667,
+            0.583333333
+          ],
+          "pass": true
+        },
+        "alone.a.margin": {
+          "mean": 7.858723958,
+          "lower": 5.991505114,
+          "panels": [
+            7.510416667,
+            6.947916667,
+            8.84375,
+            8.1328125
+          ],
+          "pass": true
+        },
+        "alone.b.D": {
+          "mean": 0.541666667,
+          "lower": 0.333333333,
+          "panels": [
+            0.333333333,
+            0.583333333,
+            0.666666667,
+            0.583333333
+          ],
+          "pass": true
+        },
+        "alone.b.margin": {
+          "mean": 7.858723958,
+          "lower": 5.991505114,
+          "panels": [
+            7.510416667,
+            6.947916667,
+            8.84375,
+            8.1328125
+          ],
+          "pass": true
+        }
+      },
+      "files": [
+        "ee91d42e6ced560c85bd2fc408fca614bbf96891d6418cf8e21b8efe6f50241c",
+        "de408ad33f30f8d746592c419702652ddbe4fb40729042b5cbedcc1537b130ce",
+        "e4a95afa5ab7eff127a34608ca5c9ae4d3bc1fb8e19d0e63beaddb46a29e5d55",
+        "8bb1797a244c77a4e082d8a39976bbeed152f0331943d8493c2a3bb1cf382340",
+        "4e02546ce36b83c2481d1209d244bfa2f22ed1a51d24e0ce1731e38eb48928ab",
+        "16c5b7aea84923cf68f76e5913115890d59287121bbb4c8f14752a5808d0ca05"
+      ]
+    },
+    "215": {
+      "targets": {
+        "0": {
+          "trace": {
+            "a.first": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.fixed.down": [
+              92,
+              266,
+              177,
+              0.001953125
+            ],
+            "a.fixed.out": [
+              18,
+              20,
+              19,
+              0.00048828125
+            ],
+            "a.row.down": [
+              96,
+              57835278,
+              68108,
+              0.015625
+            ],
+            "a.row.gate": [
+              96,
+              8319090,
+              60734,
+              0.015625
+            ],
+            "a.row.out": [
+              96,
+              8210129,
+              9120,
+              0.0078125
+            ],
+            "a.row.product": [
+              96,
+              11867869,
+              66700,
+              0.125
+            ],
+            "a.row.silu": [
+              96,
+              7329365,
+              60202,
+              0.03125
+            ],
+            "a.row.up": [
+              96,
+              8846911,
+              61490,
+              0.015625
+            ],
+            "a.row.weighted": [
+              96,
+              54379448,
+              67513,
+              0.00244140625
+            ],
+            "a.strict.down": [
+              96,
+              56528390,
+              45412,
+              0.015625
+            ],
+            "a.strict.gate": [
+              96,
+              8296180,
+              45412,
+              0.015625
+            ],
+            "a.strict.out": [
+              96,
+              8173628,
+              9120,
+              0.0078125
+            ],
+            "a.strict.product": [
+              96,
+              11827233,
+              45412,
+              0.125
+            ],
+            "a.strict.silu": [
+              96,
+              7307503,
+              45412,
+              0.03125
+            ],
+            "a.strict.up": [
+              96,
+              8823579,
+              45412,
+              0.015625
+            ],
+            "a.strict.weighted": [
+              96,
+              53201625,
+              45412,
+              0.00244140625
+            ],
+            "a.zero.down": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.gate": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.out": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.product": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.silu": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.up": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.weighted": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.first": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.fixed.down": [
+              91,
+              260,
+              170,
+              0.0009765625
+            ],
+            "b.fixed.out": [
+              9,
+              10,
+              10,
+              0.0001220703125
+            ],
+            "b.row.down": [
+              96,
+              57232519,
+              67649,
+              0.015625
+            ],
+            "b.row.gate": [
+              96,
+              8217127,
+              60418,
+              0.015625
+            ],
+            "b.row.out": [
+              96,
+              8176892,
+              9120,
+              0.0078125
+            ],
+            "b.row.product": [
+              96,
+              11743550,
+              66283,
+              0.125
+            ],
+            "b.row.silu": [
+              96,
+              7234239,
+              59864,
+              0.03125
+            ],
+            "b.row.up": [
+              96,
+              8756450,
+              61043,
+              0.015625
+            ],
+            "b.row.weighted": [
+              96,
+              53788083,
+              67020,
+              0.00244140625
+            ],
+            "b.strict.down": [
+              96,
+              55948713,
+              45132,
+              0.015625
+            ],
+            "b.strict.gate": [
+              96,
+              8194195,
+              45132,
+              0.015625
+            ],
+            "b.strict.out": [
+              96,
+              8139787,
+              9120,
+              0.0078125
+            ],
+            "b.strict.product": [
+              96,
+              11703423,
+              45132,
+              0.125
+            ],
+            "b.strict.silu": [
+              96,
+              7212567,
+              45132,
+              0.03125
+            ],
+            "b.strict.up": [
+              96,
+              8733315,
+              45132,
+              0.015625
+            ],
+            "b.strict.weighted": [
+              96,
+              52628974,
+              45132,
+              0.00244140625
+            ],
+            "b.zero.down": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.gate": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.out": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.product": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.silu": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.up": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.weighted": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "down": [
+              96,
+              9628398,
+              7598,
+              0.015625
+            ],
+            "first.down": [
+              96,
+              9628398,
+              7598,
+              0.015625
+            ],
+            "first.gate": [
+              96,
+              1555845,
+              7499,
+              0.015625
+            ],
+            "first.out": [
+              96,
+              1938306,
+              4973,
+              0.0078125
+            ],
+            "first.product": [
+              96,
+              2149651,
+              7581,
+              0.0625
+            ],
+            "first.silu": [
+              96,
+              1391584,
+              7491,
+              0.015625
+            ],
+            "first.up": [
+              96,
+              1623130,
+              7536,
+              0.015625
+            ],
+            "first.weighted": [
+              96,
+              9095466,
+              7593,
+              0.001953125
+            ],
+            "gate": [
+              96,
+              1555845,
+              7499,
+              0.015625
+            ],
+            "out": [
+              96,
+              1938306,
+              4973,
+              0.0078125
+            ],
+            "product": [
+              96,
+              2149651,
+              7581,
+              0.0625
+            ],
+            "row.down": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.gate": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.out": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.product": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.silu": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.up": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.weighted": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "silu": [
+              96,
+              1391584,
+              7491,
+              0.015625
+            ],
+            "strict.down": [
+              96,
+              172851,
+              2556,
+              0.001953125
+            ],
+            "strict.gate": [
+              96,
+              2723,
+              2072,
+              0.0078125
+            ],
+            "strict.out": [
+              96,
+              14821,
+              1377,
+              0.0009765625
+            ],
+            "strict.product": [
+              96,
+              5158,
+              3125,
+              0.00390625
+            ],
+            "strict.silu": [
+              96,
+              2515,
+              1923,
+              0.00390625
+            ],
+            "strict.up": [
+              96,
+              3208,
+              2318,
+              0.0078125
+            ],
+            "strict.weighted": [
+              96,
+              156882,
+              2525,
+              0.00048828125
+            ],
+            "up": [
+              96,
+              1623130,
+              7536,
+              0.015625
+            ],
+            "weighted": [
+              96,
+              9095466,
+              7593,
+              0.001953125
+            ],
+            "loads": {
+              "gate": [
+                40346,
+                7499,
+                0
+              ],
+              "up": [
+                40346,
+                7536,
+                0
+              ],
+              "product": [
+                40346,
+                7581,
+                0
+              ],
+              "down": [
+                40346,
+                7598,
+                0
+              ]
+            },
+            "initial": 96
+          },
+          "comparisons": {
+            "peer": {
+              "score_changes": 96,
+              "winner_set_changes": 4,
+              "unique_to_unique_changes": 4,
+              "D_margin_change": 0.5149739583333334,
+              "absolute_D_margin_change": 2.5944010416666665
+            },
+            "zero": {
+              "score_changes": 192,
+              "winner_set_changes": 9,
+              "unique_to_unique_changes": 9,
+              "D_margin_change": 0.060872395833333336,
+              "absolute_D_margin_change": 2.5986328125
+            },
+            "zero_to_opposite": {
+              "score_changes": 192,
+              "winner_set_changes": 11,
+              "unique_to_unique_changes": 11,
+              "D_margin_change": 0.060872395833333336,
+              "absolute_D_margin_change": 2.3330078125
+            },
+            "later": {
+              "score_changes": 192,
+              "winner_set_changes": 13,
+              "unique_to_unique_changes": 13,
+              "D_margin_change": 0.19303385416666666,
+              "absolute_D_margin_change": 2.4059244791666665
+            },
+            "fixed_zero": {
+              "score_changes": 192,
+              "winner_set_changes": 11,
+              "unique_to_unique_changes": 11,
+              "D_margin_change": -0.19303385416666666,
+              "absolute_D_margin_change": 2.7457682291666665
+            },
+            "all": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0,
+              "D_margin_change": 0.0,
+              "absolute_D_margin_change": 0.0
+            },
+            "back": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0,
+              "D_margin_change": 0.0,
+              "absolute_D_margin_change": 0.0
+            },
+            "undo": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0,
+              "D_margin_change": 0.0,
+              "absolute_D_margin_change": 0.0
+            },
+            "alone": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0,
+              "D_margin_change": 0.0,
+              "absolute_D_margin_change": 0.0
+            },
+            "solo": {
+              "score_changes": 96,
+              "winner_set_changes": 7,
+              "unique_to_unique_changes": 6,
+              "D_margin_change": 0.014973958333333334,
+              "absolute_D_margin_change": 2.6451822916666665
+            }
+          },
+          "hidden": {
+            "zero": {
+              "exact_all_layers": 0,
+              "differences_by_layer": [
+                0,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192
+              ]
+            },
+            "all": {
+              "exact_all_layers": 192,
+              "differences_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "back": {
+              "exact_all_layers": 192,
+              "differences_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "undo": {
+              "exact_all_layers": 192,
+              "differences_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "alone": {
+              "exact_all_layers": 192,
+              "differences_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "later": {
+              "exact_all_layers": 0,
+              "differences_by_layer": [
+                0,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192
+              ]
+            }
+          },
+          "performance": {
+            "a": {
+              "native": {
+                "D": 92,
+                "B": 4,
+                "ties": 0,
+                "mean_D_margin": 7.697916666666667
+              },
+              "zero": {
+                "D": 90,
+                "B": 6,
+                "ties": 0,
+                "mean_D_margin": 7.962239583333333
+              },
+              "undo": {
+                "D": 92,
+                "B": 4,
+                "ties": 0,
+                "mean_D_margin": 7.697916666666667
+              },
+              "later": {
+                "D": 89,
+                "B": 7,
+                "ties": 0,
+                "mean_D_margin": 7.931640625
+              },
+              "all": {
+                "D": 94,
+                "B": 2,
+                "ties": 0,
+                "mean_D_margin": 8.212890625
+              },
+              "back": {
+                "D": 92,
+                "B": 4,
+                "ties": 0,
+                "mean_D_margin": 7.697916666666667
+              },
+              "alone": {
+                "D": 89,
+                "B": 6,
+                "ties": 1,
+                "mean_D_margin": 8.027994791666666
+              }
+            },
+            "b": {
+              "native": {
+                "D": 94,
+                "B": 2,
+                "ties": 0,
+                "mean_D_margin": 8.212890625
+              },
+              "zero": {
+                "D": 89,
+                "B": 7,
+                "ties": 0,
+                "mean_D_margin": 8.0703125
+              },
+              "undo": {
+                "D": 94,
+                "B": 2,
+                "ties": 0,
+                "mean_D_margin": 8.212890625
+              },
+              "later": {
+                "D": 88,
+                "B": 8,
+                "ties": 0,
+                "mean_D_margin": 8.365234375
+              },
+              "all": {
+                "D": 92,
+                "B": 4,
+                "ties": 0,
+                "mean_D_margin": 7.697916666666667
+              },
+              "back": {
+                "D": 94,
+                "B": 2,
+                "ties": 0,
+                "mean_D_margin": 8.212890625
+              },
+              "alone": {
+                "D": 89,
+                "B": 6,
+                "ties": 1,
+                "mean_D_margin": 8.027994791666666
+              }
+            }
+          },
+          "strict": {
+            "projection": true,
+            "load_association": true,
+            "zero_sufficient": false,
+            "counts": true,
+            "isolation": true
+          }
+        },
+        "3": {
+          "trace": {
+            "a.first": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.fixed.down": [
+              74,
+              186,
+              127,
+              0.0009765625
+            ],
+            "a.fixed.out": [
+              15,
+              16,
+              16,
+              0.00048828125
+            ],
+            "a.row.down": [
+              96,
+              56950693,
+              67692,
+              0.015625
+            ],
+            "a.row.gate": [
+              96,
+              8189159,
+              60247,
+              0.015625
+            ],
+            "a.row.out": [
+              96,
+              8189532,
+              9120,
+              0.0078125
+            ],
+            "a.row.product": [
+              96,
+              11672353,
+              66288,
+              0.0625
+            ],
+            "a.row.silu": [
+              96,
+              7217561,
+              59687,
+              0.03125
+            ],
+            "a.row.up": [
+              96,
+              8693644,
+              60885,
+              0.015625
+            ],
+            "a.row.weighted": [
+              96,
+              53580254,
+              67064,
+              0.001953125
+            ],
+            "a.strict.down": [
+              96,
+              55617306,
+              44675,
+              0.015625
+            ],
+            "a.strict.gate": [
+              96,
+              8165979,
+              44675,
+              0.015625
+            ],
+            "a.strict.out": [
+              96,
+              8150010,
+              9120,
+              0.0078125
+            ],
+            "a.strict.product": [
+              96,
+              11631636,
+              44675,
+              0.0625
+            ],
+            "a.strict.silu": [
+              96,
+              7195566,
+              44675,
+              0.03125
+            ],
+            "a.strict.up": [
+              96,
+              8670278,
+              44675,
+              0.015625
+            ],
+            "a.strict.weighted": [
+              96,
+              52377644,
+              44675,
+              0.001953125
+            ],
+            "a.zero.down": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.gate": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.out": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.product": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.silu": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.up": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "a.zero.weighted": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.first": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.fixed.down": [
+              79,
+              216,
+              140,
+              0.0009765625
+            ],
+            "b.fixed.out": [
+              12,
+              17,
+              15,
+              0.00048828125
+            ],
+            "b.row.down": [
+              96,
+              56420675,
+              67780,
+              0.015625
+            ],
+            "b.row.gate": [
+              96,
+              8068786,
+              60271,
+              0.015625
+            ],
+            "b.row.out": [
+              96,
+              8178008,
+              9120,
+              0.0078125
+            ],
+            "b.row.product": [
+              96,
+              11522682,
+              66338,
+              0.0625
+            ],
+            "b.row.silu": [
+              96,
+              7104408,
+              59714,
+              0.03125
+            ],
+            "b.row.up": [
+              96,
+              8579236,
+              60843,
+              0.015625
+            ],
+            "b.row.weighted": [
+              96,
+              53053073,
+              67131,
+              0.001953125
+            ],
+            "b.strict.down": [
+              96,
+              55073983,
+              44420,
+              0.015625
+            ],
+            "b.strict.gate": [
+              96,
+              8045115,
+              44420,
+              0.015625
+            ],
+            "b.strict.out": [
+              96,
+              8138226,
+              9120,
+              0.0078125
+            ],
+            "b.strict.product": [
+              96,
+              11481461,
+              44420,
+              0.0625
+            ],
+            "b.strict.silu": [
+              96,
+              7082114,
+              44420,
+              0.03125
+            ],
+            "b.strict.up": [
+              96,
+              8555462,
+              44420,
+              0.015625
+            ],
+            "b.strict.weighted": [
+              96,
+              51835959,
+              44420,
+              0.001953125
+            ],
+            "b.zero.down": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.gate": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.out": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.product": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.silu": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.up": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "b.zero.weighted": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "down": [
+              96,
+              10910921,
+              8560,
+              0.015625
+            ],
+            "first.down": [
+              96,
+              10910921,
+              8560,
+              0.015625
+            ],
+            "first.gate": [
+              96,
+              1742261,
+              8489,
+              0.015625
+            ],
+            "first.out": [
+              96,
+              2138827,
+              5533,
+              0.0078125
+            ],
+            "first.product": [
+              96,
+              2413829,
+              8546,
+              0.0625
+            ],
+            "first.silu": [
+              96,
+              1562136,
+              8481,
+              0.015625
+            ],
+            "first.up": [
+              96,
+              1808290,
+              8512,
+              0.015625
+            ],
+            "first.weighted": [
+              96,
+              10290032,
+              8558,
+              0.001953125
+            ],
+            "gate": [
+              96,
+              1742261,
+              8489,
+              0.015625
+            ],
+            "out": [
+              96,
+              2138827,
+              5533,
+              0.0078125
+            ],
+            "product": [
+              96,
+              2413829,
+              8546,
+              0.0625
+            ],
+            "row.down": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.gate": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.out": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.product": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.silu": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.up": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "row.weighted": [
+              0,
+              0,
+              0,
+              0.0
+            ],
+            "silu": [
+              96,
+              1562136,
+              8481,
+              0.015625
+            ],
+            "strict.down": [
+              96,
+              172066,
+              2519,
+              0.001953125
+            ],
+            "strict.gate": [
+              96,
+              2698,
+              2075,
+              0.0078125
+            ],
+            "strict.out": [
+              96,
+              15502,
+              1383,
+              0.0009765625
+            ],
+            "strict.product": [
+              96,
+              4973,
+              3074,
+              0.00390625
+            ],
+            "strict.silu": [
+              96,
+              2489,
+              1919,
+              0.00390625
+            ],
+            "strict.up": [
+              96,
+              3078,
+              2276,
+              0.0078125
+            ],
+            "strict.weighted": [
+              96,
+              156075,
+              2502,
+              0.000244140625
+            ],
+            "up": [
+              96,
+              1808290,
+              8512,
+              0.015625
+            ],
+            "weighted": [
+              96,
+              10290032,
+              8558,
+              0.001953125
+            ],
+            "loads": {
+              "gate": [
+                40379,
+                8489,
+                0
+              ],
+              "up": [
+                40379,
+                8512,
+                0
+              ],
+              "product": [
+                40379,
+                8546,
+                0
+              ],
+              "down": [
+                40379,
+                8560,
+                0
+              ]
+            },
+            "initial": 96
+          },
+          "comparisons": {
+            "peer": {
+              "score_changes": 96,
+              "winner_set_changes": 29,
+              "unique_to_unique_changes": 29,
+              "D_margin_change": -0.20703125,
+              "absolute_D_margin_change": 2.8697916666666665
+            },
+            "zero": {
+              "score_changes": 192,
+              "winner_set_changes": 58,
+              "unique_to_unique_changes": 57,
+              "D_margin_change": 0.11263020833333333,
+              "absolute_D_margin_change": 2.7662760416666665
+            },
+            "zero_to_opposite": {
+              "score_changes": 192,
+              "winner_set_changes": 54,
+              "unique_to_unique_changes": 53,
+              "D_margin_change": 0.11263020833333333,
+              "absolute_D_margin_change": 2.6477864583333335
+            },
+            "later": {
+              "score_changes": 192,
+              "winner_set_changes": 54,
+              "unique_to_unique_changes": 49,
+              "D_margin_change": 0.20540364583333334,
+              "absolute_D_margin_change": 2.7412109375
+            },
+            "fixed_zero": {
+              "score_changes": 192,
+              "winner_set_changes": 58,
+              "unique_to_unique_changes": 53,
+              "D_margin_change": -0.20540364583333334,
+              "absolute_D_margin_change": 3.0856119791666665
+            },
+            "all": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0,
+              "D_margin_change": 0.0,
+              "absolute_D_margin_change": 0.0
+            },
+            "back": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0,
+              "D_margin_change": 0.0,
+              "absolute_D_margin_change": 0.0
+            },
+            "undo": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0,
+              "D_margin_change": 0.0,
+              "absolute_D_margin_change": 0.0
+            },
+            "alone": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0,
+              "D_margin_change": 0.0,
+              "absolute_D_margin_change": 0.0
+            },
+            "solo": {
+              "score_changes": 96,
+              "winner_set_changes": 31,
+              "unique_to_unique_changes": 28,
+              "D_margin_change": 0.19075520833333334,
+              "absolute_D_margin_change": 2.658203125
+            }
+          },
+          "hidden": {
+            "zero": {
+              "exact_all_layers": 0,
+              "differences_by_layer": [
+                0,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192
+              ]
+            },
+            "all": {
+              "exact_all_layers": 192,
+              "differences_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "back": {
+              "exact_all_layers": 192,
+              "differences_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "undo": {
+              "exact_all_layers": 192,
+              "differences_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "alone": {
+              "exact_all_layers": 192,
+              "differences_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "later": {
+              "exact_all_layers": 0,
+              "differences_by_layer": [
+                0,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192
+              ]
+            }
+          },
+          "performance": {
+            "a": {
+              "native": {
+                "D": 41,
+                "B": 55,
+                "ties": 0,
+                "mean_D_margin": -0.4869791666666667
+              },
+              "zero": {
+                "D": 43,
+                "B": 51,
+                "ties": 1,
+                "mean_D_margin": -0.4108072916666667
+              },
+              "undo": {
+                "D": 41,
+                "B": 55,
+                "ties": 0,
+                "mean_D_margin": -0.4869791666666667
+              },
+              "later": {
+                "D": 38,
+                "B": 55,
+                "ties": 3,
+                "mean_D_margin": -0.591796875
+              },
+              "all": {
+                "D": 38,
+                "B": 58,
+                "ties": 0,
+                "mean_D_margin": -0.6940104166666666
+              },
+              "back": {
+                "D": 41,
+                "B": 55,
+                "ties": 0,
+                "mean_D_margin": -0.4869791666666667
+              },
+              "alone": {
+                "D": 49,
+                "B": 44,
+                "ties": 3,
+                "mean_D_margin": -0.10026041666666667
+              }
+            },
+            "b": {
+              "native": {
+                "D": 38,
+                "B": 58,
+                "ties": 0,
+                "mean_D_margin": -0.6940104166666666
+              },
+              "zero": {
+                "D": 41,
+                "B": 55,
+                "ties": 0,
+                "mean_D_margin": -0.544921875
+              },
+              "undo": {
+                "D": 38,
+                "B": 58,
+                "ties": 0,
+                "mean_D_margin": -0.6940104166666666
+              },
+              "later": {
+                "D": 43,
+                "B": 51,
+                "ties": 2,
+                "mean_D_margin": -0.17838541666666666
+              },
+              "all": {
+                "D": 41,
+                "B": 55,
+                "ties": 0,
+                "mean_D_margin": -0.4869791666666667
+              },
+              "back": {
+                "D": 38,
+                "B": 58,
+                "ties": 0,
+                "mean_D_margin": -0.6940104166666666
+              },
+              "alone": {
+                "D": 49,
+                "B": 44,
+                "ties": 3,
+                "mean_D_margin": -0.10026041666666667
+              }
+            }
+          },
+          "strict": {
+            "projection": true,
+            "load_association": true,
+            "zero_sufficient": false,
+            "counts": true,
+            "isolation": true
+          }
+        }
+      },
+      "tests": {
+        "0.zero": {
+          "mean": 0.046875,
+          "lower": 0.0,
+          "panels": [
+            0.104166667,
+            0.041666667,
+            0.020833333,
+            0.020833333
+          ],
+          "pass": false
+        },
+        "0.fixed_zero": {
+          "mean": 0.057291667,
+          "lower": 0.0,
+          "panels": [
+            0.104166667,
+            0.0625,
+            0.020833333,
+            0.041666667
+          ],
+          "pass": false
+        },
+        "0.later": {
+          "mean": 0.067708333,
+          "lower": 0.0,
+          "panels": [
+            0.104166667,
+            0.0625,
+            0.0625,
+            0.041666667
+          ],
+          "pass": false
+        },
+        "3.zero": {
+          "mean": 0.302083333,
+          "lower": 0.162607765,
+          "panels": [
+            0.333333333,
+            0.291666667,
+            0.3125,
+            0.270833333
+          ],
+          "pass": true
+        },
+        "3.fixed_zero": {
+          "mean": 0.302083333,
+          "lower": 0.173024432,
+          "panels": [
+            0.354166667,
+            0.395833333,
+            0.270833333,
+            0.1875
+          ],
+          "pass": true
+        },
+        "3.later": {
+          "mean": 0.28125,
+          "lower": 0.157399432,
+          "panels": [
+            0.270833333,
+            0.3125,
+            0.270833333,
+            0.270833333
+          ],
+          "pass": true
+        },
+        "native.a.D": {
+          "mean": 0.53125,
+          "lower": 0.32521553,
+          "panels": [
+            0.5,
+            0.583333333,
+            0.541666667,
+            0.5
+          ],
+          "pass": true
+        },
+        "native.a.margin": {
+          "mean": 8.184895833,
+          "lower": 6.207426397,
+          "panels": [
+            7.088541667,
+            8.341145833,
+            8.96875,
+            8.341145833
+          ],
+          "pass": true
+        },
+        "native.b.D": {
+          "mean": 0.583333333,
+          "lower": 0.364583333,
+          "panels": [
+            0.583333333,
+            0.583333333,
+            0.625,
+            0.541666667
+          ],
+          "pass": true
+        },
+        "native.b.margin": {
+          "mean": 8.906901042,
+          "lower": 6.710892638,
+          "panels": [
+            9.638020833,
+            8.5625,
+            9.223958333,
+            8.203125
+          ],
+          "pass": true
+        },
+        "alone.a.D": {
+          "mean": 0.416666667,
+          "lower": 0.21875,
+          "panels": [
+            0.625,
+            0.333333333,
+            0.416666667,
+            0.291666667
+          ],
+          "pass": true
+        },
+        "alone.a.margin": {
+          "mean": 8.128255208,
+          "lower": 6.108647633,
+          "panels": [
+            8.6328125,
+            8.114583333,
+            8.046875,
+            7.71875
+          ],
+          "pass": true
+        },
+        "alone.b.D": {
+          "mean": 0.416666667,
+          "lower": 0.21875,
+          "panels": [
+            0.625,
+            0.333333333,
+            0.416666667,
+            0.291666667
+          ],
+          "pass": true
+        },
+        "alone.b.margin": {
+          "mean": 8.128255208,
+          "lower": 6.108647633,
+          "panels": [
+            8.6328125,
+            8.114583333,
+            8.046875,
+            7.71875
+          ],
+          "pass": true
+        }
+      },
+      "files": [
+        "1b6fa6bdc024e463d2bec855b65015a07e86cc6bef433a5c80413d29f258f75c",
+        "075759ad0cc6522ba8f55752575e1047e32537f8661f0f3c64917181ace8013d",
+        "54ca783906ca5a6019e4395b7d6dacc5270dcfe1ed2a0377b4a6bba3ad8e56d8",
+        "d9665c63c863ae533d163464fef863b27a844018c8d733fde64411d32a3eef06",
+        "0b8022f0076b529f0cec5440de19bfa1d76c9e74baef6e37510acb546a52b9f2",
+        "684852b1a82d492fd72fbeb3066ab2928b0d52366b96e5bcc3ab5e649f79ff49"
+      ]
+    }
+  }
+}

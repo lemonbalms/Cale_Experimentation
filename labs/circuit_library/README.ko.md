@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+**[같은 질문의 답이 바뀌는 이유](experiments/cale/DRIFT.md)**　함께 계산하는 일곱 문장을 바꿨다. 다른 문장 대신 각 전문가에 같은 수의 0행을 채우면 기존 목록 768회 모두에서 상대편의 40개 층과 최종 점수가 재현됐다. 0층 출력만 옮겨 네 점수를 재현한 경우는 없었다. [문항별 보기](experiments/cale/drift.html) · [새 목록 192개의 검산](experiments/cale/loads-audit.json) · [재현 방법](REPRODUCE.md#routing-count-replay)
+
 **[어느 쪽 괄호의 상태가 영향을 줬는가](experiments/cale/SPACING.md)**　215번의 첫 보기 오름차순 192쌍에서 글자 두 곳만 옮기면 2쌍이 새 답을 골랐다. 첫째 닫는 괄호를 더하면 187쌍, 둘째 닫는 괄호를 더하면 3쌍이었다. 24층에서 두 괄호를 함께 검증한 경로는 원문에서 통과했고 95토큰 네 조건 평균에서는 통과하지 못했다. [문항과 반례](experiments/cale/single.html) · [재현](REPRODUCE.md#matched-token-boundaries)
 
 **[글자 바로 뒤의 상태가 답을 바꾸는가](experiments/cale/SPAN.md)**　211번 첫 보기 AB 384쌍에서 글자만 옮기면 21쌍, 닫는 괄호도 옮기면 311쌍이 B였다. 글자에 괄호·공백을 더했을 때 A에서 B로 바뀐 288쌍 중 280쌍은 24층 차단과 유지에서 모두 예측이 맞았다. 둘째 보기에서는 다른 위치의 영향이 컸다. [문항별 보기](experiments/cale/span.html) · [재현 방법](REPRODUCE.md#token-positions-after-the-labels)

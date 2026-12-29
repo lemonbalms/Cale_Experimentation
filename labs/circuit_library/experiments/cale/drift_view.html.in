@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>같은 질문, 다른 계산 묶음 · Cale 216</title>
+<style>
+:root{--ink:#152d36;--sub:#485f65;--line:#d3dedb;--teal:#006b60;--pale:#ddf1e9;--warm:#a34716;--muted:#f1f4f2}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f7f8f4;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}main{max-width:1060px;margin:auto;padding:44px 24px 60px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4.4vw,48px);letter-spacing:-.055em;line-height:1.23;margin:13px 0}h2{font-size:21px;letter-spacing:-.025em;margin:0 0 8px}h3{font-size:16px}p{max-width:780px;color:var(--sub)}a{color:var(--teal);text-underline-offset:4px}
+nav,.switch,.row,.numbers,.foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap}nav,.foot{justify-content:space-between}nav{color:var(--teal);font-weight:750;font-size:14px;letter-spacing:.06em}
+section,.sample{background:white;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-top:16px}
+.numbers{margin:25px 0 22px;gap:26px}.numbers div{flex:1;padding-left:16px;border-left:3px solid #7faea2;min-width:165px}.numbers strong{display:block;font-size:26px;line-height:1.25;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.numbers span,small,.note{font-size:14px;color:var(--sub)}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--sub);gap:5px;font-weight:600;flex:1;min-width:155px}select,button,input{font:inherit;font-weight:500;background:white;border:1px solid #adc0bb;border-radius:8px;padding:9px 10px;min-height:41px;color:var(--ink);cursor:pointer}select{width:100%;font-size:15px}button:hover,button[aria-pressed=true]{background:var(--pale);border-color:var(--teal)}:focus-visible{outline:3px solid #2763aa;outline-offset:2px}
+#grid{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:4px;margin:16px 0 10px}.dot{aspect-ratio:1;min-height:0;padding:0;font-size:12px;border:0;font-weight:700;border-radius:4px;background:#e8eeec;color:var(--sub)}.dot.changed{color:#80340a;background:#fcdbbe}.dot[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}.dot:hover{background:#b7d4cc}
+#selected{font-weight:700}.step{font-size:15px;padding:6px 14px}#nextChange{font-size:14px;margin-left:auto}.sample{border:0;border-radius:9px;padding:16px 18px;background:#f1f6f4;margin-top:15px}
+#prompt{color:var(--ink);font-weight:600;white-space:pre-line}#options{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0}
+#options span{font:600 17px ui-monospace,monospace}#options b{color:var(--teal)}#pair{font-size:14px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:15px 0}
+#summary{color:var(--ink);font-weight:650;font-size:17px}.rail{padding:14px;background:#f5f7f6;border-radius:10px}.rail strong{display:block;font-size:22px;letter-spacing:-.03em}
+.track{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:3px;margin:17px 0 4px}.cell{height:36px;background:var(--teal);border-radius:3px}.cell.miss{background:#bf5a26}
+.scale{display:flex;justify-content:space-between;color:var(--sub);font:12px ui-monospace,monospace}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.55}td,th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}th{color:var(--sub);font-size:13px;font-weight:600}td.best{font-weight:750;color:var(--teal);background:#e5f4ed}td:last-child{font-weight:700}
+#explain{margin-top:10px}.hint{display:inline-block;width:10px;height:10px;background:var(--teal);margin-right:4px}.orange{background:#bf5a26}
+.foot{font-size:14px;margin-top:22px}.foot a{margin-right:15px}details{margin-top:14px}summary{cursor:pointer;color:var(--teal);font-weight:600}
+@media(max-width:760px){main{padding:24px 12px 42px}section{padding:15px 13px}#grid{grid-template-columns:repeat(16,minmax(0,1fr))}.numbers{gap:10px}.numbers div{min-width:125px;padding-left:8px}.numbers strong{font-size:21px}.numbers span,.note{font-size:13px}label{min-width:130px}.dot{font-size:11px}table{font-size:12px}td,th{padding:7px 2px}th{font-size:12px}.duo{gap:8px}.rail{padding:10px}.rail strong{font-size:18px}#options{gap:11px}#options span{font-size:14px}#nextChange{margin-left:0}.step{padding:6px 10px}.cell{height:26px}.track{gap:1.5px}#selected{font-size:14px}#prompt{font-size:15px}.sample{padding:12px}}
+@media(max-width:395px){table{font-size:11px}.point{font-size:12px}#options{gap:7px}.dot{font-size:10px}}
+@media(max-width:560px){
+  .switch label{flex-basis:100%}
+  .numbers{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .numbers div:first-child{grid-column:1/-1;display:flex;align-items:center;gap:9px}
+  #grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
+  .dot{font-size:12px;min-height:25px}
+  #nextChange{width:100%;margin-bottom:3px}
+  .row{justify-content:center}
+  #trace td{font-size:12px}
+  #pair{font-size:13px}
+}
+</style></head>
+<body><main>
+<nav><span>CALE　/　216–218</span><span>Qwen4-35B-A3B</span></nav>
+<h1>같은 질문, 다른 계산 묶음</h1>
+<p>질문 한 개와 함께 처리하는 일곱 문장이 있습니다. 일곱 문장의 토큰 분할이나 질문이 달라지면 모델이 전문가별로 처리하는 행 수가 바뀝니다. 그 수만 옮겨도 같은 답과 점수가 나오는지 문항별로 비교해 보세요.</p>
+<div class="switch" style="margin-top:16px"><label>검증 자료<select id="study"><option value="216">216 · 기존 목록 192개에서 원인 추적</option><option value="217">217 · 새 목록 96개에서 분할 효과 재검증</option><option value="218">218 · 새 목록 96개에서 원문 질문 대조</option></select></label></div>
+<div class="numbers" id="totals"></div>
+<section>
+<h2>문항을 골라 보세요</h2>
+<div class="switch">
+<label>대상 문장의 토큰 분할<select id="cut"><option value="3">여는 괄호와 글자를 묶음</option><option value="0">기본 분할</option></select></label>
+<label>배정 건수를 옮기는 방향<select id="side"><option value="a">기본 → 묶음</option><option value="b">묶음 → 기본</option></select></label>
+</div>
+<div id="grid" aria-label="목록에서 선택"></div>
+<p class="note" id="legend"></p>
+<div class="row" style="margin-top:15px"><button id="prev" class="step" aria-label="이전 문항">←</button><span id="selected"></span><button id="next" class="step" aria-label="다음 문항">→</button><button id="nextChange">다음 변화 사례</button></div>
+<div class="sample"><p id="prompt"></p><div id="options"></div>
+<p id="pair"></p></div>
+</section>
+<section aria-live="polite">
+<h2>어느 층에서 일치했을까?</h2>
+<p id="summary"></p>
+<div class="switch" style="margin-top:12px">
+<label>적용할 개입<select id="arm"></select></label><label>비교할 기준<select id="ref"><option value="1">상대 조건의 원래 실행</option><option value="0">내 조건의 원래 실행</option><option value="2">상대 조건의 같은 개입</option></select></label></div>
+<p class="note" id="explain"></p>
+<div id="layers" class="track"></div>
+<div class="scale"><span>0층</span><span>9</span><span>19</span><span>29</span><span>39층</span></div>
+<div class="duo"><div class="rail"><small>대상 문장 전체의 은닉 상태</small><strong id="states"></strong></div><div class="rail"><small>A~D 다음 토큰 점수</small><strong id="scorematch"></strong></div></div>
+<p class="note"><i class="hint"></i>모든 값 일치　<i class="hint orange"></i>한 값 이상 차이　·　각 칸은 해당 층을 지난 직후입니다.</p>
+<table><thead><tr><th>실행</th><th>A</th><th>B</th><th>C</th><th>D</th><th>1위</th></tr></thead><tbody id="scores"></tbody></table>
+<p class="note">초록은 최고 점수입니다. 표는 소수점 셋째 자리까지 표시하고, 일치 여부와 동점은 반올림 전 값으로 판정합니다. <span id="gold"></span></p>
+<details id="solobox"><summary>대상 문장만 따로 계산한 결과 보기</summary><p id="solo"></p></details>
+</section>
+<section>
+<h2>전문가별로 배정된 행 수는 얼마나 바뀌었나?</h2>
+<p>두 원래 실행에서 동반 문장 일곱 개의 배정 건수를 전문가별로 비교했습니다. 각 층의 막대는 건수 차이의 절댓값을 모두 더한 뒤 2로 나눈 값입니다. 개별 행의 이동 경로를 추적한 수치는 아닙니다.</p>
+<div class="track" id="bars" style="height:74px;align-items:end"></div>
+<div class="scale"><span>0층</span><span>9</span><span>19</span><span>29</span><span>39층</span></div>
+<p class="note" id="barinfo" style="margin-top:10px"></p>
+</section>
+<section id="details"><h2>0층 전문가 안쪽의 차이</h2>
+<p>아래 표는 두 원래 실행을 비교합니다. 마지막 세 행은 다른 문장의 값이나 계산 방법을 바꿔 다시 비교한 결과입니다.</p>
+<table><thead><tr><th>비교 대상</th><th>다른 값 수</th><th>다른 행 수</th><th>최대 절댓값 차이</th></tr></thead><tbody id="trace"></tbody></table>
+<p class="note">첫 투영부터 두 번째 투영까지는 95토큰 × 8개 전문가로 760행입니다. 결합한 출력은 토큰당 한 행으로 95행입니다. 다른 문장의 값을 0으로 만드는 대조는 배정 건수를 고정하고 선택한 쪽의 원래 계산과 비교합니다.</p>
+</section>
+<div class="foot"><span><a href="DRIFT.md">판정과 한계</a><a href="single.html">이전 실험</a><a href="drift-audit.json">216 검산</a><a href="loads-audit.json">독립 검산</a></span><a id="raw">이 문항의 원자료</a></div>
+</main>
+<script type="application/json" id="data">__RECORDS__</script>
+<script>
+const el=id=>document.getElementById(id), groups=JSON.parse(el("data").textContent);
+let data=groups["216"],study="216";
+const labels={
+  all:["40개 층의 건수 교환","층마다 다른 일곱 문장의 실제 벡터와 가중치는 0으로 두고, 상대편의 전문가별 배정 건수에 맞춰 대상만 다시 계산합니다.",1],
+  zero:["0층 출력만 교환","0층에서 대상의 전문가 결합 출력만 상대편에서 가져오고 이후에는 일곱 문장을 그대로 둡니다.",1],
+  later:["1~39층의 건수 교환","0층은 원래 방식으로 계산하고 그다음부터 상대편의 배정 건수만 사용합니다.",1],
+  back:["원래 건수로 복원","각 층에서 상대편 건수로 계산한 뒤 원래 건수로 다시 계산해 그 값을 전달합니다.",0],
+  undo:["0층 출력 복원","교환한 전문가 출력을 원래 값으로 복원한 뒤 39개 층을 다시 계산합니다.",0],
+  alone:["대상만 전문가에 전달","각 층의 전문가 계산만 대상 문장으로 분리합니다. 나머지 연산은 계속 여덟 문장으로 실행합니다.",2],
+  native:["교환 전","다른 일곱 문장의 분할만 달라진 조건입니다.",1]
+};
+const keys=Object.keys(labels), winner=z=>z.map((v,i)=>v===Math.max(...z)?"ABCD"[i]:"").join(""),
+ equal=(x,y)=>x.every((v,i)=>v===y[i]), cut=()=>el("cut").value, side=()=>el("side").value;
+const changed=(row,x)=>winner(row[x].scores.a.native)!==winner(row[x].scores.b.native);
+const fmt=v=>v.toLocaleString("ko-KR");
+function compare(row,x,s,arm,ref){
+  const target=row[x],other=s==="a"?"b":"a", own=target.scores[s], opp=target.scores[other];
+  const value=own[arm],base=[own.native,opp.native,opp[arm]][ref];
+  const mask=target.different[s][arm][ref];
+  const match=Array.from({length:40},(_,i)=>Math.floor(mask/2**i)%2===0);
+  return {match,base,value,own,opp};
+}
+function rowScore(label,z){
+  return "<tr><td>"+label+"</td>"+z.map(v=>'<td'+(v===Math.max(...z)?' class="best"':'')+'>'+v.toFixed(3)+'</td>').join("")+"<td>"+winner(z)+"</td></tr>";
+}
+let index=0;
+function select(k){
+  index=(k+data.length)%data.length;
+  const item=data[index],x=cut(),s=side(),arm=el("arm").value,ref=Number(el("ref").value);
+  const {match,base,value,own,opp}=compare(item,x,s,arm,ref), t=item[x], picks=winner(own.native)+" → "+winner(opp.native);
+  const count=data.filter(q=>changed(q,x)).length;
+  el("grid").innerHTML=data.map((q,i)=>'<button data-k="'+i+'" aria-label="'+q.cohort+'번의 '+(i%96+1)+'번째 목록, '+(changed(q,x)?"1위 변화":"1위 유지")+'" aria-pressed="'+(i===index)+'" class="dot '+(changed(q,x)?"changed":"")+'">'+(i%96+1)+'</button>').join("");
+  el("legend").textContent=(study==="216"?"앞 96개는 214번, 뒤 96개는 215번입니다. ":"")+"주황색 "+count+"개는 두 원래 실행에서 1위 또는 동점이 바뀌었습니다.";
+  el("selected").textContent=item.cohort+"번　"+(index%96+1)+" / 96";
+  el("prompt").textContent=item.question;
+  el("options").innerHTML=item.options.map((v,i)=>"<span><b>["+item.labels[i]+"]</b> "+v+"</span>").join("");
+  el("gold").textContent="정답은 "+(item.answer||"D")+"입니다.";
+  el("nextChange").disabled=count===0;
+  el("pair").textContent=x==="orig"?"대상은 같은 94토큰 원문입니다. 다른 일곱 문장만 반대쪽 수를 묻도록 질문과 보기를 바꿨습니다.":"두 조건 모두 B와 D를 같은 방식으로 읽습니다. B의 분할 예시　"+(x==="3"?'“ ” + “[B” + “]”':'“ [” + “B” + “]”');
+  el("summary").textContent="원래 1위는 "+picks+"입니다. 선택한 실행의 1위는 "+winner(value)+"입니다.";
+  el("explain").textContent=labels[arm][1];
+  el("layers").innerHTML=match.map((ok,i)=>'<span title="'+i+'층 '+(ok?"일치":"차이")+'" class="cell '+(ok?"":"miss")+'"></span>').join("");
+  el("states").textContent=match.filter(Boolean).length+" / 40층 일치";
+  el("scorematch").textContent=value.filter((v,i)=>v===base[i]).length+" / 4개 일치";
+  el("scores").innerHTML=rowScore("내 조건",own.native)+rowScore("상대 조건",opp.native)+rowScore("개입 후",value)+rowScore("비교 기준",base);
+  el("details").hidden=el("solobox").hidden=!t.solo;
+  const shifts=t.loads.map(v=>v/2), peak=Math.max(...shifts);
+  el("bars").innerHTML=shifts.map((v,i)=>'<span title="'+i+'층 · '+v+'행" style="display:block;border-radius:3px;background:#397891;height:'+v*100/Math.max(1,peak)+'%"></span>').join("");
+  el("barinfo").textContent="0층에서 "+shifts[0]+"행, 최댓값은 "+shifts.indexOf(peak)+"층의 "+peak+"행입니다. 각 층에서 일곱 문장이 만드는 전체 배정 건수는 "+fmt((x==="orig"?94:95)*7*8)+"건입니다.";
+  el("raw").href=(study==="216"?"single-":"loads-")+item.cohort+(index%96<48?"a":"b")+(study==="216"?"/drift-":"/loads-")+item.block%3+".json";
+  if(!t.solo)return;
+  el("solo").textContent="모든 연산을 한 문장씩 계산했을 때 A~D는 "+t.solo.join(", ")+"입니다. 전문가만 분리했을 때는 "+own.alone.join(", ")+"입니다.";
+  const lines=[["첫 투영 · 게이트","gate"],["첫 투영 · 값","up"],["활성화와 곱","product"],["두 번째 투영","down"],["결합 출력","out"],["다른 입력값을 0으로",s+".zero.out"],["한 행씩 계산","row.out"],["BF16 중간 합 제한","strict.out"]];
+  el("trace").innerHTML=lines.map(([label,key])=>{
+    const [n,r,m]=t.stats[key];
+    return "<tr><td>"+label+"</td><td>"+fmt(n)+"</td><td>"+fmt(r)+"</td><td>"+Number(m.toPrecision(4))+"</td></tr>";
+  }).join("");
+
+}
+function jump(){
+  for(let d=1;d<=data.length;d++){
+    const k=(index+d)%data.length;
+    if(changed(data[k],cut())){select(k);return;}
+  }
+  select(Math.max(index,0));
+}
+
+el("arm").onchange=()=>{el("ref").value=String(labels[el("arm").value][2]);select(index)};
+el("ref").onchange=el("side").onchange=el("cut").onchange=()=>select(index);
+el("next").onclick=()=>select(index+1);el("prev").onclick=()=>select(index-1);el("nextChange").onclick=jump;
+el("grid").onclick=e=>{if(e.target.dataset.k!==undefined){select(Number(e.target.dataset.k));el("grid").children[index].focus({preventScroll:true})}};
+function setStudy(){
+study=el("study").value||"216";
+data=groups[study];
+const orig=study==="218", initial=orig?"orig":"3";
+el("arm").innerHTML=keys.filter(v=>v in data[0][initial].scores.a).map(v=>'<option value="'+v+'">'+labels[v][0]+'</option>').join("");
+el("arm").value="all";el("ref").value="1";
+el("cut").innerHTML=orig?'<option value="orig">원문 · 94토큰</option>':'<option value="3">여는 괄호와 글자를 묶음</option><option value="0">기본 분할</option>';
+el("side").innerHTML=orig?'<option value="a">같은 질문 → 반대 질문</option><option value="b">반대 질문 → 같은 질문</option>':'<option value="a">기본 → 묶음</option><option value="b">묶음 → 기본</option>';
+el("cut").value=initial;el("side").value="a";el("cut").disabled=orig;
+labels.native[1]=orig?"다른 일곱 문장의 질문과 보기 배치만 달라진 조건입니다.":"다른 일곱 문장의 분할만 달라진 조건입니다.";
+const pairs=data.flatMap(r=>(orig?["orig"]:["0","3"]).flatMap(x=>["a","b"].map(s=>r[x].different[s])));
+const exact=pairs.filter(q=>q.all[1]===0&&q.back[0]===0).length;
+el("totals").innerHTML=[[fmt(data.length),study==="216"?"재사용한 목록":"독립 목록"],[exact+" / "+pairs.length,"40층 교환과 복원 모두 일치"],[fmt(data.filter(r=>changed(r,initial)).length)+" / "+data.length,orig?"원문에서 1위 변화":"두 글자를 묶었을 때 1위 변화"]].map(([n,s])=>"<div><strong>"+n+"</strong><span>"+s+"</span></div>").join("");
+index=-1;jump();
+}
+el("study").onchange=setStudy;
+setStudy();
+</script>
+</body></html>

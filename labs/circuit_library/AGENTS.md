@@ -1,5 +1,7 @@
 # Circuit library contributor notes
 
+For studies 216–218 preserve the target row, eight-row batch and measurement precision. Treat 216 as reuse of 214 and 215, 217 as new BD numbers and 218 as a separate template extension. Check the [count controls](experiments/cale/DRIFT.md) and [replay protocol](REPRODUCE.md#routing-count-replay). Report tied maxima, all-score equality and hidden-state equality separately.
+
 For studies 212–215 keep the failed original studies, token boundary checks, matched eligibility and batch reruns separate. Use the [paired score replay](experiments/cale/SPACING.md) and [protocol](REPRODUCE.md#matched-token-boundaries). Never count a repeated diagnostic as an additional list.
 
 For studies 210 and 211, follow [the recorded score checks](REPRODUCE.md#token-positions-after-the-labels). Preserve the two cohorts and both expert settings. The reciprocal prediction uses study 211 alone as confirmation. Keep tokenizer calibration separate from measured model choices.

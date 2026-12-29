@@ -1,0 +1,1010 @@
+{
+  "protocol": "e33a3b9ab9d2210d13f98d7f01c8c2fe2453244abae470a32721a7bdc13550e8",
+  "studies": {
+    "217": {
+      "files": [
+        "5a224dd7343559516b7a3e75f5afbe4142cb2d9b1ed8b11c46c7631e2a6f0fe1",
+        "64a442a33ee268ece2ae904fc164690ee0aae5dcfa680dea61139a5158fa932f",
+        "b1528397ab2624706d4161075f2b547d9e69669e297a94a12e9864498192d42c",
+        "b0206447d0aa0d18a605962154b1cfae4ad2d14f342b8b7c57815248def4cffe",
+        "f4cfe0c17b498438cdf629c6a47c0c6acd07ccf8426eeb80b813efed20e0d9d5",
+        "4f957241d1150afe31485aa044fcd5001208bc4b2a2ae7acd2c4c1eb30110c76"
+      ],
+      "targets": {
+        "0": {
+          "comparisons": {
+            "peer": {
+              "score_changes": 96,
+              "winner_set_changes": 6,
+              "unique_to_unique_changes": 6
+            },
+            "zero_vs_original": {
+              "score_changes": 192,
+              "winner_set_changes": 9,
+              "unique_to_unique_changes": 9
+            },
+            "zero": {
+              "score_changes": 192,
+              "winner_set_changes": 11,
+              "unique_to_unique_changes": 11
+            },
+            "all": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0
+            },
+            "back": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0
+            },
+            "alone": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0
+            }
+          },
+          "hidden": {
+            "zero": {
+              "all_matches": 0,
+              "misses_by_layer": [
+                0,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192
+              ]
+            },
+            "all": {
+              "all_matches": 192,
+              "misses_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "back": {
+              "all_matches": 192,
+              "misses_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "alone": {
+              "all_matches": 192,
+              "misses_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "performance": {
+            "native": {
+              "correct": [
+                91,
+                89
+              ],
+              "ties": [
+                0,
+                0
+              ],
+              "mean_margin": [
+                7.368489583333333,
+                7.520182291666667
+              ]
+            },
+            "zero": {
+              "correct": [
+                91,
+                88
+              ],
+              "ties": [
+                0,
+                0
+              ],
+              "mean_margin": [
+                7.649739583333333,
+                7.320963541666667
+              ]
+            },
+            "all": {
+              "correct": [
+                89,
+                91
+              ],
+              "ties": [
+                0,
+                0
+              ],
+              "mean_margin": [
+                7.520182291666667,
+                7.368489583333333
+              ]
+            },
+            "back": {
+              "correct": [
+                91,
+                89
+              ],
+              "ties": [
+                0,
+                0
+              ],
+              "mean_margin": [
+                7.368489583333333,
+                7.520182291666667
+              ]
+            },
+            "alone": {
+              "correct": [
+                90,
+                90
+              ],
+              "ties": [
+                0,
+                0
+              ],
+              "mean_margin": [
+                7.639973958333333,
+                7.639973958333333
+              ]
+            }
+          },
+          "verdict": {
+            "native_movement": true,
+            "count_exchange": true,
+            "count_restore": true,
+            "isolation": true,
+            "first_output_alone": false,
+            "intact_task": true,
+            "primary": true
+          }
+        },
+        "3": {
+          "comparisons": {
+            "peer": {
+              "score_changes": 96,
+              "winner_set_changes": 33,
+              "unique_to_unique_changes": 31
+            },
+            "zero_vs_original": {
+              "score_changes": 192,
+              "winner_set_changes": 52,
+              "unique_to_unique_changes": 46
+            },
+            "zero": {
+              "score_changes": 192,
+              "winner_set_changes": 54,
+              "unique_to_unique_changes": 48
+            },
+            "all": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0
+            },
+            "back": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0
+            },
+            "alone": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0
+            }
+          },
+          "hidden": {
+            "zero": {
+              "all_matches": 0,
+              "misses_by_layer": [
+                0,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192
+              ]
+            },
+            "all": {
+              "all_matches": 192,
+              "misses_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "back": {
+              "all_matches": 192,
+              "misses_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "alone": {
+              "all_matches": 192,
+              "misses_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "performance": {
+            "native": {
+              "correct": [
+                44,
+                50
+              ],
+              "ties": [
+                0,
+                2
+              ],
+              "mean_margin": [
+                -0.2265625,
+                0.22265625
+              ]
+            },
+            "zero": {
+              "correct": [
+                54,
+                47
+              ],
+              "ties": [
+                1,
+                3
+              ],
+              "mean_margin": [
+                0.10807291666666667,
+                -0.11783854166666667
+              ]
+            },
+            "all": {
+              "correct": [
+                50,
+                44
+              ],
+              "ties": [
+                2,
+                0
+              ],
+              "mean_margin": [
+                0.22265625,
+                -0.2265625
+              ]
+            },
+            "back": {
+              "correct": [
+                44,
+                50
+              ],
+              "ties": [
+                0,
+                2
+              ],
+              "mean_margin": [
+                -0.2265625,
+                0.22265625
+              ]
+            },
+            "alone": {
+              "correct": [
+                52,
+                52
+              ],
+              "ties": [
+                1,
+                1
+              ],
+              "mean_margin": [
+                -0.21940104166666666,
+                -0.21940104166666666
+              ]
+            }
+          },
+          "verdict": {
+            "native_movement": true,
+            "count_exchange": true,
+            "count_restore": true,
+            "isolation": true,
+            "first_output_alone": false,
+            "intact_task": null,
+            "primary": true
+          }
+        }
+      },
+      "loss": {
+        "native.0.margin": {
+          "mean": 7.595052083,
+          "lower": 5.76138653,
+          "panels": [
+            6.471354167,
+            7.138020833,
+            8.268229167,
+            8.502604167
+          ],
+          "pass": true
+        },
+        "native.1.margin": {
+          "mean": 7.297526042,
+          "lower": 5.352752368,
+          "panels": [
+            6.53125,
+            6.989583333,
+            8.494791667,
+            7.174479167
+          ],
+          "pass": true
+        },
+        "native.0.win": {
+          "mean": 0.489583333,
+          "lower": 0.28125,
+          "panels": [
+            0.458333333,
+            0.5,
+            0.458333333,
+            0.541666667
+          ],
+          "pass": true
+        },
+        "native.1.win": {
+          "mean": 0.40625,
+          "lower": 0.197916667,
+          "panels": [
+            0.333333333,
+            0.458333333,
+            0.5,
+            0.333333333
+          ],
+          "pass": true
+        },
+        "alone.0.margin": {
+          "mean": 7.859375,
+          "lower": 5.739327439,
+          "panels": [
+            7.143229167,
+            8.7890625,
+            8.052083333,
+            7.453125
+          ],
+          "pass": true
+        },
+        "alone.1.margin": {
+          "mean": 7.859375,
+          "lower": 5.739327439,
+          "panels": [
+            7.143229167,
+            8.7890625,
+            8.052083333,
+            7.453125
+          ],
+          "pass": true
+        },
+        "alone.0.win": {
+          "mean": 0.395833333,
+          "lower": 0.189798864,
+          "panels": [
+            0.291666667,
+            0.583333333,
+            0.333333333,
+            0.375
+          ],
+          "pass": true
+        },
+        "alone.1.win": {
+          "mean": 0.395833333,
+          "lower": 0.189798864,
+          "panels": [
+            0.291666667,
+            0.583333333,
+            0.333333333,
+            0.375
+          ],
+          "pass": true
+        }
+      }
+    },
+    "218": {
+      "files": [
+        "1a91bfbad25d4f5cb1adb4f0648e8ac05f47a3542dfedca11b8ac105399925ad",
+        "f38b7d03dafb61769ee4e60af0ff4e556b545b8bad7136b73db65e210e0c01a7",
+        "c241fa528a97a85ec9ceb493a360a1dd7568cbcaca10a6a9e564aa618e972e74",
+        "8343e49e7b9dcc77f98b465549397ddf2f6f824dee3c83295373d71a92d0c631",
+        "33148d2c4762c7b3b3433b764d16143d92735307acb5e3dab02d9512a672a26c",
+        "82d1f4d11b5cfc1fd3aa3827b78fc4068f223038330759972fc2165371d712a8"
+      ],
+      "targets": {
+        "orig": {
+          "comparisons": {
+            "peer": {
+              "score_changes": 96,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0
+            },
+            "zero_vs_original": {
+              "score_changes": 192,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0
+            },
+            "zero": {
+              "score_changes": 192,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0
+            },
+            "all": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0
+            },
+            "back": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0
+            },
+            "alone": {
+              "score_changes": 0,
+              "winner_set_changes": 0,
+              "unique_to_unique_changes": 0
+            }
+          },
+          "hidden": {
+            "zero": {
+              "all_matches": 0,
+              "misses_by_layer": [
+                0,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192
+              ]
+            },
+            "all": {
+              "all_matches": 192,
+              "misses_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "back": {
+              "all_matches": 192,
+              "misses_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "alone": {
+              "all_matches": 192,
+              "misses_by_layer": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "performance": {
+            "native": {
+              "correct": [
+                96,
+                96
+              ],
+              "ties": [
+                0,
+                0
+              ],
+              "mean_margin": [
+                9.856160481770834,
+                9.91064453125
+              ]
+            },
+            "zero": {
+              "correct": [
+                96,
+                96
+              ],
+              "ties": [
+                0,
+                0
+              ],
+              "mean_margin": [
+                9.777506510416666,
+                9.985188802083334
+              ]
+            },
+            "all": {
+              "correct": [
+                96,
+                96
+              ],
+              "ties": [
+                0,
+                0
+              ],
+              "mean_margin": [
+                9.91064453125,
+                9.856160481770834
+              ]
+            },
+            "back": {
+              "correct": [
+                96,
+                96
+              ],
+              "ties": [
+                0,
+                0
+              ],
+              "mean_margin": [
+                9.856160481770834,
+                9.91064453125
+              ]
+            },
+            "alone": {
+              "correct": [
+                96,
+                96
+              ],
+              "ties": [
+                0,
+                0
+              ],
+              "mean_margin": [
+                9.805826822916666,
+                9.805826822916666
+              ]
+            }
+          },
+          "verdict": {
+            "native_movement": true,
+            "count_exchange": true,
+            "count_restore": true,
+            "isolation": true,
+            "first_output_alone": false,
+            "intact_task": true,
+            "primary": true
+          }
+        }
+      }
+    }
+  }
+}

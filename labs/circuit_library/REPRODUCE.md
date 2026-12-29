@@ -488,3 +488,43 @@ PY
 ```
 
 The local pre-run manifest bound 817 source and native input files to the exact private worktree revision. The public lab includes the runnable subset and no private Git repository, host settings, model weights, activation tensors or model-generated transcripts. Compare the trial references, protocol digests, paired logits and component checks. Execution times are allowed to differ.
+
+## Routing count replay
+
+In `labs/circuit_library` keep study 216 (the same 214 and 215 BD lists) separate from the 192 new lists in 217 and 218. The preregistered numerical contrasts and per-cohort exactness rules are in `drift_plan.py` and `loads_plan.py` under `experiments/cale`. The check uses complete BF16 experts and measured scores. These files contain no model weights or raw hidden states.
+
+```bash
+set -eo pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.drift_report | cmp - experiments/cale/drift-audit.json
+python -m experiments.cale.loads_report | cmp - experiments/cale/loads-audit.json
+python -m experiments.cale.drift_figure | cmp - experiments/cale/drift.html
+node tests/cale_drift_viewer.cjs
+python -m pytest -q tests/test_cale_drift*.py tests/test_cale_loads*.py
+```
+
+For a GPU replay, use the [prior full-checkpoint setup](#matched-token-boundaries) and the same accelerator type, library versions and math settings. Use a new destination and a single visible device per process. The 55% directory supplies the nonexpert backbone. Each layer receives the complete original expert tensors from the pinned source, not the reduced experts. The four 216 folders need the original rules, predictions, plain controls and companion files. New 217 and 218 folders start empty. Do not rerun a completed shard in place.
+
+```bash
+set -eo pipefail
+: "${ROOT:?fresh result parent}" "${PACK:?backbone}" "${MODEL_DIR:?full source}"
+python -m experiments.cale.loads_plan "$PACK" | cmp - experiments/cale/loads-inputs.json
+for name in single-214a single-214b single-215a single-215b; do
+  mkdir "$ROOT/$name"
+  cp experiments/cale/"$name"/{rules,predictions,plain-?,companions-?}.json "$ROOT/$name/"
+  for j in 0 1 2; do
+    python -m experiments.cale.drift_gpu "$ROOT/$name" "$PACK" "$MODEL_DIR" "$j"
+    cmp "$ROOT/$name/drift-$j.json" "experiments/cale/$name/drift-$j.json"
+  done
+done
+for pair in loads-217a:280387 loads-217b:280389 loads-218a:280392 loads-218b:280393; do
+  name=${pair%:*}
+  mkdir "$ROOT/$name"
+  for j in 0 1 2; do
+    python -m experiments.cale.loads_gpu "$ROOT/$name" "$PACK" "$MODEL_DIR" "${pair##*:}" "$j"
+    cmp "$ROOT/$name/loads-$j.json" "experiments/cale/$name/loads-$j.json"
+  done
+done
+```
+
+For each mode the three integer masks compare the target output after layers 0–39 with its own baseline, the other baseline and the opposite side of the same mode. Side a uses ordinary peer cuts in 216 and 217 or the same cue in 218. Side b changes those cuts or reverses the peer question and changes the peer options. A set bit means that some target value differed. The layer zero probe triples count differing elements and rows and give the peak absolute difference. The load triples instead count routes with altered expert load, changed rows with altered load and changed rows at constant load. Exact replay here is conditional on implementation and hardware. Preserve discrepancies on other systems as separate evidence.
