@@ -1,0 +1,25 @@
+{
+  "timing": "Descriptive protocol after native qualification, before seeing intervention scores. Cannot replace the registered gates.",
+  "sample": "For each displayed slot 1 and 2 and initial letter order AB/BA separately, 4 matched rows x 96 lists. Count ties and third choices explicitly as exceptions. No filtering on success.",
+  "patterns": "With digits untouched, classify exact truth tables over L,J,R. A row must have the original winner on each subset not containing every required part, and the peer on every subset containing them. No majority mapping. Compare live and fixed on the same rows.",
+  "paths": "For each of J and R use cumulative counts. Native and intact peer winners correct. L stays original, LX selects the peer. Blocking X restores L and keeping X preserves LX. X alone, LD, LO and both initial rotations stay original. Both rotated block controls and letter reset preserve LX and both rotated keep controls preserve L. Both backgrounds on the same rows. This stringent conjunction is descriptive, not a new success criterion.",
+  "states": [
+    "base",
+    "l",
+    "j",
+    "r",
+    "lj",
+    "lr",
+    "jr",
+    "ljr"
+  ],
+  "required": [
+    "l",
+    "j",
+    "r",
+    "lj",
+    "lr",
+    "jr",
+    "ljr"
+  ]
+}

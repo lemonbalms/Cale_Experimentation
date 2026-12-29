@@ -55,6 +55,11 @@ def unique():
 
 def generate(seed):
     check(seed in SEEDS, "unassigned seed")
+    return layout_rows(seed)
+
+
+def layout_rows(seed):
+    """Shared crossed layout. Each study separately seals its seeds and IDs."""
     template = previous.generate(seed)
     rows = []
     for block in range(48):
@@ -161,7 +166,10 @@ def predictions(rows):
 
 
 def batch_inputs(seed, tok):
-    rows = generate(seed)
+    return encode_rows(generate(seed), tok)
+
+
+def encode_rows(rows, tok):
     prompts = legend_plan.prompts(rows, "tag")
     ids = [
         tok.apply_chat_template(

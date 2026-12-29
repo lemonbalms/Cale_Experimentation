@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cale · 글자 옆의 상태를 바꾸면</title>
+<style>
+:root{--fg:#132f34;--p:#176d62;--q:#9a3d1a;--a:#f8ebdf;--b:#dff2eb;--line:#d4dfda}
+*{box-sizing:border-box}
+body{margin:0;background:#fafbf8;color:var(--fg);font:16px/1.65 system-ui,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1140px;margin:auto;padding:26px 4vw}
+header{padding-top:42px}header div{display:flex;justify-content:space-between;color:var(--p);font-size:.82em;font-weight:700;letter-spacing:.12em}
+h1,h2,h3{line-height:1.35;letter-spacing:-.035em}h1{font-size:clamp(28px,4vw,46px);margin:.46em 0 .25em}h2{margin:0 0 12px;font-size:23px}h3{margin:4px 0;font-size:17px}
+p{margin:.45em 0}a{color:var(--p)}main{padding-top:0}
+section{border-top:1px solid var(--line);padding:24px 0}
+article{background:white;border:1px solid var(--line);border-radius:13px;padding:20px;min-width:0}
+.flex{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label,small,footer,.note{font-size:14px;color:#496061}label{display:grid;gap:3px}
+select,button,input{font:inherit;color:var(--fg);border:1px solid #97b0a9;border-radius:7px;padding:8px 11px;background:white;min-height:40px}
+button{cursor:pointer;font-size:14px}button:hover,button:focus,select:focus{background:#f1f9f5}
+button[aria-pressed=true]{background:var(--fg);color:white;border-color:var(--fg)}
+input{width:90px}.capsule{color:var(--p);font-weight:bold}
+#id{overflow-wrap:anywhere}#question{font-size:19px;margin:20px 0 12px}
+.original,.peer{display:inline-block;border-radius:5px;padding:1px 7px;font-weight:700;color:var(--q);background:var(--a)}
+.peer{color:var(--p);background:var(--b)}
+.sentence{font:600 clamp(14px,1.8vw,19px)/1.9 ui-monospace,monospace;letter-spacing:.015em;white-space:pre-wrap}
+#strip{display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px;margin:12px 0}
+#strip div{display:flex;gap:2px;align-items:stretch}
+#strip span{min-width:23px;height:49px;line-height:1.35;text-align:center;font:600 15px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:5px;padding:2px;color:#536666;background:#f4f6f3}
+#strip i{font:11px/1.6 ui-monospace,monospace;display:block}
+#strip span.used{background:var(--b);border-color:#71b4a3;color:#0b514c}#strip span.tail{min-width:77px;font-size:13px}
+#toggle{margin-top:16px;gap:7px}
+#selection{min-height:42px;font-size:15px;margin-top:12px}
+.bar{display:grid;grid-template-columns:25px 1fr 94px;gap:10px;align-items:center;margin:14px 0}
+.bar div{background:#ebf0ed;height:16px;border-radius:4px;overflow:hidden}.bar b{display:block;height:100%;background:#8ca8a5}
+.bar.lead b{background:var(--p)}.bar output{text-align:right;font-size:14px}.lead{color:var(--p);font-weight:700}
+.wrap{overflow-x:auto;margin-top:14px}
+table{width:100%;min-width:425px;border-collapse:collapse;font-size:14px;line-height:1.5;text-align:right}
+th,td{border-bottom:1px solid var(--line);padding:8px 5px}
+td:first-child,th:first-child{text-align:left}th{color:#526667}
+td button{font-size:13px;min-height:30px;padding:5px 9px}
+.num{font-size:26px;line-height:1;margin:12px 0 15px}
+#summary{margin:16px 0}
+#summary article{padding:15px 20px}
+#summary .bar{grid-template-columns:112px minmax(30px,1fr) 44px;font-size:14px;margin:8px 0}
+#summary button{border:0;background:transparent;text-decoration:underline;color:var(--p);padding:0;min-height:28px;font-weight:650}
+#summary .bar div{height:12px}
+#summary .bar b.j{background:#087662}
+#summary .bar b.r{background:#94512a}
+summary{cursor:pointer;font-size:15px;color:var(--p)}
+footer{padding-top:0;padding-bottom:55px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}article{padding:14px}.flex{gap:9px}header{padding-top:22px}section{padding:20px 0}}
+</style>
+</head>
+<body>
+<header>
+<div><span>CALE　/　QWEN4</span><span>210 · 211</span></div>
+<h1>글자 옆의 상태를 바꾸면 답도 바뀔까?</h1>
+<p>같은 숫자와 질문에서 앞 두 보기의 글자만 서로 바꿨다. 바뀐 문장을 읽은 모델의 상태를 원래 문장에 옮겨서 A~D의 다음 토큰 점수를 다시 계산했다.</p>
+</header>
+<main>
+<section>
+<div class="flex"><h2>두 방향에서 모두 답이 바뀐 문항</h2>
+<label>비교할 실험<select id="cohort"><option value="211">211 · 독립 확인</option><option value="210">210 · 탐색</option></select></label></div>
+<p>AB 문장에서 글자와 선택한 부분을 옮겨 새 정답을 얻고, BA 문장에서 그 부분만 되돌려 원래 정답을 얻은 쌍을 셌다. 보기별 384쌍 중 두 원본도 맞힌 경우만 포함했다.</p>
+<div class="cols" id="summary"></div>
+<p class="note" id="decision"></p>
+</section>
+<section>
+<h2>한 문항씩 비교하기</h2>
+<div class="flex">
+<label>목록 묶음<select id="group"><option>211a</option><option>211b</option><option>210a</option><option>210b</option></select></label>
+<label>볼 문항<select id="filter"><option value="first">첫 보기 · AB</option><option value="second">둘째 보기 · AB</option><option value="inverse">앞 두 보기 · BA</option><option value="other">뒤 두 보기 대조</option><option value="disagree">두 개입의 1위가 다른 문항</option><option value="tie">동점 포함</option><option value="all">전체</option><option id="paired" value="paired" disabled>양방향 사례 선택</option></select></label>
+<label>마지막 전문가<select id="layout"><option value="live">재계산</option><option value="fixed">앞 위치 고정</option></select></label>
+<div class="flex"><button id="prev" aria-label="이전 문항">←</button><label>문항 번호<input id="index" min="1" type="number" value="1"></label><button id="next" aria-label="다음 문항">→</button></div>
+</div>
+<p class="note" id="id"></p>
+<div id="question"></div>
+<div class="cols" id="queries"></div>
+<details id="directions">
+<summary>이 문항에서 상태를 반대로 옮긴 결과도 보기</summary>
+<p class="note">위의 양방향 비교는 마지막 전문가를 재계산한다. 먼저 AB에 글자와 선택한 부분을 더하고, 다음에는 BA에서 그 부분만 원복한다. 문장 대신 내부 상태를 바꾼다.</p>
+<div id="pairs" class="wrap"></div>
+</details>
+</section>
+<section id="change">
+<h2>01　23층에서 가져온 위치</h2>
+<p>초록색 칸은 교환 문장에서 가져온 상태다. 원래 문장의 나머지 상태와 결합했다. 아래에서 다른 조합을 고르면 실측 점수가 바뀐다.</p>
+<div id="toggle" class="flex"></div>
+<div id="strip"></div>
+<div class="note">두 문장의 처음 54개 토큰은 23층 출력이 일치했다. 칸 아래 숫자는 끝에서 센 위치다. · 표시는 공백이며, 마지막 13개 칸은 묶어서 표시한다.</div>
+<div id="selection" aria-live="polite"></div>
+<div class="cols">
+<article><h3>개입 전</h3><div id="before"></div></article>
+<article><h3>개입 후</h3><div id="after"></div></article>
+</div>
+<p class="note">막대는 두 그래프에서 같은 최솟값과 최댓값을 쓴다. 오른쪽은 확률로 변환하기 전의 점수다. 동점은 따로 표시한다.</p>
+</section>
+<section>
+<h2>02　어떤 조합에서 1위가 달라졌나</h2>
+<p>L은 앞 두 글자, J는 닫는 괄호와 바로 다음 공백, R은 앞 두 글자·괄호·공백·숫자를 뺀 나머지 위치다. 여덟 조건에서 앞 두 숫자의 네 자리는 원래 상태다.</p>
+<div class="wrap" id="matrix"></div>
+</section>
+<section>
+<h2>03　24층에서 그 신호를 차단하고 되돌리면</h2>
+<div class="flex"><label>글자에 더한 부분<select id="cut"><option value="j">J · 괄호와 공백</option><option value="r">R · 그 밖의 문맥</option></select></label></div>
+<p id="pathnote"></p>
+<div class="wrap" id="paths"></div>
+<details><summary>같은 길이로 방향을 바꾼 대조와 주변 위치 대조</summary><div class="wrap" id="controls"></div></details>
+</section>
+<section>
+<h2>04　같은 문항에서 여덟 선택이 모두 일치한 수</h2>
+<p>각 묶음의 첫 보기 AB 전체 384건에서 확인했다. 예를 들어 L+J는 두 부분이 동시에 바뀐 조건에서만 교환 문장의 정답을 고르고 나머지 여섯 조건에서는 원래 정답을 고른 경우다. 마지막 전문가를 재계산하거나 앞 위치를 고정해도 같은 문항에서 이 규칙이 맞아야 한다.</p>
+<div id="counts" class="wrap"></div>
+<p id="gates"></p>
+<p class="note">위 표는 선택의 패턴이다. 사전 판정에는 방향 대조, 점수 차이, 96개 목록 단위의 불확실성을 추가로 반영했다. 더 큰 R 집합의 효과가 크더라도 모든 위치의 영향이 같다고 해석할 수 없다.</p>
+</section>
+</main>
+<footer><a href="SPAN.md">실험 해설</a>　·　<a href="span-audit.json">사전 판정 수치</a>　·　<a href="span-joint.json">문항별 패턴 집계</a>　·　Qwen4-35B-A3B BF16　·　오프라인 열람</footer>
+<script type="application/json" id="payload">{{DATA}}</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($("payload").textContent);
+const names={base:'원래 상태',l:'L 글자',j:'J 괄호와 공백',r:'R 나머지',lj:'L + J',lr:'L + R',jr:'J + R',ljr:'L + J + R',d:'숫자',ld:'글자와 숫자',lb:'글자와 괄호',ls:'글자와 공백',lo:'글자와 뒤 보기의 구분자',full:'전체 교환'};
+const cache=new Map();
+function read(g,i,k,layout){
+  const key=k==='base'||layout==='live'?k:k+'.fixed';
+  const a=data.keys.indexOf(key);
+  if(a<0)throw Error(key);
+  if(!cache.has(g)){
+    const raw=atob(data.groups[g].scores);
+    const words=new Uint32Array(raw.length/2);
+    for(let n=0;n<words.length;n++)words[n]=(raw.charCodeAt(2*n)+256*raw.charCodeAt(2*n+1))<<16;
+    cache.set(g,new Float32Array(words.buffer));
+  }
+  const start=(i*data.keys.length+a)*4;
+  return Array.from(cache.get(g).subarray(start,start+4));
+}
+function winner(z){
+  const m=Math.max(...z);
+  return z.filter(x=>x===m).length===1?'ABCD'[z.indexOf(m)]:'동점';
+}
+function indices(g,layout,filter){
+  const rows=data.groups[g].rows;
+  return rows.map((r,i)=>i).filter(i=>{
+    const [,list,letters,options,slot]=rows[i];
+    if(filter==='first'||filter==='second')return letters[0]==='A'&&slot===(filter==='first'?0:1);
+    if(filter==='inverse')return letters[0]==='B'&&slot<2;
+    if(filter==='other')return slot>1;
+    if(filter==='paired'){
+      if(slot!==Number($('filter').dataset.slot)||letters[0]!=='A')return false;
+      const key=$('filter').dataset.cut, a=letters[slot],b=rows[i^1][2][slot];
+      return winner(read(g,i,'base','live'))===a&&winner(read(g,i^1,'base','live'))===b&&
+          winner(read(g,i,'l'+key,'live'))===b&&winner(read(g,i^1,key,'live'))===a;
+    }
+    if(filter==='disagree')return winner(read(g,i,'lj',layout))!==winner(read(g,i,'lr',layout));
+    if(filter==='tie')return data.cube.some(k=>winner(read(g,i,k,layout))==='동점');
+    return true;
+  });
+}
+function picked(key){
+  if(key==='base')return [];
+  if(key==='full')return Array.from({length:40},(_,i)=>i-40);
+  return [...key].flatMap(letter=>data.positions[letter==='o'?'other':letter.toUpperCase()]);
+}
+function strip(row,peer,key){
+  const cells=picked(key);
+  let html='';
+  for(let j=0;j<4;j++){
+    const start=-40+7*j;
+    const label=cells.includes(start)?peer[2][j]:row[2][j];
+    const parts=[(j===0?'[':'')+label,']','·',...row[3][j],j===3?'↵':'·','·['];
+    html+='<div>'+parts.slice(0,j===3?6:7).map((c,m)=>'<span class="'+(cells.includes(start+m)?'used':'')+'">'+c+'<i>'+String(start+m)+'</i></span>').join('')+'</div>';
+  }
+  return html+'<div><span class="tail '+(cells.includes(-1)?'used':'')+'">응답 지시<i>−13 … −1</i></span></div>';
+}
+const fmt=n=>String(Math.round(n*100000)/100000);
+function plot(z,lo,hi){
+  const w=winner(z);
+  return '<div class="num">1위 '+w+'</div>'+z.map((s,i)=>'<div class="bar '+('ABCD'[i]===w?'lead':'')+'"><strong>'+'ABCD'[i]+'</strong><div><b style="width:'+(100*(s-lo)/(hi-lo||1))+'%"></b></div><output>'+String(s)+'</output></div>').join('');
+}
+function table(lines,readOne,current){
+  return '<table><thead><tr><th>조건</th><th>1위</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody>'+lines.map(([k,label])=>{
+    const z=readOne(k), w=winner(z);
+    return '<tr><td>'+(current===null?label:'<button data-arm="'+k+'" aria-pressed="'+(k===current)+'">'+label+'</button>')+'</td><td><b>'+w+'</b></td>'+z.map((s,i)=>'<td>'+('ABCD'[i]===w?'<strong>'+s+'</strong>':s)+'</td>').join('')+'</tr>';
+  }).join('')+'</tbody></table>';
+}
+let arm='lj';
+function render(){
+  const g=$('group').value, layout=$('layout').value,filter=$('filter').value;
+  const valid=indices(g,layout,filter), empty=!valid.length;
+  if(empty){$('filter').value='all';valid.push(...indices(g,layout,'all'))}
+  const n=Math.min(valid.length,Math.max(1,Math.trunc(Number($('index').value))||1));
+  $('index').max=valid.length;$('index').value=n;
+  const i=valid[n-1], row=data.groups[g].rows[i],peer=data.groups[g].rows[i^1];
+  const [id,list,letters,options,slot,cue]=row;
+  $('id').textContent=(empty?'해당 문항이 없어 전체를 표시합니다. ':'')+n+' / '+valid.length+'　·　'+id;
+  $('question').innerHTML='목록 <b>'+list.join('　')+'</b>에서 <b>'+(cue?'마지막':'첫 번째')+' 수 '+options[slot]+'</b>에 붙은 글자를 묻는다.';
+  $('queries').innerHTML=[row,peer].map((r,j)=>'<article><h3>'+(j?'글자를 바꾼 문장':'원래 문장')+'</h3><div class="sentence">'+r[3].map((num,k)=>'['+r[2][k]+'] '+num).join('  ')+'</div>정답 <span class="'+(j?'peer':'original')+'">'+r[2][r[4]]+'</span></article>').join('');
+  $('toggle').innerHTML=Object.entries(names).map(([k,v])=>'<button data-arm="'+k+'" aria-pressed="'+(k===arm)+'">'+v+'</button>').join('');
+  $('strip').innerHTML=strip(row,peer,arm);
+  const ab=i&~1,ba=ab+1;
+  const both={start:[ab,'base'],end:[ba,'base'],addj:[ab,'lj'],backj:[ba,'j'],addr:[ab,'lr'],backr:[ba,'r']};
+  $('pairs').innerHTML=table([['start','AB 원본'],['end','BA 원본'],['addj','AB에 글자와 J 이식'],['backj','BA에서 J만 원복'],['addr','AB에 글자와 R 이식'],['backr','BA에서 R만 원복']],k=>read(g,...both[k],'live'),null);
+  $('directions').open=$('filter').value==='paired';
+  const get=k=>read(g,i,k,layout);
+  const before=get('base'),after=get(arm),lo=Math.min(...before,...after),hi=Math.max(...before,...after);
+  $('before').innerHTML=plot(before,lo,hi);$('after').innerHTML=plot(after,lo,hi);
+  const delta=z=>z['ABCD'.indexOf(peer[2][slot])]-z['ABCD'.indexOf(letters[slot])];
+  $('selection').textContent=names[arm]+'　·　교환한 위치 '+picked(arm).length+'개　·　'+(slot<2?'새 정답에서 원래 정답을 뺀 점수 차이 '+fmt(delta(before))+' → '+fmt(delta(after)):'대조 문항에서 정답은 그대로 '+letters[slot]+'이다.');
+  $('matrix').innerHTML=table(data.cube.map(k=>[k,names[k]]),get,arm);
+  const c=$('cut').value, v=c+'.', title=c.toUpperCase();
+  $('pathnote').textContent='글자만 바꾼 L에서 '+title+'를 더한 뒤, 24층 출력에서 '+title+'의 변화만 막거나 남겼다. 복원은 차단한 위치에 바뀐 값을 다시 넣는다.';
+  $('paths').innerHTML=table([['l','글자만'],['l'+c,'글자 + '+title],[v+'block',title+' 차단'],[v+'keep',title+'만 유지'],[v+'rescue','차단 후 재삽입'],[v+'revert','유지 후 원복']],get,null);
+  $('controls').innerHTML=table([['n0','입력 방향 1'],['n1','입력 방향 2'],['block0','차단 방향 1'],['block1','차단 방향 2'],['keep0','유지 방향 1'],['keep1','유지 방향 2'],['near','글자 위치 복원']].map(([k,t])=>[v+k,t]),get,null);
+}
+function overview(){
+  const group=$('cohort').value, stats=data.reciprocal[group];
+  $('summary').innerHTML=['1','2'].map(slot=>{
+    const counts=stats.panels[slot].counts;
+    return '<article><h3>'+(slot==='1'?'첫 보기　A → B':'둘째 보기　B → A')+'</h3>'+['j','r'].map(c=>{
+      const n=counts[c].both,label=c==='j'?'J 괄호·공백':'R 나머지 문맥';
+      return '<div class="bar"><span>'+(n?'<button data-pair="'+slot+c+'" title="해당 문항 보기">'+label+'</button>':label)+'</span><div><b class="'+c+'" style="width:'+100*n/384+'%"></b></div><output>'+n+'</output></div>';
+    }).join('')+'</article>';
+  }).join('');
+  $('decision').textContent=(group==='210'?'210번에서 관찰한 차이로 독립 검증의 예측을 정했다. ':'211번에서 두 보기의 추가 비교 기준을 '+(stats.pass?'통과했다. ':'통과하지 못했다. '))+'보기 위치와 원래 정답 글자가 함께 바뀌므로 둘의 영향을 분리할 수 없다. 밑줄을 누르면 해당 문항을 열 수 있다.';
+}
+function aggregate(){
+  $('counts').innerHTML='<table><thead><tr><th>필요한 부분</th><th>210번</th><th>211번</th></tr></thead><tbody>'+['l','j','r','lj','lr','jr','ljr','other'].map(k=>'<tr><td>'+(names[k]||'그 밖의 패턴')+'</td>'+['210','211'].map(g=>'<td>'+data.primary[g].both[k]+' / 384</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  const labels={j_site:'J 위치',r_site:'R 위치',j_path:'J의 24층 경로',r_path:'R의 24층 경로',joint:'L을 고정한 J와 R의 결합',bracket:'괄호 우세',space:'공백 우세'};
+  $('gates').textContent='두 묶음과 두 계산 조건에서 통과한 비교는 '+(Object.keys(labels).filter(k=>data.gates[k]).map(k=>labels[k]).join(', ')||'없음')+'입니다.';
+}
+for(const id of ['group','layout','filter'])$(id).onchange=()=>{$('index').value=1;render()};
+$('index').onchange=$('cut').onchange=render;
+$('prev').onclick=()=>{$('index').value=Math.max(1,Number($('index').value)-1);render()};
+$('next').onclick=()=>{$('index').value=Number($('index').value)+1;render()};
+for(const area of ['toggle','matrix'])$(area).onclick=e=>{
+  const k=e.target.closest('button')?.dataset.arm;
+  if(k in names){arm=k;render();if(area==='matrix')$('change').scrollIntoView({block:'start'})}
+};
+$('cohort').onchange=overview;
+$('summary').onclick=e=>{
+  const code=e.target.closest('button')?.dataset.pair;
+  if(!code)return;
+  const [slot,cut]=code, g=$('cohort').value;
+  $('filter').dataset.slot=String(Number(slot)-1);$('filter').dataset.cut=cut;
+  $('paired').textContent=slot+'번 보기 · '+cut.toUpperCase()+' 양방향';
+  $('paired').disabled=false;
+  $('filter').value='paired';$('layout').value='live';$('cut').value=cut;arm='l'+cut;
+  $('group').value=indices(g+'a','live','paired').length?g+'a':g+'b';
+  $('index').value=1;render();$('group').scrollIntoView({block:'center'});
+};
+overview();aggregate();render();
+</script>
+</body></html>

@@ -1,5 +1,7 @@
 # Circuit library contributor notes
 
+For studies 210 and 211, follow [the recorded score checks](REPRODUCE.md#token-positions-after-the-labels). Preserve the two cohorts and both expert settings. The reciprocal prediction uses study 211 alone as confirmation. Keep tokenizer calibration separate from measured model choices.
+
 ## Scope
 
 This directory contains a standalone, zero-training intervention study. Keep the upstream labs independent. Run commands from this directory so `experiments.cale` resolves locally. Keep [README.md](README.md), [README.ko.md](README.ko.md) and the [protocol](REPRODUCE.md) aligned.

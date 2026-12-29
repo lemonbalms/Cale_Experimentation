@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+**[What happens just after the labels?](experiments/cale/SPAN.md)** On the 384 first-option AB pairs of independent study 211, transferring two layer 23 label states changed the answer to B in 21 cases. Adding the two closing brackets raised this to 311. With both brackets and spaces, 288 choices switched from A to B relative to the label edit. Blocking or retaining those four changes at layer 24 gave both expected answers on 280 of those 288 pairs. The second option behaved differently. [Inspect the scores offline](experiments/cale/span.html) · [Reproduce the comparison](REPRODUCE.md#token-positions-after-the-labels)
+
 **[Question and label crossover](experiments/cale/RECOMBINE.md)** In 209, moving two label states from a different question produced the answer for the original question under the new labels in 2,296 of 3,072 trials. Only four choices copied the donor answer. The first slot showed a directional bias. A separate joint-necessity test missed its 90% lower bound. [Inspect individual cases](experiments/cale/recombine.html) or [compare digit and context positions](experiments/cale/split-context.html).
 
 **[From a weight row to the answer](REPRODUCE.md#input-tables)** In 209, exchanging only token rows switched the answer to the relabelled target on 3,053/3,072 inputs. Restoring and retaining the two label states at layer 23 met both predictions in 1,516 of 3,037 correct-to-swapped cases. The first pair showed a much weaker joint effect. A separate winner-pattern test failed matched controls.

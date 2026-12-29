@@ -1,0 +1,129 @@
+{
+  "seed": 280350,
+  "rules": {
+    "model": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+    "prior": "Exclude all 8784 unordered earlier lists. Register two additional cohorts before inspecting any native outputs. 96 lists each, crossed prompts and original batches of eight as in 208. No reroll of errors.",
+    "question": "Does the extra 23-output state that makes the first displayed option follow the new letter reside immediately after the two letters, or outside those letters, delimiters and digits?",
+    "cohorts": {
+      "210": [
+        280350,
+        280357
+      ],
+      "211": [
+        280358,
+        280361
+      ]
+    },
+    "native": "Before interventions require both cohorts separately: at least 72/96 unique native winners in every one of 32 cells and 64/96 both-correct for every XOR 1..7 pairing. Require positive worst-competitor logit margin and signed win (unique correct +1, otherwise -1) in every 24-list panel x cell and every 100000-draw stratified paired lower bound per cell. Do not remove originally incorrect examples. Stop on failure.",
+    "sites": {
+      "L": [
+        -40,
+        -33
+      ],
+      "B": [
+        -39,
+        -32
+      ],
+      "S": [
+        -38,
+        -31
+      ],
+      "J": [
+        -39,
+        -38,
+        -32,
+        -31
+      ],
+      "D": [
+        -37,
+        -36,
+        -30,
+        -29
+      ],
+      "R": [
+        -35,
+        -34,
+        -28,
+        -27,
+        -26,
+        -25,
+        -24,
+        -23,
+        -22,
+        -21,
+        -20,
+        -19,
+        -18,
+        -17,
+        -16,
+        -15,
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "other": [
+        -25,
+        -24,
+        -18,
+        -17
+      ]
+    },
+    "arms": [
+      "l",
+      "j",
+      "r",
+      "lj",
+      "lr",
+      "jr",
+      "ljr",
+      "d",
+      "ld",
+      "lb",
+      "ls",
+      "lo",
+      "full",
+      "j.n0",
+      "j.n1",
+      "j.block",
+      "j.keep",
+      "j.near",
+      "j.block0",
+      "j.block1",
+      "j.keep0",
+      "j.keep1",
+      "j.rescue",
+      "j.revert",
+      "r.n0",
+      "r.n1",
+      "r.block",
+      "r.keep",
+      "r.near",
+      "r.block0",
+      "r.block1",
+      "r.keep0",
+      "r.keep1",
+      "r.rescue",
+      "r.revert"
+    ],
+    "design": "Swap AB vs BA only, mask XOR 1. Transfer from the natural same-question peer at output 23. L letters, B closing brackets, S spaces before digits, J=B+S, D four digits, R all other suffix positions including later options and answer prefix. Verify equal pre-option states. Measure all eight L,J,R combinations with D native. Add D, LD, LB, LS, L+four homologous later delimiter positions (lo), and full peer. Report four logits after recomputing layers 24-39, both final-expert backgrounds.",
+    "primary": "First physical option, original AB, peer BA. Hypothesis LJ more effective than LR. Reverse is the rival. For either: B versus strongest non-B, and unique B signed win (+1, otherwise -1). Require positive after LX and increase over L, X, LD, lo, both LX direction controls and the rival LY in both measures. Require positive interaction (LX-L)-(X-base) for B minus A. Separately test residual joint dependence: LJR positive and stronger than LJ and LR in both measures, with positive (LJR-LR)-(LJ-L) on B minus A. No subset conditioning.",
+    "specificity": "Measure subcomponents LB and LS in the L background. Predict LB greater than LS or reverse only if that direction passes for both measures. Report every physical slot and both AB/BA directions, ties fifth, same list counts, and nonqueried answers. Supporting first-slot effects never imply all slots.",
+    "path": "For each X=J,R contrast LX against L. On output 24 block X back to L, keep X only on L, compare to two equal-norm signed direction controls for both edits, and a nearby L-position reset. Require positive B preference for keep, A for block, closer to LX for keep than L, block and both keep controls, closer to L for block than LX, near and both block controls. Distances are absolute B versus strongest margin gap and winner mismatch including tie. Exact 4-score rescue to LX and reversion to L. A path claim also requires LX beating L, X and both input rotations. R and J have different widths. Do not infer equal per-token strength or unique storage.",
+    "invariants": "Verify all state replacements, lengths <=1e-9 relative error, exact paired full live scores, both rescues and reversions on both final backgrounds. Report directions separately. The final fixed background keeps the unedited receiver except at the last position. Baseline is always rechecked.",
+    "inference": "All tests first slot AB, four rows per list including misses. Same PCG64 stratified list resampling 100000 draws and one-sided 0.025/1024 cutoff as 208 for all declared contrasts. Require positive lower and each of four 24-list panel means for each cohort and each final background individually. 210 is first test, 211 independent repeat. Never promote after a failed gate."
+  },
+  "inputs": "423670409b04f3f11d4c417c115d076374236eb2b219e233a92d3d0a1e19102a",
+  "rows": "8ab460f6615b8689ea5cf2a2bc7b1ae641ae31de662dd008d123a66df557c4e0",
+  "predictions": "0d647bcaf8db619db4e78031de762b027cfcda449e9fd6e6ade20eea45cef600"
+}

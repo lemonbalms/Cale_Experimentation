@@ -340,3 +340,65 @@ WEIGHTS
 ```
 
 Attribute an input effect only if both cohorts pass the 48 weight comparisons and all joint-vs-natural scores match. Test the 28 mediation comparisons separately. A token-only edit and an n-gram-only edit on its peer are paired. The two physical pairs also differ in position, letters and tokenization. Even successful edits would not locate the computation that selects the requested number.
+
+## Token positions after the labels
+
+Studies 210 and 211 use four new seeds. The two cohorts each contain 96 lists and 32 rows per list. The primary comparison fixes the first slot and AB order, four rows per list. The remaining slots and orderings are reported separately. The two final-expert conditions reuse the same input rows. See [the protocol and limitations](experiments/cale/SPAN.md) and the [offline viewer](experiments/cale/span.html).
+
+With Python 3.12 and NumPy, recompute the results from the published scores. The final line runs a separate Node.js check of every score available to the browser.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -m experiments.cale.span_data | cmp - experiments/cale/span-native.json
+python -m experiments.cale.span_report | cmp - experiments/cale/span-audit.json
+python -m experiments.cale.span_reciprocal | cmp - experiments/cale/span-reciprocal.json
+python -m experiments.cale.span_terms | cmp - experiments/cale/span-terms.json
+python -m experiments.cale.span_joint | cmp - experiments/cale/span-joint.json
+python -m experiments.cale.span_figure | cmp - experiments/cale/span.html
+python -m pytest -q tests/test_cale_span*.py tests/test_cale_boundary_probe.py
+node tests/cale_span_viewer.cjs
+```
+
+A new GPU run requires the packed common weights and the original BF16 experts described above. Use a clean work directory. Copy only the design files at first. The untouched references for both cohorts must qualify before interventions. Run each shard with one visible GPU.
+
+```bash
+set -euo pipefail
+mkdir -p results
+out=$(mktemp -d results/span.XXXXXXXX)
+for d in span-{210,211}{a,b}; do
+  mkdir "$out/$d"
+  cp experiments/cale/"$d"/{rules,predictions}.json "$out/$d/"
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=0 python -m experiments.cale.span_native "$out/$d" "$RUN/55-blend" "$SRC" "$j"
+  done
+done
+python -m experiments.cale.span_data "$out" > "$out/span-native.json"
+for d in span-{210,211}{a,b}; do
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=0 python -m experiments.cale.span_gpu "$out/$d" "$RUN/55-blend" "$SRC" "$j"
+  done
+done
+cp experiments/cale/{span-joint-plan.json,span-reciprocal-plan.json,span_view.html.in} "$out/"
+python - "$out" <<'PY'
+import json
+import sys
+from pathlib import Path
+from experiments.cale import span_report, span_joint, span_figure, span_terms, span_reciprocal
+root = Path(sys.argv[1])
+for name, module in (("span-audit", span_report), ("span-joint", span_joint), ("span-terms", span_terms)):
+    with (root / (name + ".json")).open("x") as f:
+        print(json.dumps(module.report(root), indent=2, allow_nan=False), file=f)
+with (root / "span-reciprocal.json").open("x") as f:
+    print(json.dumps(span_reciprocal.report_all(root), indent=2, allow_nan=False), file=f)
+with (root / "span.html").open("x") as f:
+    f.write(span_figure.build(root))
+PY
+```
+
+The baseline, singleton swaps, combined swaps, direction controls, layer 24 path interventions and restorations are original measurements. The separate conjunction counts were specified after the native baseline and before inspecting intervention results. The additive and pairwise diagnostics were specified during the second half of study 210. They do not change the primary gates. The secondary slot comparison was formulated on 210 and frozen before reading 211. Only 211 tests that prediction. The public upload followed the run.
+
+The separate [boundary check](experiments/cale/boundary_probe.py) reuses calibration inputs from 210a. It only exercises the pinned tokenizer. Use the same GPU environment with the GPU disabled.
+
+```sh
+CUDA_VISIBLE_DEVICES="" python -m experiments.cale.boundary_probe "$RUN/55-blend" | tail -n 1 | cmp - experiments/cale/boundary-probe.json
+```
