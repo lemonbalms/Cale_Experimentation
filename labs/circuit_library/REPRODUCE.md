@@ -115,7 +115,8 @@ from pathlib import Path
 from experiments.cale import match_data, match_plan
 match_plan.ROOT = Path(sys.argv[1])
 gates = match_data.native()
-print(json.dumps(gates, indent=2))
+(match_plan.ROOT / "match-native.json").write_text(json.dumps(gates, indent=2))
+print({k: v["pass"] for k, v in gates.items()})
 if not all(item["pass"] for item in gates.values()):
     raise SystemExit("Native checks failed")
 GATES
@@ -127,6 +128,21 @@ for d in match-206a match-206b match-207a match-207b; do
     CUDA_VISIBLE_DEVICES=0 python -m experiments.cale.match_gpu "$batch/$d" "$RUN/55-blend" "$SRC" "$j"
   done
 done
+```
+
+Once all 144 trial files are present, recompute the joint test. The loader checks pairing, file references, placement controls and full restoration before accepting the scores.
+
+```sh
+python - "$batch" <<'AUDIT'
+import json
+import sys
+from pathlib import Path
+from experiments.cale import match_plan, match_report
+match_plan.ROOT = Path(sys.argv[1])
+result = match_report.build()
+(match_plan.ROOT / "match-audit.json").write_text(json.dumps(result, separators=(",", ":"), allow_nan=False) + "\n")
+print(json.dumps(result["joint"], indent=2))
+AUDIT
 ```
 
 Each file records A–D scores, control distances, input references and timings. Compare scores and paired effects across new executions. Wall times and hashes of files containing wall times may vary. Keep independent trials separate from this snapshot.

@@ -48,12 +48,24 @@ def rotations(obj, n):
     return a
 
 
+def cosines(observations):
+    # Cosine has no meaning on an exactly unchanged token.
+    active = np.asarray([v["length"] for v in observations]) > 0
+    both = np.stack([v["cos"] for v in observations], axis=1)[:, active]
+    return {
+        "tokens": int(active.sum()),
+        "mean": both.mean(1).tolist() if active.any() else None,
+        "max_abs": abs(both).max(1).tolist() if active.any() else None,
+    }
+
+
 def audit_trace(logs, n):
     check(len(logs) == 64, "trace count")
     errors = [v["edit"]["error"] for v in logs]
     size = np.stack([rotations(v["edit"], n) for v in logs])
     q = {
         "zero_rows": int((size.max(-1) == 0).sum()),
+        "edit_cos": cosines([v["edit"] for v in logs]),
         "mean": size.mean((0, 1)).tolist(),
     }
     for layout in ("live", "lock"):
@@ -72,6 +84,8 @@ def audit_trace(logs, n):
         )
         q[layout] = {
             "changed": sum(int(v > 0) for v in changed),
+            "block_cos": cosines([v[layout]["block"] for v in logs]),
+            "keep_cos": cosines([v[layout]["keep"] for v in logs]),
             "mean": float(np.mean(changed)),
         }
     q["max_error"] = max(errors)
