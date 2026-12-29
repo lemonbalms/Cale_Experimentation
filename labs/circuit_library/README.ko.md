@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+**[마지막 토큰이 방향을 읽는 경로](experiments/cale/PIVOT_READS.md)**　두 줄바꿈 위치를 바꾼 뒤 마지막 토큰이 28층부터 앞 위치를 다시 읽게 하면 오른쪽에서 왼쪽으로의 전환 효과가 재현됐다. 27층까지 마지막 위치에 도착한 변화만 남기면 기준에 미달했다. [문항별 차단과 복원 비교](experiments/cale/pivot-reads.html) · [재현](REPRODUCE.md#final-token-reads-and-repairs)
+
 **[두 경계에서 읽은 방향 정보](experiments/cale/PIVOT_SLOTS.md)**　앞에서 방향을 바꾼 조건에서 24층 3번 헤드의 `assistant` 뒤 자리가 오른쪽에서 왼쪽으로의 전환에 기여했다. 원본에서 제거한 손상은 대조를 통과하지 못했다. 구분 문자를 바꾸자 원본부터 기준에 미달하는 서식이 나왔다. [문항별 비교](experiments/cale/pivot-slots.html) · [재현](REPRODUCE.md#two-boundaries-and-delimiter-order)
 
 **[두 경로와 방향 신호](experiments/cale/PIVOT_BRANCHES.md)**　앞에서 방향을 교환했을 때 24층 3번 헤드의 두 줄바꿈 위치가 오른쪽 선택을 왼쪽으로 바꾸는 데 기여했다. 두 문장에서 재현됐지만 가중치 406열만 제거한 효과는 대조를 넘지 못했다. [재현 절차](REPRODUCE.md#overlapping-routes-and-a-fixed-signal)

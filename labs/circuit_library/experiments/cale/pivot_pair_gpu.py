@@ -137,7 +137,7 @@ def schedule(seq):
 
 
 @torch.inference_mode()
-def drive(dest, packed, source, job, spec, key, rows, edit, cut):
+def drive(dest, packed, source, job, spec, key, rows, edit, cut, reader=None):
     start = time.monotonic()
     path = dest / f"{key}-{job}.json"
     check(not path.exists() and len(spec.I) == 32, "edition")
@@ -170,17 +170,32 @@ def drive(dest, packed, source, job, spec, key, rows, edit, cut):
         "budget",
     )
     scores = []
+    hooks = 1
+    recovery = getattr(spec, "RECOVERY", 16)
     for i, layer in enumerate(lm.layers):
         layer.mlp.experts = st.raw_experts(source, index, i)
+        receiving = reader is not None and i in spec.steps
+        hooks += int(receiving)
         for j, (b, e) in enumerate(batches):
             if i == 24:
                 h = edit(layer, b, state[j], e, checks)
+            elif receiving:
+                h = reader(layer, b, state[j], e, i, spec.steps[i], checks[j])
             else:
                 h = st.forward(layer, b, state[j])
             cut(h, e, i)
             v = engine.pack(h)
-            for a, t in spec.REPLAYS:
-                check(v[spec.I[a]].equal(v[spec.I[t]]), "restoration")
+            if reader is None or i >= 40 - recovery:
+                for a, t in spec.REPLAYS:
+                    span = (
+                        slice(-1, None)
+                        if a in getattr(spec, "FINAL_ONLY", ())
+                        else slice(None)
+                    )
+                    check(
+                        v[spec.I[a], :, span].equal(v[spec.I[t], :, span]),
+                        "restoration",
+                    )
             state[j] = h.cpu()
             if i == 39:
                 rec = engine.base.run.output(lm, head, h, b)
@@ -198,9 +213,9 @@ def drive(dest, packed, source, job, spec, key, rows, edit, cut):
     result = {
         **spec.metadata(job),
         "scores": scores,
-        "hooks": 1,
+        "hooks": hooks,
         "audit": checks,
-        "recovery": 16,
+        "recovery": recovery,
     }
     full.atomic(path, json.dumps(result, separators=(",", ":"), allow_nan=False) + "\n")
     print("done", job, round(time.monotonic() - start, 2), flush=True)

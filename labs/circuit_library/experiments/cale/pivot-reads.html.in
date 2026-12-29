@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cale · 마지막 토큰의 읽기 경로</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f0;color:#132f35;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+main{max-width:980px;margin:auto;padding:36px 20px 48px}header,nav,.between,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{font-size:.82rem;letter-spacing:.12em;font-weight:680;border-bottom:1px solid #c0d0c9;padding-bottom:14px;color:#356365}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-.05em;margin:25px 0 6px}h2{font-size:1.13rem;margin:0}p{margin:4px 0 16px;color:#466264}
+nav{flex-wrap:wrap;justify-content:start;margin:24px 0 16px}select,button{color:inherit;background:white;border:1px solid #b9cdc8;border-radius:9px;font:inherit;cursor:pointer;padding:.55em .86em}button:hover,select:hover{border-color:#297171}button:focus-visible,select:focus-visible{outline:3px solid #df9928}label{display:grid;font-size:13px;gap:5px;color:#315550}select{font-size:15px}
+section{background:white;padding:22px 26px;border:1px solid #d5dfda;border-radius:14px;margin:12px 0}
+#word{display:flex;gap:7px}#word b{background:#f1f3ef;min-width:42px;text-align:center;font:600 23px/44px ui-monospace,monospace;border-radius:8px}
+#word .dest{background:#12695c;color:white}#word .origin{background:#fce8c1;color:#754900}#info{margin:14px 0 0;font-size:.94rem}
+#question{font-size:.96rem;margin-bottom:12px}.between,footer{flex-wrap:wrap}.turn{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-variant-numeric:tabular-nums}
+.row{display:grid;align-items:center;grid-template-columns:minmax(155px,1fr) 1.3fr 68px 92px;gap:14px;padding:10px 0;border-top:1px solid #e1eae6;font-size:.95rem;font-variant-numeric:tabular-nums}
+.row>span:nth-child(n+3){text-align:right}.legend{font-size:13px;color:#4a6368;border:0}
+.track{height:12px;background:#e9f0ed;border-radius:5px;overflow:hidden;flex:1}.track i{display:block;height:100%;background:#499b8c}.bar b{min-width:26px;text-align:right}
+.good{color:#08776a;font-weight:710}.other{color:#73480a}.muted,footer{color:#516b70;font-size:.9rem}.small{font-size:.81rem;color:#587379}
+[hidden]{display:none!important}#help{font-size:.95rem;margin:8px 0}#gate{font-size:.87rem;color:#80501c}footer{align-items:start;margin-top:18px}a{color:#15675c}
+@media(max-width:620px){main{padding:16px 11px}header{font-size:.7rem}section{padding:15px 12px}.row{grid-template-columns:1.2fr .86fr 40px 58px;font-size:.8rem;gap:7px}.legend{font-size:11px}.bar{gap:4px}.track{height:9px}label{flex-grow:1}nav{gap:7px}select{font-size:.84rem;padding:.5em}#word b{min-width:34px;line-height:38px}.between{gap:10px}#word{gap:5px}.turn{font-size:13px}.turn button{padding:.45em .6em}#info{font-size:.84rem}.small{font-size:.75rem}}
+.ports{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.ports button{font-weight:650;min-width:0;font-size:.95rem;padding:.6em .2em}.ports button[aria-pressed=true]{color:white;background:#116459;border-color:#116459}
+#result{padding:14px 16px;border-left:4px solid #117765;background:#f1f7f4;font-variant-numeric:tabular-nums;font-weight:620}
+#verdict{font-size:.9rem;color:#355752;margin:12px 0 0}.chosen{background:#ebf6f2}.chosen>span:first-child{font-weight:700}.row>span:first-child{overflow-wrap:anywhere}
+@media(max-width:620px){.ports button{font-size:.82rem}#result{font-size:.9rem}.row{grid-template-columns:minmax(86px,1.35fr) 1fr 38px 53px;gap:5px}}
+.read{display:grid;grid-template-columns:95px 1fr 53px;gap:12px;align-items:center;margin:5px 0;font-variant-numeric:tabular-nums;font-size:.87rem}.read b{text-align:right}.read .track i{background:#316c88}summary{cursor:pointer;font-weight:650}details p{font-size:.9rem;margin-top:10px}
+</style>
+<main>
+<header><span>CALE　/　경로 실험</span><span>QWEN4 · 35B A3B</span></header>
+<h1>마지막 토큰은 어디서 방향을 읽을까?</h1>
+<p>네 글자 중 맨 오른쪽 또는 왼쪽을 고르는 문제입니다. 24층에서 두 번째 줄바꿈에 반대 방향 신호를 더한 뒤, 마지막 토큰이 이 변화를 읽는 구간을 하나씩 열어 보세요.</p>
+<div class="turn"><button id="example">예시 보기 · KMPE</button><span class="muted">오른쪽 E가 왼쪽 K로 바뀌는 조건</span></div>
+<nav>
+<label>실험<select id="phase"><option value="0">25~27층 분리</option><option value="1">25~39층 구간 비교</option></select></label>
+<label>표본<select id="panel"><option value="0">첫째 묶음</option><option value="1">둘째 묶음</option></select></label>
+<label>문장<select id="prompt"><option>A</option><option>B</option></select></label>
+<label>원래 지시<select id="turn"><option value="1">맨 오른쪽</option><option value="0">맨 왼쪽</option></select></label>
+</nav>
+<section>
+<div id="question"></div>
+<div class="between"><div id="word"></div><div class="turn"><button id="prev" aria-label="이전 목록">←</button><span id="number"></span><button id="next" aria-label="다음 목록">→</button></div></div>
+<div id="info"></div>
+<div class="ports"><button id="a"></button><button id="b"></button><button id="c"></button></div>
+<div id="result" aria-live="polite"></div>
+<p id="verdict"></p><div id="gate"></div>
+</section>
+<section><details id="detail"><summary>복원 직전, 이 목록의 어느 층에서 출력이 변했을까?</summary>
+<p>각 층을 하나씩 차단한 직후의 마지막 어텐션 출력과 차단 전 출력 사이의 거리입니다. 바로 복원한 다음 층으로 넘어갑니다. 위 스위치와 별개이며 막대 길이는 현재 목록의 최댓값에 맞췄습니다. 값이 커도 최종 글자가 바뀐다는 보장은 없습니다.</p>
+<div id="cuts"></div></details></section>
+<section><div class="between"><h2 id="title"></h2>
+<label>비교할 조건<select id="mode"><option value="0">읽기와 복원</option><option value="1">위치와 크기 대조</option><option value="2">원래 지시 유지</option></select></label></div><p id="help"></p>
+<div class="row legend"><span>조건</span><span>성공 / 96</span><span>1위</span><span>목표 격차</span></div>
+<div id="rows"></div></section>
+<footer><div>막대는 원본 오답도 포함합니다. 1위와 격차는 위 목록 한 개의 첫 출력입니다.<br>목표 글자의 로짓에서 가장 강한 경쟁자의 로짓을 뺀 값이 양수면 성공입니다. 동점은 실패입니다.</div><a href="PIVOT_READS.md">판정과 한계 ↗</a></footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const el=id=>document.getElementById(id),data=JSON.parse(el("data").textContent);
+const groups=[["25","26","27"],["25~27","28~31","32~39"]];
+const ports=["a","b","c"],signed=x=>(x>0?"+":"")+x.toFixed(3);
+const bits=n=>n.toString(2).padStart(3,"0");
+let index=0,mask=7;
+function show(){
+ const phase=Number(el("phase").value), stripe=groups[phase],g=290+2*phase+Number(el("panel").value),label=el("prompt").value,t=Number(el("turn").value);
+ const cohort=data[g],block=cohort.prompts[label][t],word=cohort.words[index],orig=word[3*t],target=word[3*(1-t)],row=block[index];
+ const mode=Number(el("mode").value),native=mode===2;
+ const k=16+mask,order=bits(mask),count=(i,keep=false)=>block.filter(r=>(keep?r[i][1]:r[i][0][1])>0).length;
+ el("number").textContent=(index+1)+" / 96";
+ el("question").textContent=g+"번　·　"+(label==="A"?"선택 위치":"가져올 원소")+"　·　맨 "+(t?"오른쪽":"왼쪽");
+ el("word").innerHTML=[...word].map(x=>'<b class="'+(x===target?"dest":x===orig?"origin":"")+'">'+x+'</b>').join("");
+ el("info").textContent="원래 정답 "+orig+"　→　전환 목표 "+target+"　·　개입 전 1위 "+row[0][0][0];
+ ports.forEach((id,j)=>{
+  const on=order[j]==="1";
+  el(id).textContent=stripe[j]+"층 "+(on?"열림":"닫힘");
+  el(id).setAttribute("aria-pressed",String(on));
+ });
+ el("result").textContent=order+"　·　1위 "+row[k][0][0]+"　·　목표 격차 "+signed(row[k][0][1])+"　·　전환 "+count(k)+"/96　·　모두 닫을 때 "+count(16)+"/96";
+ const passed=name=>cohort.replicated[label+"."+name+"."+t];
+ const both=stripe.filter((s,j)=>passed("both."+j));
+ el("verdict").textContent=(phase?"39층까지 세 구간의 읽기를 바꿉니다.":"27층 뒤에는 마지막 위치만 남기고 앞 위치의 추가 신호를 지웁니다.")+" "+(!passed("source")?"이 문장과 방향에서 두 번째 신호 효과의 사전 기준을 모두 충족하지 못했습니다.":both.length?"두 표본에서 단독으로 열기와 단독으로 닫기 효과를 모두 확인한 구간은 "+both.join(", ")+"층입니다.":"이 문장과 방향에서 단독으로 열기와 닫기 효과가 두 표본에 모두 재현된 구간은 없습니다.");
+ el("gate").textContent=cohort.gate[label]?"":"원본 자체가 사전 기준에 미달했습니다.";
+ const cuts=cohort.cuts[label][index].map(c=>c[t]),peak=Math.max(1e-12,...cuts);
+ el("cuts").innerHTML=cuts.map((value,i)=>'<div class="read"><span>'+(i+25)+'층 · '+((i+25)%4===3?"전체":"선형")+'</span><div class="track"><i style="width:'+100*value/peak+'%"></i></div><b>'+value.toFixed(3)+'</b></div>').join("");
+ const names=["원본","앞 신호 교환","앞 신호 회전 +","앞 신호 회전 −","교환 원복","19층 뒤 원복","23층 뒤 원복","27층 뒤 원복","첫째만","두 위치","둘째만","앞으로 이동","뒤로 이동","회전 +","회전 −","28층부터 읽기",...Array.from({length:8},(_,n)=>bits(n)+"　읽기"),...stripe.map(v=>v+"층 복원"),"−3만 읽기","−2만 읽기","둘째 교환","앞 이웃 교환","뒤 이웃 교환"];
+ const keys=mode===0?[8,9,15,16,20,18,17,22,21,19,23,24,25,26,27,28]:native?[0,29,30,31]:Array.from({length:16},(_,i)=>i);
+ el("title").textContent=native?"원래 정답 "+orig+" 유지":"반대쪽 "+target+" 선택";
+ el("help").textContent=["왼쪽부터 위 세 구간입니다. 1은 읽기 허용, 0은 첫째만 바꾼 상태로 읽기입니다. −3은 둘째 줄바꿈, −2는 그다음 위치입니다. 복원은 차단한 어텐션 출력을 다시 넣은 결과입니다.","첫째는 사용자 입력 뒤, 둘째는 assistant 뒤 줄바꿈입니다. 이동과 회전은 둘째의 변화에만 적용했습니다.","앞 지시를 교환하지 않고 24층 3번 헤드의 한 자리만 양방향으로 바꿨습니다. 아래 표는 원래 정답이 유지된 횟수입니다. 위 스위치는 전환 실험만 바꿉니다."][mode];
+ el("rows").innerHTML=keys.map(i=>{
+   const choice=row[i][0][0],gap=native?row[i][1]:row[i][0][1],hits=count(i,native);
+   return '<div class="row'+(i===k?' chosen':'')+'" data-arm="'+i+'"><span>'+names[i]+'</span><div class="bar"><div class="track"><i style="width:'+hits/96*100+'%"></i></div><b>'+hits+'</b></div><span class="'+(gap>0?"good":"other")+'">'+choice+'</span><span>'+signed(gap)+'</span></div>';
+ }).join("");
+}
+for(const key of ["phase","mode","panel","prompt","turn"])el(key).onchange=show;
+ports.forEach((id,j)=>{el(id).onclick=()=>{mask^=4>>j;show()}});
+el("example").onclick=()=>{
+ el("phase").value="0";el("mode").value="0";el("prompt").value="A";el("turn").value="1";el("panel").value="0";
+ mask=7;index=1;show();
+};
+el("prev").onclick=()=>{index=(index+95)%96;show()};
+el("next").onclick=()=>{index=(index+1)%96;show()};
+show();
+</script></html>

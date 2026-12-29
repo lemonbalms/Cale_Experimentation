@@ -2,6 +2,46 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Final token reads and repairs
+
+[Studies 290–293](experiments/cale/PIVOT_READS.md) hold the final query fixed during each local intervention. The first phase traces the first three readers in isolation and resets earlier positions after layer 27. The second phase groups all remaining readers into three windows. Different phases use disjoint lists. Report each phase separately.
+
+Rebuild the score summaries from the six saved shards in the Python environment below. [Inspect the eight read settings](experiments/cale/pivot-reads.html) offline after downloading the page. Node.js checks all 49,152 first-step decisions.
+
+```sh
+OUT=$(mktemp -d)
+for key in last windows; do
+  python -m experiments.cale.pivot_last_report "$key" > "$OUT/pivot-$key.json"
+done
+python -m experiments.cale.pivot_reads_view > "$OUT/pivot-reads.html"
+cmp "$OUT/pivot-reads.html" experiments/cale/pivot-reads.html
+node tests/test_cale_pivot_reads_view.cjs
+python -m pytest -q tests/test_cale_pivot_last*.py tests/test_cale_pivot_reads_view.py
+```
+
+To repeat inference use the source checkpoint and the common pack below. Each job needs one visible GPU. The fourth argument is unused. Keep the 64 unpadded rows together.
+
+```sh
+umask 077
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-290" "$OUT/pivot-292"
+for job in 0 1 2; do
+  python -m experiments.cale.pivot_last_gpu "$OUT/pivot-290" "$PACKED" "$SOURCE" "$OUT/unused" "$job" last
+  python -m experiments.cale.pivot_last_gpu "$OUT/pivot-292" "$PACKED" "$SOURCE" "$OUT/unused" "$job" windows
+done
+python - "$OUT" <<'PY'
+from experiments.cale import pivot_last_report as report
+from pathlib import Path
+import json, sys
+out = Path(sys.argv[1])
+for key in ("last", "windows"):
+    with (out / f"pivot-{key}.json").open("x") as f:
+        print(json.dumps(report.main(key, out), indent=2, allow_nan=False), file=f)
+PY
+```
+
+Inspect the native gate and the actual change before restoring the output. Exact state equality during execution and equality of saved scores test the implementation. The key evidence is the paired change on opening or closing a reader, measured in both strict choices and target margin.
+
 ## Two boundaries and delimiter order
 
 [Studies 284–289](experiments/cale/PIVOT_SLOTS.md) test an individual head at two locations, then change the character and its order at each boundary. Use the same three shards per phase. The four formats share a list within a phase. The three phases have separate lists. Inspect both native gates and effects before drawing inferences.

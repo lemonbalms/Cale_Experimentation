@@ -98,7 +98,8 @@ def assemble(root, spec, key, audit, grader):
         x = rr.r.read(root / ("pivot-" + spec.GROUPS[0]) / f"{key}-{j}.json", hashes)
         check(
             all(x[k] == v for k, v in spec.metadata(j).items())
-            and (x["hooks"], x["recovery"]) == (1, 16)
+            and (x["hooks"], x["recovery"])
+            == (getattr(spec, "HOOKS", 1), getattr(spec, "RECOVERY", 16))
             and len(x["scores"]) == len(x["audit"]) == 128,
             "shard",
         )
