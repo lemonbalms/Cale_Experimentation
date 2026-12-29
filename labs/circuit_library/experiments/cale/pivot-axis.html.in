@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cale · 네 글자에서 읽기와 쓰기</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#152e35;font:16px/1.6 system-ui,sans-serif;word-break:keep-all}main{width:min(100% - 32px,900px);margin:42px auto}h1{font-size:clamp(26px,5.5vw,44px);line-height:1.22;letter-spacing:-.045em;margin:10px 0}header{font:bold 13px monospace;letter-spacing:.12em;color:#196b60}p{max-width:48em;margin:12px 0 18px}section{background:white;padding:clamp(12px,3vw,26px);border:1px solid #d1d8d4;border-radius:15px}nav{display:flex;flex-wrap:wrap;gap:12px;align-items:end}label,small{font-size:14px;display:block;color:#425b63}select,button{display:block;border:1px solid #95a6a4;padding:9px;border-radius:7px;background:white;color:#163940;font:inherit;min-height:44px;cursor:pointer}button:hover{background:#eaf6f0}#word{font:600 clamp(26px,7vw,44px) monospace;letter-spacing:.12em;margin:18px 0 8px}b{color:#086753}em{font-style:normal;color:#ae4017}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:clamp(12px,2.5vw,16px)}th,td{padding:9px 4px;text-align:right;border-bottom:1px solid #dae2de}th:first-child,td:first-child{text-align:left}th{color:#475963;background:#f4f6f4}td:nth-child(2){font-weight:700}tr[data-hit=own] td:nth-child(2){color:#086753}tr[data-hit=donor]{background:#fff1e9;color:#933611}#note{background:#eef3f3;padding:12px;border-left:3px solid #42806f}details{margin-top:16px}summary{cursor:pointer}a{color:#145c66}
+</style></head><body><main>
+<header>CALE　/　QWEN4　 ·　324 — 327</header>
+<h1>읽어 낸 글자를 바꿔 쓰면?</h1>
+<p>첫 세 글자가 같고 마지막 글자만 다른 목록 한 쌍을 비교합니다. 모델이 받은 지시를 바꾸거나 두 목록을 맞바꿔 보세요. 각 행은 같은 입력에서 내부 계산을 다르게 바꾼 결과입니다.</p>
+<section><nav>
+<label>표본<select id="study"><option>324</option><option>325</option><option selected>326</option><option>327</option></select></label>
+<label>문항 쌍<select id="index"></select></label><button id="prev" aria-label="이전 문항">←</button><button id="next" aria-label="다음 문항">→</button>
+<label>기준 목록<select id="role"><option value="0">가</option><option value="1">나</option></select></label>
+<label>지시<select id="cue"><option value="1">마지막 글자</option><option value="0">첫 글자</option></select></label>
+</nav><div id="word" aria-live="polite"></div><div id="key"></div>
+<p id="note"></p>
+<table><thead><tr><th>개입</th><th>출력</th><th>정답 차이</th><th>짝 차이</th></tr></thead><tbody id="result"></tbody></table>
+<details><summary>점수와 대조를 읽는 법</summary>
+<p>각 차이는 해당 글자의 출력 점수에서 가장 강한 경쟁 토큰의 점수를 뺀 값입니다. 양수면 전체 어휘에서 단독 1위입니다. 동점은 별도 표시합니다. ‘짝’은 다른 목록의 마지막 글자로, 지금 목록에는 없습니다.</p>
+<p>전체 교환은 다른 목록의 실제 신호를 씁니다. 평균 쓰기는 별도 보정 문항에서 얻은 두 글자의 평균 중 상대편 값을 씁니다. 회전과 다른 쌍은 크기를 맞춘 대조입니다. 추가 대조에서는 표시한 부분에만 대조 방향을 쓰고 나머지 층에는 짝의 평균을 씁니다.</p></details>
+</section><p><a href="PIVOT_AXIS.md">실험 설계 · 통계 판정 · 한계</a></p>
+<script id="raw" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id), data=JSON.parse(get("raw").textContent);
+const label={clean:"원본",natural:"원본 · 별도 배치",full:"전체 교환",only:"공통 성분만",minus:"나머지만",erase:"중간값으로 삭제",preset:"짝 평균",refill:"자기 평균",all:"여섯 층",focus:"34층",rest:"나머지 다섯 층",add_focus:"34층 추가",add_rest:"다섯 층 추가",self:"자기 평균",undo:"필터 복원"};
+function name(key){const [k,c]=key.split(".");return label[k]+(c?(c==="rotate"?" · 회전":" · 다른 쌍"):"")}
+function token(id){return id===null?"동점":id>=32&&id<58?String.fromCharCode(id+33):"#"+id}
+function render(){
+ const d=data[get("study").value],i=+get("index").value,r=+get("role").value,c=+get("cue").value;
+ const pair=d.pairs[i],w=pair[r],own=w[c*3],donor=pair[1-r][3];
+ get("word").innerHTML=[...w].map((v,j)=>j===c*3?"<b>"+v+"</b>":v).join(" ");
+ get("key").innerHTML="정답 <b>"+own+"</b>　다른 목록 "+pair[1-r]+" 의 마지막 글자 <em>"+donor+"</em>";
+ get("note").textContent=d.arms.includes("only")?"324·325에서 공통 방향을 지워도 마지막 글자는 384회 모두 맞혔습니다. 일부 대조가 허용 오차를 넘었습니다.":"326·327은 다른 목록의 실행을 보지 않고 글자 짝과 보정 평균을 사용했습니다. 한 문항만으로 층의 역할을 확정할 수 없습니다.";
+ get("result").innerHTML=d.arms.map((k,j)=>{
+   const a=d.own[i][j][r][c],b=d.donor[i][j][r][c],ans=token(d.top[i][4*j+2*r+c]);
+   return '<tr data-hit="'+(a>0?"own":b>0?"donor":"other")+'"><td>'+name(k)+'</td><td>'+ans+'</td><td>'+a.toFixed(2)+'</td><td>'+b.toFixed(2)+'</td></tr>'
+ }).join("");
+}
+function reset(){
+ get("index").innerHTML=data[get("study").value].pairs.map(([a,b],i)=>'<option value="'+i+'">'+(i+1)+' · '+a+' / '+b+'</option>').join("");
+ get("index").value="0";render();
+}
+get("study").onchange=reset;
+for(const id of ["index","role","cue"])get(id).onchange=render;
+for(const [k,step] of [["prev",-1],["next",1]])get(k).onclick=()=>{get("index").value=String((96+step+Number(get("index").value))%96);render()};
+reset()
+</script></main></body></html>

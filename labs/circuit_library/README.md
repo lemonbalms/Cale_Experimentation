@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+**[Decoding and changing the last letter](experiments/cale/PIVOT_AXIS.md)**　A calibrated direction at layer 34 separated 384/384 binary examples. On 384 new lists editing that layer alone changed no winners. Joint edits switched 96, with no T to B switches. [All decisions](experiments/cale/pivot-axis.html) · [Replay](REPRODUCE.md#calibrated-components-and-layer-34)
+
 **[Which letter crosses lists?](experiments/cale/PIVOT_ORDER.md)**　Changing the donor’s selected endpoint changed the transferred letter. Both recipient cues passed for last-letter donors. [Explore all pairs](experiments/cale/pivot-order.html) · [Replay](REPRODUCE.md#order-and-disjoint-letter-transfer)
 
 **[A one-token delay in the answer path](experiments/cale/PIVOT_SPLICE.md)**　Two Korean prompts replicated a first-to-last shift through the next state update under both propagation settings. Joint changes attenuated that shift with a negative interaction in only one prompt. English and Python failed the original accuracy requirement. [Compare 312–317](experiments/cale/pivot-splice.html) · [Replay](REPRODUCE.md#single-temporal-edges-and-propagation)

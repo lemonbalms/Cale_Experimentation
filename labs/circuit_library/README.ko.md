@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+**[34층에서 읽는 글자와 바꿔 쓰는 조건](experiments/cale/PIVOT_AXIS.md)**　34층에서 두 후보를 384/384 구별했다. 새 문항에서 34층 단독 전환은 0/384, 여섯 층 합동 전환은 96/384였다. T→B는 0/48이었다. [문항 비교](experiments/cale/pivot-axis.html) · [재현 방법](REPRODUCE.md#calibrated-components-and-layer-34)
+
 **[선택한 글자가 다른 목록으로 전달되는가](experiments/cale/PIVOT_ORDER.md)**　제공 목록의 양끝을 바꾸면 전달된 글자도 바뀌었다. 마지막 글자를 제공할 때 두 수신 지시에서 재현됐다. [문항별 비교](experiments/cale/pivot-order.html) · [재현 방법](REPRODUCE.md#order-and-disjoint-letter-transfer)
 
 **[한 칸 뒤의 상태가 답을 바꾸는 조건](experiments/cale/PIVOT_SPLICE.md)**　한국어 두 문장에서 처음 글자에서 마지막 글자로 전환하는 효과가 두 전달 방식 모두에서 재현됐다. 같은 자리까지 함께 바꿨을 때의 상쇄는 한 문장에서만 확인됐다. 영어와 파이썬은 원본 정확도 기준에 미달했다. [312~317번 비교](experiments/cale/pivot-splice.html) · [재실행](REPRODUCE.md#single-temporal-edges-and-propagation)

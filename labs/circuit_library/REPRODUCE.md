@@ -2,6 +2,49 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Calibrated components and layer 34
+
+[Studies 324–327](experiments/cale/PIVOT_AXIS.md) distinguish a binary readout, changing an answer, and the incremental contribution of one layer. A separate calibration set supplies the direction for each known letter pair and layer. The [offline viewer](experiments/cale/pivot-axis.html) includes all 26,112 first-token decisions on 384 test pairs. Repeated conditions are not independent samples.
+
+```sh
+set -e
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+for key in axis locus; do
+  python -m "experiments.cale.pivot_${key}_report" > "$OUT/pivot-$key.json"
+  cmp "$OUT/pivot-$key.json" "experiments/cale/pivot-$key.json"
+done
+python -m experiments.cale.pivot_axis_view > "$OUT/pivot-axis.html"
+cmp "$OUT/pivot-axis.html" experiments/cale/pivot-axis.html
+node tests/test_cale_pivot_axis_view.cjs
+python -m pytest -q tests/test_cale_pivot_axis.py tests/test_cale_pivot_axis_report.py tests/test_cale_pivot_locus.py tests/test_cale_pivot_locus_report.py tests/test_cale_pivot_axis_view.py
+```
+
+To measure new scores, keep all frozen reports in place and supply the packed checkpoint and original source as described below. Each invocation needs a single visible GPU. Keep the checkpoint, tokenizer, batch shape and numerical environment fixed. The second study verifies the original calibration outputs and fitted array hashes. Any differences require separate analysis. The fresh files are written outside the repository.
+
+```sh
+set -e
+umask 077
+OUT=$(mktemp -d)
+cp experiments/cale/pivot-tap.json "$OUT/"
+mkdir "$OUT/unused" "$OUT/pivot-324" "$OUT/pivot-326"
+for job in 0 1 2; do
+  python -m experiments.cale.pivot_axis_gpu "$OUT/pivot-324" "$PACKED" "$SOURCE" "$OUT/unused" "$job"
+  python -m experiments.cale.pivot_locus_gpu "$OUT/pivot-326" "$PACKED" "$SOURCE" "$OUT/unused" "$job"
+done
+python - "$OUT" <<'PY'
+import json, sys
+from pathlib import Path
+from experiments.cale import pivot_axis_report, pivot_locus_report
+out = Path(sys.argv[1])
+for key, module in (("axis",pivot_axis_report), ("locus",pivot_locus_report)):
+    with (out / f"pivot-{key}.json").open("x") as f:
+        print(json.dumps(module.main(out), indent=2, allow_nan=False), file=f)
+PY
+```
+
+The first study retains every control failure. Its original 256-test divisor was strengthened to 512 before outcome scoring after a dummy count found 288 terms. The second study used new prefixes, the same thresholds and a prespecified BF16 matching procedure. The first launch stopped before scoring because a check incorrectly assumed that cumulative changes and undo shared the same incoming state. Each undo is now checked against its own unedited stream and verified through the last layer. All direct and conditional controls then passed the geometry criteria. The T to B transition failed in both new cohorts, despite a positive margin shift. Do not infer general bidirectional transfer or a necessary storage site.
+
 ## Order and disjoint letter transfer
 
 [Studies 318–323](experiments/cale/PIVOT_ORDER.md) separate alphabetic order from position, exchange activations between disjoint lists, then move the selected letter while holding the donor cue fixed. The [offline viewer](experiments/cale/pivot-order.html) covers 57,600 first-token records including repeated controls on 960 distinct four-letter sets. From this directory, use the environment below to rebuild the three reports, check every displayed decision and print the post hoc intersection for each pair.
