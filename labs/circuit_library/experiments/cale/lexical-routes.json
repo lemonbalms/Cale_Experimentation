@@ -1,0 +1,140 @@
+{
+  "primary": "73b2507c786d3d85f16729b103e8c93db804aa98aab29f2ee534776e6b8c6b36",
+  "scope": "Descriptive after the primary analysis. Slot numbers are one-based. Outside includes every row without a correct original followed by the expected reversal.",
+  "groups": {
+    "208": {
+      "all": {
+        "both": 1548,
+        "block_only": 723,
+        "keep_only": 749,
+        "neither": 7,
+        "outside": 45
+      },
+      "by_slot_and_letter": {
+        "1.A": {
+          "both": 26,
+          "block_only": 357,
+          "keep_only": 0,
+          "neither": 1,
+          "outside": 0
+        },
+        "1.B": {
+          "both": 19,
+          "block_only": 0,
+          "keep_only": 363,
+          "neither": 2,
+          "outside": 0
+        },
+        "2.B": {
+          "both": 94,
+          "block_only": 275,
+          "keep_only": 1,
+          "neither": 2,
+          "outside": 12
+        },
+        "2.A": {
+          "both": 85,
+          "block_only": 0,
+          "keep_only": 291,
+          "neither": 0,
+          "outside": 8
+        },
+        "3.C": {
+          "both": 331,
+          "block_only": 46,
+          "keep_only": 1,
+          "neither": 0,
+          "outside": 6
+        },
+        "3.D": {
+          "both": 334,
+          "block_only": 1,
+          "keep_only": 42,
+          "neither": 0,
+          "outside": 7
+        },
+        "4.D": {
+          "both": 336,
+          "block_only": 35,
+          "keep_only": 6,
+          "neither": 1,
+          "outside": 6
+        },
+        "4.C": {
+          "both": 323,
+          "block_only": 9,
+          "keep_only": 45,
+          "neither": 1,
+          "outside": 6
+        }
+      }
+    },
+    "209": {
+      "all": {
+        "both": 1516,
+        "block_only": 747,
+        "keep_only": 770,
+        "neither": 4,
+        "outside": 35
+      },
+      "by_slot_and_letter": {
+        "1.A": {
+          "both": 23,
+          "block_only": 361,
+          "keep_only": 0,
+          "neither": 0,
+          "outside": 0
+        },
+        "1.B": {
+          "both": 27,
+          "block_only": 1,
+          "keep_only": 353,
+          "neither": 3,
+          "outside": 0
+        },
+        "2.B": {
+          "both": 98,
+          "block_only": 276,
+          "keep_only": 0,
+          "neither": 1,
+          "outside": 9
+        },
+        "2.A": {
+          "both": 77,
+          "block_only": 0,
+          "keep_only": 303,
+          "neither": 0,
+          "outside": 4
+        },
+        "3.C": {
+          "both": 317,
+          "block_only": 61,
+          "keep_only": 2,
+          "neither": 0,
+          "outside": 4
+        },
+        "3.D": {
+          "both": 314,
+          "block_only": 2,
+          "keep_only": 63,
+          "neither": 0,
+          "outside": 5
+        },
+        "4.D": {
+          "both": 337,
+          "block_only": 34,
+          "keep_only": 7,
+          "neither": 0,
+          "outside": 6
+        },
+        "4.C": {
+          "both": 323,
+          "block_only": 12,
+          "keep_only": 42,
+          "neither": 0,
+          "outside": 7
+        }
+      }
+    }
+  }
+}

@@ -301,7 +301,15 @@ CUDA_VISIBLE_DEVICES="" python -m experiments.cale.lexical_cpu "$RUN/55-blend" "
 CUDA_VISIBLE_DEVICES="" python -m experiments.cale.lexical_lookup "$RUN/55-blend" "$SRC" | tail -n 1 | cmp - experiments/cale/lexical-replay.json
 ```
 
-The following decoder experiment is prospective. Use a fresh directory with copies of the exact native references. Each of the 12 jobs produces two files. The smoke test writes no trial files.
+The decoder scores are now included. Both cohorts passed the weight and aggregate path comparisons. Changing both input tables reproduced the natural reference logits exactly. In 209, the stricter joint path criterion held for 225 of 1,523 reversals in the first pair and 1,291 of 1,514 in the second. The [separate pattern test](experiments/cale/lexical-corners.json) failed its matched controls. Reproduce these measurements on CPU from the recorded inputs and scores.
+
+```sh
+python -m experiments.cale.lexical_report | cmp - experiments/cale/lexical-report.json
+python -m experiments.cale.lexical_routes | cmp - experiments/cale/lexical-routes.json
+python -m experiments.cale.lexical_corners | cmp - experiments/cale/lexical-corners.json
+```
+
+For a fresh decoder run, preserve the published score files. Use a fresh directory with copies of the exact native references. Each of the 12 jobs produces two files. The smoke test writes no trial files.
 
 ```sh
 set -e
