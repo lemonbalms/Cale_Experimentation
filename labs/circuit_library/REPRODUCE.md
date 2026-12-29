@@ -99,7 +99,7 @@ node tests/cale_match_viewer.cjs
 python -m experiments.cale.recombine_data | cmp - experiments/cale/recombine-native.json
 ```
 
-[Studies 206 and 207](experiments/cale/MATCH.md) include 144 trial files. The transition intersection is descriptive. The [number-context comparison](experiments/cale/MATCH_CONTEXT_PLAN.md) was defined after inspecting 206 and before inspecting the 207 directional aggregates. The [layer 24 decomposition](experiments/cale/write24-plan.json) is conditional on this transfer. It reuses the same items. Only its synthetic-input CPU check is included here. Run `python -m experiments.cale.write24_cpu "$SRC" | cmp - experiments/cale/write24-cpu.json` with the original checkpoint.
+[Studies 206 and 207](experiments/cale/MATCH.md) include 144 trial files. The transition intersection is descriptive. The [number-context comparison](experiments/cale/MATCH_CONTEXT_PLAN.md) was defined after inspecting 206 and before inspecting the 207 directional aggregates. The [layer 24 decomposition](#layer-24-additions) reuses the same items.
 
 ### Fresh GPU trials for 206 and 207
 
@@ -154,6 +154,45 @@ AUDIT
 ```
 
 Each file records A–D scores, control distances, input references and timings. Compare scores and paired effects across new executions. Wall times and hashes of files containing wall times may vary. Keep independent trials separate from this snapshot.
+
+## Layer 24 additions
+
+The [protocol](experiments/cale/write24-plan.json) requires a positive path decision in both cohorts. At the two labels, independently select the original or edited residual input R, realized attention addition A and realized expert addition E. Evaluate all eight sums in the original order. The remaining positions stay native at the output of layer 24. These are controlled substitutions of values from two runs. A and E are held fixed when R changes.
+
+Run these checks against the published scores without loading the model. The first rebuilds the parent audit, verifies all four logits at both endpoints for all four layouts and checks the 52 contrasts. The [four-context check](experiments/cale/write24-context-plan.json) is descriptive. Its design followed the 206 summary and preceded inspection of the 207 decomposition.
+
+```sh
+set -eo pipefail
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.write24_report | cmp - experiments/cale/write24-audit.json
+python -m experiments.cale.write24_context | cmp - experiments/cale/write24-context.json
+python -m experiments.cale.write24_figure | cmp - experiments/cale/write24.html
+node tests/cale_write24_viewer.cjs
+```
+
+To repeat the interventions, first complete the paired GPU trials above. Keep the new parent audit and score files together in the same fresh `batch` directory. Abort if either parent path fails. The CPU check with synthetic inputs exercises the actual layer weights.
+
+```sh
+python -m experiments.cale.write24_cpu "$SRC" | cmp - experiments/cale/write24-cpu.json
+cp experiments/cale/write24-plan.json experiments/cale/write24-context-plan.json "$batch/"
+for d in match-206a match-206b match-207a match-207b; do
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=0 python -m experiments.cale.write24_gpu "$batch/$d" "$batch" "$RUN/55-blend" "$SRC" "$j"
+  done
+done
+python - "$batch" <<'ADDITIONS'
+import json
+import sys
+from pathlib import Path
+from experiments.cale import match_plan, write24_context, write24_report
+root = match_plan.ROOT = Path(sys.argv[1])
+for name, module in [("audit", write24_report), ("context", write24_context)]:
+    obj = module.build()
+    with (root / f"write24-{name}.json").open("x") as target:
+        print(json.dumps(obj, allow_nan=False, separators=(",", ":")), file=target)
+    print(name, obj.get("joint", obj.get("primary")))
+ADDITIONS
+```
 
 ## Question crossover
 

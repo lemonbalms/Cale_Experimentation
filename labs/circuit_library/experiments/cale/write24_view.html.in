@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24층에서 답을 바꾸는 값 · Cale</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f1;color:#182b2e;font:16px/1.6 system-ui,sans-serif;word-break:keep-all}
+main{margin:auto;padding:38px 5vw 70px;max-width:1050px}
+h1{font-size:clamp(26px,4vw,39px);letter-spacing:-.045em;line-height:1.25;margin:.45em 0}
+h2{font-size:21px;margin:6px 0 14px}
+a,small{color:#256359}
+nav,header,.strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav{justify-content:space-between;font-size:14px}
+button,select,input{padding:8px;border-radius:6px;border:1px solid #afbfba;background:white;color:inherit;font:inherit}
+button{cursor:pointer}button:hover,button:focus{background:#d3efdf}input{width:80px}
+header{border-block:1px solid #c9d3d0;padding:16px 0;margin:22px 0}
+section{border:1px solid #ced8d3;border-radius:10px;background:white;margin:18px 0;padding:20px}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #dde5df;padding:10px;font-size:15px}
+td b{display:inline-block;font-size:21px;text-align:center;min-width:36px;border-radius:5px}
+.orig{background:#cce9df;color:#17483f}.swap{background:#ffe4c3;color:#7b350c}
+.muted{font-size:14px;color:#475e62}.scroll{overflow:auto}
+summary{cursor:pointer;color:#20574f}
+code{overflow-wrap:anywhere;font-size:13px}#state{font-weight:650}
+@media(max-width:600px){main{padding:20px 3vw}section{padding:12px}td,th{padding:8px 4px;font-size:13px}button,select,input{font-size:14px}}
+</style>
+<main>
+<nav><strong>CALE &nbsp; / &nbsp; QWEN4</strong><a href="WRITE24.md">실험 결과와 한계 ↗</a></nav>
+<h1>24층에서 답을 바꾸는 값은 무엇일까?</h1>
+<p>24층에 들어오는 두 글자의 값을 <b>R</b>로 표시합니다. 어텐션이 더한 값 <b>A</b>와 전문가가 더한 값 <b>E</b>를 네 가지로 조합한 뒤, 각 행에서 R만 바꿨을 때 선택이 바뀌는지 살펴보세요.</p>
+<header>
+<label>묶음 <select id="group"><option>206</option><option selected>207</option></select></label>
+<label>조건 <select id="layout"><option value="live">기본</option><option value="fixed">마지막 전문가 입력 일부 고정</option><option value="lock">앞부분 고정</option><option value="lock_fixed">두 조건 고정</option></select></label>
+<button id="prev" aria-label="이전 문항">←</button>
+<label>문항 <input id="index" type="number" min="1" max="3072" value="1"> / 3,072</label>
+<button id="next" aria-label="다음 문항">→</button>
+</header>
+<p id="totals"></p>
+<div class="strip"><button id="stable">네 행이 모두 맞는 예</button><button id="miss">양 끝만 보면 놓치는 반례</button></div>
+<section aria-live="polite">
+<small id="identity"></small>
+<h2 id="question"></h2>
+<div id="options"></div>
+<p class="muted">출처에서 정답이 속한 두 보기의 글자를 교환했습니다. 그 문장을 처리할 때 얻은 두 글자 위치의 값을 이식합니다. 다른 위치의 24층 출력은 그대로 둡니다.</p>
+<div class="scroll"><table>
+<thead><tr><th>어텐션 A</th><th>전문가 E</th><th>원래 R</th><th>이식한 R</th><th>예측</th></tr></thead>
+<tbody id="grid"></tbody></table></div>
+<p id="state"></p>
+<details><summary>여덟 조합의 실제 A~D 점수</summary>
+<div class="scroll"><table><thead><tr><th>이식한 값</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="muted">최고점이 같은 글자가 둘 이상이면 동점으로 처리합니다. 숫자는 다음 토큰의 점수입니다.</p></details>
+</section>
+<p class="muted">각 묶음은 96개 목록에 32개 배치를 적용했습니다. 이 비교는 이미 계산된 A와 E를 고정합니다. 혼합한 입력을 다시 처리할 때의 결과나 지식이 저장된 가중치는 확인하지 못했습니다. <a href="match.html">앞선 이식 실험 보기</a></p>
+</main>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el("data").textContent), letters=["A","B","C","D","동점"];
+for(const g of Object.values(data.groups)){
+  const raw=atob(g.scores), bits=new DataView(new ArrayBuffer(4));
+  g.values=Float32Array.from({length:raw.length/2},(_,i)=>{
+    bits.setUint16(0,raw.charCodeAt(2*i)+256*raw.charCodeAt(2*i+1));
+    return bits.getFloat32(0);
+  });
+}
+function read(g,l,i,k){
+  const start=((i*4+data.layouts.indexOf(l))*8+k)*4;
+  return Array.from(data.groups[g].values.slice(start,start+4));
+}
+function winner(values){
+  const high=Math.max(...values);
+  return values.indexOf(high)===values.lastIndexOf(high)?values.indexOf(high):4;
+}
+function classify(g,l,i){
+  const t=data.groups[g].rows[i][4], r=t^1;
+  const win=Array.from({length:8},(_,k)=>winner(read(g,l,i,k)));
+  const matches=[0,2,4,6].map(k=>win[k]===t&&win[k+1]===r);
+  return {t,r,win,matches,stable:matches.every(Boolean),endpoints:matches[0]&&matches[3]};
+}
+let items=[];
+function show(index){
+  const g=el("group").value,l=el("layout").value;
+  const i=Math.min(3071,Math.max(0,Math.trunc(index)||0));
+  el("index").value=i+1;
+  const {t,r,win,matches,stable,endpoints}=items[i],rows=data.groups[g].rows;
+  const row=rows[i],mark=k=>'<b class="'+(k===t?"orig":k===r?"swap":"")+'">'+letters[k]+'</b>';
+  el("identity").textContent=row[0];
+  el("question").textContent="목록 ["+row[1].join(", ")+"]에서 맨 "+(row[5]?"뒤":"앞")+"의 수를 고르세요.";
+  el("options").innerHTML=[i,i^1].map((n,j)=>{
+    const v=rows[n];
+    return (j?"출처":"원본")+"　"+Array.from(v[2],(c,b)=>"["+c+"] "+v[3][b]).join("　")+"　정답 "+mark(v[4]);
+  }).join("<br>");
+  el("grid").innerHTML=[0,2,4,6].map((k,j)=>"<tr><td>"+(k&2?"이식":"원본")+"</td><td>"+(k&4?"이식":"원본")+"</td><td>"+mark(win[k])+"</td><td>"+mark(win[k+1])+"</td><td>"+(matches[j]?"일치":"불일치")+"</td></tr>").join("");
+  el("state").textContent="예측 "+letters[t]+" → "+letters[r]+"　·　"+(stable?"네 행 모두 일치합니다.":endpoints?"첫 행과 끝 행은 맞지만 중간에 예측이 깨집니다.":"첫 행이나 끝 행에서 예측이 깨집니다.");
+  el("scores").innerHTML=["없음","R","A","R+A","E","R+E","A+E","R+A+E"].map((name,k)=>"<tr><th>"+name+"</th>"+read(g,l,i,k).map(z=>"<td>"+z+"</td>").join("")+"</tr>").join("");
+}
+function refresh(){
+  items=data.groups[el("group").value].rows.map((_,i)=>classify(el("group").value,el("layout").value,i));
+  const hits=items.filter(v=>v.stable).length,both=items.filter(v=>v.endpoints).length;
+  el("totals").textContent="첫 행과 끝 행이 맞는 "+both.toLocaleString("ko")+"건 중 "+hits.toLocaleString("ko")+"건은 네 행이 모두 맞습니다. 나머지 "+(both-hits)+"건은 중간 행에서 달라집니다.";
+  show(Number(el("index").value)-1);
+}
+function find(test){
+  for(let j=0;j<items.length;j++){
+    const i=(Number(el("index").value)+j)%items.length;
+    if(test(items[i]))return show(i);
+  }
+}
+el("stable").onclick=()=>find(v=>v.stable);
+el("miss").onclick=()=>find(v=>v.endpoints&&!v.stable);
+el("prev").onclick=()=>show((Number(el("index").value)+3070)%3072);
+el("next").onclick=()=>show(Number(el("index").value)%3072);
+el("index").onchange=()=>show(Number(el("index").value)-1);
+el("layout").onchange=el("group").onchange=refresh;
+refresh();
+</script>
+</html>

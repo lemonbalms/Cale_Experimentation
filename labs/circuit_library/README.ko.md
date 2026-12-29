@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+**[24층에서 선택을 전달한 값](experiments/cale/WRITE24.md)**　207번 3,072건 중 2,257건에서 어텐션과 전문가 출력의 네 조합 모두 선택이 입력 잔차를 따랐다. 양 끝 조건만 보면 놓치는 반례도 26건이었다. [여덟 조합 비교](experiments/cale/write24.html) · [재현](REPRODUCE.md#layer-24-additions)
+
 **[206·207번 결과](experiments/cale/MATCH.md)** 207번의 원본 정답 3,046건 중 2,318건이 23층 두 글자 이식으로 바뀌었고 그중 2,314건이 24층 차단으로 돌아왔다. 정답을 유지하는 대조에서도 1,849건이 바뀌어 완성된 답을 저장한다는 해석은 보류한다. [문항별 보기](experiments/cale/match.html)
 
 [WSP 가속 근거 검토](experiments/cale/WSP_REVIEW.md) · [미로의 편집·복원 검증](experiments/cale/LOOPED_WSP.md) · [Git 버전 확인](REPRODUCE.md#git-provenance)

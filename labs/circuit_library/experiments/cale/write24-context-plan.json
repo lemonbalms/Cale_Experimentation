@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "timing": "Exploratory within-item diagnostic fixed after seeing 206 summary and before opening 207 decomposition scores. Reuses both match cohorts. No change to the primary decision or its error budget.",
+  "question": "Does switching R alone change the original winner to the exchanged label for the same item at every observed setting of A and E?",
+  "pairs": [[0,1],[2,3],[4,5],[6,7]],
+  "success": "At each pair require a unique original winner on the left AND a unique exchanged winner on the right. Count all-four successes among all 3072 inputs and among m0 to m7 switches. Separately count failure of an interior pair among switches satisfying both endpoint checks. One such failure disproves a universal rule even on that subset.",
+  "scope": "Show all 16 joint patterns in pair order, front and back, four layouts, both cohorts. Count intersection across layouts on the same input. Report winner changes from toggling A or E at fixed settings of the other two operands. Treat ties as a fifth outcome, never a success. Count distinct lists separately. Include reproducible examples by first flattened index. No filtering, extrapolation or new inferential test."
+}
