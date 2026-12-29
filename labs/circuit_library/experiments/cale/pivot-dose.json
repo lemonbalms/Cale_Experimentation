@@ -1,0 +1,260 @@
+{
+  "scope": "Post hoc. Existing scores on 100 background with E present, never clean. Sorted dose coefficients 0, 0.5, 1, 1.5 and 2. No reversal includes unchanged cases. No new hypothesis tests.",
+  "levels": [
+    "post19",
+    "half",
+    "fixed",
+    "extra",
+    "double"
+  ],
+  "hashes": {
+    "pivot-280/message-0.json": "5f1ff27a796e7059e1cc8885c3b607ed130346f6966e02254c6b2d4bc9f41362",
+    "pivot-280/message-1.json": "0beac9c4b0077c84557ba8f9c771aa7c6be72d81bd22682fc34a9850f3df1a56",
+    "pivot-280/message-2.json": "e16c3355fc6cc1f80c9f89ec8174a77df8077c1870ee003353497525fc3f2469"
+  },
+  "rows": {
+    "280": {
+      "A": [
+        {
+          "strict_patterns": {
+            "00000": 2,
+            "00011": 1,
+            "00111": 9,
+            "01111": 18,
+            "11110": 1,
+            "11111": 65
+          },
+          "no_strict_reversal": 95,
+          "nondecreasing_gap": 15,
+          "nondecreasing_gap_and_change": 7,
+          "no_reversal_and_change": 28,
+          "reversals_one_based": [
+            24
+          ],
+          "different_parallel_vs_unit": 1,
+          "larger_coefficient_wins": 1,
+          "smaller_coefficient_wins": 0,
+          "coefficient_range": [
+            0.28660097583187705,
+            1.509539437471688
+          ]
+        },
+        {
+          "strict_patterns": {
+            "00000": 5,
+            "00001": 6,
+            "00010": 1,
+            "00011": 40,
+            "00111": 35,
+            "01111": 5,
+            "11111": 4
+          },
+          "no_strict_reversal": 95,
+          "nondecreasing_gap": 68,
+          "nondecreasing_gap_and_change": 65,
+          "no_reversal_and_change": 86,
+          "reversals_one_based": [
+            40
+          ],
+          "different_parallel_vs_unit": 17,
+          "larger_coefficient_wins": 17,
+          "smaller_coefficient_wins": 0,
+          "coefficient_range": [
+            0.5201953633514776,
+            1.6048540769903683
+          ]
+        }
+      ],
+      "B": [
+        {
+          "strict_patterns": {
+            "00000": 2,
+            "00001": 1,
+            "00010": 1,
+            "00011": 1,
+            "00101": 2,
+            "00111": 4,
+            "01111": 26,
+            "10001": 1,
+            "11000": 1,
+            "11001": 1,
+            "11011": 1,
+            "11100": 1,
+            "11110": 1,
+            "11111": 53
+          },
+          "no_strict_reversal": 87,
+          "nondecreasing_gap": 8,
+          "nondecreasing_gap_and_change": 8,
+          "no_reversal_and_change": 32,
+          "reversals_one_based": [
+            4,
+            31,
+            45,
+            49,
+            59,
+            72,
+            84,
+            88,
+            89
+          ],
+          "different_parallel_vs_unit": 5,
+          "larger_coefficient_wins": 1,
+          "smaller_coefficient_wins": 4,
+          "coefficient_range": [
+            0.4930358933608982,
+            1.3435167286462646
+          ]
+        },
+        {
+          "strict_patterns": {
+            "00000": 12,
+            "00001": 10,
+            "00010": 4,
+            "00011": 47,
+            "00101": 1,
+            "00110": 2,
+            "00111": 18,
+            "01111": 2
+          },
+          "no_strict_reversal": 89,
+          "nondecreasing_gap": 56,
+          "nondecreasing_gap_and_change": 50,
+          "no_reversal_and_change": 77,
+          "reversals_one_based": [
+            1,
+            19,
+            37,
+            49,
+            67,
+            82,
+            88
+          ],
+          "different_parallel_vs_unit": 18,
+          "larger_coefficient_wins": 17,
+          "smaller_coefficient_wins": 1,
+          "coefficient_range": [
+            0.4609456194524328,
+            1.4876855896329872
+          ]
+        }
+      ]
+    },
+    "281": {
+      "A": [
+        {
+          "strict_patterns": {
+            "00011": 2,
+            "00111": 12,
+            "01100": 1,
+            "01111": 12,
+            "11101": 1,
+            "11111": 68
+          },
+          "no_strict_reversal": 94,
+          "nondecreasing_gap": 17,
+          "nondecreasing_gap_and_change": 10,
+          "no_reversal_and_change": 26,
+          "reversals_one_based": [
+            7,
+            70
+          ],
+          "different_parallel_vs_unit": 3,
+          "larger_coefficient_wins": 2,
+          "smaller_coefficient_wins": 1,
+          "coefficient_range": [
+            0.30819330067612805,
+            1.628811142126615
+          ]
+        },
+        {
+          "strict_patterns": {
+            "00000": 3,
+            "00001": 5,
+            "00011": 54,
+            "00111": 28,
+            "01111": 5,
+            "11111": 1
+          },
+          "no_strict_reversal": 96,
+          "nondecreasing_gap": 74,
+          "nondecreasing_gap_and_change": 72,
+          "no_reversal_and_change": 92,
+          "reversals_one_based": [],
+          "different_parallel_vs_unit": 22,
+          "larger_coefficient_wins": 22,
+          "smaller_coefficient_wins": 0,
+          "coefficient_range": [
+            0.542481394598989,
+            1.640699768335768
+          ]
+        }
+      ],
+      "B": [
+        {
+          "strict_patterns": {
+            "00000": 5,
+            "00111": 3,
+            "01101": 1,
+            "01111": 35,
+            "11011": 2,
+            "11110": 1,
+            "11111": 49
+          },
+          "no_strict_reversal": 92,
+          "nondecreasing_gap": 9,
+          "nondecreasing_gap_and_change": 5,
+          "no_reversal_and_change": 38,
+          "reversals_one_based": [
+            49,
+            54,
+            70,
+            85
+          ],
+          "different_parallel_vs_unit": 3,
+          "larger_coefficient_wins": 2,
+          "smaller_coefficient_wins": 1,
+          "coefficient_range": [
+            0.5305389601320897,
+            1.3597144141049564
+          ]
+        },
+        {
+          "strict_patterns": {
+            "00000": 20,
+            "00001": 11,
+            "00010": 7,
+            "00011": 39,
+            "00110": 1,
+            "00111": 16,
+            "01100": 1,
+            "11100": 1
+          },
+          "no_strict_reversal": 86,
+          "nondecreasing_gap": 43,
+          "nondecreasing_gap_and_change": 35,
+          "no_reversal_and_change": 66,
+          "reversals_one_based": [
+            17,
+            25,
+            44,
+            49,
+            54,
+            61,
+            67,
+            77,
+            83,
+            88
+          ],
+          "different_parallel_vs_unit": 16,
+          "larger_coefficient_wins": 16,
+          "smaller_coefficient_wins": 0,
+          "coefficient_range": [
+            0.5521125685316318,
+            1.50659392790537
+          ]
+        }
+      ]
+    }
+  }
+}

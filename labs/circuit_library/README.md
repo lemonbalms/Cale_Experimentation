@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+**[Two paths and a directional signal](experiments/cale/PIVOT_BRANCHES.md)**　After an earlier direction swap, two trailing newline sites in layer 24 head 3 helped switch the selected letter from right to left across two Korean prompt forms. Removing just column 406 failed the specificity test. [Replay](REPRODUCE.md#overlapping-routes-and-a-fixed-signal).
+
 **[When head interventions change a choice](experiments/cale/PIVOT_TIMING.md)**　On fresh four-letter lists in Korean prompts, 16 heads changed right-to-left choices after an earlier signal. The reverse direction and a joint per-list prediction failed to replicate across conditions. [Replay the comparisons](REPRODUCE.md#timing-and-single-head-tests).
 
 **[Where the direction signal arrives](experiments/cale/PIVOT_FACTOR.md)**　On 192 fresh lists the layer-27 effect replicated. The seven trailing positions failed the joint test in the second cohort when changing left to right. [Reproduce the comparisons](REPRODUCE.md#receiver-factorial).

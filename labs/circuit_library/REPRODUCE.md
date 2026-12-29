@@ -2,6 +2,73 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Overlapping routes and a fixed signal
+
+[Studies 278–283](experiments/cale/PIVOT_BRANCHES.md) use 576 new four-letter lists across three phases. Each has two panels of 96. Every list is asked in both directions with both Korean phrasings. Keep original misses, preserve the native gate failure in 279 B and report all interventions within their own batches. Inspect the [offline viewer](experiments/cale/pivot-branches.html) locally.
+
+Using the Python 3.12 environment below, replay the first-token scores and verify the viewer without a model.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+out=$(mktemp -d)
+for phase in branch message sites; do
+  python -m "experiments.cale.pivot_${phase}_report" > "$out/$phase.json"
+  cmp "$out/$phase.json" "experiments/cale/pivot-$phase.json"
+done
+python -m experiments.cale.pivot_dose | cmp - experiments/cale/pivot-dose.json
+python -m experiments.cale.pivot_branches_view > "$out/view.html"
+cmp "$out/view.html" experiments/cale/pivot-branches.html
+node tests/test_cale_pivot_branches_view.cjs
+python -m pytest -q tests/test_cale_pivot_branch*.py tests/test_cale_pivot_message*.py tests/test_cale_pivot_sites*.py tests/test_cale_pivot_dose.py tests/test_cale_pivot_spectrum.py
+```
+
+For new checkpoint runs, keep the original head screen and projection fingerprints. Use one visible GPU with at least 13.25 GiB free per job. Use a fresh directory. Branch uses the privately reloaded layer-24 columns. Message creates a separate private tensor for each job from WXYZ in prompt A. Require identical hashes across the three jobs. Never publish those tensors. These experiments record the first step only.
+
+```sh
+umask 077
+OUT=$(mktemp -d)
+python -m experiments.cale.pivot_projection "$SOURCE" "$PACKED" "$OUT/archive"
+mkdir "$OUT/pivot-278" "$OUT/pivot-280"
+for job in 0 1 2; do
+  python -m experiments.cale.pivot_branch_gpu "$OUT/pivot-278" "$PACKED" "$SOURCE" "$OUT/archive" "$job"
+  python -m experiments.cale.pivot_message_gpu "$OUT/pivot-280" "$PACKED" "$SOURCE" "$OUT/directions" "$job"
+done
+python -m experiments.cale.pivot_spectrum "$OUT/archive" "$OUT/directions" > "$OUT/pivot-spectrum.json"
+python - "$OUT" <<'PY'
+import json, sys
+from pathlib import Path
+from experiments.cale import pivot_branch_report, pivot_message_report
+out = Path(sys.argv[1])
+for name, module in (("branch", pivot_branch_report), ("message", pivot_message_report)):
+    with (out / f"pivot-{name}.json").open("x") as f:
+        print(json.dumps(module.main(out), indent=2, allow_nan=False), file=f)
+PY
+```
+
+Compare the native gates and per-item failures before interpreting changes across hardware or batch configurations. The two backgrounds in 278–279 differ in other attention reads. Diminishing gains alone do not establish an active compensation mechanism.
+
+### Two sites and one column
+
+Studies 282 and 283 add 192 new lists to test the two newline positions and column 406. Use the private direction files produced by the message run above. The protocol requires the original calibration digest. Each document's last seven token IDs and decoded marker sequence must match. For a different checkpoint, tokenizer or direction, use a new study identity.
+
+```sh
+mkdir "$OUT/pivot-282"
+cp "$OUT/archive/private-columns.safetensors" "$OUT/directions/"
+for job in 0 1 2; do
+  python -m experiments.cale.pivot_sites_gpu "$OUT/pivot-282" "$PACKED" "$SOURCE" "$OUT/directions" "$job"
+done
+python - "$OUT" <<'PY'
+import json, sys
+from pathlib import Path
+from experiments.cale import pivot_sites_report
+out = Path(sys.argv[1])
+with (out / "pivot-sites.json").open("x") as f:
+    print(json.dumps(pivot_sites_report.main(out), indent=2, allow_nan=False), file=f)
+PY
+```
+
+The 280–281 dose summary is explicitly post hoc. Do not treat it as a new replication. The spectrum describes the single calibration example. Message projections and physical column removal are separate interventions.
+
 ## Timing and single-head tests
 
 Studies 271–277 test the first answer token on paired Korean left and right instructions. Each of three confirmation phases uses two independent sets of 96 lists. Both phrases use every list. The screen in 273 reuses six lists. See the [results and limits](experiments/cale/PIVOT_TIMING.md). Keep the original errors, both directions, both phrases, failed comparisons and recovery checks.

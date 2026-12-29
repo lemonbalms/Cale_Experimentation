@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+**[두 경로와 방향 신호](experiments/cale/PIVOT_BRANCHES.md)**　앞에서 방향을 교환했을 때 24층 3번 헤드의 두 줄바꿈 위치가 오른쪽 선택을 왼쪽으로 바꾸는 데 기여했다. 두 문장에서 재현됐지만 가중치 406열만 제거한 효과는 대조를 넘지 못했다. [재현 절차](REPRODUCE.md#overlapping-routes-and-a-fixed-signal)
+
 **[방향이 바뀌는 시점과 헤드](experiments/cale/PIVOT_TIMING.md)**　한국어 네 글자 목록에서 오른쪽 선택을 왼쪽으로 바꿀 때, 앞에서 전달된 신호가 있는 조건에서 16개 헤드를 통한 효과가 재현됐다. 반대 방향과 모든 문항에 같은 규칙을 적용할 수는 없었다. [재현 방법](REPRODUCE.md#timing-and-single-head-tests)
 
 **[방향 정보가 도착하는 위치](experiments/cale/PIVOT_FACTOR.md)**　새 192개 목록에서 27층까지 방향 정보가 전달되는 현상을 재현했다. 목록 뒤 일곱 위치의 우위는 두 번째 표본의 왼쪽→오른쪽에서 기준을 통과하지 못했다. [재현 방법](REPRODUCE.md#receiver-factorial)
