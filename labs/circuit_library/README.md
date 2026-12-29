@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+**[Dose and downstream reads](experiments/cale/PIVOT_STRIDE.md)**　The immediate layer 34 path changed relative letter scores under a five-layer intervention. The stronger six-layer shift switched 359/384 last-letter answers and cost 97/384 first-letter answers. [Offline comparison](experiments/cale/pivot-stride.html) · [Reproduction](REPRODUCE.md#dose-and-downstream-reads)
+
 **[Decoding and changing the last letter](experiments/cale/PIVOT_AXIS.md)**　A calibrated direction at layer 34 separated 384/384 binary examples. On 384 new lists editing that layer alone changed no winners. Joint edits switched 96, with no T to B switches. [All decisions](experiments/cale/pivot-axis.html) · [Replay](REPRODUCE.md#calibrated-components-and-layer-34)
 
 **[Which letter crosses lists?](experiments/cale/PIVOT_ORDER.md)**　Changing the donor’s selected endpoint changed the transferred letter. Both recipient cues passed for last-letter donors. [Explore all pairs](experiments/cale/pivot-order.html) · [Replay](REPRODUCE.md#order-and-disjoint-letter-transfer)

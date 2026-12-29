@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cale · 글자 선택과 신호 강도</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#152e35;font:16px/1.6 system-ui,sans-serif;word-break:keep-all}main{width:min(100% - 32px,900px);margin:42px auto}h1{font-size:clamp(26px,5.5vw,44px);line-height:1.22;letter-spacing:-.045em;margin:10px 0}header{font:bold 13px monospace;letter-spacing:.12em;color:#196b60}p{max-width:48em;margin:12px 0 18px}section{background:white;padding:clamp(12px,3vw,26px);border:1px solid #d1d8d4;border-radius:15px}nav{display:flex;flex-wrap:wrap;gap:12px;align-items:end}label,small{font-size:14px;display:block;color:#425b63}select,button{display:block;border:1px solid #95a6a4;padding:9px;border-radius:7px;background:white;color:#163940;font:inherit;min-height:44px;cursor:pointer}button:hover{background:#eaf6f0}#word{font:600 clamp(26px,7vw,44px) monospace;letter-spacing:.12em;margin:18px 0 8px}b{color:#086753}em{font-style:normal;color:#ae4017}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:clamp(12px,2.5vw,16px)}th,td{padding:9px 4px;text-align:right;border-bottom:1px solid #dae2de}th:first-child,td:first-child{text-align:left}th{color:#475963;background:#f4f6f4}td:nth-child(2){font-weight:700}tr[data-hit=own] td:nth-child(2){color:#086753}tr[data-hit=donor]{background:#fff1e9;color:#933611}#note{background:#eef3f3;padding:12px;border-left:3px solid #42806f}details{margin-top:16px}summary{cursor:pointer}a{color:#145c66}
+#chart{margin:12px 0 22px}.bar{display:grid;grid-template-columns:70px 1fr 65px;gap:7px;font-size:14px;font-variant-numeric:tabular-nums;align-items:center}.bar span:last-child{text-align:right}.bar div{height:14px;position:relative;background:linear-gradient(to right,#eef2ef 49.7%,#84979c 49.7% 50.3%,#eef2ef 50.3%)}.bar i{position:absolute;height:100%}</style></head><body><main>
+<header>CALE　/　QWEN4　 ·　328 — 331</header>
+<h1>답이 바뀌려면 신호가 얼마나 강해야 할까?</h1>
+<p>328·329에서는 마지막 글자를 고르는 신호를 세 가지 강도로 바꿨습니다. 330·331에서는 34층의 변화가 최종 답으로 전달되는 시점을 하나씩 열고 닫았습니다. 첫 글자 지시로 바꿔 부작용도 확인하세요.</p>
+<section><nav>
+<label>표본<select id="study"><option>328</option><option>329</option><option >330</option><option>331</option></select></label>
+<label>문항 쌍<select id="index"></select></label><button id="prev" aria-label="이전 문항">←</button><button id="next" aria-label="다음 문항">→</button>
+<label>기준 목록<select id="role"><option value="0">가</option><option value="1">나</option></select></label>
+<label>지시<select id="cue"><option value="1">마지막 글자</option><option value="0">첫 글자</option></select></label>
+</nav><div id="word" aria-live="polite"></div><div id="key"></div>
+<p id="note"></p><strong id="ref"></strong><div id="chart"></div>
+<table><thead><tr><th>개입</th><th>출력</th><th>정답 차이</th><th>짝 차이</th><th>짝 − 끝</th></tr></thead><tbody id="result"></tbody></table>
+<details><summary>점수와 대조를 읽는 법</summary>
+<p>정답 차이와 짝 차이는 해당 글자의 출력 점수에서 가장 강한 경쟁 토큰의 점수를 뺀 값입니다. 양수면 전체 어휘에서 단독 1위입니다. 동점은 별도 표시합니다. ‘짝’은 다른 목록의 마지막 글자로, 지금 목록에는 없습니다.</p>
+<p>짝 − 끝은 짝에서 입력의 마지막 글자 점수를 뺀 값입니다. 양수여도 다른 토큰이 더 높을 수 있습니다. 막대는 이 값이 표시한 기준에서 얼마나 달라졌는지 보여 줍니다. 1배는 독립 보정 문항 두 집단의 평균 사이 거리입니다. 회전과 다른 쌍은 크기를 맞춘 대조입니다.</p></details>
+</section><p><a href="PIVOT_STRIDE.md">실험 설계 · 통계 판정 · 한계</a></p>
+<script id="raw" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id), data=JSON.parse(get("raw").textContent);
+const label={clean:"원본",natural:"별도 배치",self:"자기 평균",mid:"중간값",preset:"짝 평균",half:"0.5배",equal:"1배 · 여섯 층",high:"1.5배",focus:"34층만",rest:"다섯 층",add:"34층",undo:"필터 복원"};
+function name(key){const [k,c]=key.split("."); return (label[k]||k.replace("only","열기 ").replace("cut","차단 "))+(c?(c==="rotate"?" · 회전":" · 다른 쌍"):"")}
+function token(id){return id===null?"동점":id>=32&&id<58?String.fromCharCode(id+33):"#"+id}
+function render(){
+ const d=data[get("study").value],i=+get("index").value,r=+get("role").value,c=+get("cue").value;
+ const pair=d.pairs[i],w=pair[r],own=w[c*3],donor=pair[1-r][3];
+ get("word").innerHTML=[...w].map((v,j)=>j===c*3?"<b>"+v+"</b>":v).join(" ");
+ get("key").innerHTML="정답 <b>"+own+"</b>　다른 목록 "+pair[1-r]+" 의 마지막 글자 <em>"+donor+"</em>";
+ const value=k=>d.margin[i][d.arms.indexOf(k)][r][c];
+ const high=d.arms.includes("high");
+ get("note").textContent=high?"마지막 글자를 물었을 때 1배에서 72/384회, 1.5배에서 359/384회 짝으로 바뀌었습니다. 첫 글자 정답은 1.5배에서 97/384회 사라졌습니다.":"열기는 해당 시점만 허용하고 차단은 그 시점만 막습니다. 34층은 즉시 전달, 35~39층은 뒤에서 두 번째 위치를 읽는 시점입니다.";
+ const rows=high?["half","equal","high"]:["only34","only35","only36","only37","only38","only39"];
+ const origin=value(high?"clean":"rest"),delta=rows.map(k=>value(k)-origin);
+ const scale=49/Math.max(1,...delta.map(Math.abs));
+ get("chart").innerHTML=rows.map((k,j)=>'<div class="bar"><span>'+name(k)+'</span><div><i style="background:'+(delta[j]<0?'#ad5126':'#13796d')+';width:'+Math.abs(delta[j])*scale+'%;left:'+(50+Math.min(0,delta[j]*scale))+'%"></i></div><span>'+delta[j].toFixed(2)+'</span></div>').join("");
+ get("ref").textContent="짝 − 끝의 변화량　·　기준은 "+(high?"원본":"34층을 제외한 다섯 층")+" ("+origin.toFixed(2)+")";
+ get("result").innerHTML=d.arms.map((k,j)=>{
+   const a=d.own[i][j][r][c],b=d.donor[i][j][r][c],ans=token(d.top[i][4*j+2*r+c]);
+   return '<tr data-hit="'+(a>0?"own":b>0?"donor":"other")+'"><td>'+name(k)+'</td><td>'+ans+'</td><td>'+a.toFixed(2)+'</td><td>'+b.toFixed(2)+'</td><td>'+value(k).toFixed(2)+'</td></tr>'
+ }).join("");
+}
+function reset(){
+ get("index").innerHTML=data[get("study").value].pairs.map(([a,b],i)=>'<option value="'+i+'">'+(i+1)+' · '+a+' / '+b+'</option>').join("");
+ get("index").value="0";render();
+}
+get("study").onchange=reset;
+for(const id of ["index","role","cue"])get(id).onchange=render;
+for(const [k,step] of [["prev",-1],["next",1]])get(k).onclick=()=>{get("index").value=String((96+step+Number(get("index").value))%96);render()};
+reset()
+</script></main></body></html>

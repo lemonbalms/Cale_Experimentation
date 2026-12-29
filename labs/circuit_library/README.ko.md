@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+**[신호 강도와 34층의 전달 시점](experiments/cale/PIVOT_STRIDE.md)**　다섯 층의 신호를 바꾼 상태에서 34층의 즉시 전달이 상대 점수에 영향을 줬다. 여섯 층의 강한 조작은 마지막 글자 답을 359/384회 짝으로 바꾸고 첫 글자 정답을 97/384회 잃었다. [문항 비교](experiments/cale/pivot-stride.html) · [재현 방법](REPRODUCE.md#dose-and-downstream-reads)
+
 **[34층에서 읽는 글자와 바꿔 쓰는 조건](experiments/cale/PIVOT_AXIS.md)**　34층에서 두 후보를 384/384 구별했다. 새 문항에서 34층 단독 전환은 0/384, 여섯 층 합동 전환은 96/384였다. T→B는 0/48이었다. [문항 비교](experiments/cale/pivot-axis.html) · [재현 방법](REPRODUCE.md#calibrated-components-and-layer-34)
 
 **[선택한 글자가 다른 목록으로 전달되는가](experiments/cale/PIVOT_ORDER.md)**　제공 목록의 양끝을 바꾸면 전달된 글자도 바뀌었다. 마지막 글자를 제공할 때 두 수신 지시에서 재현됐다. [문항별 비교](experiments/cale/pivot-order.html) · [재현 방법](REPRODUCE.md#order-and-disjoint-letter-transfer)

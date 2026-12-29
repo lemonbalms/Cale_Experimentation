@@ -2,6 +2,49 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Dose and downstream reads
+
+[Studies 328–331](experiments/cale/PIVOT_STRIDE.md) use independent calibration and four panels with no reused prefix sets. Equal shifts in both directions test whether a change in the baseline margin can account for the asymmetry. A second experiment separates the immediate layer 34 path to the last row from five subsequent reads of the preceding row. The [offline viewer](experiments/cale/pivot-stride.html) covers all 26,112 repeated first-token decisions on 384 test pairs.
+
+```sh
+set -e
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+for key in stride reread; do
+  python -m experiments.cale.pivot_stride_report "$key" > "$OUT/pivot-$key.json"
+  cmp "$OUT/pivot-$key.json" "experiments/cale/pivot-$key.json"
+done
+python -m experiments.cale.pivot_stride_view > "$OUT/pivot-stride.html"
+cmp "$OUT/pivot-stride.html" experiments/cale/pivot-stride.html
+node tests/test_cale_pivot_stride_view.cjs
+python -m pytest -q tests/test_cale_pivot_stride.py tests/test_cale_pivot_stride_report.py tests/test_cale_pivot_stride_view.py
+```
+
+To measure new scores, keep all frozen reports in place and supply the packed checkpoint and original source as described below. Each invocation needs a single visible GPU. Keep the checkpoint, tokenizer, batch shape and numerical environment fixed. The second study verifies the original calibration outputs and fitted array hashes. Any differences require separate analysis. The fresh files are written outside the repository.
+
+```sh
+set -e
+umask 077
+OUT=$(mktemp -d)
+cp experiments/cale/pivot-tap.json "$OUT/"
+mkdir "$OUT/unused" "$OUT/pivot-328" "$OUT/pivot-330"
+for job in 0 1 2; do
+  python -m experiments.cale.pivot_stride_gpu "$OUT/pivot-328" "$PACKED" "$SOURCE" "$OUT/unused" "$job"
+  python -m experiments.cale.pivot_stride_gpu "$OUT/pivot-330" "$PACKED" "$SOURCE" "$OUT/unused" "$job"
+done
+python - "$OUT" <<'PY'
+import json, sys
+from pathlib import Path
+from experiments.cale import pivot_stride_report
+out = Path(sys.argv[1])
+for key in ("stride","reread"):
+    with (out / f"pivot-{key}.json").open("x") as f:
+        print(json.dumps(pivot_stride_report.main(key,out), indent=2, allow_nan=False), file=f)
+PY
+```
+
+Before scoring, two small tensor tests exposed broadcasting errors. The first read-repair job stopped before writing scores because editing one row and repeating the layer failed an exact equality check. The successful repeat exchanged the cut and open inputs for that layer to maintain the batch composition. Both swapped outputs and every untouched row had to match exactly. The original failure's numerical cause is unconfirmed. The combined margin criterion passed only for the immediate layer 34 path. No path passed the joint strict winner criterion. A 1.5× shift was a stress test with substantial first-cue errors.
+
 ## Calibrated components and layer 34
 
 [Studies 324–327](experiments/cale/PIVOT_AXIS.md) distinguish a binary readout, changing an answer, and the incremental contribution of one layer. A separate calibration set supplies the direction for each known letter pair and layer. The [offline viewer](experiments/cale/pivot-axis.html) includes all 26,112 first-token decisions on 384 test pairs. Repeated conditions are not independent samples.

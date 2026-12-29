@@ -168,10 +168,12 @@ def validate(h):
 
 
 @torch.inference_mode()
-def run(dest, packed, source, folder, job, *, study=p, edit=intervene, key="axis"):
+def run(
+    dest, packed, source, folder, job, *, study=p, edit=intervene, key="axis", step=None
+):
     check(
         study.LAYERS == p.LAYERS
-        and study.PAIRS == p.PAIRS
+        and len(study.PAIRS) == 4
         and len(study.ARMS) == 16
         and study.ARMS[0] == "clean"
         and study.I["undo"] == 15,
@@ -244,7 +246,11 @@ def run(dest, packed, source, folder, job, *, study=p, edit=intervene, key="axis
         if i >= 32:
             for item in trials:
                 b, h, group, row = item
-                if i in p.LAYERS:
+                if step is not None:
+                    nxt = step(
+                        study, lm, head, layer, b, h, group, row, i, at, receive, basis
+                    )
+                elif i in p.LAYERS:
                     nxt = receive(
                         layer,
                         b,
