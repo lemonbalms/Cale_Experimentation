@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+**[어느 위치의 변화가 답을 바꾸는가](experiments/cale/PIVOT_STATE.md)**　반대 지시의 V 변화가 한 칸 뒤 상태에 미친 영향만 전달하면 양방향에서 대조보다 정답이 줄고 반대 글자가 늘었다. 마지막 읽기의 국소 변화는 48개 조건 모두 상대 RMS 오차 7.6% 이내에서 예측했다. [306~309번 비교](experiments/cale/pivot-state.html) · [306~311번 재실행](REPRODUCE.md#state-writes-and-filter-coefficients)
+
 **[값 벡터가 선택에 영향을 주는 경로](experiments/cale/PIVOT_VALUE.md)**　오른쪽에서 왼쪽으로 전환을 유도했을 때 선형 어텐션 여섯 층의 앞 상태 갱신이 기여했다. 신호를 한 칸 앞에 옮겨도 전환이 나타났다. 가중치의 두 후보 방향을 각각 제거한 손실은 대조를 넘어 재현되지 않았다. [문항별 보기](experiments/cale/pivot-value.html) · [재현](REPRODUCE.md#value-routing-and-projection-edits)
 
 **[마지막 토큰이 방향을 읽는 위치와 연산](experiments/cale/PIVOT_ROUTE.md)**　6개 표본에서 오른쪽→왼쪽 전환에 32~39층이 끝에서 세 번째 위치를 읽는 경로가 기여했다. 선형 어텐션과 값 벡터의 효과는 별도 표본에서 재현됐다. 두 효과의 교집합과 원본에서의 필수성은 미확인이다. [문항별 비교](experiments/cale/pivot-route.html) · [재현](REPRODUCE.md#sender-identity-and-late-readers)

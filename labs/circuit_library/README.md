@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+**[From a value to the next state update](experiments/cale/PIVOT_STATE.md)**　In both native directions, passing only the change one token later reduced original choices and increased opposite choices over matched controls. The local recurrence predicted all 48 grouped readout changes within 7.6% relative RMS error. [Explore 306–309](experiments/cale/pivot-state.html) · [Replay 306–311](REPRODUCE.md#state-writes-and-filter-coefficients)
+
 **[Where the projected value takes effect](experiments/cale/PIVOT_VALUE.md)**　Six late linear layers transmit an induced right-to-left choice through earlier state updates. Moving the signal one position earlier can also switch the answer. Removing either calibrated direction from V weights did not produce a replicated loss beyond matched controls. [Inspect](experiments/cale/pivot-value.html) · [Replay](REPRODUCE.md#value-routing-and-projection-edits)
 
 **[Where the last token reads a direction](experiments/cale/PIVOT_ROUTE.md)**　Across six new panels the last token used the third-to-last position during layers 32–39 for the induced right-to-left change. Separate comparisons isolated a contribution from six linear layers and from projected values. Their intersection and necessity in unmodified inference remain open. [Inspect individual items](experiments/cale/pivot-route.html) · [Replay](REPRODUCE.md#sender-identity-and-late-readers)

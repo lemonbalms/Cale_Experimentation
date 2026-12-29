@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상태 갱신과 마지막 읽기 · Cale</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#172f35;font:16px/1.56 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}main{max-width:1040px;margin:auto;padding:30px 22px 60px}
+header,footer,.line,.choices,nav,.step{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer,.line{justify-content:space-between}header{padding-bottom:14px;border-bottom:1px solid #b3c5be;font:650 .83rem ui-monospace,monospace;letter-spacing:.12em;color:#346158}h1{font-size:clamp(1.6rem,4vw,2.35rem);letter-spacing:-.05em;margin:19px 0 4px}h2{font-size:1.12rem;margin:0}h3{font-size:.95rem;margin:15px 0 5px}p{margin:.35em 0 1em;color:#39565b}
+button,input,select{color:inherit;font:inherit;line-height:1.35;background:white;border-radius:8px;border:1px solid #c2d1c9;padding:.6em .88em}select,button{cursor:pointer}button:hover,select:hover{border-color:#006b60}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #cf8b16;outline-offset:1px}button[aria-pressed=true]{color:white;background:#0c6558;border-color:#0c6558}nav{margin:20px 0 18px}nav button{font-weight:600;flex:1;padding:11px 8px}section,details{border-radius:15px;background:white;border:1px solid #d5dfd7;padding:20px 23px;margin:12px 0}summary{font-weight:680;cursor:pointer}label{display:grid;gap:5px;color:#39565b;font-size:.82rem}input,select{color:#14353b;font-size:.96rem}input{width:5em}.choices{margin:10px 0 14px;gap:12px}.step{flex-wrap:nowrap;gap:4px}.step button{font-weight:650}.small,footer{font-size:.87rem;color:#3a5d63}#list{display:flex;gap:6px}#list b{background:#f1f3f0;font:600 1.42rem/44px ui-monospace,monospace;min-width:44px;text-align:center;border-radius:8px}#list .orig{background:#ffe6b8;color:#793f00}#list .other{background:#12695c;color:white}#summary{font-size:.94rem}
+#paths[hidden]{display:none}#paths,.stats,.reference{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}.path{padding:12px 6px;text-align:center}.path small{display:block;opacity:.88}.path b{display:block;font-size:1.04rem;margin:5px 0}.stats{background:#ecf5ef;border-radius:10px;gap:0;padding:13px 0;text-align:center}.stats b{display:block;font-size:1.38rem}.stats div+div{border-left:1px solid #c4d8cb}.stats span{color:#315a51;font-size:.8rem}
+.reference{grid-template-columns:repeat(2,minmax(0,1fr))}.ref{padding:12px 15px;border-radius:10px;background:#f3f6f3}.ref b{font-weight:600;font-size:.86rem}.ref div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.ref strong{font-size:1.32rem}#note{margin:7px 0 0;color:#25434a;font-size:.92rem}.flag{border-left:4px solid #207366;padding-left:10px}#source{color:#865006}.row{display:grid;grid-template-columns:minmax(145px,1.25fr) 1.5fr 50px 69px;align-items:center;width:100%;text-align:right;gap:10px;padding:8px 11px;font-size:.91rem;margin:4px 0;border-color:#dde5df}.row span:first-child{text-align:left}.row code{font-weight:650;letter-spacing:.07em}.row .bar{display:flex;align-items:center;gap:7px}.track{background:#e5eeeb;flex:1;height:8px;border-radius:4px;overflow:hidden}.bar em{display:block;height:100%;background:#409783;border-radius:4px}.bar b{min-width:24px}.row[aria-pressed=true]{background:#e6f6f0;color:#113c37;outline:1px solid #166c5e}.heading{font-size:.78rem;color:#416368;background:#f3f5f3;border-radius:7px;margin:12px 0 6px}.heading span:nth-child(2){text-align:center}#arm{font-weight:670;font-size:1.01rem}#source:empty{display:none}a{color:#065e55}footer{margin-top:17px}
+@media(max-width:720px){main{padding:18px 12px 42px}section,details{padding:14px 12px}.choices{gap:9px}nav{gap:6px}nav button{font-size:.84rem}#paths{grid-template-columns:1fr 1fr;gap:5px}.path{padding:7px 4px}.stats b{font-size:1.06rem}.stats span{font-size:.68rem}.row{grid-template-columns:minmax(105px,1.36fr) minmax(44px,.8fr) 32px 50px;gap:5px;padding:8px 5px;font-size:.79rem}.row .bar{gap:4px}.track{height:6px}.reference{gap:5px}.ref{padding:10px}.ref strong{font-size:1.08rem}.ref div{gap:4px}.ref b{font-size:.76rem}.step{gap:2px}#summary{font-size:.84rem}.choices select{padding:.57em .43em;font-size:.89rem}header{font-size:.73rem}}
+#switches,.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 18px}.flow>div{border-left:3px solid #97cabb;background:#f3f7f2;padding:10px;border-radius:4px}.flow b,.flow small,#switches b,#switches small{display:block}.flow b{margin-top:5px}.flow small{color:#375557}#switches button{padding:10px 3px}#switches small{font-size:.8rem}.num{font-family:ui-monospace,monospace;font-weight:700;font-size:1.07em}.compact{display:flex;gap:.5em;flex-wrap:wrap;margin:12px 0}.compact button{flex:1}#intro{margin-bottom:9px}.teal{color:#00695a}.meter{display:grid;grid-template-columns:120px minmax(80px,1fr) 75px;align-items:center;gap:6px;padding:5px 0}.meter span:last-child{text-align:right}.meter em{display:block;height:9px;background:#178674;border-radius:3px}.meter+.meter em{background:#b17b2d}.meter i{display:block;background:#e7edea;border-radius:3px}.bar em{min-width:0}.muted{color:#546967}h2{font-size:1.2em;margin:12px 0 6px}#mechanism[hidden],#switches[hidden]{display:none}@media(max-width:580px){.flow{gap:4px}.flow>div{padding:8px 5px;font-size:.82rem}#switches small{font-size:.72rem}.compact button{font-size:.85rem}.meter{font-size:.85rem;grid-template-columns:98px 1fr 70px}h1{font-size:1.52em}#arm{font-size:.92rem}}
+</style></head><body><main>
+<header><span>CALE　/　306–309</span><span>QWEN4 · 35B A3B</span></header>
+<h1>어느 위치의 변화가 답을 바꿀까?</h1>
+<p>네 글자에서 왼쪽 또는 오른쪽을 고르는 문제입니다. 입력이 변한 위치와 그 변화가 기록된 위치를 나눠서 봅니다. −1은 입력의 마지막 토큰입니다.</p>
+<nav aria-label="실험"><button id="state">① 상태 갱신 위치</button><button id="norm">② 크기를 맞춘 대조</button></nav>
+<div class="choices">
+<label>표본<select id="panel"><option value="0">첫째 묶음</option><option value="1">둘째 묶음</option></select></label>
+<label>문장<select id="prompt"><option>A</option><option>B</option></select></label>
+<label>원래 지시<select id="turn"><option value="1">맨 오른쪽</option><option value="0">맨 왼쪽</option></select></label>
+<label>집계 대상<select id="metric"><option value="2">반대쪽 전환</option><option value="1">원래 정답</option></select></label>
+<label>목록 번호<div class="step"><button id="prev" type="button" aria-label="이전 목록">−</button><input id="jump" aria-label="목록 번호" type="number" min="1" max="96" value="1"><button id="next" type="button" aria-label="다음 목록">+</button></div></label>
+</div>
+<section>
+<div class="line"><div id="list"></div><span id="summary"></span></div>
+<p class="small" id="question"></p>
+<div class="compact"><button id="left"></button><button id="right"></button></div>
+<p id="intro"></p>
+<div id="switches" aria-label="전달할 변화"></div>
+<div class="flow"><div><small>변화의 출발점</small><b id="from"></b></div><div><small>상태 갱신</small><b id="writes"></b></div><div><small>마지막 읽기</small><b id="readout"></b></div></div>
+<div class="line"><b id="arm"></b><span class="small" id="scope"></span></div>
+<div class="stats" aria-live="polite"><div><span>출력 1위</span><b id="top"></b></div><div><span>목표 글자</span><b id="goal"></b></div><div><span>점수 격차</span><b id="gap"></b></div><div><span id="rate"></span><b id="total"></b></div></div>
+<p id="note" class="flag"></p><p id="source" class="small"></p></section>
+<section><h2 id="heading"></h2>
+<p class="small">행을 눌러 같은 목록에서 결과를 비교합니다. 막대는 96개 목록 중 목표 글자가 단독 1위인 횟수입니다. 격차는 목표 글자와 가장 강한 경쟁자 사이의 로짓 차이입니다.</p>
+<div class="row heading"><span>개입 조건</span><span>단독 1위 수</span><span>1위</span><span>격차</span></div>
+<div id="grid"></div></section>
+<section id="mechanism" hidden>
+<h2>마지막 읽기의 변화를 얼마나 잘 예측했나</h2>
+<p id="axis"></p><div id="chart"></div><p id="estimate" class="small"></p>
+<p class="small">상대 오차가 작을수록 실제 계산에 가깝습니다. 해당 표본 96개와 여섯 층을 합산했습니다. 이 수치는 최종 정답률과 구분합니다.</p>
+</section>
+<details><summary>공통 기준과 복원 기록</summary><div id="more"></div></details>
+<footer><span>①과 ②의 문항은 서로 다릅니다. 저장된 점수만 사용합니다.</span><a href="PIVOT_STATE.md">연구 기록 ↗</a></footer>
+</main><script id="data" type="application/json">@@DATA@@</script>
+<script>
+const el=id=>document.getElementById(id),data=JSON.parse(el("data").textContent),signed=x=>(x>0?"+":"")+x.toFixed(3);
+const names={clean:"원본",prefix:"앞 신호 교환","rot+":"앞 신호 회전 +","rot-":"앞 신호 회전 −",undo:"앞 신호 복원",post19:"19층 뒤 복원",post27:"27층 뒤 복원",first:"첫째 줄바꿈",pair:"두 줄바꿈",prev:"한 칸 앞",next:"한 칸 뒤",plus:"회전 +",minus:"회전 −",zero:"모두 닫음","native.restore":"원본 복원"};
+const dest={three:"−3",two:"−2",both:"−3과 −2"},edit={actual:"실제 방향",moved:"이동 후 보정",rotate:"회전 대조"};
+const tag=(source,mask)=>mask==="000"?"first":source+"."+mask;
+const toggles=[["−3","앞쪽 갱신"],["−2","뒤쪽 갱신"],["나머지","양 끝 위치"]];
+let phase=0,origin=0,index=0,mask="110",site="both",how="actual",selected=null;
+function render(){
+ const cohort=306+phase*2+Number(el("panel").value),p=data[cohort],l=el("prompt").value,t=Number(el("turn").value),m=Number(el("metric").value);
+ const context=phase?(origin?"native":"induced"):(origin?"at4":"at3"),w=p.words[index],rows=p.trials[l][t];
+ const arm=selected||(phase?context+"."+site+"."+how:tag(context,mask)),baseline=phase&&origin?"clean":"first";
+ const counts=p.arms.map((v,j)=>rows.filter(r=>r[j][m]>0).length);
+ const row=rows[index],pos=p.arms.indexOf(arm),entry=row[pos],original=w[t*3],other=w[(1-t)*3],pass=k=>p.replicated[l+"."+k+"."+t];
+ const press=(id,x)=>el(id).setAttribute("aria-pressed",String(Boolean(x)));
+ press("state",!phase);press("norm",phase);press("left",!origin);press("right",origin);
+ el("left").textContent=phase?"유도한 신호":"실제 입력 −3";
+ el("right").textContent=phase?"원래 지시":"이동한 입력 −4";
+ el("jump").value=index+1;
+ el("question").textContent=cohort+"번 · "+(l==="A"?"선택 위치":"가져올 원소")+" · 맨 "+(t?"오른쪽":"왼쪽")+" · 목록 "+(index+1)+" / 96";
+ el("list").innerHTML=[...w].map(c=>'<b class="'+(c===original?"orig":c===other?"other":"")+'">'+c+'</b>').join("");
+ el("summary").textContent="원래 정답 "+original+"　·　반대쪽 "+other+"　·　원본 1위 "+row[0][0];
+ el("intro").textContent=phase?"실제 방향과 두 대조의 상태 갱신 크기를 맞췄습니다. 아래 표에서 전달할 위치와 대조를 선택하세요.":"두 입력에 같은 변화량을 각각 넣었습니다. 시간축 합성곱을 거친 뒤 통과시킬 위치를 눌러 보세요. 나머지는 −4와 −1을 함께 제어합니다.";
+ el("switches").hidden=!!phase;
+ el("switches").innerHTML=phase?"":toggles.map(([n,h],j)=>'<button data-bit="'+j+'" aria-pressed="'+(!selected&&mask[j]==="1")+'"><small>'+h+'</small><b>'+n+'</b><small>'+(selected?"선택":mask[j]==="1"?"열림":"닫힘")+'</small></button>').join("");
+ const label=k=>names[k]||(k.includes(".undo")?k.slice(0,3).replace("at","−")+" 복원 "+(k.endsWith("0")?"−3":"−2"):phase?dest[k.split(".")[1]]+" · "+edit[k.split(".")[2]]:k.slice(-3));
+ el("from").textContent=selected?"대조 기록":phase?(origin?"반대 지시":"유도 신호"):(origin?"−4로 이동":"−3에서 전달");
+ el("writes").textContent=selected?"기준 확인":phase?dest[site]:toggles.filter((a,i)=>mask[i]==="1").map(v=>v[0]).join(" · ")||"닫힘";
+ el("readout").textContent=entry[0]+"　"+signed(entry[m]);
+ el("arm").textContent=selected?label(arm):phase?label(arm):"전달 조건　"+mask;
+ el("scope").textContent=m===1?"원래 정답 기준":"반대 글자 기준";
+ el("goal").textContent=m===1?original:other;el("gap").textContent=signed(entry[m]);el("top").textContent=entry[0];el("rate").textContent=m===1?"정답 수":"전환 수";el("total").textContent=counts[pos]+" / 96";
+ el("source").textContent=p.native[l]?"":"이 문장의 원본 정답률이 사전 기준에 미달했습니다.";
+ el("note").textContent="두 표본 판정 · 문장 "+l+" · "+(t?"오른쪽→왼쪽":"왼쪽→오른쪽")+"　"+(phase?(pass((origin?"native":"gain")+"."+site)?"선택한 위치의 효과가 두 대조를 넘었습니다.":"선택한 위치의 효과가 두 대조를 넘는다는 기준에 미달했습니다."):(pass(context+".inner")?"−3과 −2를 함께 여는 효과와 닫는 효과가 모두 재현됐습니다.":"−3과 −2의 결합 효과는 재현 기준에 미달했습니다."));
+ el("heading").textContent=phase?"상태 변화량을 맞춘 세 조건":"세 경로의 여덟 가지 조합";
+ const table=tags=>tags.map(k=>{
+   const j=p.arms.indexOf(k),value=row[j],n=counts[j];
+   return '<button class="row" data-arm="'+j+'" aria-pressed="'+(k===arm)+'"><span>'+(k===baseline?"기준 "+(phase?"":"000"):label(k))+'</span><span class="bar"><i class="track"><em style="width:'+100*n/96+'%"></em></i><b>'+n+'</b></span><span>'+value[0]+'</span><span>'+signed(value[m])+'</span></button>';
+ }).join("");
+ const listed=phase?[baseline,...p.arms.filter(k=>k.startsWith(context+".")&&k!=="native.restore")]:Array.from({length:8},(_,i)=>tag(context,i.toString(2).padStart(3,"0")));
+ el("grid").innerHTML=table(listed);
+ el("more").innerHTML=table(p.arms.filter(k=>!listed.includes(k)&&(names[k]||k.includes(".undo"))));
+ el("mechanism").hidden=!phase;
+ if(phase){
+    const rec=p.audit[l][t][context+"."+site],a=rec.prediction,scale=Math.max(.10,a.naive,a.relative);
+    el("axis").textContent=(origin?"원래 지시":"유도한 신호")+" · "+dest[site]+" · 실제 방향";
+    el("chart").innerHTML=[["상태 갱신 반영",a.relative],["중간 갱신 생략",a.naive]].map(([n,r])=>'<div class="meter"><span>'+n+'</span><i><em style="width:'+100*r/scale+'%"></em></i><span>'+(r===null?"측정 불가":(r*100).toFixed(2)+"%")+'</span></div>').join("");
+    el("estimate").textContent=(a.pass?"예측 오차 기준 통과":"예측 오차 기준 미달")+" · "+(rec.pass?"변화량과 복원 기준 통과":"변화량 또는 복원 기준 미달");
+ }
+}
+function toggle(which){origin=which;selected=null;render()}
+for(const [i,id] of ["state","norm"].entries())el(id).onclick=()=>{phase=i;index=0;mask="110";site="both";how="actual";el("metric").value=phase?"1":"2";toggle(i)};
+el("left").onclick=()=>toggle(0);el("right").onclick=()=>toggle(1);
+for(const id of ["panel","turn","prompt","metric"])el(id).onchange=render;
+el("next").onclick=()=>{index=(index+1)%96;render()};el("prev").onclick=()=>{index=(index+95)%96;render()};
+el("jump").onchange=()=>{const i=Number(el("jump").value);if(Number.isInteger(i)&&i>0&&i<=96)index=i-1;render()};
+el("switches").onclick=e=>{
+ const b=e.target.closest('button[data-bit]');if(!b)return;
+ const bit=Number(b.dataset.bit);
+ mask=((selected?0:parseInt(mask,2))^(4>>bit)).toString(2).padStart(3,"0");selected=null;render();
+ el("switches").querySelector('[data-bit="'+bit+'"]').focus({preventScroll:true});
+};
+for(const id of ["grid","more"])el(id).onclick=e=>{
+ const b=e.target.closest('button[data-arm]');if(!b)return;
+ const i=Number(b.dataset.arm),k=data[306+phase*2].arms[i];selected=null;
+ if(id==="more"||(phase&&(k==="first"||k==="clean")))selected=k;
+ else if(phase)[,site,how]=k.split(".");
+ else mask=k==="first"?"000":k.slice(-3);
+ render();el(id).querySelector('[data-arm="'+i+'"]').focus({preventScroll:true});el("list").scrollIntoView({block:"center"});
+};
+render();
+</script></body></html>

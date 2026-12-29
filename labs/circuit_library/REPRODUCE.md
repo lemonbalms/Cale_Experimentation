@@ -2,6 +2,50 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## State writes and filter coefficients
+
+[Studies 306–311](experiments/cale/PIVOT_STATE.md) isolate which state update conveys a projected value, predict the local readout, and test the corresponding lag in copies of the actual filters. The [offline viewer](experiments/cale/pivot-state.html) covers the first two phases. The filter results are in the report and pivot-tap.json.
+
+The recount uses the environment below and the nine saved shards. Python checks 73,728 first-token decisions across all three phases. Node.js checks both targets of the 49,152 records shown in the viewer.
+
+```sh
+set -e
+OUT=$(mktemp -d)
+for key in state norm tap; do
+  python -m "experiments.cale.pivot_${key}_report" > "$OUT/pivot-$key.json"
+  cmp "$OUT/pivot-$key.json" "experiments/cale/pivot-$key.json"
+done
+python -m experiments.cale.pivot_state_view > "$OUT/pivot-state.html"
+cmp "$OUT/pivot-state.html" experiments/cale/pivot-state.html
+node tests/test_cale_pivot_state_view.cjs
+python -m pytest -q tests/test_cale_pivot_state.py tests/test_cale_pivot_norm.py tests/test_cale_pivot_state_report.py tests/test_cale_pivot_state_view.py tests/test_cale_pivot_value.py tests/test_cale_pivot_vcontrol.py tests/test_cale_pivot_tap.py tests/test_cale_pivot_tap_report.py
+```
+
+To repeat the model runs, use the checkpoint and packed layers below. Each job takes one visible GPU. Keep all 64 unpadded rows together. The fourth argument is reserved by the shared runner. These phases save no private calibration arrays.
+
+```sh
+set -e
+umask 077
+OUT=$(mktemp -d)
+mkdir "$OUT/unused" "$OUT/pivot-306" "$OUT/pivot-308" "$OUT/pivot-310"
+for job in 0 1 2; do
+  python -m experiments.cale.pivot_state_gpu "$OUT/pivot-306" "$PACKED" "$SOURCE" "$OUT/unused" "$job"
+  python -m experiments.cale.pivot_norm_gpu "$OUT/pivot-308" "$PACKED" "$SOURCE" "$OUT/unused" "$job"
+  python -m experiments.cale.pivot_tap_gpu "$OUT/pivot-310" "$PACKED" "$SOURCE" "$OUT/unused" "$job"
+done
+python - "$OUT" <<'PY'
+from pathlib import Path
+import json, sys
+from experiments.cale import pivot_state_report, pivot_norm_report, pivot_tap_report
+out = Path(sys.argv[1])
+for key, module in zip(("state","norm","tap"),(pivot_state_report,pivot_norm_report,pivot_tap_report)):
+    with (out / f"pivot-{key}.json").open("x") as f:
+        print(json.dumps(module.main(out), indent=2, allow_nan=False), file=f)
+PY
+```
+
+Each phase uses its own comparison family (640, 512, 384). Read the audit fields alongside the tests. Affected controls that miss a dose threshold remain in the analysis and preclude the corresponding claim. The analytic prediction uses fixed local inputs and concerns the recurrent output before gating. The all-position weight edits also affect subsequent positions and layers.
+
 ## Value routing and projection edits
 
 [Studies 300–305](experiments/cale/PIVOT_VALUE.md) divide the value at the third-to-last token by post-convolution destination. They also include matched position and rotation controls, swaps between native trajectories, and rank-one edits to copies of six full V projections. Inspect every score in the [offline viewer](experiments/cale/pivot-value.html). The viewer needs no server or external scripts.
