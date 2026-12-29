@@ -128,7 +128,7 @@ def readout(original, rerun, group, layer, audit):
     return v.flatten(0, 1)
 
 
-def receive(layer, b, h, e, i, group, audit):
+def receive(layer, b, h, e, i, group, audit, *, substitute=hybrid, merge=readout):
     linear = layer.layer_type == "linear_attention"
     check(linear == (i % 4 != 3) and b["x"].shape[1] == e + 18, "reader type")
     mod = layer.linear_attn if linear else layer.self_attn
@@ -142,10 +142,10 @@ def receive(layer, b, h, e, i, group, audit):
             "reader cache",
         )
         calls.append(i)
-        alt = module.forward(hybrid(args[0], group), *args[1:], **kwargs)
+        alt = module.forward(substitute(args[0], group), *args[1:], **kwargs)
         if isinstance(raw, tuple):
-            return (readout(raw[0], alt[0], group, i, audit), *raw[1:])
-        return readout(raw, alt, group, i, audit)
+            return (merge(raw[0], alt[0], group, i, audit), *raw[1:])
+        return merge(raw, alt, group, i, audit)
 
     handle = mod.register_forward_hook(hook, with_kwargs=True)
     try:

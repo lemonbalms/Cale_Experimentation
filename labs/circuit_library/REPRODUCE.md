@@ -2,6 +2,48 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Sender identity and late readers
+
+[Studies 294–299](experiments/cale/PIVOT_ROUTE.md) independently switch the two preceding inputs to the final-token computation. For the third-to-last position, split the last eight readers by interval (span), by attention type (kind) or by projected value versus other input (parts). The earlier read switch and the second-to-last position give four backgrounds. Each phase has two new 96-list panels. Inspect native gates, layer-level pre-repair changes and both directions before interpreting effects.
+
+Rebuild the score summaries from the nine saved shards in the Python environment below. [Inspect the sixteen read settings](experiments/cale/pivot-route.html) offline after downloading the page. Node.js checks all 73,728 first-step decisions.
+
+```sh
+OUT=$(mktemp -d)
+for key in span kind parts; do
+  python -m experiments.cale.pivot_route_report "$key" > "$OUT/pivot-$key.json"
+  cmp "$OUT/pivot-$key.json" "experiments/cale/pivot-$key.json"
+done
+python -m experiments.cale.pivot_route_view > "$OUT/pivot-route.html"
+cmp "$OUT/pivot-route.html" experiments/cale/pivot-route.html
+node tests/test_cale_pivot_route_view.cjs
+python -m pytest -q tests/test_cale_pivot_route*.py tests/test_cale_pivot_last*.py tests/test_cale_pivot_content.py tests/test_cale_trio.py
+```
+
+To repeat inference use the source checkpoint and the common pack below. Each job needs one visible GPU. The fourth argument is unused. Keep the 64 unpadded rows together.
+
+```sh
+umask 077
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-294" "$OUT/pivot-296" "$OUT/pivot-298"
+for job in 0 1 2; do
+  python -m experiments.cale.pivot_route_gpu "$OUT/pivot-294" "$PACKED" "$SOURCE" "$OUT/unused" "$job" span
+  python -m experiments.cale.pivot_route_gpu "$OUT/pivot-296" "$PACKED" "$SOURCE" "$OUT/unused" "$job" kind
+  python -m experiments.cale.pivot_content_gpu "$OUT/pivot-298" "$PACKED" "$SOURCE" "$OUT/unused" "$job"
+done
+python - "$OUT" <<'PY'
+from experiments.cale import pivot_route_report as report
+from pathlib import Path
+import json, sys
+out = Path(sys.argv[1])
+for key in ("span", "kind", "parts"):
+    with (out / f"pivot-{key}.json").open("x") as f:
+        print(json.dumps(report.main(key, out), indent=2, allow_nan=False), file=f)
+PY
+```
+
+The family size is 512 for each phase, with 256 paired tests per panel. Standard first-token wins and margins over the strongest competitor must both pass. The parts phase also checks that every final query sees every key in each indexed pass and that whole-row endpoints agree. All four repairs restore the output with the corresponding earlier setting, including when the earlier path is closed. These experiments test a signal induced on a fixed intervention background. Natural computation and stored parameters require separate checks.
+
 ## Final token reads and repairs
 
 [Studies 290–293](experiments/cale/PIVOT_READS.md) hold the final query fixed during each local intervention. The first phase traces the first three readers in isolation and resets earlier positions after layer 27. The second phase groups all remaining readers into three windows. Different phases use disjoint lists. Report each phase separately.

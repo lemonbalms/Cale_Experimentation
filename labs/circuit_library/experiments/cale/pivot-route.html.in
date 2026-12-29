@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cale · 경로를 바꿔 보는 네 가지 스위치</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f0;color:#132f35;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+main{max-width:980px;margin:auto;padding:36px 20px 48px}header,nav,.between,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{font-size:.82rem;letter-spacing:.12em;font-weight:680;border-bottom:1px solid #c0d0c9;padding-bottom:14px;color:#356365}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-.05em;margin:25px 0 6px}h2{font-size:1.13rem;margin:0}p{margin:4px 0 16px;color:#466264}
+nav{flex-wrap:wrap;justify-content:start;margin:24px 0 16px}select,button{color:inherit;background:white;border:1px solid #b9cdc8;border-radius:9px;font:inherit;cursor:pointer;padding:.55em .86em}button:hover,select:hover{border-color:#297171}button:focus-visible,select:focus-visible{outline:3px solid #df9928}label{display:grid;font-size:13px;gap:5px;color:#315550}select{font-size:15px}
+section{background:white;padding:22px 26px;border:1px solid #d5dfda;border-radius:14px;margin:12px 0}
+#word{display:flex;gap:7px}#word b{background:#f1f3ef;min-width:42px;text-align:center;font:600 23px/44px ui-monospace,monospace;border-radius:8px}
+#word .dest{background:#12695c;color:white}#word .origin{background:#fce8c1;color:#754900}#info{margin:14px 0 0;font-size:.94rem}
+#question{font-size:.96rem;margin-bottom:12px}.between,footer{flex-wrap:wrap}.turn{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-variant-numeric:tabular-nums}
+.row{display:grid;align-items:center;grid-template-columns:minmax(155px,1fr) 1.3fr 68px 92px;gap:14px;padding:10px 0;border-top:1px solid #e1eae6;font-size:.95rem;font-variant-numeric:tabular-nums}
+.row>span:nth-child(n+3){text-align:right}.legend{font-size:13px;color:#4a6368;border:0}
+.track{height:12px;background:#e9f0ed;border-radius:5px;overflow:hidden;flex:1}.track i{display:block;height:100%;background:#499b8c}.bar b{min-width:26px;text-align:right}
+.good{color:#08776a;font-weight:710}.other{color:#73480a}.muted,footer{color:#516b70;font-size:.9rem}.small{font-size:.81rem;color:#587379}
+[hidden]{display:none!important}#help{font-size:.95rem;margin:8px 0}#gate{font-size:.87rem;color:#80501c}footer{align-items:start;margin-top:18px}a{color:#15675c}
+@media(max-width:620px){main{padding:16px 11px}header{font-size:.7rem}section{padding:15px 12px}.row{grid-template-columns:1.2fr .86fr 40px 58px;font-size:.8rem;gap:7px}.legend{font-size:11px}.bar{gap:4px}.track{height:9px}label{flex-grow:1}nav{gap:7px}select{font-size:.84rem;padding:.5em}#word b{min-width:34px;line-height:38px}.between{gap:10px}#word{gap:5px}.turn{font-size:13px}.turn button{padding:.45em .6em}#info{font-size:.84rem}.small{font-size:.75rem}}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}.grid button{border-radius:9px;padding:11px 3px;line-height:1.35;display:grid;gap:4px;align-items:center}.grid small{font-size:.78rem;color:#597271}.grid strong{font-size:1.26rem;font-weight:670}.grid button[aria-pressed=true]{background:#136453;color:white;border-color:#136453}.grid button[aria-pressed=true] small{color:#dafff3}
+.results{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 8px;gap:4px;background:#f0f5f2;border-radius:8px;padding:13px 0}.results div{text-align:center}.results div+div{border-left:1px solid #cddbd6}.results b{display:block;font-size:1.42rem;letter-spacing:-.04em}.results span{font-size:.83rem;color:#3e625c}#gate{color:#944b11}#verdict{font-size:.92rem;margin:10px 0 0;color:#244644}
+#jump{width:4.5em;font:inherit;padding:8px;border:1px solid #b9cdc8;border-radius:8px}#matches{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}#matches button:disabled{opacity:.6;cursor:default}#matches button,#example{font-size:.85rem;padding:7px 10px}#example:disabled{opacity:.5;cursor:default}.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{padding:4px}.panel h3{font-size:.9rem;margin:10px 0}.cell{border-radius:7px;display:grid;grid-template-columns:47px 1fr 30px 25px;align-items:center;text-align:right;gap:8px;width:100%;padding:6px 9px;font-size:.88rem;margin-top:5px;border-color:#dfe9e6;font-variant-numeric:tabular-nums}.cell code{text-align:left}.cell[aria-pressed=true]{outline:2px solid #0d695a;background:#effbf5}.cell:focus-visible{outline:3px solid #df9928}.cell i{display:block;height:9px;background:#50a18e;border-radius:5px}.cell .track{height:9px}.cell .good{color:#0b7456}.cell .other{color:#804c17}
+summary{cursor:pointer;font-weight:650}details p{font-size:.9rem;margin:10px 0}#layout{margin-bottom:12px}.note{margin:8px 0 0;font-size:.86rem}.matrix{display:grid;grid-template-columns:1.4fr repeat(4,1fr);align-items:center;gap:7px;font-size:.9rem;font-variant-numeric:tabular-nums}.matrix span{text-align:right}.matrix span:first-child{text-align:left}.matrix+.matrix{border-top:1px solid #e0e8e4;padding:6px 0}.matrix:first-child{font-size:.83rem;color:#4c646a;padding:6px 0}.matrix b{font-weight:600}
+@media(max-width:650px){.panels{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:7px}.grid button{padding:7px 3px}.grid strong{font-size:1rem}.results b{font-size:1.1rem}.results span{font-size:.73rem}.matrix{font-size:.72rem;gap:3px}.matrix:first-child{font-size:.66rem}.panel{padding:0}.row{grid-template-columns:minmax(106px,1.35fr) 1fr 32px 48px;gap:4px}h2{font-size:1rem}}
+</style>
+<main>
+<header><span>CALE　/　신호 전달</span><span>QWEN4 · 35B A3B</span></header>
+<h1>어디를 읽을 때 선택이 바뀔까?</h1>
+<p>모델에 네 글자의 맨 왼쪽 또는 오른쪽을 물었습니다. 24층 3번 헤드에서 두 번째 줄바꿈에 반대 방향 신호를 더했습니다. 마지막 토큰이 이 신호를 언제, 어디에서 읽을 수 있는지 바꿔 보세요.</p>
+<nav>
+<label>나누는 기준<select id="phase"><option value="0">층 구간</option><option value="1">어텐션 종류</option><option value="2">값과 나머지</option></select></label>
+<label>표본<select id="panel"><option value="0">첫째 묶음</option><option value="1">둘째 묶음</option></select></label>
+<label>문장<select id="prompt"><option>A</option><option>B</option></select></label>
+<label>원래 지시<select id="turn"><option value="1">맨 오른쪽</option><option value="0">맨 왼쪽</option></select></label>
+<label>목록 번호<input type="number" min="1" max="96" id="jump" value="1"></label>
+</nav>
+<section>
+<div class="between" id="layout"><h2 id="question"></h2><button id="example">같은 목록에서 차단과 복원이 확인된 예</button></div>
+<div class="between"><div id="word"></div><div class="turn"><button id="prev" aria-label="이전 목록">←</button><span id="number"></span><button id="next" aria-label="다음 목록">→</button></div></div>
+<div id="info"></div>
+<div class="grid"><button id="early"></button><button id="a"></button><button id="b"></button><button id="middle"></button></div>
+<p id="projection" class="note" hidden>가운데 두 스위치는 같은 32~39층에서 작동합니다. V는 어텐션이 전달할 값 벡터입니다. 나머지는 전체 어텐션의 키, 선형 어텐션의 질의·키·상태 갱신 등에 영향을 주는 입력입니다.</p><p class="note">−3은 끝에서 세 번째인 줄바꿈, −2는 그다음 위치입니다. 닫으면 해당 위치를 첫 번째 줄바꿈만 바꾼 상태로 읽습니다. 두 위치는 계속 정보를 전달할 수 있습니다.</p>
+<div class="results" aria-live="polite"><div><span id="state"></span><b id="choice"></b></div><div><span>목표 로짓 격차</span><b id="gap"></b></div><div><span>전환 수</span><b id="count"></b></div></div>
+<div id="verdict"></div><div id="gate"></div>
+</section>
+<section><h2>16가지 읽기 조건</h2>
+<p class="note">위 스위치 순서로 1은 열림, 0은 닫힘입니다. 한 줄을 선택해 조건을 바꿀 수 있습니다. 막대와 숫자는 96개 중 전환 수, 맨 끝은 이 목록의 1위입니다.</p>
+<div class="panels">
+<div class="panel"><h3>25~31층 닫음</h3><div id="off"></div></div>
+<div class="panel"><h3>25~31층 열림</h3><div id="on"></div></div>
+</div>
+<p class="note">두 문장에서 모두 16가지 전환 결과가 같은 스위치 하나와 정확히 일치한 예입니다. 대조와 복원도 충족한 목록만 셉니다. 버튼을 누르고 위에서 문장 A와 B를 바꿔 보세요.</p>
+<div id="matches"><button id="commonone"></button><button id="commontwo"></button></div>
+</section>
+<section><details id="detail"><summary>차단 직후와 복원 뒤의 결과</summary>
+<p>32~39층에서 −3 또는 −2를 한 층씩 차단한 뒤 즉시 원래 어텐션 출력을 넣었습니다. 표의 값은 복원 직전 출력 변화의 크기입니다. 클수록 답이 더 잘 바뀐다는 뜻은 아닙니다.</p>
+<div id="cuts"></div>
+<div id="proberow" hidden><p>같은 −3 위치에서 값만 차단하거나, 값을 유지하고 다른 성분만 차단한 직후의 거리입니다. 닫음과 열림은 25~31층을 가리킵니다.</p><div id="probes"></div></div><p>아래 네 행은 같은 앞 구간의 전체 허용 조건인 0111 또는 1111과 비교하세요. 가운데 스위치 두 개는 −3을 나누고, 마지막 스위치는 −2를 제어합니다.</p>
+<div class="row legend"><span>복원</span><span>전환 / 96</span><span>1위</span><span>격차</span></div><div id="repairs"></div></details></section>
+<section><details><summary>개입 전과 이동·회전 대조</summary>
+<p>원본에서도 반대쪽 글자를 고른 수를 셉니다. 목표 격차는 그 글자의 로짓에서 가장 높은 경쟁자 로짓을 뺀 값이며, 양수일 때만 전환으로 셉니다.</p>
+<div class="row legend"><span>조건</span><span>전환 / 96</span><span>1위</span><span>격차</span></div>
+<div id="rows"></div></details></section>
+<footer><div>이 파일은 저장한 모델 실행 결과를 보여 줍니다. 96개 목록 전체를 채점했고, 동점은 실패로 셌습니다.</div><a href="PIVOT_ROUTE.md">실험 판정과 한계 ↗</a></footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const el=id=>document.getElementById(id),data=JSON.parse(el("data").textContent);
+const ports=["early","a","b","middle"],panes=["off","on"];
+const signed=x=>(x>0?"+":"")+x.toFixed(3);
+const labels=["원본","앞 신호 교환","앞 신호 회전 +","앞 신호 회전 −","교환 원복","19층 뒤 원복","","27층 뒤 원복","첫째만","","","앞으로 이동","뒤로 이동","회전 +","회전 −"];
+const bits=n=>n.toString(2).padStart(4,"0");
+let index=0,mask=15;
+function context(){
+ const phase=+el("phase").value,l=el("prompt").value,t=+el("turn").value,g=294+phase*2+(+el("panel").value);
+ const panel=data[g],values=panel.prompts[l][t];
+ return {phase,l,t,g,panel,values};
+}
+function show(){
+ const {phase,l,t,g,panel,values}=context();
+ const word=panel.words[index],orig=word[3*t],goal=word[3*(1-t)],row=values[index];
+ const order=bits(mask),arm=panel.arms.indexOf(order),counts=panel.arms.map((_,k)=>values.filter(r=>r[k][0][1]>0).length);
+ const examples=panel.examples[l][t];
+ el("example").disabled=!examples.length;
+ el("example").textContent=examples.length?"차단과 복원이 확인된 예 · "+examples.length+"개":"모든 대조를 통과한 예 없음";
+ el("number").textContent=(index+1)+" / 96";
+ el("question").textContent=g+"번　·　"+(l==="A"?"선택 위치":"가져올 원소")+"　·　맨 "+(t?"오른쪽":"왼쪽");
+ el("word").innerHTML=[...word].map(x=>'<b class="'+(x===goal?"dest":x===orig?"origin":"")+'">'+x+'</b>').join("");
+ el("info").textContent="원래 정답 "+orig+"　→　전환 목표 "+goal+"　·　개입 전 1위 "+row[0][0][0];
+ el("projection").hidden=el("proberow").hidden=phase!==2;
+ const headings=phase===2?["값 V","나머지"]:phase?["전체 35·39층","선형 6개 층"]:["32~35층","36~39층"];
+ el("jump").value=index+1;
+ ["commonone","commontwo"].forEach((id,j)=>{
+    const choices=panel.both[j?"b":"a"][t];
+    el(id).textContent=headings[j]+" · 공통 "+choices.length+"개";
+    el(id).disabled=!choices.length;
+ });
+ const switches=["25~31층",...headings,"32~39층"];
+ ports.forEach((id,n)=>{
+    const open=order[n]==="1";
+    el(id).innerHTML="<small>"+switches[n]+"</small><strong>"+["두 위치","−3","−3","−2"][n]+" "+(open?"열림":"닫힘")+"</strong>";
+    el(id).setAttribute("aria-pressed",String(open));
+ });
+ el("state").textContent=order+" · 1위";
+ el("choice").textContent=row[arm][0][0];
+ el("gap").textContent=signed(row[arm][0][1]);
+ el("count").textContent=counts[arm]+" / 96";
+ const pass=name=>panel.replicated[l+"."+name+"."+t];
+ const tests=headings.filter((_,n)=>pass(n?"b":"a"));
+ el("verdict").textContent=(!pass("source")?"두 표본의 원본 또는 대조 기준 미달로 경로 판정을 보류합니다.":!pass("selective")?"−3이 −2보다 더 크게 기여한다는 결합 기준에 미달했습니다.":"두 표본에서 −3의 추가와 차단 효과가 앞 구간의 설정에 관계없이 재현됐습니다. "+(tests.length?"모든 조합에서 두 효과를 재현한 부분은 "+tests.join(", ")+"입니다.":"모든 조합에서 두 효과를 재현한 하위 조건은 없습니다."));
+ el("gate").textContent=panel.gate[l]?"":"이 표본의 원본 정답이 기준 미달입니다.";
+ if(phase===2)el("probes").innerHTML='<div class="matrix"><span>층 · 종류</span><span>닫음 V</span><span>그 외</span><span>열림 V</span><span>그 외</span></div>'+panel.probes[l][index].map((layer,j)=>'<div class="matrix"><b>'+(j+32)+' · '+((j+32)%4===3?"전체":"선형")+'</b>'+layer.map(v=>'<span>'+v[t].toFixed(3)+'</span>').join("")+'</div>').join("");
+ else el("probes").innerHTML="";
+ const bar=k=>'<div class="track"><i style="width:'+counts[k]/96*100+'%"></i></div>';
+ const tone=k=>row[k][0][1]>0?"good":"other";
+ panes.forEach((pane,i)=>{
+    el(pane).innerHTML=Array.from({length:8},(_,n)=>{
+       const num=8*i+n,id=bits(num),k=panel.arms.indexOf(id);
+       return '<button class="cell" data-mask="'+num+'" aria-pressed="'+(num===mask)+'"><code>'+id+'</code>'+bar(k)+'<b>'+counts[k]+'</b><span class="'+tone(k)+'">'+row[k][0][0]+'</span></button>';
+    }).join("");
+ });
+ const lines=(ids,names)=>ids.map((k,j)=>'<div class="row" data-arm="'+k+'"><span>'+names[j]+'</span><div class="bar">'+bar(k)+'<b>'+counts[k]+'</b></div><span class="'+tone(k)+'">'+row[k][0][0]+'</span><span>'+signed(row[k][0][1])+'</span></div>').join("");
+ const controls=[0,1,2,3,4,5,7,8,11,12,13,14];
+ el("rows").innerHTML=lines(controls,controls.map(k=>labels[k]));
+ el("repairs").innerHTML=lines([28,29,30,31],["앞 닫음 · −3","앞 닫음 · −2","앞 열림 · −3","앞 열림 · −2"]);
+ el("cuts").innerHTML='<div class="matrix"><span>층 · 종류</span><span>닫음 −3</span><span>닫음 −2</span><span>열림 −3</span><span>열림 −2</span></div>'+panel.cuts[l][index].map((layer,j)=>'<div class="matrix"><b>'+(j+32)+' · '+((j+32)%4===3?"전체":"선형")+'</b>'+layer.map(v=>'<span>'+v[t].toFixed(3)+'</span>').join("")+'</div>').join("");
+}
+for(const key of ["phase","panel","prompt","turn"])el(key).onchange=show;
+ports.forEach((id,n)=>{el(id).onclick=()=>{mask^=8>>n;show()}});
+panes.forEach(id=>{el(id).onclick=ev=>{
+ const b=ev.target.closest("button[data-mask]");
+ if(!b)return;
+ mask=Number(b.dataset.mask);show();el(id).querySelector('[data-mask="'+mask+'"]').focus({preventScroll:true});
+}});
+el("jump").onchange=()=>{
+ const n=Number(el("jump").value);
+ if(Number.isInteger(n)&&n>=1&&n<=96)index=n-1;
+ show();
+};
+["commonone","commontwo"].forEach((id,j)=>{el(id).onclick=()=>{
+ const {panel,t}=context(),choices=panel.both[j?"b":"a"][t];
+ if(choices.length){index=choices.find(i=>i>index)??choices[0];mask=j?2:4;show();el("word").scrollIntoView({block:"center"})}
+}});
+el("prev").onclick=()=>{index=(index+95)%96;show()};
+el("next").onclick=()=>{index=(index+1)%96;show()};
+el("example").onclick=()=>{
+ const {panel,l,t}=context(),choices=panel.examples[l][t];
+ if(choices.length){index=choices.find(i=>i>index)??choices[0];mask=6;show()}
+};
+show();
+</script></html>

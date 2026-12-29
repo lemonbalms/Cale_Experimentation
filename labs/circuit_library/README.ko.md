@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+**[마지막 토큰이 방향을 읽는 위치와 연산](experiments/cale/PIVOT_ROUTE.md)**　6개 표본에서 오른쪽→왼쪽 전환에 32~39층이 끝에서 세 번째 위치를 읽는 경로가 기여했다. 선형 어텐션과 값 벡터의 효과는 별도 표본에서 재현됐다. 두 효과의 교집합과 원본에서의 필수성은 미확인이다. [문항별 비교](experiments/cale/pivot-route.html) · [재현](REPRODUCE.md#sender-identity-and-late-readers)
+
 **[마지막 토큰이 방향을 읽는 경로](experiments/cale/PIVOT_READS.md)**　두 줄바꿈 위치를 바꾼 뒤 마지막 토큰이 28층부터 앞 위치를 다시 읽게 하면 오른쪽에서 왼쪽으로의 전환 효과가 재현됐다. 27층까지 마지막 위치에 도착한 변화만 남기면 기준에 미달했다. [문항별 차단과 복원 비교](experiments/cale/pivot-reads.html) · [재현](REPRODUCE.md#final-token-reads-and-repairs)
 
 **[두 경계에서 읽은 방향 정보](experiments/cale/PIVOT_SLOTS.md)**　앞에서 방향을 바꾼 조건에서 24층 3번 헤드의 `assistant` 뒤 자리가 오른쪽에서 왼쪽으로의 전환에 기여했다. 원본에서 제거한 손상은 대조를 통과하지 못했다. 구분 문자를 바꾸자 원본부터 기준에 미달하는 서식이 나왔다. [문항별 비교](experiments/cale/pivot-slots.html) · [재현](REPRODUCE.md#two-boundaries-and-delimiter-order)

@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+**[Where the last token reads a direction](experiments/cale/PIVOT_ROUTE.md)**　Across six new panels the last token used the third-to-last position during layers 32–39 for the induced right-to-left change. Separate comparisons isolated a contribution from six linear layers and from projected values. Their intersection and necessity in unmodified inference remain open. [Inspect individual items](experiments/cale/pivot-route.html) · [Replay](REPRODUCE.md#sender-identity-and-late-readers)
+
 **[Final-token read paths](experiments/cale/PIVOT_READS.md)**　After a controlled change at two newline positions, the last token could recover the right-to-left switch by reading earlier positions again starting at layer 28. Keeping only the change already at the final token through layer 27 failed the transfer criterion. [Toggle the readers](experiments/cale/pivot-reads.html) · [Replay](REPRODUCE.md#final-token-reads-and-repairs).
 
 **[Two boundary sites and their order](experiments/cale/PIVOT_SLOTS.md)**　Layer 24 head 3 at the site after `assistant` contributed to switching the last letter to the first after an upstream edit. Native deletion failed the specificity test. Changing delimiters also broke some native gates. [Inspect individual decisions](experiments/cale/pivot-slots.html) · [Replay](REPRODUCE.md#two-boundaries-and-delimiter-order).
