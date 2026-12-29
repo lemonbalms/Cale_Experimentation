@@ -3,6 +3,7 @@
 import hashlib
 import json
 import time
+from contextlib import nullcontext
 from functools import partial
 
 import torch
@@ -169,7 +170,17 @@ def validate(h):
 
 @torch.inference_mode()
 def run(
-    dest, packed, source, folder, job, *, study=p, edit=intervene, key="axis", step=None
+    dest,
+    packed,
+    source,
+    folder,
+    job,
+    *,
+    study=p,
+    edit=intervene,
+    key="axis",
+    step=None,
+    recorder=None,
 ):
     check(
         study.LAYERS == p.LAYERS
@@ -212,16 +223,17 @@ def run(
         for k, entry in enumerate(blocks):
             b, h = entry
             if i in p.LAYERS and k < 4:
-                nxt = receive(
-                    layer,
-                    b,
-                    h,
-                    at,
-                    i,
-                    None,
-                    audit,
-                    intervention=partial(fit, bank=bank),
-                )
+                with recorder.observe(i, layer, bank) if recorder else nullcontext():
+                    nxt = receive(
+                        layer,
+                        b,
+                        h,
+                        at,
+                        i,
+                        None,
+                        audit,
+                        intervention=partial(fit, bank=bank),
+                    )
             else:
                 nxt = st.forward(layer, b, h)
             if i == 39:
@@ -243,6 +255,8 @@ def run(
         if i in p.LAYERS:
             cal.append(audit_fit(bank))
             basis = directions(bank)
+            if recorder:
+                recorder.freeze(i, layer, source, index, cal[-1])
         if i >= 32:
             for item in trials:
                 b, h, group, row = item

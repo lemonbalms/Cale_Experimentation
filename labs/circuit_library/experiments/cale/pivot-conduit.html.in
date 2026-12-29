@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cale · 34층의 글자 전달 경로</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#152e35;font:16px/1.6 system-ui,sans-serif;word-break:keep-all}main{width:min(100% - 32px,900px);margin:42px auto}h1{font-size:clamp(26px,5.5vw,44px);line-height:1.22;letter-spacing:-.045em;margin:10px 0}header{font:bold 13px monospace;letter-spacing:.12em;color:#196b60}p{max-width:48em;margin:12px 0 18px}section{background:white;padding:clamp(12px,3vw,26px);border:1px solid #d1d8d4;border-radius:15px}nav{display:flex;flex-wrap:wrap;gap:12px;align-items:end}label,small{font-size:14px;display:block;color:#425b63}select,button{display:block;border:1px solid #95a6a4;padding:9px;border-radius:7px;background:white;color:#163940;font:inherit;min-height:44px;cursor:pointer}button:hover{background:#eaf6f0}#word{font:600 clamp(26px,7vw,44px) monospace;letter-spacing:.12em;margin:18px 0 8px}b{color:#086753}em{font-style:normal;color:#ae4017}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:clamp(12px,2.5vw,16px)}th,td{padding:9px 4px;text-align:right;border-bottom:1px solid #dae2de}th:first-child,td:first-child{text-align:left}th{color:#475963;background:#f4f6f4}td:nth-child(2){font-weight:700}tr[data-hit=own] td:nth-child(2){color:#086753}tr[data-hit=donor]{background:#fff1e9;color:#933611}#note{background:#eef3f3;padding:12px;border-left:3px solid #42806f}details{margin-top:16px}summary{cursor:pointer}a{color:#145c66}
+#chart{margin:12px 0 22px}.bar{display:grid;grid-template-columns:92px 1fr 65px;gap:7px;font-size:14px;font-variant-numeric:tabular-nums;align-items:center}.bar span:last-child{text-align:right}.bar div{height:14px;position:relative;background:linear-gradient(to right,#eef2ef 49.7%,#84979c 49.7% 50.3%,#eef2ef 50.3%)}.bar i{position:absolute;height:100%}.stack{display:flex;height:22px;background:#cbd5d8;overflow:hidden;border-radius:4px}.stack i{height:100%}#energy{margin:10px 0;font-size:14px}#energy span{display:inline-block;margin-right:8px}hr{border:0;border-top:1px solid #cfdbda;margin:20px 0}</style></head><body><main>
+<header>CALE　/　QWEN4　 ·　332 — 337</header>
+<h1>마지막 글자 신호는 어느 헤드를 지날까?</h1>
+<p>다섯 층을 바꾼 상태에서 34층을 추가로 바꿨습니다. 같은 문항을 두고 헤드의 신호를 교체하거나 가중치의 해당 열을 바꿔 보세요. 짝수끼리, 홀수끼리 같은 문항입니다.</p>
+<section><nav>
+<label>표본<select id="study"><option value="332">332 · 헤드</option><option value="333">333 · 헤드</option><option value="334">334 · 가중치</option><option value="335">335 · 가중치</option><option value="336">336 · 배치 일치</option><option value="337">337 · 배치 일치</option></select></label>
+<label>문항 쌍<select id="index"></select></label><button id="prev" aria-label="이전 문항">←</button><button id="next" aria-label="다음 문항">→</button>
+<label>기준 목록<select id="role"><option value="0">가</option><option value="1">나</option></select></label>
+<label>지시<select id="cue"><option value="1">마지막 글자</option><option value="0">첫 글자</option></select></label>
+</nav><div id="word" aria-live="polite"></div><div id="key"></div>
+<p id="note"></p><strong>헤드별 변화량의 제곱 비중</strong>
+<div id="energy"></div>
+<small>색을 칠한 네 헤드는 보정 단계에서 출력 기준으로 골랐습니다. 회색은 나머지 28개입니다. 각 막대의 합은 100%입니다. 이 비중은 정답률이나 인과 효과가 아닙니다.</small><hr>
+<strong id="ref"></strong><div id="chart"></div>
+<table><thead><tr><th>개입</th><th>출력</th><th>정답 차이</th><th>짝 차이</th><th>짝 − 끝</th></tr></thead><tbody id="result"></tbody></table>
+<details><summary>점수와 대조를 읽는 법</summary>
+<p>정답 차이와 짝 차이는 해당 글자의 출력 점수에서 가장 강한 경쟁 토큰의 점수를 뺀 값입니다. 양수면 전체 어휘에서 단독 1위입니다. 동점은 별도 표시합니다. ‘짝’은 다른 목록의 마지막 글자로, 지금 목록에는 없습니다.</p>
+<p>짝 − 끝은 짝에서 입력의 마지막 글자 점수를 뺀 값입니다. 양수여도 다른 토큰이 더 높을 수 있습니다. 막대는 이 값이 표시한 기준에서 얼마나 달라졌는지 보여 줍니다. ‘선택’은 18·19·29·28번 헤드입니다. ‘다른’은 그다음 네 헤드입니다. 가중치를 바꾼 경우 각 행은 같은 가중치에서 34층을 추가로 개입했을 때의 점수 변화입니다. 표에는 개입 전후를 모두 표시합니다. ‘원래’는 다른 층에 개입하지 않은 경우입니다.</p></details>
+</section><p><a href="PIVOT_CONDUIT.md">실험 설계 · 통계 판정 · 한계</a></p>
+<script id="raw" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id), data=JSON.parse(get("raw").textContent);
+const label={clean:"원본",natural:"별도 배치",open:"여섯 층",rest:"다섯 층",undo:"필터 복원",v:"입력",state:"읽기",out:"선택",post:"이식",keep:"유지",drop:"제외",all:"전체",turn:"회전 +",reverse:"회전 −",repair:"재삽입",off:"선택 제거",other:"다른 제거",plus:"선택 ↻",minus:"선택 ↺",back:"열 복원",native:"원래",original:"가중치 원본"};
+function name(key){return key.split(".").map(k=>label[k]).join(" ")}
+function token(id){return id===null?"동점":id>=32&&id<58?String.fromCharCode(id+33):"#"+id}
+function render(){
+ const d=data[get("study").value],i=+get("index").value,r=+get("role").value,c=+get("cue").value;
+ const pair=d.pairs[i],w=pair[r],own=w[c*3],donor=pair[1-r][3];
+ get("word").innerHTML=[...w].map((v,j)=>j===c*3?"<b>"+v+"</b>":v).join(" ");
+ get("key").innerHTML="정답 <b>"+own+"</b>　다른 목록 "+pair[1-r]+" 의 마지막 글자 <em>"+donor+"</em>";
+ const value=k=>d.margin[i][d.arms.indexOf(k)][r][c];
+ const carrier=d.arms.includes("out.keep");
+ get("note").textContent=carrier?"먼저 선택 헤드만 남기고, 다음에는 그 헤드를 빼고 짝의 점수 변화를 비교하세요. 출력 직전 이식 결과와 직접 조작한 결과가 일치합니다.":+get("study").value<336?"첫 가중치 실험에서 192쌍 중 15쌍의 34층 내부 값이 달라졌습니다. 같은 문항의 배치 일치 실험과 대조하세요.":"34층 직전까지 헤드 실험과 같은 배치를 사용했습니다. 그 뒤의 층에서 점수는 달라질 수 있습니다.";
+ const colors=["#09675c","#2775ac","#b65c22","#774e8d"],sel=d.heads.out;
+ const desc=["입력 V","상태 읽기","출력 투영"];
+ get("energy").innerHTML=d.share[i].map((stage,j)=>{
+   const v=stage[r][c],total=sel.reduce((a,h)=>a+v[h],0);
+   return "<b>"+desc[j]+" · "+(total/1000).toFixed(1)+'%</b><div class="stack">'+sel.map((h,x)=>'<i style="background:'+colors[x]+';width:'+v[h]/1000+'%"></i>').join("")+'</div>'+sel.map((h,x)=>'<span style="color:'+colors[x]+'">'+h+'번 '+(v[h]/1000).toFixed(1)+'%</span>').join("")+"<br>";
+ }).join("");
+ const rows=carrier?["open","out.keep","out.drop","turn","reverse"]:["original","off","other","plus","minus","back"];
+ const delta=rows.map(k=>carrier||k==="original"?value(k==="original"?"open":k)-value("rest"):value(k+".open")-value(k+".rest"));
+ const scale=49/Math.max(1,...delta.map(Math.abs));
+ get("chart").innerHTML=rows.map((k,j)=>'<div class="bar"><span>'+name(k)+'</span><div><i style="background:'+(delta[j]<0?'#ad5126':'#13796d')+';width:'+Math.abs(delta[j])*scale+'%;left:'+(50+Math.min(0,delta[j]*scale))+'%"></i></div><span>'+delta[j].toFixed(2)+'</span></div>').join("");
+ get("ref").textContent=carrier?"짝 − 끝 변화 · 다섯 층 기준":"짝 − 끝 변화 · 각 가중치에서 여섯 층 − 다섯 층";
+ get("result").innerHTML=d.arms.map((k,j)=>{
+   const a=d.own[i][j][r][c],b=d.donor[i][j][r][c],ans=token(d.top[i][4*j+2*r+c]);
+   return '<tr data-hit="'+(a>0?"own":b>0?"donor":"other")+'"><td>'+name(k)+'</td><td>'+ans+'</td><td>'+a.toFixed(2)+'</td><td>'+b.toFixed(2)+'</td><td>'+value(k).toFixed(2)+'</td></tr>'
+ }).join("");
+}
+function reset(){
+ const index=get("index").value||"0";
+ get("index").innerHTML=data[get("study").value].pairs.map(([a,b],i)=>'<option value="'+i+'">'+(i+1)+' · '+a+' / '+b+'</option>').join("");
+ get("index").value=index;render();
+}
+get("study").onchange=reset;
+for(const id of ["index","role","cue"])get(id).onchange=render;
+for(const [k,step] of [["prev",-1],["next",1]])get(k).onclick=()=>{get("index").value=String((96+step+Number(get("index").value))%96);render()};
+reset()
+</script></main></body></html>

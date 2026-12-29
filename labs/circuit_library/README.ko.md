@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+**[34층의 상태 읽기와 네 헤드](experiments/cale/PIVOT_CONDUIT.md)**　네 헤드로 개입에 따른 점수 변화 대부분이 전달됐다. 평상시 해당 출력 열을 제거해도 마지막 글자는 384/384회 정답이었다. [문항 비교](experiments/cale/pivot-conduit.html) · [재현 방법](REPRODUCE.md#layer-34-heads-and-projection-columns)
+
 **[신호 강도와 34층의 전달 시점](experiments/cale/PIVOT_STRIDE.md)**　다섯 층의 신호를 바꾼 상태에서 34층의 즉시 전달이 상대 점수에 영향을 줬다. 여섯 층의 강한 조작은 마지막 글자 답을 359/384회 짝으로 바꾸고 첫 글자 정답을 97/384회 잃었다. [문항 비교](experiments/cale/pivot-stride.html) · [재현 방법](REPRODUCE.md#dose-and-downstream-reads)
 
 **[34층에서 읽는 글자와 바꿔 쓰는 조건](experiments/cale/PIVOT_AXIS.md)**　34층에서 두 후보를 384/384 구별했다. 새 문항에서 34층 단독 전환은 0/384, 여섯 층 합동 전환은 96/384였다. T→B는 0/48이었다. [문항 비교](experiments/cale/pivot-axis.html) · [재현 방법](REPRODUCE.md#calibrated-components-and-layer-34)
