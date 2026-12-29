@@ -1,0 +1,1275 @@
+{
+  "groups": {
+    "237": {
+      "pass": {
+        "pairs": {
+          "00": {
+            "new_before": 2,
+            "new_after": 22,
+            "sites": {
+              "25": {
+                "net": 1.0,
+                "margin": 0.42171224,
+                "positive": 1,
+                "negative": 0,
+                "unchanged": 95
+              },
+              "30": {
+                "net": 0.0,
+                "margin": 0.34619141,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              },
+              "35": {
+                "net": 20.0,
+                "margin": 5.05485026,
+                "positive": 20,
+                "negative": 0,
+                "unchanged": 76
+              },
+              "39": {
+                "net": 0.0,
+                "margin": -0.06624349,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              }
+            },
+            "projection": {
+              "v": {
+                "net": 14.0,
+                "margin": 4.31982422,
+                "positive": 14,
+                "negative": 0,
+                "unchanged": 82
+              },
+              "k": {
+                "net": 0.0,
+                "margin": 0.03710938,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              },
+              "b": {
+                "net": 20.0,
+                "margin": 5.05485026,
+                "positive": 20,
+                "negative": 0,
+                "unchanged": 76
+              },
+              "k_after_v": {
+                "net": 6.0,
+                "margin": 0.73502604,
+                "positive": 6,
+                "negative": 0,
+                "unchanged": 90
+              }
+            }
+          },
+          "10": {
+            "new_before": 61,
+            "new_after": 84,
+            "sites": {
+              "25": {
+                "net": 6.0,
+                "margin": 0.70572917,
+                "positive": 6,
+                "negative": 0,
+                "unchanged": 90
+              },
+              "30": {
+                "net": 2.0,
+                "margin": 0.19889323,
+                "positive": 2,
+                "negative": 0,
+                "unchanged": 94
+              },
+              "35": {
+                "net": 23.0,
+                "margin": 2.68880208,
+                "positive": 23,
+                "negative": 0,
+                "unchanged": 73
+              },
+              "39": {
+                "net": 0.0,
+                "margin": -0.09505208,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              }
+            },
+            "projection": {
+              "v": {
+                "net": 18.0,
+                "margin": 2.34505208,
+                "positive": 18,
+                "negative": 0,
+                "unchanged": 78
+              },
+              "k": {
+                "net": 1.0,
+                "margin": 0.0859375,
+                "positive": 1,
+                "negative": 0,
+                "unchanged": 95
+              },
+              "b": {
+                "net": 23.0,
+                "margin": 2.68880208,
+                "positive": 23,
+                "negative": 0,
+                "unchanged": 73
+              },
+              "k_after_v": {
+                "net": 5.0,
+                "margin": 0.34375,
+                "positive": 5,
+                "negative": 0,
+                "unchanged": 91
+              }
+            }
+          },
+          "01": {
+            "new_before": 59,
+            "new_after": 78,
+            "sites": {
+              "25": {
+                "net": 13.0,
+                "margin": 1.35807292,
+                "positive": 13,
+                "negative": 0,
+                "unchanged": 83
+              },
+              "30": {
+                "net": 2.0,
+                "margin": 0.14420573,
+                "positive": 2,
+                "negative": 0,
+                "unchanged": 94
+              },
+              "35": {
+                "net": 19.0,
+                "margin": 2.88541667,
+                "positive": 19,
+                "negative": 0,
+                "unchanged": 77
+              },
+              "39": {
+                "net": 0.0,
+                "margin": -0.06803385,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              }
+            },
+            "projection": {
+              "v": {
+                "net": 16.0,
+                "margin": 2.74023438,
+                "positive": 16,
+                "negative": 0,
+                "unchanged": 80
+              },
+              "k": {
+                "net": 1.0,
+                "margin": 0.31152344,
+                "positive": 2,
+                "negative": 1,
+                "unchanged": 93
+              },
+              "b": {
+                "net": 19.0,
+                "margin": 2.88541667,
+                "positive": 19,
+                "negative": 0,
+                "unchanged": 77
+              },
+              "k_after_v": {
+                "net": 3.0,
+                "margin": 0.14518229,
+                "positive": 4,
+                "negative": 1,
+                "unchanged": 91
+              }
+            }
+          },
+          "11": {
+            "new_before": 87,
+            "new_after": 93,
+            "sites": {
+              "25": {
+                "net": 4.0,
+                "margin": 0.26920573,
+                "positive": 5,
+                "negative": 1,
+                "unchanged": 90
+              },
+              "30": {
+                "net": -2.0,
+                "margin": 0.04264323,
+                "positive": 0,
+                "negative": 2,
+                "unchanged": 94
+              },
+              "35": {
+                "net": 6.0,
+                "margin": 1.26660156,
+                "positive": 6,
+                "negative": 0,
+                "unchanged": 90
+              },
+              "39": {
+                "net": 0.0,
+                "margin": -0.08170573,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              }
+            },
+            "projection": {
+              "v": {
+                "net": 5.0,
+                "margin": 1.16471354,
+                "positive": 5,
+                "negative": 0,
+                "unchanged": 91
+              },
+              "k": {
+                "net": -1.0,
+                "margin": -0.01041667,
+                "positive": 0,
+                "negative": 1,
+                "unchanged": 95
+              },
+              "b": {
+                "net": 6.0,
+                "margin": 1.26660156,
+                "positive": 6,
+                "negative": 0,
+                "unchanged": 90
+              },
+              "k_after_v": {
+                "net": 1.0,
+                "margin": 0.10188802,
+                "positive": 1,
+                "negative": 0,
+                "unchanged": 95
+              }
+            }
+          }
+        },
+        "average": {
+          "25": {
+            "net": 6.0,
+            "margin": 0.68868001,
+            "positive": 21,
+            "negative": 1,
+            "unchanged": 74
+          },
+          "30": {
+            "net": 0.5,
+            "margin": 0.1829834,
+            "positive": 4,
+            "negative": 2,
+            "unchanged": 90
+          },
+          "35": {
+            "net": 17.0,
+            "margin": 2.97391764,
+            "positive": 51,
+            "negative": 0,
+            "unchanged": 45
+          },
+          "39": {
+            "net": 0.0,
+            "margin": -0.07775879,
+            "positive": 0,
+            "negative": 0,
+            "unchanged": 96
+          }
+        },
+        "difference": {
+          "25": {
+            "net": 11.0,
+            "margin": 2.28523763,
+            "positive": 38,
+            "negative": 1,
+            "unchanged": 57
+          },
+          "30": {
+            "net": 16.5,
+            "margin": 2.79093424,
+            "positive": 48,
+            "negative": 0,
+            "unchanged": 48
+          },
+          "39": {
+            "net": 17.0,
+            "margin": 3.05167643,
+            "positive": 51,
+            "negative": 0,
+            "unchanged": 45
+          }
+        }
+      },
+      "cut": {
+        "pairs": {
+          "00": {
+            "new_before": 25,
+            "new_after": 2,
+            "sites": {
+              "25": {
+                "net": 0.0,
+                "margin": 0.86588542,
+                "positive": 2,
+                "negative": 2,
+                "unchanged": 92
+              },
+              "30": {
+                "net": -1.0,
+                "margin": 0.36263021,
+                "positive": 0,
+                "negative": 1,
+                "unchanged": 95
+              },
+              "35": {
+                "net": 23.0,
+                "margin": 5.09765625,
+                "positive": 23,
+                "negative": 0,
+                "unchanged": 73
+              },
+              "39": {
+                "net": -1.0,
+                "margin": -0.08203125,
+                "positive": 0,
+                "negative": 1,
+                "unchanged": 95
+              }
+            },
+            "projection": {
+              "v": {
+                "net": 23.0,
+                "margin": 5.07356771,
+                "positive": 23,
+                "negative": 0,
+                "unchanged": 73
+              },
+              "k": {
+                "net": 6.0,
+                "margin": 0.96289062,
+                "positive": 6,
+                "negative": 0,
+                "unchanged": 90
+              },
+              "b": {
+                "net": 23.0,
+                "margin": 5.09765625,
+                "positive": 23,
+                "negative": 0,
+                "unchanged": 73
+              },
+              "k_after_v": {
+                "net": 0.0,
+                "margin": 0.02408854,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              }
+            }
+          },
+          "10": {
+            "new_before": 87,
+            "new_after": 67,
+            "sites": {
+              "25": {
+                "net": 4.0,
+                "margin": 0.55273438,
+                "positive": 4,
+                "negative": 0,
+                "unchanged": 92
+              },
+              "30": {
+                "net": 1.0,
+                "margin": 0.28971354,
+                "positive": 1,
+                "negative": 0,
+                "unchanged": 95
+              },
+              "35": {
+                "net": 20.0,
+                "margin": 2.39583333,
+                "positive": 20,
+                "negative": 0,
+                "unchanged": 76
+              },
+              "39": {
+                "net": -1.0,
+                "margin": -0.09244792,
+                "positive": 0,
+                "negative": 1,
+                "unchanged": 95
+              }
+            },
+            "projection": {
+              "v": {
+                "net": 20.0,
+                "margin": 2.36263021,
+                "positive": 20,
+                "negative": 0,
+                "unchanged": 76
+              },
+              "k": {
+                "net": 4.0,
+                "margin": 0.46419271,
+                "positive": 4,
+                "negative": 0,
+                "unchanged": 92
+              },
+              "b": {
+                "net": 20.0,
+                "margin": 2.39583333,
+                "positive": 20,
+                "negative": 0,
+                "unchanged": 76
+              },
+              "k_after_v": {
+                "net": 0.0,
+                "margin": 0.03320312,
+                "positive": 1,
+                "negative": 1,
+                "unchanged": 94
+              }
+            }
+          },
+          "01": {
+            "new_before": 85,
+            "new_after": 72,
+            "sites": {
+              "25": {
+                "net": 7.0,
+                "margin": 0.92936198,
+                "positive": 7,
+                "negative": 0,
+                "unchanged": 89
+              },
+              "30": {
+                "net": 0.0,
+                "margin": 0.08723958,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              },
+              "35": {
+                "net": 13.0,
+                "margin": 2.37565104,
+                "positive": 13,
+                "negative": 0,
+                "unchanged": 83
+              },
+              "39": {
+                "net": 0.0,
+                "margin": -0.10416667,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              }
+            },
+            "projection": {
+              "v": {
+                "net": 13.0,
+                "margin": 2.24414062,
+                "positive": 13,
+                "negative": 0,
+                "unchanged": 83
+              },
+              "k": {
+                "net": 0.0,
+                "margin": 0.20735677,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              },
+              "b": {
+                "net": 13.0,
+                "margin": 2.37565104,
+                "positive": 13,
+                "negative": 0,
+                "unchanged": 83
+              },
+              "k_after_v": {
+                "net": 0.0,
+                "margin": 0.13151042,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              }
+            }
+          },
+          "11": {
+            "new_before": 94,
+            "new_after": 88,
+            "sites": {
+              "25": {
+                "net": 3.0,
+                "margin": 0.40559896,
+                "positive": 3,
+                "negative": 0,
+                "unchanged": 93
+              },
+              "30": {
+                "net": 0.0,
+                "margin": 0.06542969,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              },
+              "35": {
+                "net": 6.0,
+                "margin": 1.23990885,
+                "positive": 6,
+                "negative": 0,
+                "unchanged": 90
+              },
+              "39": {
+                "net": 0.0,
+                "margin": -0.06184896,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              }
+            },
+            "projection": {
+              "v": {
+                "net": 5.0,
+                "margin": 1.26822917,
+                "positive": 5,
+                "negative": 0,
+                "unchanged": 91
+              },
+              "k": {
+                "net": 1.0,
+                "margin": 0.16601562,
+                "positive": 1,
+                "negative": 0,
+                "unchanged": 95
+              },
+              "b": {
+                "net": 6.0,
+                "margin": 1.23990885,
+                "positive": 6,
+                "negative": 0,
+                "unchanged": 90
+              },
+              "k_after_v": {
+                "net": 1.0,
+                "margin": -0.02832031,
+                "positive": 1,
+                "negative": 0,
+                "unchanged": 95
+              }
+            }
+          }
+        },
+        "average": {
+          "25": {
+            "net": 3.5,
+            "margin": 0.68839518,
+            "positive": 14,
+            "negative": 2,
+            "unchanged": 80
+          },
+          "30": {
+            "net": 0.0,
+            "margin": 0.20125326,
+            "positive": 1,
+            "negative": 1,
+            "unchanged": 94
+          },
+          "35": {
+            "net": 15.5,
+            "margin": 2.77726237,
+            "positive": 50,
+            "negative": 0,
+            "unchanged": 46
+          },
+          "39": {
+            "net": -0.5,
+            "margin": -0.0851237,
+            "positive": 0,
+            "negative": 2,
+            "unchanged": 94
+          }
+        },
+        "difference": {
+          "25": {
+            "net": 12.0,
+            "margin": 2.08886719,
+            "positive": 42,
+            "negative": 1,
+            "unchanged": 53
+          },
+          "30": {
+            "net": 15.5,
+            "margin": 2.57600911,
+            "positive": 51,
+            "negative": 0,
+            "unchanged": 45
+          },
+          "39": {
+            "net": 16.0,
+            "margin": 2.86238607,
+            "positive": 52,
+            "negative": 0,
+            "unchanged": 44
+          }
+        }
+      }
+    },
+    "238": {
+      "pass": {
+        "pairs": {
+          "00": {
+            "new_before": 1,
+            "new_after": 18,
+            "sites": {
+              "25": {
+                "net": 1.0,
+                "margin": 0.72509766,
+                "positive": 1,
+                "negative": 0,
+                "unchanged": 95
+              },
+              "30": {
+                "net": 1.0,
+                "margin": 0.36344401,
+                "positive": 1,
+                "negative": 0,
+                "unchanged": 95
+              },
+              "35": {
+                "net": 17.0,
+                "margin": 5.02441406,
+                "positive": 17,
+                "negative": 0,
+                "unchanged": 79
+              },
+              "39": {
+                "net": 0.0,
+                "margin": -0.06591797,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              }
+            },
+            "projection": {
+              "v": {
+                "net": 12.0,
+                "margin": 4.47395833,
+                "positive": 12,
+                "negative": 0,
+                "unchanged": 84
+              },
+              "k": {
+                "net": 0.0,
+                "margin": 0.04866536,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              },
+              "b": {
+                "net": 17.0,
+                "margin": 5.02441406,
+                "positive": 17,
+                "negative": 0,
+                "unchanged": 79
+              },
+              "k_after_v": {
+                "net": 5.0,
+                "margin": 0.55045573,
+                "positive": 6,
+                "negative": 1,
+                "unchanged": 89
+              }
+            }
+          },
+          "10": {
+            "new_before": 63,
+            "new_after": 80,
+            "sites": {
+              "25": {
+                "net": 5.0,
+                "margin": 0.80957031,
+                "positive": 5,
+                "negative": 0,
+                "unchanged": 91
+              },
+              "30": {
+                "net": 5.0,
+                "margin": 0.28450521,
+                "positive": 5,
+                "negative": 0,
+                "unchanged": 91
+              },
+              "35": {
+                "net": 17.0,
+                "margin": 2.953125,
+                "positive": 17,
+                "negative": 0,
+                "unchanged": 79
+              },
+              "39": {
+                "net": 0.0,
+                "margin": -0.07845052,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              }
+            },
+            "projection": {
+              "v": {
+                "net": 13.0,
+                "margin": 2.53190104,
+                "positive": 13,
+                "negative": 0,
+                "unchanged": 83
+              },
+              "k": {
+                "net": 0.0,
+                "margin": 0.08723958,
+                "positive": 1,
+                "negative": 1,
+                "unchanged": 94
+              },
+              "b": {
+                "net": 17.0,
+                "margin": 2.953125,
+                "positive": 17,
+                "negative": 0,
+                "unchanged": 79
+              },
+              "k_after_v": {
+                "net": 4.0,
+                "margin": 0.42122396,
+                "positive": 4,
+                "negative": 0,
+                "unchanged": 92
+              }
+            }
+          },
+          "01": {
+            "new_before": 50,
+            "new_after": 74,
+            "sites": {
+              "25": {
+                "net": 16.0,
+                "margin": 1.32373047,
+                "positive": 16,
+                "negative": 0,
+                "unchanged": 80
+              },
+              "30": {
+                "net": 3.0,
+                "margin": 0.12304688,
+                "positive": 4,
+                "negative": 1,
+                "unchanged": 91
+              },
+              "35": {
+                "net": 24.0,
+                "margin": 3.3030599,
+                "positive": 24,
+                "negative": 0,
+                "unchanged": 72
+              },
+              "39": {
+                "net": 1.0,
+                "margin": -0.06591797,
+                "positive": 1,
+                "negative": 0,
+                "unchanged": 95
+              }
+            },
+            "projection": {
+              "v": {
+                "net": 22.0,
+                "margin": 3.15071615,
+                "positive": 22,
+                "negative": 0,
+                "unchanged": 74
+              },
+              "k": {
+                "net": 8.0,
+                "margin": 0.33658854,
+                "positive": 8,
+                "negative": 0,
+                "unchanged": 88
+              },
+              "b": {
+                "net": 24.0,
+                "margin": 3.3030599,
+                "positive": 24,
+                "negative": 0,
+                "unchanged": 72
+              },
+              "k_after_v": {
+                "net": 2.0,
+                "margin": 0.15234375,
+                "positive": 4,
+                "negative": 2,
+                "unchanged": 90
+              }
+            }
+          },
+          "11": {
+            "new_before": 78,
+            "new_after": 87,
+            "sites": {
+              "25": {
+                "net": 2.0,
+                "margin": 0.41796875,
+                "positive": 2,
+                "negative": 0,
+                "unchanged": 94
+              },
+              "30": {
+                "net": 0.0,
+                "margin": -0.015625,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              },
+              "35": {
+                "net": 9.0,
+                "margin": 1.5139974,
+                "positive": 9,
+                "negative": 0,
+                "unchanged": 87
+              },
+              "39": {
+                "net": 0.0,
+                "margin": -0.07259115,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              }
+            },
+            "projection": {
+              "v": {
+                "net": 7.0,
+                "margin": 1.35449219,
+                "positive": 7,
+                "negative": 0,
+                "unchanged": 89
+              },
+              "k": {
+                "net": 0.0,
+                "margin": 0.07128906,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              },
+              "b": {
+                "net": 9.0,
+                "margin": 1.5139974,
+                "positive": 9,
+                "negative": 0,
+                "unchanged": 87
+              },
+              "k_after_v": {
+                "net": 2.0,
+                "margin": 0.15950521,
+                "positive": 2,
+                "negative": 0,
+                "unchanged": 94
+              }
+            }
+          }
+        },
+        "average": {
+          "25": {
+            "net": 6.0,
+            "margin": 0.8190918,
+            "positive": 21,
+            "negative": 0,
+            "unchanged": 75
+          },
+          "30": {
+            "net": 2.25,
+            "margin": 0.18884277,
+            "positive": 9,
+            "negative": 1,
+            "unchanged": 86
+          },
+          "35": {
+            "net": 16.75,
+            "margin": 3.19864909,
+            "positive": 51,
+            "negative": 0,
+            "unchanged": 45
+          },
+          "39": {
+            "net": 0.25,
+            "margin": -0.0707194,
+            "positive": 1,
+            "negative": 0,
+            "unchanged": 95
+          }
+        },
+        "difference": {
+          "25": {
+            "net": 10.75,
+            "margin": 2.37955729,
+            "positive": 36,
+            "negative": 0,
+            "unchanged": 60
+          },
+          "30": {
+            "net": 14.5,
+            "margin": 3.00980632,
+            "positive": 46,
+            "negative": 0,
+            "unchanged": 50
+          },
+          "39": {
+            "net": 16.5,
+            "margin": 3.26936849,
+            "positive": 50,
+            "negative": 0,
+            "unchanged": 46
+          }
+        }
+      },
+      "cut": {
+        "pairs": {
+          "00": {
+            "new_before": 26,
+            "new_after": 4,
+            "sites": {
+              "25": {
+                "net": 6.0,
+                "margin": 0.74348958,
+                "positive": 7,
+                "negative": 1,
+                "unchanged": 88
+              },
+              "30": {
+                "net": 1.0,
+                "margin": 0.32519531,
+                "positive": 4,
+                "negative": 3,
+                "unchanged": 89
+              },
+              "35": {
+                "net": 22.0,
+                "margin": 4.94335938,
+                "positive": 22,
+                "negative": 0,
+                "unchanged": 74
+              },
+              "39": {
+                "net": 0.0,
+                "margin": -0.06640625,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              }
+            },
+            "projection": {
+              "v": {
+                "net": 23.0,
+                "margin": 4.86458333,
+                "positive": 23,
+                "negative": 0,
+                "unchanged": 73
+              },
+              "k": {
+                "net": 7.0,
+                "margin": 0.87792969,
+                "positive": 7,
+                "negative": 0,
+                "unchanged": 89
+              },
+              "b": {
+                "net": 22.0,
+                "margin": 4.94335938,
+                "positive": 22,
+                "negative": 0,
+                "unchanged": 74
+              },
+              "k_after_v": {
+                "net": -1.0,
+                "margin": 0.07877604,
+                "positive": 0,
+                "negative": 1,
+                "unchanged": 95
+              }
+            }
+          },
+          "10": {
+            "new_before": 87,
+            "new_after": 68,
+            "sites": {
+              "25": {
+                "net": 7.0,
+                "margin": 0.56770833,
+                "positive": 7,
+                "negative": 0,
+                "unchanged": 89
+              },
+              "30": {
+                "net": 3.0,
+                "margin": 0.23502604,
+                "positive": 3,
+                "negative": 0,
+                "unchanged": 93
+              },
+              "35": {
+                "net": 19.0,
+                "margin": 2.57324219,
+                "positive": 19,
+                "negative": 0,
+                "unchanged": 77
+              },
+              "39": {
+                "net": 0.0,
+                "margin": -0.07552083,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              }
+            },
+            "projection": {
+              "v": {
+                "net": 20.0,
+                "margin": 2.53450521,
+                "positive": 20,
+                "negative": 0,
+                "unchanged": 76
+              },
+              "k": {
+                "net": 6.0,
+                "margin": 0.44889323,
+                "positive": 6,
+                "negative": 0,
+                "unchanged": 90
+              },
+              "b": {
+                "net": 19.0,
+                "margin": 2.57324219,
+                "positive": 19,
+                "negative": 0,
+                "unchanged": 77
+              },
+              "k_after_v": {
+                "net": -1.0,
+                "margin": 0.03873698,
+                "positive": 0,
+                "negative": 1,
+                "unchanged": 95
+              }
+            }
+          },
+          "01": {
+            "new_before": 79,
+            "new_after": 69,
+            "sites": {
+              "25": {
+                "net": 9.0,
+                "margin": 0.92089844,
+                "positive": 9,
+                "negative": 0,
+                "unchanged": 87
+              },
+              "30": {
+                "net": -1.0,
+                "margin": 0.05045573,
+                "positive": 1,
+                "negative": 2,
+                "unchanged": 93
+              },
+              "35": {
+                "net": 10.0,
+                "margin": 2.7664388,
+                "positive": 10,
+                "negative": 0,
+                "unchanged": 86
+              },
+              "39": {
+                "net": 0.0,
+                "margin": -0.06445312,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              }
+            },
+            "projection": {
+              "v": {
+                "net": 9.0,
+                "margin": 2.48583984,
+                "positive": 9,
+                "negative": 0,
+                "unchanged": 87
+              },
+              "k": {
+                "net": 1.0,
+                "margin": 0.21191406,
+                "positive": 2,
+                "negative": 1,
+                "unchanged": 93
+              },
+              "b": {
+                "net": 10.0,
+                "margin": 2.7664388,
+                "positive": 10,
+                "negative": 0,
+                "unchanged": 86
+              },
+              "k_after_v": {
+                "net": 1.0,
+                "margin": 0.28059896,
+                "positive": 2,
+                "negative": 1,
+                "unchanged": 93
+              }
+            }
+          },
+          "11": {
+            "new_before": 92,
+            "new_after": 80,
+            "sites": {
+              "25": {
+                "net": 4.0,
+                "margin": 0.40299479,
+                "positive": 4,
+                "negative": 0,
+                "unchanged": 92
+              },
+              "30": {
+                "net": 1.0,
+                "margin": 0.0764974,
+                "positive": 1,
+                "negative": 0,
+                "unchanged": 95
+              },
+              "35": {
+                "net": 12.0,
+                "margin": 1.39583333,
+                "positive": 12,
+                "negative": 0,
+                "unchanged": 84
+              },
+              "39": {
+                "net": 0.0,
+                "margin": -0.06901042,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              }
+            },
+            "projection": {
+              "v": {
+                "net": 12.0,
+                "margin": 1.33300781,
+                "positive": 12,
+                "negative": 0,
+                "unchanged": 84
+              },
+              "k": {
+                "net": 3.0,
+                "margin": 0.20507812,
+                "positive": 3,
+                "negative": 0,
+                "unchanged": 93
+              },
+              "b": {
+                "net": 12.0,
+                "margin": 1.39583333,
+                "positive": 12,
+                "negative": 0,
+                "unchanged": 84
+              },
+              "k_after_v": {
+                "net": 0.0,
+                "margin": 0.06282552,
+                "positive": 0,
+                "negative": 0,
+                "unchanged": 96
+              }
+            }
+          }
+        },
+        "average": {
+          "25": {
+            "net": 6.5,
+            "margin": 0.65877279,
+            "positive": 24,
+            "negative": 1,
+            "unchanged": 71
+          },
+          "30": {
+            "net": 1.0,
+            "margin": 0.17179362,
+            "positive": 9,
+            "negative": 5,
+            "unchanged": 82
+          },
+          "35": {
+            "net": 15.75,
+            "margin": 2.91971842,
+            "positive": 50,
+            "negative": 0,
+            "unchanged": 46
+          },
+          "39": {
+            "net": 0.0,
+            "margin": -0.06884766,
+            "positive": 0,
+            "negative": 0,
+            "unchanged": 96
+          }
+        },
+        "difference": {
+          "25": {
+            "net": 9.25,
+            "margin": 2.26094564,
+            "positive": 34,
+            "negative": 2,
+            "unchanged": 60
+          },
+          "30": {
+            "net": 14.75,
+            "margin": 2.7479248,
+            "positive": 48,
+            "negative": 0,
+            "unchanged": 48
+          },
+          "39": {
+            "net": 15.75,
+            "margin": 2.98856608,
+            "positive": 50,
+            "negative": 0,
+            "unchanged": 46
+          }
+        }
+      }
+    }
+  },
+  "rules": "c46bb2f0cf510d7e79aae607853bb4bf955bc55bc7d8743a675048e528cdaca1",
+  "hashes": {
+    "trio-240a/context-0.json": "d84fd697e8f3e5dad847d3bb42399459db929ba139629221d64c5b2e659c6a8a",
+    "trio-240a/context-1.json": "32b0280ffdb197f5dbac00edd7842268c87fec968ddb9aa222b1c2ed4a49ce05",
+    "trio-240a/context-2.json": "853c703d3fdd42f8b8adbce88767897bb875fce7ac10f38362c0c809d0ed8bc6",
+    "trio-240b/context-0.json": "aea2b86a0c526a624c3c2a2c4e87edf185d934eb999638072d82cdee4f4f7939",
+    "trio-240b/context-1.json": "71d26bf2d8cc3f8fce4cdd9788de95c7b1f94f261dee54f49ded752e0d5399ec",
+    "trio-240b/context-2.json": "640785422e6c56cce03f30ec96f3f4b097680b2ed329d2c07245433913ffb2e6",
+    "trio-240c/context-0.json": "d6b802adbc686f05f715d3fb2a764906f35518f3fda6cdbd145448c68357f307",
+    "trio-240c/context-1.json": "6ede4c5ef5074dbf931bd381846ab7c2cfd8c51a956a74fdc4f9d3aee596eaca",
+    "trio-240c/context-2.json": "35ffa8b08e144ec2cb38102472d45990a5b304ed9bfd4ca0f82125df2b144e23",
+    "trio-240d/context-0.json": "1220478eeefb840597f5c55b09e159fc6883133b5a578736f1e9b7210f8138c1",
+    "trio-240d/context-1.json": "3a857fa256468291ce6952c5e3d814298b096bc9dd96f43258b887c08e23449f",
+    "trio-240d/context-2.json": "bd85d351f145deca329c78919cafbd422d1f08d24853766c569a1d52669e8225"
+  }
+}

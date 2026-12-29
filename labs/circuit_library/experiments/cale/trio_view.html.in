@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<title>27·31·35층, 글자 정보가 이동하는 경로 · Cale</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4ee;color:#15313b;font:16px/1.62 system-ui,sans-serif;word-break:keep-all}
+main{width:min(1030px,94%);margin:auto;padding:30px 0 64px}
+header,.controls,.badges,.pipeline{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{justify-content:space-between}header,a{font-weight:650;font-size:.9rem}a{color:#08665f}
+h1,h2,h3,p{margin:.5rem 0}h1{font-size:clamp(1.6rem,4vw,2.5rem);letter-spacing:-.04em;line-height:1.25;margin:24px 0 10px}h2{font-size:1.22rem;margin:0 0 8px}h3{font-size:1.03rem}p,small{color:#405d65}
+button,select,input{font:inherit;color:inherit;border:1px solid #99b4b2;border-radius:9px;background:white;padding:7px 11px;min-height:42px;max-width:100%}
+button,select,summary{cursor:pointer}button:disabled{opacity:.4;cursor:default}
+input{width:72px}button:hover:not(:disabled){border-color:#006354}:focus-visible{outline:3px solid #c44f1c;outline-offset:4px}
+.badges{margin:18px 0;font-size:.88rem;font-weight:650}.badges span{border-radius:7px;padding:4px 12px;color:#075f55;background:#d5ebe1}.badges .fail{background:#f8dfcd;color:#823307}
+section{background:white;border:1px solid #d7dfda;border-radius:16px;padding:clamp(14px,2.5vw,28px);margin:15px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid>*{min-width:0}.box{padding:16px 20px;border-radius:12px;background:#f0f4f3}.dark{background:#103c46;color:white}.dark p,.dark small{color:#d0e4e4}
+#question{white-space:pre-line}#options{font:600 1.06rem/2 ui-monospace,monospace;display:flex;gap:14px;flex-wrap:wrap}
+mark{background:#ffdcad;color:#622900;padding:3px;border-radius:5px}
+.controls{margin-bottom:16px}#goal{font-weight:650}
+.pipeline{justify-content:center;padding:10px 0 17px;gap:8px;flex-wrap:nowrap}
+.pipeline button{flex:1 1 100px;padding:9px 3px;background:#eef1f2}
+.pipeline b,.tile b{display:block;font-size:1.25rem}.pipeline button[aria-pressed=true]{background:#087369;color:white;border-color:#087369}
+.pipeline button[aria-pressed=false]{color:#465764}
+.score{display:grid;grid-template-columns:19px 1fr 95px;align-items:center;gap:8px;margin-top:4px;font: .92rem/1.5 ui-monospace,monospace}
+.score i{height:9px;background:#83a4ac;border-radius:6px}.score i.best{background:#ffc471}.score b{text-align:right}
+#pattern{line-height:1.55}
+.tile{text-align:left;background:#f4f7f6}.tile[aria-pressed=true]{color:#094b43;background:#dbf0e6;border-color:#177f72;outline:1px solid #177f72}
+.tile .meter{height:8px;background:#d6dfdf;border-radius:3px;display:block;margin:8px 0}
+.meter i{height:100%;background:#117368;display:block;border-radius:3px}
+summary{font-weight:600;margin:16px 0 4px}.scroll{overflow:auto}table{width:100%;text-align:right;border-collapse:collapse;font: .93rem/1.5 ui-monospace,monospace;white-space:nowrap}th,td{padding:7px;border-bottom:1px solid #d2e0df}td:first-child,th:first-child{text-align:left}td.top{color:#064f48;background:#d9ede5;font-weight:bold}
+@media(max-width:710px){body{font-size:15px}.grid{grid-template-columns:1fr}.tile{padding:10px 7px;font-size:.9rem}.tile b{font-size:1.1rem}.pipeline{gap:5px}.pipeline b{font-size:1.1rem}.pipeline span{font-size:.84rem}.badges{gap:5px}.box{padding:14px}.controls{gap:7px}}
+.path{background:#103c46;color:white;display:flex;align-items:center;justify-content:space-around;gap:10px;padding:16px;border-radius:14px}.path small{color:#d0e4e4}.path b{font-size:1.15rem}.path em{color:#ffce75;font-style:normal}.path div{text-align:center}.path span{color:#a2cecd}.tight{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.tight label{display:flex;align-items:center;gap:7px}.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.levels button{padding:9px}.bars{display:grid;gap:7px;margin-top:10px}.bars button{display:grid;grid-template-columns:7.4em 1fr 4em 5em;gap:10px;align-items:center;text-align:right}.bars button span:first-child{text-align:left}.bars button[aria-pressed=true]{outline:2px solid #087369;background:#e1f1ef}.bars i{display:block;background:#087369;height:10px;border-radius:2px}.track{display:block;background:#dbebeb}.result{padding:14px;background:#fff2de;color:#753b19;border-radius:10px}.case{font-size:1.12rem;font-weight:650}td{font-variant-numeric:tabular-nums}button,select{font-size:.97rem}#status{font-weight:700;font-size:1.12rem}#proof{padding:15px;border-left:3px solid #147367;background:#edf5f1}.score b{letter-spacing:-.04em}
+@media(max-width:710px){.levels{grid-template-columns:repeat(2,1fr)}.path{gap:5px;padding:12px 8px}.path b{font-size:.93rem}.path small{font-size:.77rem}.bars button{font-size:.84rem;grid-template-columns:6.7em 1fr 3.2em 4em;gap:5px}.pipeline b{font-size:1rem}.controls select{max-width:100%}th,td{padding:6px}.grid{gap:9px}main{padding:18px 0 30px}}
+</style>
+<body>
+<main>
+<header><b>CALE　/　QWEN4　/　236 – 240</b><a href="TRIO.md">연구 결과와 재현 절차</a></header>
+<h1>글자 정보가 지나가는 세 개의 층</h1>
+<p>정답인 수가 그대로여도 보기의 표지를 A에서 B로 바꾸면 이제 B를 골라야 합니다. 첫 보기의 닫는 괄호에 남은 글자 정보를 읽을 수 있는 층을 바꿔 보세요. 각 문항에서 모델이 고른 글자와 점수가 어떻게 달라지는지 볼 수 있습니다.</p>
+<div class="badges" id="flags"></div>
+<div class="controls">
+<label>표본 <select id="sample"><option value="237">237번 · 96문항</option><option value="238">238번 · 96문항</option></select></label>
+<label>정답 위치 <select id="slot"><option value="0">첫째 보기</option><option value="1">둘째 보기 대조</option></select></label>
+</div>
+<div class="path"><div><small>24층 잔차</small><br><b>첫 괄호 <em>]</em></b></div><span>→</span><div><small>25~39층에서 읽기</small><br><b id="route"></b></div><span>→</span><div><small>마지막 위치</small><br><b id="out"></b></div></div>
+<section>
+<header><h2>35층까지 닫으면 원래 글자로 돌아올까?</h2><span>해당 위치의 정보만 바꿉니다</span></header>
+<p>시작은 27·31층만 막은 상태입니다. 35층 버튼을 눌러 남은 전달을 막아 보세요. 이미 뒤로 전달된 정보는 그대로 계산됩니다. 층 번호는 0부터 셉니다.</p>
+<div class="grid">
+<div>
+<div class="pipeline">
+<button id="a"><b>27층</b><span id="pa"></span></button><button id="b"><b>31층</b><span id="pb"></span></button><button id="c"><b>35층</b><span id="pc"></span></button><button id="rest"><b>나머지 12층</b><span id="pr"></span></button>
+</div>
+<div class="box dark"><small id="base"></small><div id="status" aria-live="polite"></div><div id="scores"></div><small>이 문항의 점수 · 막대는 최저점과의 차이</small></div>
+<p id="proof"></p>
+</div>
+<div>
+<div class="controls"><button id="prev" aria-label="이전 문항">←</button><label>문항 <input id="number" type="number" value="16" min="1" max="96"> / 96</label><button id="next" aria-label="다음 문항">→</button></div>
+<div class="box"><div id="question"></div><div id="options"></div><div id="goal"></div></div>
+<p class="case" id="pattern"></p>
+<div class="tight"><select id="kind" aria-label="문항 유형"><option value="strict">공동 전달과 복원 성공</option><option value="restored">35층 차단 후 복원</option><option value="still_new">세 층 차단 후에도 유지</option><option value="failed">네 조건 중 일부 실패</option></select><button id="jump">다음 사례</button></div>
+<small id="rate"></small>
+</div></div>
+<h3 id="gridTitle"></h3><div class="levels" id="levels"></div>
+<small>각 칸의 층은 변화를 읽도록 허용한 층입니다. 동점은 두 글자 모두의 선택 수에서 제외했습니다.</small>
+<details><summary>이 문항의 전체 112조건과 네 글자 점수</summary><div class="scroll" id="raw"></div></details>
+</section>
+<section>
+<header><h2>어텐션에서 무엇이 전달될까?</h2><span>첫 괄호의 키와 값을 따로 교환</span></header>
+<p>키(K)는 어느 위치를 얼마나 읽을지에 관여하고, 값(V)은 읽은 내용을 제공합니다. 교환 방향과 층을 고른 뒤 각 행을 눌러 선택한 문항의 점수를 비교하세요.</p>
+<div class="controls">
+<select id="way" aria-label="교환 방향"><option value="pass">새 글자 전달</option><option value="cut">원래 글자 복원</option></select>
+<select id="span" aria-label="교환한 층"><option value="pair">27·31층</option><option value="triple">27·31·35층</option><option value="third">27·31층 교환 후 35층만 비교</option></select>
+</div>
+<small>표본의 목표 글자 선택 수 / 96 · 이 문항의 1위</small>
+<div id="bars" class="bars"></div>
+<p id="detail" class="result"></p>
+<small>복원 판정은 두 방향 모두에서 키와 값을 함께 교환했을 때 이긴 문항을 유지하고, 목표 글자와 가장 강한 경쟁자 사이의 점수 차이가 1점 넘게 줄지 않아야 합니다.</small>
+</section>
+<section>
+<header><h2>앞선 두 층에 따라 35층의 효과가 달라질까?</h2><span>240번 · 사후 탐색</span></header>
+<p>237번에서 세 층만 허용한 조건의 새 글자 선택 수가 대조군을 충분히 앞서지 못했습니다. 사전 기준에 따라 239번 헤드 분석은 실행하지 않았습니다. 아래는 같은 문항의 첫째 보기에서 네 후보 층을 하나씩 바꾼 후속 측정입니다.</p>
+<div class="controls">
+<select id="direction" aria-label="나머지 층 상태"><option value="pass">나머지 층 차단</option><option value="cut">나머지 층 허용</option></select>
+<select id="fixed" aria-label="27층과 31층 상태"><option value="00">27·31층 차단</option><option value="10">27층만 허용</option><option value="01">31층만 허용</option><option value="11">27·31층 허용</option></select>
+</div>
+<div class="box" id="probe"></div>
+<p>선택 수와 평균 점수 차이의 변화는 후보 층을 허용한 값에서 차단한 값을 뺐습니다. 점수 차이는 새 글자와 가장 강한 경쟁자를 비교합니다.</p>
+<div class="scroll" id="zones"></div>
+<p id="at35" class="result"></p>
+<p id="conditional"></p>
+<small>위에서 선택한 표본 96개 전체를 썼습니다. 나머지 층을 허용한 조건에서는 키 또는 값을 원래대로 돌렸을 때 얼마나 줄었는지 측정했습니다. 이 표로 두 성분의 합이 전체 효과와 같다고 가정할 수는 없습니다.</small>
+</section>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("data").textContent);
+const group=()=>$("sample").value, rows=()=>d.rows[group()], slot=()=>+$("slot").value;
+const index=()=>Math.min(95,Math.max(0,(Math.trunc(+$("number").value)||1)-1));
+const letter=(r,next)=>r.letters[slot()^(next?1:0)];
+const winner=z=>[..."ABCD"].filter((_,i)=>z[i]===Math.max(...z)).join("·");
+const scores=(r,k)=>r.scores[(slot()?"second.":"")+k];
+const win=(r,k,next=true)=>winner(scores(r,k))===letter(r,next);
+const count=(k,next=true)=>rows().filter(r=>win(r,k,next)).length;
+const meter=(n,total)=>'<span class="track"><i style="width:'+100*n/total+'%"></i></span>';
+const selected=(el,yes)=>el.setAttribute("aria-pressed",String(yes));
+const pressed=v=>v?"허용":"차단";
+let bits=4,other=true,choice=2;
+function facts(r){
+ const switched=win(r,"l",false)&&win(r,"u1"),bypass=switched&&win(r,"cut.pair");
+ const strict=switched&&win(r,"pass.triple")&&win(r,"cut.triple",false);
+ return {strict,failed:!strict,restored:bypass&&win(r,"cut.triple",false),still_new:bypass&&win(r,"cut.triple")};
+}
+function label(mask){
+ return [27,31,35].filter((_,i)=>mask&(1<<i)).join("·")||"없음";
+}
+function gates(){
+ const r=rows()[index()],keys=d.corners[+other],k=keys[bits],z=scores(r,k),best=Math.max(...z),low=Math.min(...z);
+ for(const [j,id] of ["a","b","c","rest"].entries()){
+  const on=j===3?other:!!(bits&(1<<j));selected($(id),on);$("p"+id[0]).textContent=pressed(on);
+ }
+ $("route").textContent=(other?12:0)+[1,2,4].filter(b=>bits&b).length+"개 층 허용";
+ $("out").textContent=winner(z);
+ $("base").textContent="전체 96문항 · "+group()+"번";
+ $("status").textContent="새 글자 "+count(k)+"개  /  원래 글자 "+count(k,false)+"개";
+ $("scores").innerHTML=z.map((v,j)=>'<div class="score"><span>'+"ABCD"[j]+'</span><i class="'+(v===best?"best":"")+'" style="width:'+100*(v-low)/(best-low||1)+'%"></i><b>'+v+'</b></div>').join("");
+ const lo=keys[bits&3],hi=keys[bits|4];
+ $("proof").textContent="다른 조건을 유지하고 35층만 열면 새 글자 선택은 "+count(lo)+"개에서 "+count(hi)+"개로 바뀝니다. 이 문항의 1위는 "+winner(scores(r,lo))+" → "+winner(scores(r,hi))+"입니다.";
+ $("gridTitle").textContent="나머지 12층 "+pressed(other)+" · 새 글자 선택 수";
+ $("levels").innerHTML=keys.map((key,j)=>{
+   const n=count(key);
+   return '<button class="tile" aria-pressed="'+(bits===j)+'" data-j="'+j+'">'+label(j)+'<b>'+n+'/96</b><span class="meter"><i style="width:'+100*n/96+'%"></i></span><small>이 문항　'+winner(scores(r,key))+'</small></button>';
+ }).join("");
+}
+function projection(){
+ const r=rows()[index()],way=$("way").value,span=$("span").value,next=way==="pass",pre=way+".proj.";
+ const table={pair:["none","k","v","b"],triple:["none","kkk","vvv","bbb"],third:["b","bbk","bbv","bbb"]}[span];
+ const label=["유지","키만","값만","키와 값"];
+ $("bars").innerHTML=table.map((k,i)=>{
+  const n=count(pre+k,next);
+  return '<button data-i="'+i+'" aria-pressed="'+(i===choice)+'"><span>'+label[i]+'</span>'+meter(n,96)+'<b>'+n+'/96</b><b>'+winner(scores(r,pre+k))+'</b></button>';
+ }).join("");
+ const z=scores(r,pre+table[choice]),l=letter(r,next),j=l.charCodeAt(0)-65;
+ const gap=z[j]-Math.max(...z.filter((_,i)=>i!==j));
+ $("detail").textContent="이 문항 · "+label[choice]+" · 목표 "+l+"와 가장 강한 경쟁자의 점수 차이 "+gap.toFixed(3)+"점　"+z.map((v,i)=>"ABCD"[i]+" "+v).join("　");
+}
+function scan(){
+ const way=$("direction").value, pair=$("fixed").value;
+ const grp=d.context[group()][way],v=grp.pairs[pair],n=v.new_before,t=v.new_after;
+ const signed=x=>x>0?"+"+x:String(x);
+ const lo=way==="pass"?n:t,hi=way==="pass"?t:n;
+ $("probe").textContent="35층 차단 "+lo+"/96개 → 허용 "+hi+"/96개 · 새 글자 선택 "+signed(hi-lo)+"개";
+ $("zones").innerHTML="<table><thead><tr><th>후보 층</th><th>새 글자로 전환</th><th>새 글자 이탈</th><th>순증감</th><th>점수 차이 변화</th><th>네 조건 평균 증감</th></tr></thead><tbody>"+[25,30,35,39].map(k=>{
+  const entry=v.sites[k];
+  return '<tr><td>'+k+'층</td>'+[entry.positive,entry.negative,signed(entry.net),entry.margin.toFixed(3),grp.average[k].net.toFixed(2)].map(x=>'<td>'+x+'</td>').join("")+'</tr>';
+ }).join("")+"</tbody></table>";
+ $("at35").textContent="35층의 새 글자 선택 수 변화　키만 "+signed(v.projection.k.net)+"개 · 값만 "+signed(v.projection.v.net)+"개 · 함께 "+signed(v.projection.b.net)+"개";
+ const kv=v.projection.k_after_v;
+ $("conditional").textContent=(way==="pass"?"값을 옮긴 뒤 키도 옮기면":"값을 되돌린 뒤 키도 되돌리면")+" 새 글자 선택은 "+signed(way==="pass"?kv.net:-kv.net)+"개, 평균 점수 차이는 "+signed(+(way==="pass"?kv.margin:-kv.margin).toFixed(3))+"점 변합니다.";
+}
+function show(){
+ const i=index(),r=rows()[i],kind=$("kind").value;
+ $("number").value=i+1;$("prev").disabled=i===0;$("next").disabled=i===95;
+ $("question").textContent=r.question;
+ $("options").innerHTML=r.options.map((x,j)=>{
+    const value="["+r.letters[j]+"] "+(j<2?r.options[j^slot()]:x);
+    return j===slot()?"<mark>"+value+"</mark>":"<span>"+value+"</span>";
+ }).join("");
+ $("goal").textContent="정답 표지　"+letter(r,false)+" → "+letter(r,true);
+ const f=facts(r),n=rows().filter(v=>facts(v)[kind]).length;
+ $("pattern").textContent=(f.strict?"전부 차단·허용, 세 층만 허용·차단의 네 조건을 충족했습니다.":"네 조건 중 일부를 충족하지 못했습니다.")+(f.restored?" 35층까지 닫으면 원래 글자가 돌아옵니다.":f.still_new?" 세 층을 닫아도 새 글자가 남습니다.":"");
+ $("rate").textContent="선택한 유형 "+n+"/96개";$("jump").disabled=n===0;
+ $("raw").innerHTML="<table><thead><tr><th>조건</th><th>1위</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody>"+Object.entries(r.scores).map(([k,z])=>"<tr><td>"+k+"</td><td>"+winner(z)+"</td>"+z.map(v=>'<td class="'+(v===Math.max(...z)?"top":"")+'">'+v+'</td>').join("")+"</tr>").join("")+"</tbody></table>";
+ gates();projection();scan();
+}
+$("flags").innerHTML=Object.entries({joint:"세 층 공동 효과",controls:"비교 층 등 대조 기준",value_specific:"값의 방향 효과",pair_preserved:"두 층에서 값만으로 복원",triple_preserved:"세 층에서 값만으로 복원"}).map(([k,label])=>'<span class="'+(d.verdict[k]?"":"fail")+'">'+label+"　"+(d.verdict[k]?"통과":"미통과")+'</span>').join("")+"<span>첫째 보기 · 두 표본 종합</span>";
+for(const [j,id] of ["a","b","c"].entries())$(id).onclick=()=>{bits^=1<<j;gates()};
+$("rest").onclick=()=>{other=!other;gates()};
+$("levels").onclick=e=>{const b=e.target.closest("button");if(b){bits=+b.dataset.j;gates()}};
+$("bars").onclick=e=>{const b=e.target.closest("button");if(b){choice=+b.dataset.i;projection()}};
+for(const id of ["slot","sample","number","kind"])$(id).onchange=show;
+$("prev").onclick=()=>{$("number").value=index();show()};
+$("next").onclick=()=>{$("number").value=index()+2;show()};
+$("jump").onclick=()=>{for(let j=1;j<=96;j++){
+ const i=(index()+j)%96;if(facts(rows()[i])[$("kind").value]){$("number").value=i+1;show();break}
+}};
+$("way").onchange=$("span").onchange=projection;
+$("direction").onchange=$("fixed").onchange=scan;
+show();
+</script>
+</body></html>

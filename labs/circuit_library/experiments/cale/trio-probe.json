@@ -1,0 +1,14 @@
+{
+  "rules": "1a1fe3cc9b5bfae476d02063d49b51bd74f6577e120d59b957d0e6479d2d63df",
+  "lists": 48,
+  "arms": 57,
+  "scores": 10944,
+  "hashes": {
+    "trio-236a/probe-0.json": "3784449802500946a8765bc1619c7a211ed12e40f0d3a981c1e3a50fdb66f30c",
+    "trio-236a/probe-1.json": "c69c87fb130158627bad21e91f3e27a4ae19a793774f4115cd3f8d6242e613a3",
+    "trio-236a/probe-2.json": "6a501b093a175af7f216c16e245eef596ad3ea175b033659c39aa538be8a8871",
+    "trio-236b/probe-0.json": "7a8152c1be00d2529530b5a2221768def404b25f9f1233e3deca57eb15e921be",
+    "trio-236b/probe-1.json": "3ef2dca623c1392152dc692a166b51c78c78d6a854ff6f2d1f4e05a6f9234eac",
+    "trio-236b/probe-2.json": "a651e34b5fda8daf008f42c2bc7acbfd8ed093ef16ab3203fd20f0543d2d69ee"
+  }
+}

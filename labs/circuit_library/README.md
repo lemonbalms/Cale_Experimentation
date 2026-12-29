@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+**[Three layers and projected values](experiments/cale/TRIO.md)**　The same four transfer and restoration tests succeeded on 85/96 and 78/96 unseen lists. The layer-25 choice control and the value-only preservation criterion failed. The head scan stayed closed. The follow-up reuses both cohorts. [Viewer](experiments/cale/trio.html) · [Replay](REPRODUCE.md#three-layers-and-projected-values).
+
 **[Joint transfers in layers 27 and 31](experiments/cale/DUET.md)**　Opening just these two crossings led to 85/96 new-label wins in each fresh cohort. Closing both left 37 and 32 such wins. The prespecified substitution test failed. Key and value probes and the additional layer cuts reuse measured lists. [Viewer](experiments/cale/duet.html) · [Replay](REPRODUCE.md#joint-crossings-and-attention-projections).
 
 **[The first bracket and the residual stream](experiments/cale/LIMB.md)**　After exchanging two label states, replacing only the incoming residual at the first bracket in block 24 led to the new label on 92/96 and 94/96 fresh lists. The switch, pass and cut predictions held jointly on 77/96 and 82/96. Both cohorts used the same first-slot Korean template. The later-layer sweep reuses 24 lists per cohort. [Inspect the 32 combinations](experiments/cale/limb.html) · [Replay](REPRODUCE.md#five-factors-and-later-attention).
