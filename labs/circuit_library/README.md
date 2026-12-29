@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+**[Where does a printed letter enter the model?](REPRODUCE.md#input-tables)** Fixed exchanges of token and n-gram rows reproduced the exact BF16 table outputs of the corresponding letter-swapped prompts in all 6,144 inputs. The contribution to final choices and the layer 23 path remain untested.
+
 **[What crosses layer 24?](experiments/cale/WRITE24.md)** In study 207, the incoming residual controlled the choice under all four combinations of the recorded attention and expert additions on 2,257 of 3,072 inputs. The same rule failed on 26 inputs that passed both endpoint checks. [Explore all eight combinations](experiments/cale/write24.html) · [Reproduce](REPRODUCE.md#layer-24-additions)
 
 **[A replicated transfer with a failed control](experiments/cale/MATCH.md)** In study 207, moving two label states reversed 2,318 of 3,046 correct choices. Blocking the same positions one layer later restored 2,314. A donor preserving the answer still caused 1,849 reversals. These states can transmit a switch, but the test cannot identify a stored answer. [View the trials](experiments/cale/match.html)

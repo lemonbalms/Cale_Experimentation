@@ -268,3 +268,49 @@ python -m experiments.cale.git_run verify results/inputs.json
 Keep the manifest with the run. To verify it later, use the recorded revision or a descendant with the same Python files and inputs. The manifest covers this checkout and excludes external weights, packages and hardware. It cannot prove when a historical run occurred. Record result commits separately and compare the remote branch tip with the intended local commit after publication.
 
 [LoopedWSP](experiments/cale/LOOPED_WSP.md) provides a separate CPU check using the research team's public weights and source data. Only the analysis, predictions, results and offline viewers are included here. The [timing review](experiments/cale/WSP_REVIEW.md) is a calculation from public records.
+
+## Input tables
+
+The [plan](experiments/cale/lexical-plan.json) uses the same lists as 208 and 209. Fix row addresses from the first eight inputs of 280340. Retain the output head and apply each row exchange globally without changing input IDs. The [CPU record](experiments/cale/lexical-cpu.json) checks the actual token and n-gram lookup addresses against raw rows. The [second check](experiments/cale/lexical-replay.json) verifies every BF16 lookup output against the paired native prompt and verifies undo. These checks do not score the decoder.
+
+The first two commands need no model. Rerun the last two in Bash with the same source and trunk as above. Only the last line contains the JSON record.
+
+```sh
+set -eo pipefail
+python -m experiments.cale.lexical_plan | cmp - experiments/cale/lexical-plan.json
+python -c 'from experiments.cale.lexical_report import certificate; print(certificate())'
+CUDA_VISIBLE_DEVICES="" python -m experiments.cale.lexical_cpu "$RUN/55-blend" "$SRC" | tail -n 1 | cmp - experiments/cale/lexical-cpu.json
+CUDA_VISIBLE_DEVICES="" python -m experiments.cale.lexical_lookup "$RUN/55-blend" "$SRC" | tail -n 1 | cmp - experiments/cale/lexical-replay.json
+```
+
+The following decoder experiment is prospective. Use a fresh directory with copies of the exact native references. Each of the 12 jobs produces two files. The smoke test writes no trial files.
+
+```sh
+set -e
+mkdir -p results
+out=$(mktemp -d results/lexical.XXXXXXXX)
+cp experiments/cale/lexical-{plan,cpu,replay}.json experiments/cale/recombine-native.json "$out/"
+for d in recombine-208a recombine-208b recombine-209a recombine-209b; do
+  mkdir "$out/$d"
+  cp "experiments/cale/$d/"{rules,predictions,plain-0,plain-1,plain-2}.json "$out/$d/"
+done
+CUDA_VISIBLE_DEVICES=0 python -m experiments.cale.lexical_gpu "$out/recombine-208a" "$out" "$RUN/55-blend" "$SRC" 0 --smoke
+for d in recombine-208a recombine-208b recombine-209a recombine-209b; do
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=0 python -m experiments.cale.lexical_gpu "$out/$d" "$out" "$RUN/55-blend" "$SRC" "$j"
+  done
+done
+python - "$out" <<'WEIGHTS'
+import json
+import sys
+from pathlib import Path
+from experiments.cale import lexical_report, recombine_plan
+root = recombine_plan.ROOT = Path(sys.argv[1])
+audit = lexical_report.build()
+with (root / "lexical-audit.json").open("x") as f:
+    print(json.dumps(audit, allow_nan=False, separators=(",", ":")), file=f)
+print(audit["joint"])
+WEIGHTS
+```
+
+Attribute an input effect only if both cohorts pass the 48 weight comparisons and all joint-vs-natural scores match. Test the 28 mediation comparisons separately. A token-only edit and an n-gram-only edit on its peer are paired. The two physical pairs also differ in position, letters and tokenization. Even successful edits would not locate the computation that selects the requested number.

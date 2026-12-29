@@ -1,0 +1,1 @@
+{"cpu":"6f3ccd38480cd9c0fffc2857826f9147dfb8707ccd1baa02db0e8750f635737b","inputs":{"280340":1536,"280342":1536,"280343":1536,"280344":1536},"tables":["token","ngram"],"sides":["left","right"],"exact_joint":true,"exact_undo":true,"scope":"Bit-exact BF16 table outputs for unmodified input IDs. No decoder scores."}
