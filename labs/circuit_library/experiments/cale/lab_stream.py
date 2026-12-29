@@ -26,6 +26,7 @@ class Experts(nn.Module):
         super().__init__()
         self.gu, self.down = gu, down
         self.mask = self.meter = None
+        self.observe_routes = None
 
     def forward(self, x, index, weights):
         from transformers.integrations.moe import (
@@ -52,6 +53,8 @@ class Experts(nn.Module):
         if self.meter is not None:
             self.meter(z, ordered, perm, weights)
         y = _unsort(_grouped_linear(z, self.down, ends), perm)
+        if self.observe_routes is not None:
+            self.observe_routes(y.view(*index.shape, -1), index, weights)
         return _weighted_sum(y.view(*index.shape, -1), weights).to(x.dtype)
 
 

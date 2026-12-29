@@ -14,7 +14,7 @@ REPORT = "replication-report.json"
 ANSWERS = "replication-choices.json"
 
 
-def merge(root, rows):
+def merge(root, rows, signature=TRIAL):
     """Reject missing, overlapping, mixed-plan or differently batched conditions."""
     merged = {k: {} for k in rep.NAMES}
     details = []
@@ -27,7 +27,7 @@ def merge(root, rows):
             record = preflight.read(path)
             arms = record["scores"]
             if (
-                record["plan"] != TRIAL
+                record["plan"] != signature
                 or record["shard"] != j
                 or not arms
                 or set(arms) - set(rep.NAMES)

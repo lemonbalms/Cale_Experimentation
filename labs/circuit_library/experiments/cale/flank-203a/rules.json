@@ -1,0 +1,86 @@
+{
+  "selection": "5e00dd19b4ac5b92f73e760182c7686cc0712acaca138803b2875c656621ea01",
+  "form": "edge",
+  "design": {
+    "previous": "flank-201 both failed. No rescue of previous claim. Use the same 48 discovery lists for development, retain blocked 96+96.",
+    "forms": [
+      "notice",
+      "edge",
+      "given"
+    ],
+    "choice": "Select FIRST passing in listed order, same minimum 36 / 32 and positive 24-list panel test. If none passes, keep failures. No confirmatory scores for prompt choice.",
+    "design": "Always keep the choose ending as source template. notice prepends a printed-letter reminder. edge replaces the question with explicit first/last. given asks directly for one of those two numbers. edge/given change the operation, no particle inference. Both use actual gold and separately record last-number letter. Keep all 32 original position x mask conditions and 6 pairing requirements including the question contrast.",
+    "confirmation": "Confirmation: require at least 72/96 tracked and 64/96 paired on every one of the specified pairings, positive four 24-list panel means and paired lower bounds for both metrics in all 32 cells in both studies. No overrides.",
+    "stats": "Stratified paired bootstrap over list, PCG64 291953, 100000 draws, lower .025/512, all 32 cells required jointly. Score=tracked minus rival logit; choice=tracked +1 rival -1 else 0 (including ties). Never count ties as correct.",
+    "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+    "confirm": {
+      "202": [
+        280306,
+        280307
+      ],
+      "203": [
+        280308,
+        280312
+      ]
+    }
+  },
+  "native_pairs": {
+    "candidate_tags": 1,
+    "candidate_digits": 2,
+    "other_tags": 4,
+    "same": 3,
+    "cross": 7,
+    "particle": 8
+  },
+  "gates": "Both groups pass original native criteria on 32 separate cells without pooling. No intervention until then.",
+  "layers": [
+    19,
+    23
+  ],
+  "arms": [
+    "same.tag.live",
+    "same.tag.n0",
+    "same.tag.n1",
+    "same.tag.lock",
+    "same.digits.live",
+    "same.digits.n0",
+    "same.digits.n1",
+    "same.digits.lock",
+    "same.both.live",
+    "same.both.n0",
+    "same.both.n1",
+    "same.both.lock",
+    "same.other.live",
+    "cross.tag.live",
+    "cross.tag.n0",
+    "cross.tag.n1",
+    "cross.tag.lock",
+    "cross.digits.live",
+    "cross.digits.n0",
+    "cross.digits.n1",
+    "cross.digits.lock",
+    "cross.both.live",
+    "cross.both.n0",
+    "cross.both.n1",
+    "cross.both.lock",
+    "cross.other.live"
+  ],
+  "masks": {
+    "same": 3,
+    "cross": 7
+  },
+  "design_bits": "Per 48-list seed: g=0 candidates before distractors, g=1 candidates after. Mask bits 1 c=candidate letters inverted, 2 b=candidate digits reversed, 4 r=other letters inverted on receiver, 8 q=question cue. Source mask XOR3 when d=r and XOR7 when d!=r. c=0,r=0 means receiver ABCD and c=1,d=0 means donor ABCD. Both cannot be ABCD. Always track endpoints separately from actual truth.",
+  "outcome": "For target minus rival score and choice, M(c,r,d) after joint transplant. Use same-list pairs holding g,b,q fixed. Also use M minus native on each row. Model outputs are the four next-letter scores, not generation.",
+  "primary": "At 19, predict recipient effect M(0,1,d)-M(0,0,d)>0 at both d, source effect M(1,r,0)-M(1,r,1)>0 at both r ONLY g=1. At 23 predict both reverse sign. Test each side separately. If both effects reflect only local letters, predict persistence of M(1,1,1)-M(0,1,1)>0 at 19 and <0 at 23, where neither side is ABCD. Benchmark M(1,0,0)-M(0,0,0) in same directions. Also test decrease (19 minus 23); do not infer sign reversal from decrease alone.",
+  "controls": "Require both raw and native-adjusted, separately >0 and above absolute corresponding contrasts on native-adjusted n0 and n1 joint transfers, plus native-adjusted other sites (a stringent comparison including genuine changes there). Always require positive four panel means and lower bounds, all distinct cells, both groups, score and choice, live and fixed. Prefix-lock and lock_fixed sensitivity retain live directional and other controls. Report counts of surviving tests, no post hoc exclusions.",
+  "null": "g=0 donor tag, digit and both source states should match exactly across d. Check max absolute and relative L2 distance before splice and exact 4-logit equality for all paired transfers. g=1 donor can differ. Test practical equivalence separately for receiver and donor on raw and native-adjusted mean contrasts, requiring paired bounds on both signs inside 0.5 logit and 0.05 choice units on every cell, not just failure to detect. Never equate a null output effect with absent encoding.",
+  "joint": "For both donors and each layer, predict native O dominates singles T,D and joint J dominates T,D at 19. Test O+J-T-D>0, and decrease at 23, against absolute n0,n1 interaction contrasts. Singles must exceed abs(O-other) as well. For choice recovery require all five and >=90% retention among native tracked in every cell for strong invariance. Count joint recovery among both single flips separately. Never infer pathway from conditional counts.",
+  "counterfactual": "Keep per-row forecasts, native choice and truth. Predict rival for tag and for digits at 19, tag and joint at 23. Other retains. Simpler alternative joint always follows tag.",
+  "verification": "Full true native replay per cut, same 8 examples. Confirm norm-matched within 1e-9 relative per token and component removal and replacement at splice. Identical input on restoration does not constitute an independent downstream path rescue. All records retained.",
+  "statistics": "Stratified paired bootstrap over list, PCG64 291953, 100000 draws, lower .025/512, all 32 cells required jointly. Score=tracked minus rival logit; choice=tracked +1 rival -1 else 0 (including ties). Never count ties as correct. For side effects all unique contrasts retained: 16 receiver, 8 source, 8 per local-order comparison. The four confidence panels are defined by contiguous groups of 24 lists. Equivalence uses both one-sided tests on paired margins.",
+  "seed": 280308,
+  "tokens": "e64b2597ded068101f5f59e1ad162a2a2dd97df9bc601a92c5bcb65ce57387cd",
+  "rows": "1726eb2e1bb5f73163308b040505f5d78d8cc8e17481e6aa11248077e7ed67a1",
+  "sites": "b92027864439c248ccfb82a5c34210883c3739c2d1af7e7e3a29dbd0855a9aa3",
+  "predictions": "a8dbb073b059ae2a8b8cfb97784b4f8d5aaa41a9fdf55a76c6c0e611fa1dfde6"
+}

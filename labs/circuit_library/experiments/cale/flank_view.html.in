@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>옆 보기의 글자가 답을 바꿀까? · Cale</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162f41;--muted:#526877;--accent:#006458;--rule:#d7e2e3;--shade:#e8f5f1;--hot:#9b401e}
+body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;margin:0;background:#f5f8f7;color:var(--ink);word-break:keep-all}
+main{max-width:1024px;padding:22px;margin:auto}
+a{color:var(--accent);text-underline-offset:4px}
+nav,.line,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav,.small,label,footer{font-size:13px;color:var(--muted)}
+nav b,summary{font-family:ui-monospace,monospace;letter-spacing:1px;color:var(--accent)}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.28;margin:24px 0 7px;letter-spacing:-1px}
+h2{font-size:19px;margin:0}p{margin:6px 0}
+section{padding:20px;border-radius:14px;border:1px solid var(--rule);background:white;margin:14px 0}
+button,input,select{background:white;color:var(--ink);font:inherit;border-radius:7px;border:1px solid #aac0c6;padding:7px 9px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid #529dd7;outline-offset:2px}
+.controls{justify-content:flex-start;margin-top:16px}
+label{display:flex;flex-direction:column;gap:3px}
+.matrix{display:grid;grid-template-columns:minmax(84px,1fr) repeat(2,minmax(0,2fr));gap:7px;margin:12px 0;text-align:center;align-items:stretch}
+.matrix div{align-self:center;font-size:13px}
+.matrix button{font-variant-numeric:tabular-nums;line-height:1.55}
+.matrix strong{font-size:21px}
+button[aria-pressed=true]{background:var(--shade);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.bar{display:block;border-radius:3px;height:8px;background:#dde6e8;margin:5px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:#138273}
+code{font:14px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:50px repeat(4,1fr);align-items:center;gap:6px;text-align:center;margin-top:6px}
+.row code{padding:8px 0;border-radius:6px;background:#f0f3f5}
+.row code.sel{color:var(--accent);font-weight:700;background:var(--shade)}
+.track{color:var(--accent);font-weight:700}
+.bad{color:var(--hot);font-weight:700}
+table{width:100%;font-size:14px;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right;margin:10px 0}
+th,td{padding:6px;border-bottom:1px solid var(--rule)}
+th:first-child{text-align:left}
+th{font-weight:600}
+.scroll{overflow:auto}
+#case{width:74px}
+#message{color:var(--hot)}
+@media(max-width:650px){main{padding:14px}section{padding:12px}.matrix{grid-template-columns:64px 1fr 1fr;gap:5px}.matrix button{padding:5px}.matrix .small,.matrix div{font-size:12px}.row{grid-template-columns:32px repeat(4,1fr);gap:2px}.row code{font-size:12px}.controls{gap:8px}th,td{padding:4px}table{font-size:12px}}
+</style></head><body><main>
+<nav><b>CALE / 202 · 203</b><div><a href="RESEARCH_PLAN.md">이전 실험</a>　<a href="FLANK.md">측정 근거</a></div></nav>
+<h1>옆 보기의 글자가 답을 바꿀까?</h1>
+<p>목록의 맨 앞이나 맨 뒤에 있는 수를 고릅니다. 두 후보를 글자와 함께 맞바꿔도 정답 글자는 그대로입니다. 이때 다른 두 보기의 글자 순서만 바꿔 봅니다.</p>
+<div class="controls">
+<label>독립 묶음<select id="group"><option>202</option><option selected>203</option></select></label>
+<label>이식 층<select id="cut"><option value="19">19층 뒤</option><option value="23" selected>23층 뒤</option></select></label>
+<label>후보 자리<select id="region"><option value="1">뒤 두 칸</option><option value="0">앞 두 칸</option></select></label>
+<label>원본 후보 글자<select id="order"><option value="1">역순</option><option value="0">정순</option></select></label>
+<label>이식 위치의 종류<select id="site"><option value="tag">글자만</option><option value="digits">숫자만</option><option value="both">글자와 숫자</option></select></label>
+<label>계산 방법<select id="layout"><option value="live">전체 재계산</option><option value="fixed">마지막 전문가 배치 고정</option><option value="lock">앞부분 고정</option><option value="lock_fixed">두 조건 모두 고정</option></select></label></div>
+<section>
+<h2><span id="title">글자만</span> 이식한 뒤의 정답률</h2>
+<p class="small">같은 열에서 위아래로 보면 원본만, 같은 행에서 좌우로 보면 출처만 바뀝니다. 각 칸은 같은 96개 목록을 네 가지 조건에서 비교한 결과입니다.</p>
+<div class="matrix" id="grid"></div>
+<p id="explain"></p><p class="small" id="verdict"></p>
+</section>
+<section><h2>출처의 앞선 글자만 달라지면</h2>
+<p>후보가 뒤에 있는 1,536쌍에서 정답과 반대 후보 사이를 오간 횟수입니다. 두 출처에서 가져온 글자는 같아도 그 자리에 남은 문맥은 다를 수 있습니다.</p>
+<div class="scroll"><table><thead><tr><th>이식 위치</th><th>실제 이식</th><th>방향 대조 1</th><th>방향 대조 2</th></tr></thead><tbody id="switches"></tbody></table></div>
+<p id="notes" class="small"></p></section>
+<section><div class="line"><h2>한 문항의 계산 따라가기</h2><div><button id="prev" aria-label="이전 문항">‹</button> <input id="case" type="number" min="1" max="384" value="1" aria-label="문항 번호"> / 384 <button id="next" aria-label="다음 문항">›</button></div></div>
+<div class="controls"><button id="donor">출처에 따라 답이 달라진 예</button><button id="rx">원본에 따라 답이 달라진 예</button><button id="back">공동 이식으로 정답 복귀한 예</button></div>
+<p id="message" role="status"></p>
+<p id="task"></p><div id="rows"></div>
+<p class="small">초록색 두 칸이 후보입니다. 원본의 해당 위치에 출처의 내부 상태를 넣고 나머지 층을 다시 계산합니다.</p>
+<div class="scroll"><table><thead><tr><th>이식한 상태</th><th>A</th><th>B</th><th>C</th><th>D</th><th>선택</th></tr></thead><tbody id="logits"></tbody></table></div>
+<p id="detail"></p><code class="small" id="id"></code>
+</section>
+<footer>Qwen4-35B-A3B · 각 값은 다음 글자의 점수입니다. 공동 1위는 오답으로 셉니다. 문항 검색은 사례를 보여 주는 용도이며 전체 통계에 영향을 주지 않습니다. 이 결과는 맨 앞과 맨 뒤를 명시한 질문에 한정됩니다.</footer>
+</main>
+<script>
+(()=>{
+const data=__DATA__;
+const el=id=>document.getElementById(id), text=(id,s)=>{el(id).textContent=s}, letters="ABCD";
+function unpack(s){
+ const b=atob(s), raw=new Uint32Array(b.length/2);
+ for(let i=0;i<raw.length;i++)raw[i]=b.charCodeAt(2*i)<<16|b.charCodeAt(2*i+1)<<24;
+ return new Float32Array(raw.buffer)
+}
+for(const group of Object.values(data.groups)){
+ group.base=unpack(group.base);
+ for(const rec of Object.values(group.layers))rec.scores=unpack(rec.scores)
+}
+function win(xs){const v=Math.max(...xs);return xs.indexOf(v)===xs.lastIndexOf(v)?xs.indexOf(v):4}
+function values(group,i,cut,layout,d,site){
+ const g=data.groups[group],base=site==="base";
+ const key=[d,site,layout.startsWith("lock")?"lock":"live"].join(".")+(layout.endsWith("fixed")?".fixed":"");
+ if(!base&&!data.keys.includes(key))throw Error(key);
+ const start=base?4*i:4*(i*data.keys.length+data.keys.indexOf(key));
+ if(start<0)throw Error(key);
+ return Array.from((base?g.base:g.layers[cut].scores).subarray(start,start+4))
+}
+let r=0,d=0,n=1,group,cut,layout,g,c,doc,part;
+function item(k,a=r,b=d){
+ const i=32*Math.floor(k/4)+16*g+c+4*a+2*(k&1)+8*((k>>1)&1),same=a===b;
+ const j=i^(same?3:7), gold=doc.rows[i][4], v=part=>values(group,i,cut,layout,same?"same":"cross",part);
+ return {i,j,gold,v,pick:(site=part)=>win(v(site))}
+}
+function label(i){return i===4?"동점":letters[i]}
+function display(){
+ const q=item(n),original=doc.rows[q.i],source=doc.rows[q.j], [id,list,,,gold,ask]=original;
+ el("case").value=n+1;
+ text("task",ask+"　["+list.join(", ")+"]　정답 "+letters[gold]);
+ const row=(title,a)=>'<div class="row"><span>'+title+'</span>'+a[3].map((num,j)=>'<code class="'+(Math.floor(j/2)===g?"sel":"")+'">['+a[2][j]+'] '+num+'</code>').join("")+'</div>';
+ el("rows").innerHTML=row("원본",original)+row("출처",source);
+ el("logits").innerHTML=["base","tag","digits","both"].map((site,m)=>{
+   const v=q.v(site),w=win(v);return "<tr><th>"+["원본","글자만","숫자만","둘 다"][m]+"</th>"+v.map((x,z)=>'<td class="'+(z===w?(w===gold?"track":"bad"):"")+'">'+x+'</td>').join("")+'<td class="'+(w===gold?"track":"bad")+'">'+label(w)+'</td></tr>'
+ }).join("");
+ const gap=doc.layers[cut].gaps[part][q.i];
+ text("detail","이 문항에서 출처의 다른 두 글자를 바꾸면 선택한 위치의 최대 차이는 "+gap+"입니다. 현재 칸에서 옆 칸으로 옮기면 선택은 "+label(q.pick())+" → "+label(item(n,r,1-d).pick())+"입니다.");
+ text("id",id+" ← "+source[0]);
+}
+function sensitivity(){
+ const v=doc.layers[cut].flips[layout];
+ el("switches").innerHTML=["tag","digits","both"].map((key,i)=>"<tr><th>"+["글자만","숫자만","둘 다"][i]+"</th>"+v[key].slice(0,3).map((n,j)=>'<td class="'+(j===0?"track":"")+'">'+n+"건</td>").join("")+"</tr>").join("");
+ text("notes",group+"번 "+cut+"층에서 원본 후보의 정순과 역순을 합쳤습니다. 방향 대조는 같은 크기로 다른 방향을 건드립니다. 다른 보기 위치의 상태만 바꾼 대조는 "+v.tag[3]+"건입니다. 동점과 제3의 글자는 전환에 넣지 않습니다.");
+}
+function refresh(){
+ part=el("site").value;
+ text("title",({tag:"글자만",digits:"숫자만",both:"글자와 숫자를 함께"})[part]);
+ group=el("group").value;cut=el("cut").value;layout=el("layout").value;g=+el("region").value;c=+el("order").value;doc=data.groups[group];
+ text("message","");sensitivity();
+ let html='<div>다른 글자</div><div>출처 정순</div><div>출처 역순</div>',gaps=0,changed=0;
+ for(let a=0;a<2;a++){
+   html+='<div>원본 '+(a?"역순":"정순")+'</div>';
+   for(let b=0;b<2;b++){
+    let hits=0;
+    for(let k=0;k<384;k++){
+      const q=item(k,a,b);
+      hits+=q.pick()===q.gold;
+      if(!b){gaps+=doc.layers[cut].gaps[part][q.i]!==0;changed+=q.pick()!==item(k,a,1).pick()}
+    }
+    const pct=(hits/384*100).toFixed(1),q=item(n,a,b),id=2*a+b;
+    html+='<button id="b'+id+'" aria-pressed="'+(a===r&&b===d)+'"><strong>'+pct+'%</strong>　<span class="small">'+hits+'/384</span><span class="bar"><i style="width:'+pct+'%"></i></span><span class="small">'+doc.rows[q.i][2]+' ← '+doc.rows[q.j][2]+'</span></button>'
+   }
+ }
+ el("grid").innerHTML=html;
+ for(let a=0;a<4;a++)el("b"+a).onclick=()=>{r=a>>1;d=a&1;refresh()};
+ text("explain",(g?"다른 보기를 먼저 읽습니다.":"후보를 읽을 때 다른 보기는 아직 보이지 않습니다.")+" 출처 순서만 비교한 768쌍 중 후보 상태가 달라진 쌍은 "+gaps+"개, 최종 선택이 달라진 쌍은 "+changed+"개입니다.");
+ const side=c?"source":"receiver", tests=doc.layers[cut].tests[layout], status=(m)=>tests[m][side]?"통과":"미통과";
+ text("verdict",part!=="both"?"위 표는 지정한 배치의 관측값입니다. 앞선 글자의 영향은 아래에서 출처 두 개의 선택을 문항별로 짝지어 비교합니다.":c&&!g?"후보가 앞에 있는 이 배치는 출처 쪽 수치 변화가 있는지 점검하는 대조 조건입니다.":"선택한 묶음과 계산 방법에서 "+(c?"출처":"원본")+" 순서 가설의 전체 지정 조건 판정은 점수 "+status("score")+", 선택 "+status("choice")+"입니다. 위 정답률은 그중 한 배치입니다.");
+ display()
+}
+function seek(test){for(let i=1;i<=384;i++){let k=(n+i)%384;if(test(k,item(k))){n=k;refresh();return}}text("message","선택한 조건에는 해당 사례가 없습니다.")}
+for(const key of ["group","cut","layout","region","order","site"])el(key).onchange=refresh;
+el("prev").onclick=()=>{n=(n+383)%384;refresh()};
+el("next").onclick=()=>{n=(n+1)%384;refresh()};
+el("case").onchange=()=>{n=Math.max(0,Math.min(383,Math.floor(+el("case").value||1)-1));refresh()};
+el("donor").onclick=()=>seek((k,q)=>q.pick()!==item(k,r,1-d).pick());
+el("rx").onclick=()=>seek((k,q)=>q.pick()!==item(k,1-r,d).pick());
+el("back").onclick=()=>seek((k,q)=>q.pick("base")===q.gold&&q.pick("both")===q.gold&&q.pick("tag")===(q.gold^1)&&q.pick("digits")===(q.gold^1));
+refresh();
+})();
+</script></body></html>

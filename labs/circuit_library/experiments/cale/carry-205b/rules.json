@@ -1,0 +1,72 @@
+{
+  "seed": 280319,
+  "rules": {
+    "purpose": "Determine which printed letter can transmit a change in earlier context and whether it is transmitted through those positions after layer 24. Layer indices start at zero.",
+    "model": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+    "cohorts": {
+      "204": [
+        280313,
+        280314
+      ],
+      "205": [
+        280318,
+        280319
+      ]
+    },
+    "native": "Confirmation: require at least 72/96 tracked and 64/96 paired on every one of the specified pairings, positive four 24-list panel means and paired lower bounds for both metrics in all 32 cells in both studies. No overrides.",
+    "baseline": "First vs last number in Korean (edge). Same 32 conditions per list and six pair gates as flank; the tracked endpoint is the correct one. No fitted selection. Compare all 16 receiver masks for g=1 after native gate in both 96-list cohorts. Test the opposite order g=0 as an exact future-letter control with two separate endpoint forwards. If state or logit equality fails, report it and withhold causal attribution.",
+    "pairs": {
+      "candidate_tags": 1,
+      "candidate_digits": 2,
+      "other_tags": 4,
+      "same": 3,
+      "cross": 7,
+      "particle": 8
+    },
+    "contexts": {
+      "aligned": 0,
+      "moved": 3
+    },
+    "splice": "Let X be the true receiver. A copies only candidate tags of X XOR mode into X at layer 23. B copies the candidate tags of X XOR mode XOR4. Thus each pair differs only through exposure to two earlier unrelated letters. Aligned A is native. In moved, A and B read the opposite placement of two intact candidate (tag,number) pairs. Intervene on first, second, both. At 23 other replaces two actual unrelated tags of A from X XOR4. No raw text is changed downstream.",
+    "path": "After 24, block starts from B and restores only both tag states to A, keep starts from A and restores only those states to B. Near restores from B to A at the two first digit positions. Rescue reinstates B tags into block and replays independently. Revert restores A tags in keep and replays independently. Require exact state and all four logit recovery. This verifies reversibility; the measured attenuation is the evidence for mediation.",
+    "controls": "For each of first,second,both at 23 and block,keep at 24, use two signed permutations within each receiving token's absolute-magnitude groups. Match that specific displacement (A to B, B to A for block) to 1e-9 relative L2 per token. Record displacement norms and cosines. Recompute all layers on unchanged batches of 8; lock repeats with the positions before the earlier candidate tag reset to A after layers 24..38. Other uses the true start of its earlier edit. At final MoE compare actual computation and with all nonfinal expert inputs set to native. Always require exact unmodified baseline.",
+    "statistics": "Predeclare paired means over 16 related masks per list. Preserve all individual cells and panel means. PCG64 291953, 100000 stratified list draws from four 24-list panels. Require every panel positive and lower .025/512 above zero, independently both cohorts and both live and fixed final MoE layouts. Lock and lock_fixed repeat separately. Retain failures. A positive mean need not hold in every cell. No tests restricted to originally correct or successful examples.",
+    "metrics": "Compare each variant V to A by absolute change in target-minus-rival logit and strict switch between the two unique winners (ties and other choices never switch). Keep truth, ties and all choices. For influence at 23 require both measures above each equal-length control and other. Predict first has greater effects than second since it directly follows distractors; compare both signs and both sites vs controls. Compare joint susceptibility moved minus aligned. Predict moved amplification; aligned target recognition may protect choices. No transfer from moved to aligned if either metric fails.",
+    "path_tests": "Predict block reduces B-vs-A effect beyond both equal-length block variants and near. Require E(B)-E(block)>0, E(control)-E(block)>0 for n0,n1,near. Predict E(keep)>0 and above both equal-length keep controls. Predict E(keep)>E(block). Require 23 joint, block and keep over controls plus rescue and revert for supported passage through tags at 24. Test for spill by E(block)>0 and for unique sufficiency by exact keep=B and block=A. Sensitivity checks cannot upgrade failed primary results.",
+    "diagnostic": "For the four cells of the 24 cut compare every actual output, strict A-B switches restored by block or reproduced by keep, and the number of positions outside the tags affected. Counts do not certify complete transmission. No attribution to a weight or attention component.",
+    "arms": [
+      "A",
+      "other",
+      "first",
+      "first.n0",
+      "first.n1",
+      "second",
+      "second.n0",
+      "second.n1",
+      "both",
+      "both.n0",
+      "both.n1",
+      "block",
+      "block.n0",
+      "block.n1",
+      "keep",
+      "keep.n0",
+      "keep.n1",
+      "near",
+      "rescue",
+      "revert"
+    ],
+    "negative": [
+      "A",
+      "both"
+    ],
+    "backgrounds": [
+      "live",
+      "lock"
+    ]
+  },
+  "inputs": "efa35e61c42cf0ad4843dd99a41fc475c1a163e8501b650a05f8362f5a3de54e",
+  "rows": "80860d8cbeea9a829a87d757f03216e8b3fe4b9171a93339004f5b4a30d6b728",
+  "positions": "ec82bdda614f94bebc1a492496e127c2638b6505b292f29ca0fa55076c88b2f0",
+  "targets": "b6b55225d15a3205cb84ea2a2310813b578f43095fe4bd4c5ea67035ef93f36c"
+}

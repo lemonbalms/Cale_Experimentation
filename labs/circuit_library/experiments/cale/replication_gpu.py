@@ -14,10 +14,15 @@ from experiments.cale import replication as rep
 
 @torch.inference_mode()
 def run(root, packed, source, shard):
-    start = time.monotonic()
     rows, masks, signature = rep.load(root)
     if signature != rep.TRIAL:
         raise ValueError("wrong trial signature")
+    score(root, packed, source, shard, rows, masks, signature, rep.NAMES)
+
+
+@torch.inference_mode()
+def score(root, packed, source, shard, rows, masks, signature, arms, *, state_gib=16):
+    start = time.monotonic()
     if preflight.read(packed / "packed.json")["mask"] != "55-blend":
         raise ValueError("wrong parent")
     index = preflight.check_index(
@@ -31,7 +36,7 @@ def run(root, packed, source, shard):
     batches = list(stream.blocks(lm, tok, inputs, rep.RULES["batch"]))
     order = [b["ids"] for b in batches]
     size = sum(b["initial"].nbytes for b in batches)
-    cap = min(len(rep.NAMES), int(16 * 2**30 // size))
+    cap = min(len(arms), int(state_gib * 2**30 // size))
     if cap < 1:
         raise RuntimeError("too much intermediate state")
     print(
@@ -49,8 +54,8 @@ def run(root, packed, source, shard):
         cap,
         flush=True,
     )
-    for j in range(0, len(rep.NAMES), cap):
-        names = rep.NAMES[j : j + cap]
+    for j in range(0, len(arms), cap):
+        names = arms[j : j + cap]
         out = root / f"part-{shard}-{j}.json"
         if out.exists():
             prior = preflight.read(out)

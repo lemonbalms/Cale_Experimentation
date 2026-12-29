@@ -1,0 +1,31 @@
+{
+  "rules": {
+    "previous": "flank-201 both failed. No rescue of previous claim. Use the same 48 discovery lists for development, retain blocked 96+96.",
+    "forms": [
+      "notice",
+      "edge",
+      "given"
+    ],
+    "choice": "Select FIRST passing in listed order, same minimum 36 / 32 and positive 24-list panel test. If none passes, keep failures. No confirmatory scores for prompt choice.",
+    "design": "Always keep the choose ending as source template. notice prepends a printed-letter reminder. edge replaces the question with explicit first/last. given asks directly for one of those two numbers. edge/given change the operation, no particle inference. Both use actual gold and separately record last-number letter. Keep all 32 original position x mask conditions and 6 pairing requirements including the question contrast.",
+    "confirmation": "Confirmation: require at least 72/96 tracked and 64/96 paired on every one of the specified pairings, positive four 24-list panel means and paired lower bounds for both metrics in all 32 cells in both studies. No overrides.",
+    "stats": "Stratified paired bootstrap over list, PCG64 291953, 100000 draws, lower .025/512, all 32 cells required jointly. Score=tracked minus rival logit; choice=tracked +1 rival -1 else 0 (including ties). Never count ties as correct.",
+    "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+    "confirm": {
+      "202": [
+        280306,
+        280307
+      ],
+      "203": [
+        280308,
+        280312
+      ]
+    }
+  },
+  "seed": 280303,
+  "form": "given",
+  "rows": "9608cdb6f30b9f8f5a0c7aca19c21e570986617e1f7b485c9da924323439aef3",
+  "targets": "b6b55225d15a3205cb84ea2a2310813b578f43095fe4bd4c5ea67035ef93f36c",
+  "sites": "b92027864439c248ccfb82a5c34210883c3739c2d1af7e7e3a29dbd0855a9aa3",
+  "tokens": "441a3c743a3785e827bae888694cfb1e4090448bddcd3c0bd6ccd871a086a25c"
+}

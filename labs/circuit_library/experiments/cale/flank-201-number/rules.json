@@ -1,0 +1,39 @@
+{
+  "screen_rules": {
+    "screen": 280303,
+    "forms": [
+      "number",
+      "choose"
+    ],
+    "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+    "purpose": "Select only the question ending on 48 screening lists excluded from confirmation. Both forms identical to the prior tagged form, using one ending throughout.",
+    "cells": "48 lists x 2 candidate locations (0 first two entries, 1 last two entries) x bit mask 1 tag order, 2 digit order, 4 distractor letter order, 8 particle. Batches of eight hold location, list and particle fixed. Target is first number for 에서, last for 부터. Always score actual last number separately.",
+    "paired": {
+      "candidate_tags": 1,
+      "candidate_digits": 2,
+      "other_tags": 4,
+      "same": 3,
+      "cross": 7,
+      "particle": 8
+    },
+    "selection": "Maximize minimum of worst native cell hits minus 36 and worst pair hits minus 32, then total hits, then declared order. Require 36,32 and positive 24-list stratum means for both score and unique choice on screening. If neither passes, keep all failures, do not claim validation.",
+    "native": "Confirmation: require at least 72/96 tracked and 64/96 paired on every one of the specified pairings, positive four 24-list panel means and paired lower bounds for both metrics in all 32 cells in both studies. No overrides.",
+    "confirm": {
+      "202": [
+        280306,
+        280307
+      ],
+      "203": [
+        280308,
+        280312
+      ]
+    },
+    "statistics": "Stratified paired bootstrap over list, PCG64 291953, 100000 draws, lower .025/512, all 32 cells required jointly. Score=tracked minus rival logit; choice=tracked +1 rival -1 else 0 (including ties). Never count ties as correct."
+  },
+  "seed": 280303,
+  "form": "number",
+  "tokens": "9dae90a0db7edf35a822b729fad71b5d42ef2dffc50a8375679676114bc8f72b",
+  "rows": "1bf7d948d85f7d105b481de31cac19def61de49c794a8d1c993ec360e5640624",
+  "sites": "b92027864439c248ccfb82a5c34210883c3739c2d1af7e7e3a29dbd0855a9aa3",
+  "targets": "c523158c43e4c6a0d23002037964aab7489b3b687567bf5fea25fa06042f0fab"
+}
