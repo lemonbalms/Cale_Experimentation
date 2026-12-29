@@ -2,6 +2,50 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Single temporal edges and propagation
+
+[Studies 312–317](experiments/cale/PIVOT_SPLICE.md) remove and reinstate a single use of a filter coefficient, separate two state updates, then test the same intervention under two other prompt formats. The [offline viewer](experiments/cale/pivot-splice.html) includes all six samples. Python recomputes the scores. Node.js checks the display for both targets of all 73,728 first-token decisions. Run from this directory with the environment below.
+
+```sh
+set -e
+OUT=$(mktemp -d)
+for key in splice fork crossread; do
+  python -m "experiments.cale.pivot_${key}_report" > "$OUT/pivot-$key.json"
+  cmp "$OUT/pivot-$key.json" "experiments/cale/pivot-$key.json"
+done
+python -m experiments.cale.pivot_splice_view > "$OUT/pivot-splice.html"
+cmp "$OUT/pivot-splice.html" experiments/cale/pivot-splice.html
+node tests/test_cale_pivot_splice_view.cjs
+python -m experiments.cale.pivot_splice_cases
+python -m pytest -q tests/test_cale_pivot_tap.py tests/test_cale_pivot_splice.py tests/test_cale_pivot_splice_report.py tests/test_cale_pivot_fork.py tests/test_cale_pivot_fork_report.py tests/test_cale_pivot_crossread.py tests/test_cale_pivot_crossread_report.py tests/test_cale_pivot_splice_view.py tests/test_cale_pivot_splice_cases.py
+```
+
+For fresh runs use the same checkpoint and packed layers described below. Each process uses one visible GPU and a fixed unpadded batch of 64 sequences. The filter audit checks all six weight digests against the prior report. No separate calibration files are required.
+
+```sh
+set -e
+umask 077
+OUT=$(mktemp -d)
+cp experiments/cale/pivot-tap.json "$OUT/"
+mkdir "$OUT/unused" "$OUT/pivot-312" "$OUT/pivot-314" "$OUT/pivot-316"
+for job in 0 1 2; do
+  python -m experiments.cale.pivot_splice_gpu "$OUT/pivot-312" "$PACKED" "$SOURCE" "$OUT/unused" "$job"
+  python -m experiments.cale.pivot_fork_gpu "$OUT/pivot-314" "$PACKED" "$SOURCE" "$OUT/unused" "$job"
+  python -m experiments.cale.pivot_crossread_gpu "$OUT/pivot-316" "$PACKED" "$SOURCE" "$OUT/unused" "$job"
+done
+python - "$OUT" <<'PY'
+from pathlib import Path
+import json, sys
+from experiments.cale import pivot_splice_report, pivot_fork_report, pivot_crossread_report
+out = Path(sys.argv[1])
+for key, module in zip(("splice","fork","crossread"),(pivot_splice_report,pivot_fork_report,pivot_crossread_report)):
+    with (out / f"pivot-{key}.json").open("x") as f:
+        print(json.dumps(module.main(out), indent=2, allow_nan=False), file=f)
+PY
+```
+
+The exploratory counts list one-based example numbers. The cases script checks their overlap against both propagation modes and compares the unmodified choices to alphabetic order. Neither diagnostic changes the declared scoring rule. Comparison families are separate (384, 2,048, 2,048). Check each template's original accuracy, the matched controls and both replications before interpreting a transfer. The last two phases match swap magnitudes only. Their deletion tests measure loss without a matched deletion control.
+
 ## State writes and filter coefficients
 
 [Studies 306–311](experiments/cale/PIVOT_STATE.md) isolate which state update conveys a projected value, predict the local readout, and test the corresponding lag in copies of the actual filters. The [offline viewer](experiments/cale/pivot-state.html) covers the first two phases. The filter results are in the report and pivot-tap.json.

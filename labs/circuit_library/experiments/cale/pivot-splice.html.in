@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한 칸 뒤의 신호 · Cale</title>
+<style>
+:root{--bg:#f4f5f0;--ink:#102e32;--teal:#066d61;--peach:#fac482;--line:#cfdbd4;--light:#ebf3ef;--sub:#445d60}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1220px;padding:22px 32px 48px;color:var(--ink);background:var(--bg);font:15px/1.6 system-ui,sans-serif;word-break:keep-all}
+button,input,select{color:inherit;font:inherit;background:white;border:1px solid #adc4bb;border-radius:8px;min-height:39px;cursor:pointer}
+button{padding:6px 12px;font-weight:600}
+button:hover,select:hover{border-color:var(--teal);background:var(--light)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #c36f12;outline-offset:2px}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+header{display:flex;justify-content:space-between;align-items:center;font:700 12px ui-monospace,monospace;color:#28645d;letter-spacing:.09em;padding:6px 0 15px;border-bottom:1px solid #9cb5ac}
+h1{font-size:clamp(25px,3vw,36px);line-height:1.3;letter-spacing:-.045em;margin:24px 0 9px}
+h2{font-size:18px;letter-spacing:-.03em;margin:0 0 12px}
+p{margin:6px 0;color:var(--sub)}
+nav,.settings,.steps,.format{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+nav{margin:22px 0 14px}nav button{flex:1}
+.settings{justify-content:space-between;padding:14px 0 20px;border-top:1px solid var(--line)}
+.settings label{flex:1 1 130px;font-size:13px;color:var(--sub)}
+.settings select{margin-top:4px;padding:6px 9px;display:block;width:100%;font-size:15px;color:var(--ink)}
+.steps{gap:4px}.steps input{width:61px;text-align:center}
+main{display:grid;grid-template-columns:1fr 1.24fr;gap:18px;align-items:start}
+article{border:1px solid var(--line);border-radius:17px;padding:21px;background:white;min-width:0}
+article+article{margin-top:16px}
+#caption{font-size:13px;color:var(--sub)}
+#letters{display:flex;gap:8px;padding:12px 0}
+#letters b{display:grid;place-items:center;height:54px;width:54px;background:#eef1ec;font:700 25px ui-monospace,monospace;border-radius:10px}
+#letters .original,.marker.original{background:var(--teal);color:white}
+#letters .other,.marker.other{background:var(--peach);color:#6c3b02}
+#letters .winner{box-shadow:0 0 0 2px white,0 0 0 4px #203f43}
+#route{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:18px 0 8px}
+#route div{border-top:3px solid var(--line);padding:8px;background:#f6f8f5}
+#route div.on{border-color:#c57a1e;background:#fff4dd}
+#route span,.result span{display:block;font-size:12px;color:var(--sub);margin-bottom:3px}
+#arm{font-weight:750;margin:14px 0 5px}
+.result{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--light);gap:4px;padding:12px;border-radius:10px;text-align:center}
+.result b{font-size:20px;font-variant-numeric:tabular-nums}
+.fine{font-size:13px;color:var(--sub)}
+#note{padding-left:12px;border-left:3px solid var(--teal);margin-top:16px}
+#overlap{margin:15px 0 0;border-top:1px solid var(--line);padding-top:14px}
+#overlap button{width:100%;font-size:14px}#overlap button:disabled{opacity:.6;cursor:default}
+#matrix{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:12px 0}
+button.marker{display:block;font:600 12px ui-monospace,monospace;aspect-ratio:1;min-height:0;min-width:0;padding:0;border-radius:5px;background:#e9eeea;border:1px solid transparent}
+.marker[aria-current=true]{outline:2px solid var(--ink);outline-offset:1px}
+.marker:hover{border-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:4px;border-radius:2px}
+.gridrow{display:grid;grid-template-columns:minmax(128px,1.5fr) minmax(50px,1fr) 30px 40px 66px;gap:7px;padding:9px 8px;align-items:center;text-align:right;line-height:1.3}
+.gridrow span:first-child{text-align:left}
+button.gridrow{width:100%;border:1px solid transparent;border-bottom:1px solid var(--line);border-radius:5px;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;min-height:41px}
+button.gridrow[aria-pressed=true]{color:var(--ink);background:#e3f4eb;border:2px solid var(--teal);padding:8px 7px;font-weight:750}
+.track{height:8px;background:#e7ede8;border-radius:8px;overflow:hidden}
+.track i{display:block;height:100%;background:#429287;border-radius:8px}
+#names{font-size:12px;background:var(--light);margin:16px 0 4px;border-radius:6px}
+details{margin-top:18px}summary{cursor:pointer;font-weight:700}
+a{color:var(--teal)}
+footer{margin-top:19px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:870px){main{grid-template-columns:1fr}.settings label{flex-basis:36%}body{max-width:650px;padding:14px}.left{display:contents}#example{grid-row:1}#map{grid-row:3;margin-top:0}article{padding:15px}}
+@media(max-width:520px){body{padding:12px;font-size:14px}header{font-size:11px}nav button{padding:7px 1px;font-size:13px}.gridrow{grid-template-columns:minmax(80px,1fr) .55fr 21px 28px 47px;gap:4px}button.gridrow{font-size:12px}#matrix{grid-template-columns:repeat(8,1fr)}.result b{font-size:16px}.result{padding:10px 3px}#names{font-size:11px}}
+</style></head>
+<body>
+<header><span>CALE　/　312–317</span><span>QWEN4 · 35B A3B</span></header>
+<h1>신호가 한 칸 뒤로 가면 답이 바뀔까?</h1>
+<p>한 목록의 네 글자에서 처음 또는 마지막을 고르게 했습니다. 끝에서 세 번째 입력(−3)이 자기 위치와 다음 위치(−2)에 쓰는 값을 분리해 봅니다.</p>
+<nav aria-label="실험"><button id="splice">① 연결 끊기</button><button id="fork">② 방향 교환</button><button id="crossread">③ 영어와 코드</button></nav>
+<div class="settings">
+<label>표본<select id="panel"><option value="0">첫째 묶음</option><option value="1">둘째 묶음</option></select></label>
+<label>질문<select id="prompt"><option id="first" value="A">A · 선택 위치</option><option id="second" value="B">B · 가져올 원소</option></select></label>
+<label>원래 지시<select id="turn"><option value="0">처음 글자</option><option value="1">마지막 글자</option></select></label>
+<label>집계할 답<select id="metric"><option value="1">원래 정답</option><option value="2">반대쪽 글자</option></select></label>
+<div><div class="fine">목록 번호</div><div class="steps"><button id="prev" aria-label="이전 목록">−</button><input id="jump" aria-label="번호" type="number" min="1" max="96" value="1"><button id="next" aria-label="다음 목록">+</button></div></div>
+</div>
+<main>
+<div class="left">
+<article id="example">
+<div id="caption"></div>
+<div id="letters"></div>
+<div id="goals"></div><p class="fine" id="ordering"></p>
+<div id="route"></div>
+<p id="arm"></p>
+<div class="result" aria-live="polite"><div><span>전체 어휘 1위</span><b id="top"></b></div><div><span>경쟁 격차</span><b id="gap"></b></div><div><span>단독 1위 수</span><b id="total"></b></div></div>
+<p id="note"></p><p class="fine" id="quality"></p>
+</article>
+<article id="map"><h2>같은 조건의 96개 목록</h2>
+<p class="fine">번호를 선택하면 해당 목록과 첫 출력을 볼 수 있습니다.</p><div id="matrix"></div>
+<div class="legend"><span><i style="background:#066d61"></i>원래 정답</span><span><i style="background:#fac482"></i>반대 글자</span><span><i style="background:#e9eeea"></i>그 외·동률</span></div>
+<div id="overlap" hidden><h2>두 전달 방식에서 모두 바뀐 목록</h2>
+<p class="fine">원본과 두 대조에서 정답을 유지하고, −2만 교환하면 두 방식 모두 반대 글자를 고른 경우입니다. 현재 질문과 원래 지시를 기준으로 셉니다.</p>
+<button id="shared"></button></div>
+</article></div>
+<article><h2 id="heading"></h2><div class="format" id="controls"></div><p id="explain"></p>
+<div class="gridrow" id="names"><span>실험 조건</span><span>단독 1위</span><span>수</span><span>1위</span><span>격차</span></div>
+<div id="grid"></div><details><summary>나머지 조건과 검증 기록</summary><div id="more"></div></details>
+<p class="fine">격차는 선택한 글자의 점수에서 가장 강한 경쟁자의 점수를 뺀 값입니다. 0은 동률이며 성공에 포함하지 않았습니다.</p></article>
+</main>
+<footer class="fine"><span>단계마다 새 문항을 사용했습니다. 각 표본 안에서만 같은 목록을 비교할 수 있습니다.</span><a href="PIVOT_SPLICE.md">실험 기록 ↗</a></footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const el=id=>document.getElementById(id),panels=JSON.parse(el("data").textContent);
+const stages=["splice","fork","crossread"];
+const actions={global:"전체 제거",cut:"한 연결 차단",rescue:"한 연결 복원",cut_move:"차단 · 위치 대조",cut_rotate:"차단 · 회전 대조",rescue_move:"복원 · 위치 대조",rescue_rotate:"복원 · 회전 대조",restore:"원상 복구"};
+const refs={clean:"원본",first:"첫째 줄바꿈",pair:"두 줄바꿈",post27:"27층 뒤 복구",prev:"앞 위치 대조",next:"뒤 위치 대조",plus:"회전 대조 +",minus:"회전 대조 −",full:"모든 위치 교환"};
+const formats={clean:"원래 지시",first:"첫째만 조작",pair:"두 곳 조작",last:"마지막만 전달",free:"전체에 전달"};
+const options={swap:"교환",cut:"차단",move:"이동 대조",rotate:"회전 대조",restore:"복구"};
+const sites={three:"−3",two:"−2",both:"양쪽"};
+const signed=x=>(x>0?"+":"")+x.toFixed(3);
+let phase=0,context="clean",i=0,selected="cut.clean";
+function label(key,short=false){
+  if(refs[key])return refs[key];
+  const [a,b,c]=key.split(".");
+  if(!phase)return (short?"":formats[b]+" · ")+actions[a];
+  return (short?"":formats[a]+" · ")+sites[b]+" "+options[c]
+}
+function render(){
+ const group=312+2*phase+Number(el("panel").value),p=panels[group],l=el("prompt").value,t=Number(el("turn").value),m=Number(el("metric").value);
+ const data=p.trials[l][t],w=p.words[i],arm=p.arms.indexOf(selected),v=data[i][arm],orig=w[3*t],opp=w[3-3*t];
+ const count=p.arms.map((_,n)=>data.reduce((z,r)=>z+(r[n][m]>0),0));
+ const pass=k=>p.replicated[l+"."+k+"."+t];
+ stages.forEach((id,j)=>el(id).setAttribute("aria-pressed",String(j===phase)));
+ el("first").textContent=phase===2?"A · 영어":"A · 선택 위치";el("second").textContent=phase===2?"B · 파이썬":"B · 가져올 원소";
+ el("jump").value=i+1;
+ const question=phase!==2?"맨 "+(t?"오른쪽":"왼쪽"):l==="A"?(t?"last":"first"):"a["+(t?"3":"0")+"]";
+ el("caption").textContent=group+"번 · 문장 "+l+" · "+question+" · 목록 "+(i+1);
+ el("letters").innerHTML=[...w].map(z=>'<b class="'+(z===orig?"original":z===opp?"other":"")+(z===v[0]?" winner":"")+'">'+z+'</b>').join("");
+ el("goals").textContent="정답 "+orig+"　반대 "+opp+"　집계 대상 "+(m===1?orig:opp);
+ el("ordering").textContent=phase===2&&l==="A"?"사후 비교 · 알파벳순 "+(t?"마지막":"처음")+" "+[...w].sort()[t*3]+"　원본 1위 "+data[i][p.arms.indexOf("clean")][0]:"";
+ el("arm").textContent=label(selected);
+ el("top").textContent=v[0];el("gap").textContent=signed(v[m]);el("total").textContent=count[arm]+" / 96";
+ const [a,b,c]=selected.split("."),ref=Boolean(refs[selected]);
+ let active=[],note="",quality="";
+ if(!phase){
+    if(!ref){
+       const type=a.split("_")[0];
+       active=a==="global"?[0,1,2]:a==="restore"?[]:a.endsWith("_move")?[0]:[1];
+       if(["cut","rescue"].includes(type)){
+          const tag=b+"."+type;
+          note="두 표본 · "+(b==="clean"?"원래 정답":"반대 글자")+" 기준에서 "+(type==="cut"?"차단 손실":"복원 이득")+(pass(tag)?"이 두 대조를 넘었습니다.":"이 두 대조를 넘는다는 기준에 미달했습니다.");
+          const check=p.audit[l][t][type][b];
+          quality="현재 표본의 대조 크기 및 회전 검사 "+(check.pass?"통과":"미달 · "+check.failed.length+"개 목록");
+       }
+    }
+ }else if(selected==="full"){active=[0,1,2]}else if(!ref){
+    active=c==="restore"?[]:b==="both"?[0,1]:[b==="three"?0:1];
+    const check=p.audit[l][t][a+"."+b];
+    if(c==="cut"){
+      note="두 표본 · 이 위치를 막았을 때 정답 손실"+(pass(a+"."+b+".cut")?"이 재현됐습니다.":"이 재현 기준에 미달했습니다.")+" 차단에는 크기 대조가 없습니다.";
+    }else if(c!=="restore"){
+      note="두 표본 · "+sites[b]+" 교환으로 정답 손실과 반대 글자 증가가 함께 두 대조를 넘는 기준"+(pass(a+"."+b+".transfer")?"을 통과했습니다.":"에 미달했습니다.");
+      quality="현재 표본의 대조 크기 및 회전 검사 "+(check.controls.pass?"통과":"미달 · "+check.controls.failed.length+"개 목록");
+    }
+ }
+ if(!p.native[l])note="원래 지시의 정확도 기준에 미달해 이 문장의 해석을 보류합니다.";
+ el("note").textContent=note||"기준 또는 검증용 조건입니다. 위 숫자는 현재 표본에서 관측한 결과입니다.";
+ el("quality").textContent=quality;
+ el("route").innerHTML=["−3","−2","−1"].map((s,j)=>'<div class="'+(active.includes(j)?"on":"")+'"><span>'+["같은 자리","한 칸 뒤","마지막"][j]+'</span>'+s+" "+(active.includes(j)?"●":"")+"</div>").join("");
+ el("matrix").innerHTML=data.map((r,j)=>'<button class="marker '+(r[arm][1]>0?"original":r[arm][2]>0?"other":"")+'" data-item="'+j+'" aria-label="'+(j+1)+'번, 1위 '+r[arm][0]+'" aria-current="'+(j===i)+'">'+(j+1)+'</button>').join("");
+ el("overlap").hidden=!phase;
+ if(phase){
+   const matches=[];
+   data.forEach((r,j)=>{
+      const hit=(k,m)=>r[p.arms.indexOf(k)][m]>0;
+      if(hit("clean",1)&&["last","free"].every(mode=>hit(mode+".two.swap",2)&&hit(mode+".two.move",1)&&hit(mode+".two.rotate",1)))matches.push(j);
+   });
+   const jump=el("shared");
+   jump.disabled=matches.length===0;
+   jump.textContent=matches.length+" / 96"+(matches.length?"　다음 사례 보기 →":"　해당 없음");
+   jump.onclick=()=>{
+     if(!matches.length)return;
+     i=matches.find(j=>j>i)??matches[0];
+     el("metric").value="2";choose(context);el("example").scrollIntoView({block:"nearest"});
+   };
+ }
+ el("heading").textContent=phase?"두 갱신 위치의 조합":"한 칸 전 계수의 사용 위치";
+ const keys=phase?["last","free"]:["clean","first","pair"];
+ el("controls").innerHTML=keys.map(k=>'<button data-context="'+k+'" aria-pressed="'+(k===context)+'">'+formats[k]+'</button>').join("");
+ const mode=ref?context:a;
+ el("explain").textContent=phase?(selected==="full"?"−3 입력을 바꾸고 필터 뒤의 모든 위치와 후속 층에 결과를 전달합니다.":mode==="last"?"층마다 마지막 토큰을 제외한 상태를 원본으로 되돌립니다.":"변경한 토큰을 포함해 모든 위치가 다음 층에 영향을 줄 수 있습니다."):"차단은 원본 필터의 −3→−2 연결을 끊습니다. 복원은 한 칸 전 계수를 모든 위치에서 지운 뒤 그 연결만 살립니다.";
+ const list=phase?["clean",...p.arms.filter(k=>k.startsWith(context+".")&&!k.endsWith("restore")),"full"]:[context,...p.arms.filter(k=>k.endsWith("."+context))];
+ function table(keys,short){
+   return keys.map(k=>{
+     const j=p.arms.indexOf(k),r=data[i][j];
+     return '<button class="gridrow" data-arm="'+j+'" aria-pressed="'+(k===selected)+'"><span>'+label(k,short)+'</span><span class="track"><i style="width:'+count[j]/.96+'%"></i></span><b>'+count[j]+'</b><span>'+r[0]+'</span><span>'+signed(r[m])+'</span></button>';
+   }).join("");
+ }
+ el("grid").innerHTML=table(list,true);
+ el("more").innerHTML=table(p.arms.filter(k=>!list.includes(k)),false);
+}
+function choose(k){context=k;selected=phase?k+".two.swap":"cut."+k;render()}
+stages.forEach((id,j)=>el(id).onclick=()=>{phase=j;i=0;el("metric").value=j?"2":"1";choose(j?"free":"clean")});
+for(const id of ["grid","more"])el(id).onclick=ev=>{
+ const row=ev.target.closest("[data-arm]");if(!row)return;
+ selected=panels[312+phase*2].arms[Number(row.dataset.arm)];render();
+ el(id).querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+};
+el("controls").onclick=ev=>{const b=ev.target.closest("[data-context]");if(b)choose(b.dataset.context)};
+el("matrix").onclick=ev=>{const b=ev.target.closest("[data-item]");if(b){i=Number(b.dataset.item);render();el("matrix").querySelector('[aria-current="true"]').focus({preventScroll:true})}};
+for(const id of ["panel","turn","prompt","metric"])el(id).onchange=render;
+el("prev").onclick=()=>{i=(i+95)%96;render()};
+el("next").onclick=()=>{i=(i+1)%96;render()};
+el("jump").onchange=()=>{i=Math.max(0,Math.min(95,Math.floor(Number(el("jump").value)||1)-1));render()};
+render();
+</script></body></html>
