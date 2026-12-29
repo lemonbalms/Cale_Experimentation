@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+**[Conditional routes and the contribution of keys](experiments/cale/KEYPATH.md)**　Restoring the layer-31 key last raised the original choice count from 78 to 89 and 78 to 88 on two new sets of 96. The weight intervention uses historical examples. [Viewer](experiments/cale/keypath.html) · [Replay](REPRODUCE.md#conditional-routes-and-the-contribution-of-keys).
+
 **[Three layers and projected values](experiments/cale/TRIO.md)**　The same four transfer and restoration tests succeeded on 85/96 and 78/96 unseen lists. The layer-25 choice control and the value-only preservation criterion failed. The head scan stayed closed. The follow-up reuses both cohorts. [Viewer](experiments/cale/trio.html) · [Replay](REPRODUCE.md#three-layers-and-projected-values).
 
 **[Joint transfers in layers 27 and 31](experiments/cale/DUET.md)**　Opening just these two crossings led to 85/96 new-label wins in each fresh cohort. Closing both left 37 and 32 such wins. The prespecified substitution test failed. Key and value probes and the additional layer cuts reuse measured lists. [Viewer](experiments/cale/duet.html) · [Replay](REPRODUCE.md#joint-crossings-and-attention-projections).

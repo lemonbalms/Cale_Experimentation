@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+**[첫 괄호의 읽기 경로와 값 투영 가중치](experiments/cale/KEYPATH.md)**　새 표본 두 개에서 31층 키를 마지막으로 되돌리자 원래 글자를 고른 문항이 78개에서 89개와 88개로 늘었다. 가중치 시험은 기존 문항을 재사용했다. [문항별 그림](experiments/cale/keypath.html) · [재현](REPRODUCE.md#conditional-routes-and-the-contribution-of-keys).
+
 **[첫 괄호의 글자를 옮기는 세 층과 어텐션의 값](experiments/cale/TRIO.md)**　새 표본에서 네 가지 전달·복원 조건을 동시에 만족한 문항은 85/96개와 78/96개다. 25층과의 선택 수 비교와 값 단독 보존 기준은 통과하지 못했다. 헤드 분석은 보류했고 후속 비교는 같은 문항을 재사용했다. [문항별 그림](experiments/cale/trio.html) · [재현](REPRODUCE.md#three-layers-and-projected-values).
 
 **[27층과 31층의 공동 작동](experiments/cale/DUET.md)**　두 층만 열자 새 글자를 고른 문항이 두 표본에서 각각 85/96개였다. 함께 막아도 37개와 32개가 남았다. 두 층이 서로 대신한다는 사전 기준은 통과하지 못했다. 키·값과 추가 차단은 기존 문항을 재사용한 탐색이다. [문항별 그림](experiments/cale/duet.html) · [재현](REPRODUCE.md#joint-crossings-and-attention-projections).
