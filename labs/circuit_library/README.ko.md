@@ -4,6 +4,8 @@
 
 **[선택이 바뀌는 위치와 전달 경로](experiments/cale/RESEARCH_PLAN.md)** 205번에서 후보 글자 두 곳을 복구하자 뒤바뀐 240쌍 중 218쌍이 원래 선택으로 돌아왔다. 후보 배치를 유지하면 효과가 작아진다. [검산 방법](REPRODUCE.md#paired-choices) · [206·207번 사전 계획](experiments/cale/match_plan.py)
 
+**[질문과 글자를 교차하는 실험](REPRODUCE.md#question-crossover)** 208·209번은 원래 답이 A이고 출처의 답이 D일 때, 원래 질문에 새 글자를 적용한 B를 고르는지 확인한다. 206번 관찰 후 207번 계산 중에 정한 예측이다. [설계](experiments/cale/recombine_plan.py) · [판정 코드](experiments/cale/recombine_report.py)
+
 [English](README.md) · [실험별 결과와 한계](RESULTS.md) · [GPU 재현 방법](REPRODUCE.md)
 
 **연습 문제를 바꾸면 모델이 잘 푸는 과목도 달라질까?** Qwen4-35B-A3B에 계산과 수도 문제를 각각 5개씩 풀게 하고, 그때 활성화된 전문가 내부 채널을 골랐다. 학습을 추가로 진행하지 않았다. 시험에는 별도 문제를 과목당 20개씩 썼다.

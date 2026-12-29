@@ -147,14 +147,62 @@ AUDIT
 
 Each file records A–D scores, control distances, input references and timings. Compare scores and paired effects across new executions. Wall times and hashes of files containing wall times may vary. Keep independent trials separate from this snapshot.
 
+## Question crossover
+
+Studies 208 and 209 distinguish a copied answer from a choice made under the receiver's question. [Read the four alternatives](experiments/cale/RESEARCH_PLAN.md#완성된-답을-옮기는가-새-글자를-원래-질문에-적용하는가). The [predictions](experiments/cale/recombine_plan.py) were specified after looking at 206. They do not modify the earlier tests. For each cohort, require all 32 native cells to have at least 72 of 96 unique correct winners. Every paired comparison must have at least 64 of 96 jointly correct. Both margin and signed choice must also pass the panel and resampling gates. Stop on failure in either cohort.
+
+Use the same pinned `SRC` and trunk from the preceding protocol. Keep the 12 native files and then run all 72 intervention files in a new directory. This example runs the jobs serially. Never combine shards from different runs.
+
+```sh
+set -e
+mkdir -p results
+batch=$(mktemp -d results/crossover.XXXXXXXX)
+for d in recombine-208a recombine-208b recombine-209a recombine-209b; do
+  mkdir "$batch/$d"
+  cp "experiments/cale/$d/rules.json" "experiments/cale/$d/predictions.json" "$batch/$d/"
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=0 python -m experiments.cale.recombine_native "$batch/$d" "$RUN/55-blend" "$SRC" "$j"
+  done
+done
+python - "$batch" <<'GATES'
+import json
+import sys
+from pathlib import Path
+from experiments.cale import recombine_data, recombine_plan
+recombine_plan.ROOT = Path(sys.argv[1])
+gates = recombine_data.native()
+(recombine_plan.ROOT / "recombine-native.json").write_text(json.dumps(gates, indent=2, allow_nan=False) + "\n")
+print({k: v["pass"] for k, v in gates.items()})
+if not all(v["pass"] for v in gates.values()):
+    raise SystemExit("Native checks failed")
+GATES
+for d in recombine-208a recombine-208b recombine-209a recombine-209b; do
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=0 python -m experiments.cale.recombine_gpu "$batch/$d" "$RUN/55-blend" "$SRC" "$j"
+  done
+done
+python - "$batch" <<'AUDIT'
+import json
+import sys
+from pathlib import Path
+from experiments.cale import recombine_plan, recombine_report
+recombine_plan.ROOT = Path(sys.argv[1])
+result = recombine_report.build()
+(recombine_plan.ROOT / "recombine-audit.json").write_text(json.dumps(result, separators=(",", ":"), allow_nan=False) + "\n")
+print(result["joint"]["placements"]["live_fixed"])
+AUDIT
+```
+
+The reference flips only the transplanted pair, keeping the receiver's question. A margin compares that answer with its strongest competitor. Block preference instead compares the original answer with its strongest competitor. The 112 contrasts retain all 96 lists. Each list contributes 32 cells, averaged before resampling. Results for each queried pair must agree with pooled tests in both cohorts under ordinary and fixed final expert evaluation. Prefix locking is a separate sensitivity check. The 90% preservation test uses a stricter subset where the receiver, reference and donor were all correct. The output also gives the actual count of reversals where both blocking and keeping behaved as predicted.
+
 ## Git provenance
 
-The [public input manifest](evidence/match-inputs.json) covers 382 Python modules and 20 files across four native panels at commit `433456d`. To verify those exact files, run the first command at `c31a2e0`. The [secondary analysis](experiments/cale/match-factor-plan.json) adds one source module. Verify the [403-file manifest](evidence/match-factor-inputs.json) with the second command in the checkout containing the additional module. The manifest rejects any extra Python source in this directory.
+The [public input manifest](evidence/match-inputs.json) covers 382 Python modules and 20 files across four native panels at commit `433456d`. To verify those exact files, run the first command at `c31a2e0`. The [secondary analysis](experiments/cale/match-factor-plan.json) adds one source module. Verify the [403-file manifest](evidence/match-factor-inputs.json) with the second command at revision `8542808`. The manifest rejects any extra Python source in this directory.
 
 ```sh
 # At c31a2e0
 python -m experiments.cale.git_run verify evidence/match-inputs.json
-# With the secondary analysis
+# At 8542808
 python -m experiments.cale.git_run verify evidence/match-factor-inputs.json
 python -m experiments.cale.match_factor plan | cmp - experiments/cale/match-factor-plan.json
 ```

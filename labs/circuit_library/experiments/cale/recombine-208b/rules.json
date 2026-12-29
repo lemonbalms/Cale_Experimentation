@@ -1,0 +1,126 @@
+{
+  "seed": 280342,
+  "rules": {
+    "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+    "cohorts": {
+      "208": [
+        280340,
+        280342
+      ],
+      "209": [
+        280343,
+        280344
+      ]
+    },
+    "prior": "Designed after 206, while 207 runs. Tests recombination, not a reanalysis or rescue of the 206/207 specificity and component gates. Earlier 8592 unordered lists excluded. No reuse of screening lists.",
+    "question": "Does a transferred label follow the receiver question even when the new label is neither the original nor the donor answer? Does the same movement leave the other question intact?",
+    "design": "Korean first vs last query, 96 lists per cohort. Four layouts per list, two endpoint orderings x two within-pair orders. Each of the two physical pairs contains an endpoint and a distractor. Other within-pair order XORs side, endpoint order and list parity. Each exact batch of eight crosses independent AB and CD flips with the two queries. No label ordering repeated in place of a failed cell.",
+    "masks": {
+      "left": 1,
+      "right": 2,
+      "query": 4
+    },
+    "donors": {
+      "cross": 7,
+      "aligned": 3,
+      "cue": 4
+    },
+    "native": "Before interventions require both cohorts separately: at least 72/96 unique native winners in every one of 32 cells and 64/96 both-correct for every XOR 1..7 pairing. Require positive worst-competitor logit margin and signed win (unique correct +1, otherwise -1) in every 24-list panel x cell and every 100000-draw stratified paired lower bound per cell. Do not remove originally incorrect examples. Stop on failure.",
+    "prediction": "On every receiver the four distinct letters are original, correct after swapping both label pairs, correct after reversing question only, correct after swapping both and reversing question (cross donor). Transplanting the queried pair's label states from cross or aligned predicts the second; transplanting the other pair, or cue-only donor, predicts the first. Natural reference is the intact receiver with just the transplanted pair's labels swapped (no label change for cue-only).",
+    "intervention": "Layer 23 output: transfer both printed letters of a fixed physical pair from the donor. Use exact 206-207 edit, rotations, homologous, layer 24 block, keep, near, rescue and revert arms. Require exact restored states and full score replays. Retain live and fixed final MoE; lock and lock_fixed prefix sensitivity cannot rescue a failure. For each donor and layout, the homologous edit must exactly equal the opposing physical-pair edit. No future-token effects.",
+    "exact": "Swapping the late letters alone cannot change hidden states before their first position. Likewise the early swap must leave pre-options unchanged. Matched controls use two signed permutations and <=1e-9 relative L2 error. Homologous swaps validated on scores for all four layouts. Use argmax only for a unique winner. In distance comparisons every margin is measured toward the same single-swap target vs its strongest alternative, including baseline distance. Block preference itself is measured toward original vs strongest alternative.",
+    "modes": [
+      "cross-left",
+      "cross-right",
+      "aligned-left",
+      "aligned-right",
+      "cue-left",
+      "cue-right"
+    ],
+    "keys": [
+      "base",
+      "live.edit",
+      "live.edit.fixed",
+      "live.edit.n0",
+      "live.edit.n0.fixed",
+      "live.edit.n1",
+      "live.edit.n1.fixed",
+      "live.other",
+      "live.other.fixed",
+      "live.block",
+      "live.block.fixed",
+      "live.block.n0",
+      "live.block.n0.fixed",
+      "live.block.n1",
+      "live.block.n1.fixed",
+      "live.near",
+      "live.near.fixed",
+      "live.keep",
+      "live.keep.fixed",
+      "live.keep.n0",
+      "live.keep.n0.fixed",
+      "live.keep.n1",
+      "live.keep.n1.fixed",
+      "live.rescue",
+      "live.rescue.fixed",
+      "live.revert",
+      "live.revert.fixed",
+      "lock.edit",
+      "lock.edit.fixed",
+      "lock.edit.n0",
+      "lock.edit.n0.fixed",
+      "lock.edit.n1",
+      "lock.edit.n1.fixed",
+      "lock.other",
+      "lock.other.fixed",
+      "lock.block",
+      "lock.block.fixed",
+      "lock.block.n0",
+      "lock.block.n0.fixed",
+      "lock.block.n1",
+      "lock.block.n1.fixed",
+      "lock.near",
+      "lock.near.fixed",
+      "lock.keep",
+      "lock.keep.fixed",
+      "lock.keep.n0",
+      "lock.keep.n0.fixed",
+      "lock.keep.n1",
+      "lock.keep.n1.fixed",
+      "lock.rescue",
+      "lock.rescue.fixed",
+      "lock.revert",
+      "lock.revert.fixed"
+    ],
+    "controls": "Both signed permutations within equal-magnitude coordinates of each receiver token, relative L2 error <=1e-9 on actual displacement, for edit at 23 and block/keep at 24 independently. Report cosines. Recompute on batch eight. Repeat with earlier positions before first transferred token reset to native every layer after splice; other locks at its own start. For each path repeat final expert evaluation with nonfinal inputs native. Require live and fixed independently and report lock and lock_fixed as sensitivity.",
+    "hypotheses": "For cross, predict a third letter on queried-pair transfer. Require both cross and aligned, live and fixed, each cohort, each queried side. Use target versus strongest of three alternatives, and signed win. Require positive after edit, and increase over base, both rotations, opposite pair and cue-only same site. Require shorter distance to intact single-swap reference than every same comparison, in absolute margin error and mismatch of winning letter (tie fifth value). Report all four choices and ties.",
+    "path": "Additionally require positive reference preference for keep and positive original preference for block. Block must recover baseline closer than edit, near and both block rotations. Keep must recover natural reference closer than baseline, block, both keep rotations and opposite edit and recover the actual edit closer than baseline, block and both keep rotations. Both distance metrics as above. No claim of unique path or weight storage.",
+    "specificity": "For the other-pair edit from each changed donor and cue-only edit at either site, require positive original preference in both metrics under the same tests. Require >=90% retention on native correct receiver + intact single-swap reference + donor in every such cell for strong preservation. Do not use this subset for mean contrasts. No promotion of failed criteria.",
+    "analysis": "Statistical units are lists, same paired draws and alpha as 206. Equal weight per cell, show all 32. For the two queried sides split 16 cells each (first/last balanced). Test pooled and each side. Require all four 24-list panel means positive and lower bound above zero (100000 stratified list redraws PCG64 291953, one-sided 0.025/1024 per declared contrast). No claim about all cells from pooled results. No selection by largest observed change."
+  },
+  "inputs": "1cf41569842b98eb160572e8c0f638501d4226e074944efd04c06d41e4f0c341",
+  "rows": "1627446558ef8f105ec8349fbaa44283414e193b466bfeb0453526404612e94f",
+  "positions": {
+    "left": {
+      "target": [
+        -40,
+        -33
+      ],
+      "other": [
+        -26,
+        -19
+      ]
+    },
+    "right": {
+      "target": [
+        -26,
+        -19
+      ],
+      "other": [
+        -40,
+        -33
+      ]
+    }
+  },
+  "predictions": "f00bd50cbba7cba1917f5825a8fbc68ac3903cec9d8222d34626b02c50378558"
+}
