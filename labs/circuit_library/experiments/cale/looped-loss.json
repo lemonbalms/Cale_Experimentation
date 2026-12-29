@@ -1,0 +1,10 @@
+{
+  "dataset_sha256": "5120d52088fb3f8036e62e90103808a79ba58847d8601f9451f40991b0903a62",
+  "weights_sha256": "0655b9a5209c52ade6b287ce3051fa0e8de076741c5f4e7cfdd53961319c77ae",
+  "exact_both": 1000,
+  "cells": 900000,
+  "mean_cross_entropy_nats": {
+    "1": 0.8622836031,
+    "20": 7.457810289e-09
+  }
+}

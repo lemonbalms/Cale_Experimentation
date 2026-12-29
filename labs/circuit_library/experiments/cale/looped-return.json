@@ -1,0 +1,3243 @@
+{
+  "weights": "0655b9a5209c52ade6b287ce3051fa0e8de076741c5f4e7cfdd53961319c77ae",
+  "tests": [
+    {
+      "side": 3,
+      "items": 6792,
+      "restored": 6792,
+      "matrix": [
+        {
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "return": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 0,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 0,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5768,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 0,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5768,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 0,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "return": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5768,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 249,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "return": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 2,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 2,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5768,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 2,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5768,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 2,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "return": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5768,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 251,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "return": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 498,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "return": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 500,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "return": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5768,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 249,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "return": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 498,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5768,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5608,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "return": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 498,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "return": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 500,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "return": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 500,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5608,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5768,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "return": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5608,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 749,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "return": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5768,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 251,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "return": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 500,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5768,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5608,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            2,
+            1,
+            0,
+            3
+          ],
+          "return": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 500,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "return": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 502,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "return": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 502,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5608,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5768,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "return": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5608,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 751,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "return": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 500,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "return": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 502,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "return": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5608,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 749,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "return": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 998,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 2,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5608,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 2,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5608,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 2,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "return": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5688,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5608,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 751,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "return": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 6792,
+              "expected_solved_all": true,
+              "different": 1000,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5608,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 1184,
+              "expected_solved_all": false,
+              "different": 5608,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        }
+      ],
+      "predicted_all": 24,
+      "all_correct": 24,
+      "classification_errors": 0,
+      "prediction_errors": 0
+    },
+    {
+      "side": 5,
+      "items": 192,
+      "restored": 192,
+      "matrix": [
+        {
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "return": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 0,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 0,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 0,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 3,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 0,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "return": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 1,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 25,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "return": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 1,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 2,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 3,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 2,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 1,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 2,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "return": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 0,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 3,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 30,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "return": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 1,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 54,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 0,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "return": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 0,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 55,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 1,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "return": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 4,
+              "expected_solved_all": false,
+              "different": 190,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 31,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "return": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 56,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 2,
+              "expected_solved_all": false,
+              "different": 190,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "return": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 4,
+              "expected_solved_all": false,
+              "different": 190,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 61,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 2,
+              "expected_solved_all": false,
+              "different": 191,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "return": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 2,
+              "expected_solved_all": false,
+              "different": 191,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 64,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 4,
+              "expected_solved_all": false,
+              "different": 190,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "return": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 60,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 2,
+              "expected_solved_all": false,
+              "different": 190,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 1,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "return": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 2,
+              "expected_solved_all": false,
+              "different": 191,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 2,
+              "expected_solved_all": false,
+              "different": 190,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 88,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "return": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 2,
+              "expected_solved_all": false,
+              "different": 191,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 3,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 31,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "return": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 59,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 3,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 1,
+              "expected_solved_all": false,
+              "different": 191,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            2,
+            1,
+            0,
+            3
+          ],
+          "return": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 2,
+              "expected_solved_all": false,
+              "different": 191,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 61,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 4,
+              "expected_solved_all": false,
+              "different": 190,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "return": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 4,
+              "expected_solved_all": false,
+              "different": 190,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 64,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 2,
+              "expected_solved_all": false,
+              "different": 191,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "return": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 62,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1,
+              "expected_solved_all": false,
+              "different": 191,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 3,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 8,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "return": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 4,
+              "expected_solved_all": false,
+              "different": 190,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1,
+              "expected_solved_all": false,
+              "different": 191,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 92,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "return": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 0,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 58,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 1,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "return": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 1,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 59,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 0,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "return": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 0,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 2,
+              "expected_solved_all": false,
+              "different": 190,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 89,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 5,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "return": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 116,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 2,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 2,
+              "expected_solved_all": false,
+              "different": 190,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 2,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 1,
+              "expected_solved_all": false,
+              "different": 191,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 2,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "return": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 1,
+              "expected_solved_all": false,
+              "different": 192,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1,
+              "expected_solved_all": false,
+              "different": 191,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 86,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 6,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        },
+        {
+          "order": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "return": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "trials": [
+            {
+              "read": [
+                3,
+                2,
+                1,
+                0
+              ],
+              "solved": 192,
+              "expected_solved_all": true,
+              "different": 116,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 0
+              }
+            },
+            {
+              "read": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "solved": 1,
+              "expected_solved_all": false,
+              "different": 191,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 8
+              }
+            },
+            {
+              "read": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "solved": 2,
+              "expected_solved_all": false,
+              "different": 190,
+              "errors": 0,
+              "first": [],
+              "changes": {
+                "L0.Wq": 4,
+                "L0.Wv": 8
+              }
+            }
+          ]
+        }
+      ],
+      "predicted_all": 24,
+      "all_correct": 24,
+      "classification_errors": 0,
+      "prediction_errors": 0
+    }
+  ]
+}

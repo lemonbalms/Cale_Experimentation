@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>가중치로 쓴 프로그램 · 같은 기억, 다른 저장 방식</title>
+<style>__CSS__
+header{margin-bottom:24px}section p{margin:8px 0}
+.path{display:flex;justify-content:center;gap:18px;align-items:center;margin:23px 0;color:#476063}
+.path b{font-size:22px;border-radius:50%;border:1px solid #8da69e;padding:8px;width:54px;text-align:center}
+.path b.on{color:white;background:#096857}
+#switches{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button{font:inherit;border:1px solid #c8cfca;background:#f5f8f6;border-radius:7px;padding:6px 13px;color:#164351;cursor:pointer}
+button[aria-pressed=true]{background:#14434b;color:white}button:hover,button:focus-visible{outline:2px solid #299985}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.card{border:1px solid #cddbd8;padding:13px;background:#f8faf8;border-radius:9px}
+.card:nth-child(3){background:#fcf6ee;border-color:#ead9cb}
+h3{margin:0 0 5px;font-size:17px}
+.bits{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center;font-variant-numeric:tabular-nums;margin:5px 0 15px}
+.bits span{padding:7px 0;background:#e9eeeb;color:#465653;border-radius:5px}
+.bits .on{background:#ceeddf;color:#065144;font-weight:bold}
+.bits .diff{background:#f7daca;color:#7e3614;font-weight:bold}
+#verdict{background:#173e44;color:#fff;border-radius:7px;padding:13px 15px;margin:16px 0 0}
+.eq{padding:12px 14px;background:#f0f4f0;font:16px/1.6 monospace;border-radius:8px}
+@media(max-width:820px){#grid{grid-template-columns:1fr}.path{gap:7px}.path b{width:45px;font-size:17px}}
+</style>
+<main>
+<nav><b>CALE　/　가중치 공간 프로그래밍</b><a href="register.html">연결을 끊는 BFS 실험 ↗</a></nav>
+<header>
+<h1>‘B를 방문했다’는 기억은 어디에 있을까?</h1>
+<p>같은 탐색 규칙을 두 신경망의 가중치에 직접 썼습니다. 첫 번째는 각 점의 방문 여부를 한 칸씩 저장합니다. 두 번째는 네 값을 섞어 저장하고, 읽을 때 그에 맞춰 풀어냅니다. 둘 다 학습 없이 같은 문제를 풉니다.</p>
+</header>
+<section>
+<h2>한 번 이동한 직후, 기억 하나를 지워 보세요</h2>
+<div class="path" aria-label="A에서 출발해 B까지 방문한 상태"><b class="on">A</b>→<b class="on">B</b>→<b>C</b>→<b>D</b></div>
+<p>A에서 출발해 한 번 이동하면 A와 B를 방문한 상태입니다. 이때 방문 기록 하나를 딱 한 번 지운 후 두 번 더 계산합니다. 길은 그대로 두므로 다시 방문할 수 있습니다.</p>
+<div id="switches"></div>
+<div id="grid"></div>
+<p id="verdict" aria-live="polite"></p>
+<p class="note">첫 줄은 신경망 안에 저장된 값입니다. 나머지 두 줄은 왼쪽부터 A, B, C, D의 방문 기록으로 풀어 읽은 값입니다. 주황색은 첫 번째 방식과 달라진 값입니다. 잘못된 개입은 0과 1 사이 또는 범위 밖의 값도 만들 수 있습니다.</p>
+</section>
+<section>
+<h2>같은 기억을 어떻게 다르게 썼을까?</h2>
+<p>첫 번째 신경망의 네 칸은 각각 A, B, C, D를 뜻합니다. 두 번째는 첫 칸에 네 값의 합을 2로 나눠 쓰고, 다른 세 칸에는 부호를 바꿔 더한 값을 2로 나눠 씁니다. B가 0에서 1로 바뀌면 네 칸이 함께 바뀝니다.</p>
+<div class="eq">B의 변화 = [ +½, −½, +½, −½ ]<br>방문 A, B = [ 1, 1, 0, 0 ] → 섞어 저장 = [ 1, 0, 1, 0 ]</div>
+<p>B를 지우려면 B가 기록된 양만큼 위의 변화를 빼야 합니다. 예시에서 두 번째 칸은 이미 0입니다. 그 칸만 지우면 B의 기억은 그대로 남습니다. 같은 방식으로 읽기와 쓰기 가중치를 함께 바꾸면 저장 방식이 달라도 같은 연산을 구현할 수 있습니다.</p>
+</section>
+<section>
+<h2>프로그램을 쓰는 일과 학습하는 일</h2>
+<p>여기서는 절차를 먼저 정했습니다. 방문한 점에서 연결된 이웃으로 신호를 보내고, 신호를 한 번이라도 받은 점은 방문한 것으로 표시합니다. 가중치와 활성화 함수가 이 규칙을 처리합니다. 같은 계산을 세 번 반복하거나 세 층의 계산 블록으로 펼칠 수 있습니다.</p>
+<p>말이나 사진을 이해하는 규칙은 사람이 하나씩 적기 어렵습니다. 경사 하강법은 예측 오차를 줄이는 방향으로 가중치를 조금씩 바꿉니다. 어떤 계산을 직접 설계할지, 어떤 부분을 데이터로 학습할지는 따로 선택할 수 있습니다.</p>
+</section>
+<section>
+<h2>검증 범위</h2>
+<p id="result"></p>
+<p class="note">자기 연결이 없는 네 점의 모든 방향 그래프와 출발점을 시험했습니다. 비교 대상은 너비 우선 탐색의 누적 방문 집합입니다. 이 예제는 어텐션 없이 고정된 연결을 씁니다. Claude나 Qwen4 내부의 표현에 대한 결론은 내릴 수 없습니다.</p>
+</section>
+<footer><a href="register_coding.py">신경망 가중치와 개입 코드</a><a href="carry.html">학습된 Qwen4에서의 검증 ↗</a></footer>
+</main>
+<script>
+const {examples,audit}=__DATA__;
+const $=id=>document.getElementById(id);
+const keys=["유지","A 지우기","B 지우기","C 지우기","D 지우기"];
+const title=["한 칸에 한 점","네 칸에 섞어 저장","같은 번호의 칸만 지움"];
+const nf=n=>n.toLocaleString("ko-KR");
+const bits=(a,b)=>'<div class="bits">'+a.map((v,i)=>'<span class="'+(b&&b[i]!==v?"diff":v?"on":"")+'">'+v+'</span>').join("")+'</div>';
+function draw(k){
+ $("switches").innerHTML=keys.map((v,n)=>'<button data-key="'+n+'" aria-pressed="'+(n===k)+'">'+v+'</button>').join("");
+ const ref=examples[0][k].decoded;
+ $("grid").innerHTML=examples.map((bank,j)=>{
+ const x=bank[k];
+ return '<div class="card"><h3>'+title[j]+'</h3><small>개입 직후 저장값</small>'+bits(x.states[1])+'<small>방문 기록으로 읽은 값</small>'+bits(x.decoded[1],ref[1])+'<small>두 번 더 계산한 결과</small>'+bits(x.decoded[3],ref[3])+'</div>';
+ }).join("");
+ const same=ref[3].join()===examples[2][k].decoded[3].join();
+ $("verdict").textContent=["세 방식 모두 세 번 만에 D에 도달합니다.","A의 기록을 지워도 B에서 C와 D로 갈 수 있습니다.","B를 지우면 다시 B를 방문해야 하므로 세 번 만에 C까지만 갑니다.","C를 아직 방문하지 않았으므로 지울 기록이 없습니다.","D를 아직 방문하지 않았으므로 지울 기록이 없습니다."][k]+(k?(same?" 같은 번호의 칸을 지워도 이번에는 최종값이 같습니다.":" 같은 번호의 칸을 지우면 다른 결과가 나옵니다."):"");
+}
+$("switches").addEventListener("click",ev=>{
+ const b=ev.target.closest("button");if(!b)return;
+ const k=Number(b.dataset.key);draw(k);$("switches").children[k].focus({preventScroll:true});
+});
+$("result").textContent="두 신경망은 "+nf(audit.cases)+"개 입력에서 매 단계의 방문 기록이 같았습니다. 같은 점의 기록을 지운 "+nf(audit.interventions)+"건에서도 전부 일치했습니다. 반면 번호만 보고 한 칸을 지웠을 때는 "+nf(audit.counts.reduce((v,r)=>v+r.coordinate_differs_last,0))+"건에서 최종값이 달라졌습니다.";
+draw(2);
+</script>
+</html>

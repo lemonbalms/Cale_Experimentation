@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>가중치 네 개와 두 최단 경로 · Cale</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#183239;font:16px/1.58 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;word-break:keep-all}
+main{margin:0 auto;padding:28px 24px 48px;max-width:1050px}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a{color:#076454;text-underline-offset:4px}header,footer{font-size:14px}header{border-bottom:1px solid #becdc9;padding-bottom:10px}
+h1{font-size:clamp(26px,4.4vw,42px);letter-spacing:-.045em;line-height:1.25;margin:22px 0 9px}
+p{margin:6px 0 14px}select,button{font:inherit;padding:10px 13px;border-radius:7px;border:1px solid #91a9a4;background:white;color:inherit;max-width:100%}
+button{cursor:pointer}button[aria-pressed=true]{color:white;background:#096353;border-color:#096353}
+#facts{padding:13px 16px;border-radius:8px;background:#183d44;color:white;margin:14px 0}
+section{display:grid;grid-template-columns:1fr 1fr;gap:16px}figure{padding:16px;background:white;border:1px solid #d5ded9;border-radius:12px;margin:0}
+figcaption{display:flex;justify-content:space-between;margin:0 0 12px;font-size:17px}
+svg{width:100%;height:auto;display:block;background:#f0f1ea}
+.note{font-size:14px;color:#415e65;margin:15px 0}footer{border-top:1px solid #becdc9;padding-top:14px}
+.lab{border-top:1px solid #becdc9;padding:18px 0 8px;margin-top:22px}
+h2{font-size:clamp(20px,3vw,25px);margin:0;letter-spacing:-.03em;line-height:1.35}
+.lab button{padding:7px 12px;font-size:14px}
+.track{height:11px;background:#dce5dd;border-radius:3px;margin-top:4px}
+.track i{display:block;height:100%;background:#087563;border-radius:3px}
+.rate{font-variant-numeric:tabular-nums;margin-top:12px}
+.lab output{font-size:18px;display:block;color:#076454;font-weight:600}
+@media(max-width:670px){section{grid-template-columns:1fr}main{padding:16px}figure{padding:11px}}
+</style>
+<main>
+<header><b>CALE　/　LOOPED WSP</b><a href="LOOPED_WSP.md">검증 기록 ↗</a></header>
+<h1>어떤 미로에서만 답이 달라질까?</h1>
+<p>탐색을 시작할 칸을 정하는 가중치 네 개를 바꿨습니다. 공개 시험 1,000개에서 새 규칙이 예측한 63개만 경로가 달라졌습니다. 모두 최단 경로입니다.</p>
+<div class="line"><select id="picker" aria-label="실험과 미로"></select><button id="reset" type="button" aria-pressed="false">가중치 복원</button></div>
+<div id="facts" aria-live="polite"></div>
+<section><figure><figcaption id="legend0"></figcaption><svg id="map0" role="img"></svg></figure><figure><figcaption id="legend1"></figcaption><svg id="map1" role="img"></svg></figure></section>
+<p id="description" class="note"></p>
+<p class="note">S는 입구, G는 출구, 짙은 회색은 벽입니다. 초록은 같은 길, 갈색은 한쪽에서만 지나간 칸입니다. 사선은 통과한 벽을 표시합니다. 각 그림은 공개 가중치로 계산하고 별도의 너비 우선 탐색과 대조한 결과입니다.</p>
+<div class="lab">
+<div class="line"><h2>한 번 잘하면 끝까지 잘할까?</h2><button id="rounding" type="button" aria-pressed="true">매번 반올림 켬</button></div>
+<p class="note">논문에서 학생 모델은 미로 풀이의 한 단계를 모방했습니다. 미리 제공한 연산에 따라 미로 전체를 푼 비율이 달라졌습니다. 아래는 세 번의 학습 결과를 평균한 값입니다.</p>
+<div id="rates" aria-live="polite"></div>
+<p class="note">반올림을 끄면 세 경우 모두 0%입니다. 한 단계의 오차가 반복하면서 커졌습니다. 위에서 본 직접 설계한 모델에는 오차를 바로잡는 연산이 들어 있습니다. <a href="https://arxiv.org/html/2612.41432v1#A5">논문 표 7 ↗</a></p>
+</div>
+<div class="lab">
+<div class="line"><h2>정답이 같아도 학습 손실은 달라집니다</h2><button id="scale" type="button" aria-pressed="false">출력 점수 20배 적용</button></div>
+<p class="note">원본 미로 1,000개를 푼 뒤의 내부 상태를 고정하고 마지막 출력층만 바꿨습니다. 위에서 선택한 경로 편집과 독립된 실험입니다.</p>
+<output id="loss" aria-live="polite"></output>
+<p class="note">점수 차이가 커지면 모델이 같은 답에 더 높은 확률을 줍니다. 학습 손실은 줄어도 찾은 길은 같습니다. <a href="looped-loss.json">90만 칸 검산 결과 ↗</a></p>
+</div>
+<footer><a href="https://arxiv.org/html/2612.41432v1#A9">논문 부록 I</a><a href="looped-wave.json">30×30 검산 결과</a><a href="looped-edits.json">3×3 가중치와 결과</a><a href="carry.html">Qwen4 전달 실험 ↗</a></footer>
+</main>
+<script>
+const records=[{"title":"385번 · 경로가 가장 크게 바뀐 미로","rule":["탐색 시작점","출구에서 탐색","입구에서 탐색"],"n":4,"side":30,"grid":" # #    #       # ## ##  #       #          #             ##  # #     #   #      #  ##    ##   #  ####  ##   # # ##  #  ##     ## #  ## ##   ##   ### #        #   ##     ####   # ## #  #  ####  ## # #### ##    #     #   #  #  # #     #          ##  #  ##       #   #    ## #      ###    #   # #     ####### # ## #  ##   #     #     #  #  ## #  ###   #  # ### ### #     # ##   #       ## #     ###   #   ##    #    #    #  S# #   #  # ###    ##  # #### # # #     ##    ##   ##  # #  #  #####   #    #  #  #       #        # # ##   # ##    #   ###      ##   ##   ## #   # # #   # # # #       # # #  ##       ##    ##   ###  # # #    #        ######       # ## # ###  # #  # #       ##          #   #     ### #  # #      #         #  #  #     #  #   ###    #    # ####       ##      ##        #    #  ##  # ###    ##  #  ##    #   #   ##       #    # #   #     ###            #  ###### ###   # #G     ##","answers":[" # #    #    ooo# ## ##  #       #     ooooo#oooooooooooo ##  # #  ooo#   #      #  ##o   ##   #oo####  ##   # # ##oo#  ##    o## #  ## ##   ##  o### #     o  #   ##     #### oo# ## #  #oo####  ## # #### ##o   #     #o  #  #  # #     # o        ##o #  ##       #   #o   ## #  oo  ###    #   # # oo  #######o# ## #  ##   # oooo#     #  #o ## #  ###   # o# ### ### #  o  # ##   #     o ## #     ###o  #   ##    #ooo #    # oS# #oo #  # ###   o##  # ####o# # #oooo ##    ##o  ##  # # o#  #####o  #    #oo#  #      o#       o# # ##  o# ##    #  o###oooooo##   ## o ## #   # #o#  o# # # #   oooo# # #  ##  ooooo##    ##  o###  # # #    #        ######o      # ## # ###  # #  # #   oo  ##          #   #     ### #o # #      #         #  #  #  o  #  #   ###    #    # ####  oooo ##      ##        #    #  ##o # ###    ##  #  ##    #   # oo##       #    # #   #     ###oo          #  ###### ###   # #G     ##"," # #    #    ooo# ## ##  #       #     ooooo#oooooooooooo ##  # #  ooo#   #      #  ##o   ##   #oo####  ##   # # ##oo#  ##    o## #  ## ##   ##  o### #     o  #   ##     #### oo# ## #  #oo####  ## # #### ##o   #     #o  #  #  # #     # o        ##o #  ##       #   #o   ## #  oo  ###    #   # #  oo #######o# ## #  ##   #     #oo   #  #o ## #  ###   #  # ###o### #  o  # ##   #       ## #o    ###o  #   ##    #    # ooo# oS# #oo #  # ###    ##  #o####o# # #oooo ##    ##   ## o# # o#  #####o  #    #  #  # oooo o#       o# # ##   # ##    #o o###oooooo##   ##   ## #   #o#o#  o# # # #       # # #  ##o ooooo##    ##   ###  # # #  o #        ######       # ## #o###  # #  # #       ##     ooo  #   #     ### #  # #    oo#         #  #  #     #  #  o###    #    # ####       ##  oo  ##        #    #  ##  # ###o   ##  #  ##    #   #   ##   o   #    # #   #     ###      o     #  ###### ###   # #Gooooo##"," # #    #    ooo# ## ##  #       #     ooooo#oooooooooooo ##  # #  ooo#   #      #  ##o   ##   #oo####  ##   # # ##oo#  ##    o## #  ## ##   ##  o### #     o  #   ##     #### oo# ## #  #oo####  ## # #### ##o   #     #o  #  #  # #     # o        ##o #  ##       #   #o   ## #  oo  ###    #   # # oo  #######o# ## #  ##   # oooo#     #  #o ## #  ###   # o# ### ### #  o  # ##   #     o ## #     ###o  #   ##    #ooo #    # oS# #oo #  # ###   o##  # ####o# # #oooo ##    ##o  ##  # # o#  #####o  #    #oo#  #      o#       o# # ##  o# ##    #  o###oooooo##   ## o ## #   # #o#  o# # # #   oooo# # #  ##  ooooo##    ##  o###  # # #    #        ######o      # ## # ###  # #  # #   oo  ##          #   #     ### #o # #      #         #  #  #  o  #  #   ###    #    # ####  oooo ##      ##        #    #  ##o # ###    ##  #  ##    #   # oo##       #    # #   #     ###oo          #  ###### ###   # #G     ##"],"key":"emb.char","changed":70},{"title":"1번 · 경로가 유지된 미로","rule":["탐색 시작점","출구에서 탐색","입구에서 탐색"],"n":4,"side":30,"grid":" ## #      #  #   ### #       #  # ##     #  # # # #  #               ### ### #  ##    ##     # #     #  #    ##    # # # #   # #  ##     #   #     #      ## ##   ##  # ## #   ##     # ## # #   #  #   ##  ##    #  ##### #      #     # #     ##   #    #  # ##      # #   ##     # ## ##     ### #         ##      ##  #  ########      #   #     ##  #  #         # # # # ### #  ##      ##   #     ## # ## ### ##    #  #   #   #        #  ## #    #    #    # G# ###   #####   ##  # ##   ##  ##     ## ###   #       ## ##    ### #       ##      ##   #####  # # #   # ##        #  # #   #### #  #   #         #    #    ## #     ### # ##     #    # # ####  ##    #####  #   #    # # #####   #  #     #   ##   ###   # # ###        S  #       #  ##  #  #    # #        # #    #        ## # ##  ###        # ##     ##  #    #    #  #  #   # ## ### ## # #  #      # # #  ##       # #  #      ##    #     # #  # #","answers":[" ## #      #  #   ### #       #  # ##     #  # # # #  #          ooo  ### ### #  ##    ##     #o#ooo  #  #    ##    # # # # oo# #oo##     #   #     #   ooo## ##oo ##  # ## #   ##    o# ## # #o  #  #   ##  ##    #oo##### #ooooo #     # #     ##o  #    #  #o##      # #   ## ooo # ## ## oo  ### #         ##ooo   ##  #oo########      #   #oooo ##  #o # oooo    # # # # ###o#  ## ooooo##oo #     ## # ##o### ##    #  #o  #   # ooooooo#  ## #    # oo #    # G# ###   #####   ## o# ##   ##  ##     ## ###   # o     ## ##    ### #       ## o    ##   #####  # # #   # ## o      #  # #   #### #  #   # o       #    #    ## #     ###o# ##     #    # # ####  ##   o#####  #   #    # # #####   #o #     #   ##   ###   # # ###o       S  #       #  ##  #  #o   # # oooooo # #    #      oo## # ##  ###oooooo  # ##   oo##  #    #    #  #oo#ooo# ##o### ## # #  #      #o#o#o ##oo     # #  #      ## ooo#ooooo# #  # #"," ## #      #  #   ### #       #  # ##     #  # # # #  #          ooo  ### ### #  ##    ##     #o#ooo  #  #    ##    # # # # oo# #oo##     #   #     #   ooo## ##oo ##  # ## #   ##    o# ## # #o  #  #   ##  ##    #oo##### #ooooo #     # #     ##o  #    #  #o##      # #   ## ooo # ## ## oo  ### #         ##ooo   ##  #oo########      #   #oooo ##  #o # oooo    # # # # ###o#  ## ooooo##oo #     ## # ##o### ##    #  #o  #   # ooooooo#  ## #    # oo #    # G# ###   #####   ## o# ##   ##  ##     ## ###   # o     ## ##    ### #       ## o    ##   #####  # # #   # ## o      #  # #   #### #  #   # o       #    #    ## #     ###o# ##     #    # # ####  ##   o#####  #   #    # # #####   #o #     #   ##   ###   # # ###o       S  #       #  ##  #  #o   # # oooooo # #    #      oo## # ##  ###oooooo  # ##   oo##  #    #    #  #oo#ooo# ##o### ## # #  #      #o#o#o ##oo     # #  #      ## ooo#ooooo# #  # #"," ## #      #  #   ### #       #  # ##     #  # # # #  #          ooo  ### ### #  ##    ##     #o#ooo  #  #    ##    # # # # oo# #oo##     #   #     #   ooo## ##oo ##  # ## #   ##    o# ## # #o  #  #   ##  ##    #oo##### #ooooo #     # #     ##o  #    #  #o##      # #   ## ooo # ## ## oo  ### #         ##ooo   ##  #oo########      #   #oooo ##  #o # oooo    # # # # ###o#  ## ooooo##oo #     ## # ##o### ##    #  #o  #   # ooooooo#  ## #    # oo #    # G# ###   #####   ## o# ##   ##  ##     ## ###   # o     ## ##    ### #       ## o    ##   #####  # # #   # ## o      #  # #   #### #  #   # o       #    #    ## #     ###o# ##     #    # # ####  ##   o#####  #   #    # # #####   #o #     #   ##   ###   # # ###o       S  #       #  ##  #  #o   # # oooooo # #    #      oo## # ##  ###oooooo  # ##   oo##  #    #    #  #oo#ooo# ##o### ## # #  #      #o#o#o ##oo     # #  #      ## ooo#ooooo# #  # #"],"key":"emb.char","changed":0},{"title":"3×3 · 최단 경로가 여러 개일 때","rule":["동점 우선순위","아래부터 확인","위부터 확인"],"n":72,"side":3,"grid":"S       G","answers":["S  o  ooG","Soo  o  G","S  o  ooG"],"key":"L0.W1","changed":6},{"title":"3×3 · 최단 경로가 하나일 때","rule":["동점 우선순위","아래부터 확인","위부터 확인"],"n":72,"side":3,"grid":"S  ## ##G","answers":["Soo##o##G","Soo##o##G","Soo##o##G"],"key":"L0.W1","changed":0},{"title":"3×3 · 지름길을 막은 벽","rule":["벽 통과","벽에서 멈춤","벽 통과 허용"],"n":6,"side":3,"grid":"S#G   ###","answers":["S#Gooo###","SoG   ###","S#Gooo###"],"key":"L0.W1","changed":4},{"title":"3×3 · 같은 벽에 반대 방향 개입","rule":["반대 방향 대조","벽에서 멈춤","벽 억제 두 배"],"n":6,"side":3,"grid":"S#G   ###","answers":["S#Gooo###","S#Gooo###","S#Gooo###"],"key":"L0.W1","changed":0}],byId=id=>document.getElementById(id),picker=byId("picker"),button=byId("reset");
+picker.innerHTML=records.map(x=>"<option>"+x.title+"</option>").join("");
+let restore=false;
+function update(){
+ const r=records[picker.selectedIndex],side=r.side,a=r.answers[0],b=r.answers[restore?2:1];
+ button.setAttribute("aria-pressed",String(restore));
+ button.textContent=restore?"수정 다시 적용":"가중치 복원";
+ byId("facts").textContent=r.rule[0]+"　·　"+r.key+" 가중치 "+r.n+"개　·　"+(restore?"복원 후 원본과 일치":"경로 표시가 다른 칸 "+r.changed+"개");
+ [a,b].forEach((answer,k)=>{
+   const steps=answer.split("o").length;
+   const title=k?(restore?"원래 가중치 복원":r.rule[2]):r.rule[1];
+   byId("legend"+k).innerHTML="<b>"+title+"</b><span>"+steps+"걸음</span>";
+   const svg=byId("map"+k);
+   svg.setAttribute("viewBox","0 0 "+side+" "+side);
+   svg.setAttribute("aria-label",title+", "+steps+"걸음");
+   svg.style.maxWidth=side===3?"260px":"100%";
+   svg.style.margin="auto";
+   svg.innerHTML=[...answer].map((v,i)=>{
+      const x=i%side,y=Math.floor(i/side),end=v==="S"||v==="G";
+      const fill=end?"#101a22":v==="#"?"#405258":v==="o"?(a[i]===b[i]?"#10816d":"#ba5421"):"#f0f1ea";
+      return '<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+fill+'" stroke="#fff" stroke-width=".025"/>'+
+      (end?'<text x="'+(x+.5)+'" y="'+(y+.78)+'" font-size=".76" font-weight="bold" text-anchor="middle" fill="white">'+v+'</text>':"")+
+      (v==="o"&&r.grid[i]==="#"?'<path d="M'+x+' '+(y+1)+'l1 -1" stroke="white" stroke-width=".08"/>':"");
+   }).join("");
+ });
+ byId("description").textContent=r.side===30?"30×30 공식 시험지입니다. 다른 칸 수는 원래 길에서 빠진 칸과 새로 들어온 칸을 모두 셉니다.":"3×3 전체 배치 중 한 예입니다. 벽의 억제값을 −8에서 0으로 바꾸는 개입과 −16으로 바꾸는 대조는 같은 여섯 위치를 같은 크기로 바꿉니다.";
+}
+picker.addEventListener("change",()=>{restore=false;update()});
+button.addEventListener("click",()=>{restore=!restore;update()});
+update();
+const rounding=byId("rounding"),scale=byId("scale"),readout={"dataset_sha256":"5120d52088fb3f8036e62e90103808a79ba58847d8601f9451f40991b0903a62","weights_sha256":"0655b9a5209c52ade6b287ce3051fa0e8de076741c5f4e7cfdd53961319c77ae","exact_both":1000,"cells":900000,"mean_cross_entropy_nats":{"1":0.8622836031,"20":7.457810289e-09}};
+let rounded=true,scaled=false;
+function showRates(){
+ rounding.setAttribute("aria-pressed",String(rounded));
+ rounding.textContent=rounded?"매번 반올림 켬":"매번 반올림 끔";
+ byId("rates").innerHTML=[["읽기와 갱신 모두 학습",0],["읽을 이웃 지정",45.4],["읽을 이웃과 복사할 값 지정",97.7]].map(([title,value])=>{
+   const rate=rounded?value:0;
+   return '<div class="line rate"><span>'+title+'</span><b>'+rate+'%</b></div><div class="track"><i style="width:'+rate+'%"></i></div>';
+ }).join("");
+}
+function showLoss(){
+ scale.setAttribute("aria-pressed",String(scaled));
+ scale.textContent=scaled?"출력 점수 원복":"출력 점수 20배 적용";
+ const x=readout.mean_cross_entropy_nats[scaled?20:1];
+ byId("loss").textContent=(scaled?"20배":"원본")+"　·　"+readout.exact_both.toLocaleString("ko-KR")+"개 모두 정답　·　칸당 평균 손실 "+(scaled?x.toExponential(3):x.toFixed(5));
+}
+rounding.addEventListener("click",()=>{rounded=!rounded;showRates()});
+scale.addEventListener("click",()=>{scaled=!scaled;showLoss()});
+showRates();
+showLoss();
+</script>
+</html>

@@ -1,0 +1,55 @@
+{
+  "sha256": "0655b9a5209c52ade6b287ce3051fa0e8de076741c5f4e7cfdd53961319c77ae",
+  "weights": 19936,
+  "nonzero": 922,
+  "size": 3,
+  "grids": 9216,
+  "reachable": 6792,
+  "path_edges": {
+    "1": 3072,
+    "2": 2304,
+    "3": 1024,
+    "4": 328,
+    "5": 48,
+    "6": 16
+  },
+  "unique_shortest": 5792,
+  "loops": 18,
+  "output_counts": {
+    "original": 6792,
+    "twice": 6792,
+    "fourfold": 6792
+  },
+  "center_reads": [
+    7,
+    3,
+    5,
+    1
+  ],
+  "drop_by_head": [
+    {
+      "correct": 4096,
+      "lost": 2696,
+      "changed": 2696,
+      "restored": 6792
+    },
+    {
+      "correct": 3936,
+      "lost": 2856,
+      "changed": 2856,
+      "restored": 6792
+    },
+    {
+      "correct": 3936,
+      "lost": 2856,
+      "changed": 2856,
+      "restored": 6792
+    },
+    {
+      "correct": 3776,
+      "lost": 3016,
+      "changed": 3016,
+      "restored": 6792
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "source": "5120d52088fb3f8036e62e90103808a79ba58847d8601f9451f40991b0903a62",
+  "weights": "0655b9a5209c52ade6b287ce3051fa0e8de076741c5f4e7cfdd53961319c77ae",
+  "arms": {
+    "address": {
+      "predicted": "f0a7493b320d5fa2f8d3caacc33923070698403dc7e2d1ba3c8e6b755c732767",
+      "correct": 0
+    },
+    "wrong_return": {
+      "predicted": "191f7df9977b6941320def7b7a424d2954d528c4ea9c5ad6f5915207126c9ef0",
+      "correct": 0
+    },
+    "repair": {
+      "predicted": "59461c01f6bd0471cf0d90f9d26663ec9bd7e04dd17008cd6e6e26b147811326",
+      "correct": 1000
+    },
+    "restore": {
+      "predicted": "909732fd24ab5088b2702d92910a2ab1e28bcd5e26d60a934e3b09517f985212",
+      "correct": 1000
+    }
+  }
+}
