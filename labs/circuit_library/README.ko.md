@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+**[글자 신호를 읽는 위치](experiments/cale/LOCUS.md)**　독립 표본 두 개에서 첫째 괄호의 값만 교체하자 공동 성공이 89→1개, 85→3개로 줄었다. 이 위치만 원복해서는 원래 선호가 완전히 돌아오지 않았다. 가중치 교환 시험은 기존 문항에서 따로 수행했다. [문항별 그림](experiments/cale/locus.html) · [재현](REPRODUCE.md#causal-tests-of-value-weights-and-positions).
+
 **[첫 괄호의 읽기 경로와 값 투영 가중치](experiments/cale/KEYPATH.md)**　새 표본 두 개에서 31층 키를 마지막으로 되돌리자 원래 글자를 고른 문항이 78개에서 89개와 88개로 늘었다. 가중치 시험은 기존 문항을 재사용했다. [문항별 그림](experiments/cale/keypath.html) · [재현](REPRODUCE.md#conditional-routes-and-the-contribution-of-keys).
 
 **[첫 괄호의 글자를 옮기는 세 층과 어텐션의 값](experiments/cale/TRIO.md)**　새 표본에서 네 가지 전달·복원 조건을 동시에 만족한 문항은 85/96개와 78/96개다. 25층과의 선택 수 비교와 값 단독 보존 기준은 통과하지 못했다. 헤드 분석은 보류했고 후속 비교는 같은 문항을 재사용했다. [문항별 그림](experiments/cale/trio.html) · [재현](REPRODUCE.md#three-layers-and-projected-values).

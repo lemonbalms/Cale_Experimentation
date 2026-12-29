@@ -899,3 +899,71 @@ done
 ```
 
 Use the pre-edit difference at the first closing bracket on the value projection input. Fit the rank-three letter basis P using all six paired means. Remove (WP)Pᵀ at all positions or subtract (WP)Qᵀ for either seeded complement Q. Compare the transfer preference swing and natural prompt sensitivities separately. The trial uses historical cases and is exploratory.
+
+## Causal tests of value weights and positions
+
+[Studies 246–247](experiments/cale/LOCUS.md) · [offline viewer](experiments/cale/locus.html) · [fixed plan](experiments/cale/locus_plan.py) · [interventions](experiments/cale/locus_ops.py) · [paired tests](experiments/cale/locus_stats.py).
+
+Recompute the native gate and the independent contrasts on CPU. Each of the 192 lists has four unmodified prompts plus L and R, two internal conditions. Count one paired observation per list. Use the same software environment as in the preceding section.
+
+```bash
+set -eo pipefail
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m experiments.cale.locus_data | cmp - experiments/cale/locus-native.json
+python -m experiments.cale.locus_report | cmp - experiments/cale/locus-report.json
+python -m experiments.cale.locus_followup | cmp - experiments/cale/locus-followup.json
+python -m experiments.cale.locus_redirect | cmp - experiments/cale/locus-redirect.json
+python -m experiments.cale.locus_figure | cmp - experiments/cale/locus.html
+node tests/test_cale_locus_viewer.cjs
+python -m pytest -q tests/test_cale_locus*.py
+```
+
+For fresh forward passes, reproduce [the historical calibration](#conditional-routes-and-the-contribution-of-keys) through study 245. Use the resulting private experiment parent with atlas-224, trio-237a/b and readmap-244a/b, including the regenerated private calibration shards. The reviewed code checks all fit, basis, source matrix and patch hashes against the committed pilot. There is no refit on the test lists. Use one visible GPU per process, the frozen backbone and the same expert grid. Keep any divergent scores separate. Complete all native shards and check both gates before intervening.
+
+```bash
+set -eo pipefail
+: "${ROOT:?experiment parent}" "${PACK:?backbone}" "${MODEL_DIR:?source}"
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -m experiments.cale.locus_plan "$PACK" | cmp - experiments/cale/locus-inputs.json
+for phase in base edit; do
+  for panel in locus-246a:280472 locus-246b:280473 locus-247a:280474 locus-247b:280476; do
+    name=${panel%:*}
+    if test "$phase" = base; then mkdir "$ROOT/$name"; fi
+    for j in 0 1 2; do
+      python -m experiments.cale.locus_gpu "$ROOT/$name" "$PACK" "$MODEL_DIR" "${panel##*:}" "$j" "$phase"
+      cmp "$ROOT/$name/$phase-$j.json" "experiments/cale/$name/$phase-$j.json"
+    done
+  done
+  if test "$phase" = base; then
+    python -c 'import json,sys; from pathlib import Path; from experiments.cale.locus_data import main; print(json.dumps(main(Path(sys.argv[1])),indent=2,allow_nan=False))' "$ROOT" | cmp - experiments/cale/locus-native.json
+  fi
+done
+python -c 'import json,sys; from pathlib import Path; from experiments.cale.locus_report import main; print(json.dumps(main(Path(sys.argv[1])),indent=2,allow_nan=False))' "$ROOT" | cmp - experiments/cale/locus-report.json
+```
+
+The physical trials replace all rows of the value-projection map at layers 27, 31 and 35. The positional trials mix the original and edited projection outputs on identical incoming states at one token or its complement. The key experiment uses original weights. At layer 31, apply a main effect, an interaction or their sum before the output projection over all 38 later positions. Verify reconstruction against direct K+V transfer and cancel back to V alone. Each component also has two length-matched rotation controls. The statistics use a fixed family of 256 with 104 contrasts per cohort and 16 native gate tests. [Study 248](experiments/cale/locus_followup.py) uses the remaining 16 contrasts per cohort. It was designed after viewing the first 48 lists in 246. Study 247 was held out from this decision. It is the only validation set for the additional hypotheses. The follow-up uses no extra model evaluations.
+
+**Study 249 · arithmetic only.** Read three verified source tensors and the original private study 237 contrast shards. On CPU, fit the same centered prototypes and check every letter permutation, both matched controls, ordered composition, inverse edits, and bitwise undo. Compare with the public [scalar results and fingerprints](experiments/cale/locus-permutation.json). The following command uses no GPU, no new prompts and no forward passes. It tests numerical implementation on the calibration data. Study 250 separately evaluates behavior on reused examples.
+
+```bash
+set -eo pipefail
+: "${ROOT:?experiment parent}" "${MODEL_DIR:?source}"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+CUDA_VISIBLE_DEVICES="" python -m experiments.cale.locus_permute "$ROOT" "$MODEL_DIR" | cmp - experiments/cale/locus-permutation.json
+```
+
+**Study 250 · exploratory forward passes.** Keep the same parent, historical trio-238a scores and the regenerated study 237 calibration. Use the first 48 lists of 238. Apply BADC, CDAB and DCBA separately on physical copies. Do not pool these samples with either fresh cohort. Score each prompt against its assigned letter, the other two assignments and the original target. Preserve controls and failures.
+
+```bash
+set -eo pipefail
+: "${ROOT:?experiment parent}" "${PACK:?backbone}" "${MODEL_DIR:?source}"
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+mkdir "$ROOT/locus-250a"
+for j in 0 1 2; do
+  python -m experiments.cale.locus_redirect_gpu "$ROOT/locus-250a" "$PACK" "$MODEL_DIR" 280460 "$j"
+  cmp "$ROOT/locus-250a/redirect-$j.json" "experiments/cale/locus-250a/redirect-$j.json"
+done
+python -c 'import json,sys; from pathlib import Path; from experiments.cale.locus_redirect import main; print(json.dumps(main(Path(sys.argv[1])),indent=2,allow_nan=False))' "$ROOT" | cmp - experiments/cale/locus-redirect.json
+```

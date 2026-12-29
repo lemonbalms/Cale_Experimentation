@@ -1,0 +1,488 @@
+{
+  "rules": "e6554a5e8f0c26f0aa5bf382500ae9e48a7a312fd71b45bb01c12e9fe05eb85a",
+  "parent": "d00270406dffab7e0f590f797b2cdb1e0ea750f426a997166f655f2b15536448",
+  "discovery": {
+    "tests": {
+      "accuracy.positive.choice": {
+        "mean": 0.364583333,
+        "threshold": 0,
+        "panels": [
+          0.416666667,
+          0.416666667,
+          0.458333333,
+          0.166666667
+        ],
+        "lower": [
+          0.177083333
+        ],
+        "pass": true
+      },
+      "accuracy.other.choice": {
+        "mean": 0.375,
+        "threshold": 0,
+        "panels": [
+          0.458333333,
+          0.375,
+          0.5,
+          0.166666667
+        ],
+        "lower": [
+          0.177083333
+        ],
+        "pass": true
+      },
+      "accuracy.sham1.choice": {
+        "mean": 0.364583333,
+        "threshold": 0,
+        "panels": [
+          0.416666667,
+          0.416666667,
+          0.458333333,
+          0.166666667
+        ],
+        "lower": [
+          0.177083333
+        ],
+        "pass": true
+      },
+      "accuracy.sham2.choice": {
+        "mean": 0.364583333,
+        "threshold": 0,
+        "panels": [
+          0.416666667,
+          0.416666667,
+          0.458333333,
+          0.166666667
+        ],
+        "lower": [
+          0.177083333
+        ],
+        "pass": true
+      },
+      "accuracy.slot.choice": {
+        "mean": 0.375,
+        "threshold": 0,
+        "panels": [
+          0.375,
+          0.416666667,
+          0.5,
+          0.208333333
+        ],
+        "lower": [
+          0.166666667
+        ],
+        "pass": true
+      },
+      "gap.positive.margin": {
+        "mean": 1.173177083,
+        "threshold": 0,
+        "panels": [
+          1.589192708,
+          1.369140625,
+          0.989583333,
+          0.744791667
+        ],
+        "lower": [
+          0.341145833,
+          0.33577474
+        ],
+        "pass": true
+      },
+      "gap.other.margin": {
+        "mean": 1.174641927,
+        "threshold": 0,
+        "panels": [
+          1.549479167,
+          1.409505208,
+          1.017578125,
+          0.722005208
+        ],
+        "lower": [
+          0.365885417,
+          0.356119792
+        ],
+        "pass": true
+      },
+      "gap.sham1.margin": {
+        "mean": 1.181803385,
+        "threshold": 0,
+        "panels": [
+          1.486328125,
+          1.46484375,
+          1.145833333,
+          0.630208333
+        ],
+        "lower": [
+          0.350748698,
+          0.345214844
+        ],
+        "pass": true
+      },
+      "gap.sham2.margin": {
+        "mean": 1.180664062,
+        "threshold": 0,
+        "panels": [
+          1.430338542,
+          1.413411458,
+          1.038411458,
+          0.840494792
+        ],
+        "lower": [
+          0.348795573,
+          0.341145833
+        ],
+        "pass": true
+      },
+      "gap.slot.margin": {
+        "mean": 1.160807292,
+        "threshold": 0,
+        "panels": [
+          1.479817708,
+          1.457682292,
+          0.85546875,
+          0.850260417
+        ],
+        "lower": [
+          0.308024089,
+          0.295084635
+        ],
+        "pass": true
+      },
+      "key.choice.value.choice": {
+        "mean": 0.364583333,
+        "threshold": 0,
+        "panels": [
+          0.375,
+          0.291666667,
+          0.375,
+          0.416666667
+        ],
+        "lower": [
+          0.166666667
+        ],
+        "pass": true
+      },
+      "key.margin.value.margin": {
+        "mean": 3.027018229,
+        "threshold": 0,
+        "panels": [
+          2.639322917,
+          3.358072917,
+          3.01953125,
+          3.091145833
+        ],
+        "lower": [
+          1.680338542,
+          1.686197917
+        ],
+        "pass": true
+      },
+      "key.choice.plus.choice": {
+        "mean": 0.354166667,
+        "threshold": 0,
+        "panels": [
+          0.333333333,
+          0.291666667,
+          0.375,
+          0.416666667
+        ],
+        "lower": [
+          0.145833333
+        ],
+        "pass": true
+      },
+      "key.margin.plus.margin": {
+        "mean": 2.988606771,
+        "threshold": 0,
+        "panels": [
+          2.65625,
+          3.188802083,
+          2.9140625,
+          3.1953125
+        ],
+        "lower": [
+          1.585286458,
+          1.577799479
+        ],
+        "pass": true
+      },
+      "key.choice.minus.choice": {
+        "mean": 0.354166667,
+        "threshold": 0,
+        "panels": [
+          0.375,
+          0.291666667,
+          0.375,
+          0.375
+        ],
+        "lower": [
+          0.15625
+        ],
+        "pass": true
+      },
+      "key.margin.minus.margin": {
+        "mean": 3.121744792,
+        "threshold": 0,
+        "panels": [
+          2.869791667,
+          3.307291667,
+          3.197916667,
+          3.111979167
+        ],
+        "lower": [
+          1.770507812,
+          1.780273438
+        ],
+        "pass": true
+      }
+    },
+    "verdict": {
+      "accuracy": true,
+      "gap": true,
+      "key.choice": true,
+      "key.margin": true
+    }
+  },
+  "held_out": {
+    "tests": {
+      "accuracy.positive.choice": {
+        "mean": 0.270833333,
+        "threshold": 0,
+        "panels": [
+          0.208333333,
+          0.25,
+          0.333333333,
+          0.291666667
+        ],
+        "lower": [
+          0.09375
+        ],
+        "pass": true
+      },
+      "accuracy.other.choice": {
+        "mean": 0.28125,
+        "threshold": 0,
+        "panels": [
+          0.166666667,
+          0.291666667,
+          0.333333333,
+          0.333333333
+        ],
+        "lower": [
+          0.104166667
+        ],
+        "pass": true
+      },
+      "accuracy.sham1.choice": {
+        "mean": 0.270833333,
+        "threshold": 0,
+        "panels": [
+          0.208333333,
+          0.25,
+          0.333333333,
+          0.291666667
+        ],
+        "lower": [
+          0.09375
+        ],
+        "pass": true
+      },
+      "accuracy.sham2.choice": {
+        "mean": 0.270833333,
+        "threshold": 0,
+        "panels": [
+          0.208333333,
+          0.25,
+          0.333333333,
+          0.291666667
+        ],
+        "lower": [
+          0.09375
+        ],
+        "pass": true
+      },
+      "accuracy.slot.choice": {
+        "mean": 0.3125,
+        "threshold": 0,
+        "panels": [
+          0.25,
+          0.25,
+          0.375,
+          0.375
+        ],
+        "lower": [
+          0.125
+        ],
+        "pass": true
+      },
+      "gap.positive.margin": {
+        "mean": 1.086669922,
+        "threshold": 0,
+        "panels": [
+          0.887369792,
+          1.145182292,
+          1.033854167,
+          1.280273438
+        ],
+        "lower": [
+          0.210123698,
+          0.201660156
+        ],
+        "pass": true
+      },
+      "gap.other.margin": {
+        "mean": 1.037353516,
+        "threshold": 0,
+        "panels": [
+          0.704427083,
+          1.16796875,
+          0.950520833,
+          1.326497396
+        ],
+        "lower": [
+          0.146240234,
+          0.14436849
+        ],
+        "pass": true
+      },
+      "gap.sham1.margin": {
+        "mean": 1.07047526,
+        "threshold": 0,
+        "panels": [
+          0.875,
+          1.163411458,
+          0.967122396,
+          1.276367188
+        ],
+        "lower": [
+          0.194173177,
+          0.185872396
+        ],
+        "pass": true
+      },
+      "gap.sham2.margin": {
+        "mean": 1.007161458,
+        "threshold": 0,
+        "panels": [
+          0.83984375,
+          1.051432292,
+          0.884114583,
+          1.253255208
+        ],
+        "lower": [
+          0.161051432,
+          0.149983724
+        ],
+        "pass": true
+      },
+      "gap.slot.margin": {
+        "mean": 0.777018229,
+        "threshold": 0,
+        "panels": [
+          0.507486979,
+          0.486653646,
+          1.052083333,
+          1.061848958
+        ],
+        "lower": [
+          -0.161539714,
+          -0.177408854
+        ],
+        "pass": false
+      },
+      "key.choice.value.choice": {
+        "mean": 0.25,
+        "threshold": 0,
+        "panels": [
+          0.25,
+          0.291666667,
+          0.208333333,
+          0.25
+        ],
+        "lower": [
+          0.104166667
+        ],
+        "pass": true
+      },
+      "key.margin.value.margin": {
+        "mean": 2.669596354,
+        "threshold": 0,
+        "panels": [
+          2.6484375,
+          2.860677083,
+          2.583333333,
+          2.5859375
+        ],
+        "lower": [
+          1.573242188,
+          1.568033854
+        ],
+        "pass": true
+      },
+      "key.choice.plus.choice": {
+        "mean": 0.239583333,
+        "threshold": 0,
+        "panels": [
+          0.208333333,
+          0.291666667,
+          0.208333333,
+          0.25
+        ],
+        "lower": [
+          0.083333333
+        ],
+        "pass": true
+      },
+      "key.margin.plus.margin": {
+        "mean": 2.632486979,
+        "threshold": 0,
+        "panels": [
+          2.6328125,
+          2.739583333,
+          2.743489583,
+          2.4140625
+        ],
+        "lower": [
+          1.524739583,
+          1.518880208
+        ],
+        "pass": true
+      },
+      "key.choice.minus.choice": {
+        "mean": 0.260416667,
+        "threshold": 0,
+        "panels": [
+          0.25,
+          0.291666667,
+          0.208333333,
+          0.291666667
+        ],
+        "lower": [
+          0.104166667
+        ],
+        "pass": true
+      },
+      "key.margin.minus.margin": {
+        "mean": 2.667643229,
+        "threshold": 0,
+        "panels": [
+          2.809895833,
+          2.79296875,
+          2.579427083,
+          2.48828125
+        ],
+        "lower": [
+          1.554036458,
+          1.553385417
+        ],
+        "pass": true
+      }
+    },
+    "verdict": {
+      "accuracy": true,
+      "gap": false,
+      "key.choice": true,
+      "key.margin": true
+    }
+  }
+}

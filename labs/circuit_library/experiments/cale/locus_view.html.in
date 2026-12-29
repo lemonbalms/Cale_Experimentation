@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>Cale · 글자 신호를 읽는 위치</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f2f4ef;--ink:#112e37;--teal:#066859;--sub:#496165;--line:#cfdbd5;--tint:#e3f3ec;--rust:#923d15;--sand:#ffeee0}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+main{max-width:1060px;width:94%;margin:32px auto 76px}
+header,.row,.modes,.strip{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;font-size:.9rem;font-weight:700}
+a{color:var(--teal);text-underline-offset:4px}
+h1{font-size:clamp(1.9rem,4.5vw,2.9rem);line-height:1.2;letter-spacing:-.045em;margin:25px 0 9px}
+h2{font-size:1.28rem;letter-spacing:-.03em;margin:0 0 8px}h3{font-size:1rem;margin:0}
+p{color:var(--sub);margin:7px 0 14px}small{font-size:.87rem;color:var(--sub)}
+.sheet,.nav{background:white;border:1px solid var(--line);border-radius:17px;padding:clamp(15px,2.5vw,26px);margin:16px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 18px}
+button,select,input{font:inherit;color:inherit;background:white;border:1px solid #acbfba;border-radius:9px;min-height:42px;padding:7px 11px;max-width:100%}
+button,select,summary{cursor:pointer}button:hover,select:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+:focus-visible{outline:3px solid #ec9d3c;outline-offset:3px}
+input{width:68px}
+label{font-weight:650}select{font-weight:500}
+.grid,.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:17px}
+.grid>*{min-width:0}
+.stats{grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#eaf1ee;border-radius:12px;padding:12px 15px}
+.big{display:block;font-size:clamp(1.25rem,2.8vw,1.8rem);font-variant-numeric:tabular-nums;line-height:1.3;margin:3px 0}
+.dark{background:var(--ink);color:white;padding:19px;border-radius:14px}
+.dark small{color:#d1e4e5}
+.dark p{font-size:.94rem;color:#ffe1a2;margin-bottom:0}
+.strip{background:#f2f5f4;padding:16px 13px;border-radius:10px;justify-content:center;gap:6px;font-size:.94rem}
+.strip b{border-radius:5px;padding:4px 7px;background:white;border:1px solid var(--line)}
+.strip .removed{color:var(--rust);background:var(--sand);border-color:#e4b494}
+.strip .here{color:white;background:var(--teal);border-color:var(--teal)}
+.buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:10px}
+.buttons button{font-size:.93rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.94rem}
+td,th{white-space:nowrap;padding:9px 11px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left}
+th{color:var(--sub);background:#f3f6f4;font-weight:600}
+.selected{background:var(--tint);font-weight:700}
+.scroll{overflow:auto;margin:15px 0 8px}
+.score{display:grid;grid-template-columns:20px 1fr 78px;align-items:center;gap:6px;font:1rem/1.9 ui-monospace,monospace}
+.score b{text-align:right}
+i{display:block;height:9px;border-radius:6px;background:#8aa6af}
+.best{background:#ffd69a}.target{color:#ffd69a}
+.pass,.fail{border-radius:6px;display:inline-block;padding:3px 9px;font-weight:630;font-size:.9rem}
+.pass{color:#04594c;background:var(--tint)}.fail{color:var(--rust);background:var(--sand)}
+summary{padding:6px 0;font-weight:bold}
+code{font-size:.91rem}details table{font-size:.85rem}
+@media(max-width:720px){.row:has(#kind),.row:has(#mode){display:grid;grid-template-columns:auto 1fr}.row #rot{grid-column:2}.grid{grid-template-columns:1fr;gap:12px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.stat{padding:9px}.nav{padding:12px}main{margin-top:15px}button,select{padding:7px 9px}.strip{font-size:.83rem}.strip b{padding:4px}td,th{padding:8px}.row{gap:7px}header{font-size:.79rem}.dark{padding:15px}}
+</style>
+<main>
+<header><span>CALE　/　QWEN4　·　246–250</span><a href="LOCUS.md">판정과 한계 읽기 ↗</a></header>
+<h1>글자 신호를 어디서 읽을까?</h1>
+<p>네 수 중 하나를 골라 해당 글자로 답하는 문제입니다. 27·31·35층에서 세 방향의 정보가 전달되는 위치를 바꿔 보세요. 두 표본은 각각 처음 쓰는 96문항입니다.</p>
+<div class="nav">
+<div class="row"><label for="g">표본</label><select id="g"><option>246</option><option>247</option></select>
+<label for="n">문항</label><input id="n" type="number" min="1" max="96" value="1"><span>/ 96</span></div>
+<div class="row"><button id="prev">이전</button><button id="next">다음</button><button id="flip">답이 바뀐 문항 찾기</button></div>
+</div>
+<section class="sheet">
+<h2>1　가중치와 입력 위치</h2>
+<div class="row"><label for="kind">방향</label><select id="kind"><option value="erase">글자 신호 제거</option><option value="sham1">직교 대조 1</option><option value="sham2">직교 대조 2</option></select>
+<label for="slot">입력</label><select id="slot"><option value="1">첫째 보기 · 교환 후</option><option value="0">첫째 보기 · 교환 전</option><option value="2">둘째 보기 · 교환 전</option><option value="3">둘째 보기 · 교환 후</option><option value="l">내부 L · 원래 글자</option><option value="u1">내부 R · 새 글자</option></select></div>
+<div class="grid">
+<div>
+<h3 id="question"></h3>
+<p id="numbers"></p>
+<div class="strip" id="strip"></div>
+<small id="positions"></small>
+<div class="buttons">
+<button id="clean">원본</button><button id="all">세 층 전체</button>
+<button id="only55">첫 괄호만 교체</button><button id="keep55">첫 괄호만 원복</button>
+<button id="only62">둘째 괄호만 교체</button><button id="keep62">둘째 괄호만 원복</button>
+<button id="restore">행렬 복원</button><button id="reset">초기 상태로</button>
+</div>
+</div>
+<div class="dark" aria-live="polite"><small id="which"></small><b class="big" id="win"></b>
+<div id="score"></div><p id="diff"></p><small>막대는 네 글자 중 최저점으로부터의 차이입니다.</small></div>
+</div>
+<div class="stats" aria-live="polite"><div class="stat">선택한 입력의 성공<b class="big" id="count"></b><small>네 글자 중 목표가 단독 1위</small></div><div class="stat">L·R 공동 성공<b class="big" id="joint"></b><small>같은 문제에서 L과 R을 모두 성공</small></div><div class="stat">평균 선호 변화<b class="big" id="swing"></b><small>새 글자와 이전 글자의 점수 차이가 L에서 R로 얼마나 바뀌었는지</small></div></div>
+<p id="meaning"></p>
+<div class="scroll"><table><thead><tr><th>세 층의 개입</th><th>공동 성공</th><th>선호 변화</th><th>첫째 전 · 후</th><th>둘째 전 · 후</th></tr></thead><tbody id="matrix"></tbody></table></div>
+<small>전·후는 보기 표지를 바꾸기 전과 후의 정답 수입니다. 네 가지 괄호 조작은 해당 위치의 값 투영 출력을 바꿉니다. 원본과 전체 개입, 행렬 복원은 실제 가중치 사본으로 계산했습니다. 행렬 복원은 표적 제거를 되돌린 결과입니다.</small>
+</section>
+<section class="sheet">
+<h2>2　31층에서 키를 되돌리면 왜 답이 달라질까?</h2>
+<p>27·35층의 키와 값, 31층의 값은 이미 옮긴 상태입니다. 31층에서 뒤쪽 38개 위치에 전달할 성분을 바꿉니다. 위 가중치 시험과 같은 문항을 사용합니다.</p>
+<div class="row"><label for="mode">방향</label><select id="mode"><option value="cut">원래 글자 복원</option><option value="pass">새 글자 전달</option></select>
+<label for="part">추가 성분</label><select id="part"><option value="full">키의 전체 효과</option><option value="key">키 단독 성분</option><option value="interaction">키·값 상호작용</option><option value="value">값만 전달</option><option value="both">키·값 직접 교환</option><option value="undo">추가 취소</option></select>
+<select id="rot" aria-label="성분 회전"><option value="">그대로</option><option value="+">+90° 회전</option><option value="-">−90° 회전</option></select></div>
+<div class="grid"><div>
+<div class="stat"><small>선택한 방향의 목표 글자 성공 수</small><b class="big" id="kcount"></b><span id="gains"></span></div>
+<p id="formula"></p>
+<div class="row"><button id="gain">새 성공 찾기</button><button id="loss">실패로 바뀐 예 찾기</button></div>
+<small id="found" aria-live="polite"></small></div>
+<div class="dark" aria-live="polite"><small id="ktarget"></small><b class="big" id="kwin"></b><div id="kscore"></div><p id="kdiff"></p></div></div>
+<div class="scroll"><table><thead><tr><th>값에 추가한 성분</th><th>성공</th><th>획득</th><th>손실</th><th>평균 점수 차이</th></tr></thead><tbody id="keys"></tbody></table></div>
+<small>획득과 손실은 31층에서 값만 전달했을 때와 비교합니다. 평균 점수 차이는 목표 글자와 가장 높은 다른 글자의 점수 차이입니다.</small>
+</section>
+<section class="sheet">
+<h2>3　두 표본에서 어디까지 재현됐나?</h2>
+<p>한 항목에 속한 모든 사전 기준을 두 표본에서 각각 넘어야 재현으로 표시합니다. 미달한 항목도 효과가 없다고 단정할 수 없습니다.</p>
+<div class="scroll"><table><thead><tr><th>판정 대상</th><th>246번</th><th>247번</th><th>두 표본</th></tr></thead><tbody id="gates"></tbody></table></div>
+<details><summary>선택한 표본의 검정 104개 보기</summary><small>두 번의 글자 배치를 묶은 native와 slots의 선택 수, second.choice는 두 결과의 합을 사용합니다. 확률 차이로 읽을 때는 2로 나눕니다. 하한은 두 번 계산한 경우 더 작은 값입니다.</small>
+<div class="scroll"><table><thead><tr><th>검정</th><th>평균</th><th>하한</th><th>최소 구간 평균</th><th>기준 초과</th><th>결과</th></tr></thead><tbody id="tests"></tbody></table></div></details>
+</section>
+<section class="sheet">
+<h2>4　다른 위치를 함께 바꾸면?</h2>
+<p>248번은 246번 첫 48문항을 확인한 뒤 세운 가설입니다. 246번 전체는 탐색에 사용했고, 247번을 검증에 사용했습니다. 새 문항 수에는 더하지 않습니다.</p>
+<div class="scroll"><table><thead><tr><th>첫째 보기 정확도</th><th>첫 괄호 유지</th><th>첫 괄호 제거</th><th>제거 손실</th></tr></thead><tbody id="factorial"></tbody></table></div>
+<p id="contrast"></p>
+<div class="scroll"><table><thead><tr><th>후속 가설</th><th>246번 탐색</th><th>247번 검증</th></tr></thead><tbody id="supp"></tbody></table></div>
+<small>손실이 커졌다는 판정은 둘째 괄호, 두 직교 대조, 둘째 보기와의 차이까지 포함합니다. 키 단독 성분은 값에 더했을 때의 손실을 두 회전 대조와 비교합니다. 원래 키 전체의 효과는 2절에서 확인하세요.</small>
+<details><summary>후속 검정 16개 보기</summary><div class="scroll"><table><thead><tr><th>검정</th><th>평균</th><th>하한</th><th>최소 구간 평균</th><th>기준 초과</th><th>결과</th></tr></thead><tbody id="additional"></tbody></table></div></details>
+</section>
+<section class="sheet">
+<h2>5　가중치로 새 글자를 지정할 수 있을까?</h2>
+<p>250번은 이전 238번의 첫 48문항을 재사용한 탐색입니다. 이 절에서는 위의 문항 선택과 별도로, 같은 문장의 정답 글자에 서로 다른 세 가지 교환 규칙을 적용합니다.</p>
+<div class="row">
+<label for="prior">기존 문항</label><input id="prior" type="number" min="1" max="48" value="1">
+<select id="input" aria-label="기존 문항의 입력"><option value="0">첫째 · 교환 전</option><option value="1">첫째 · 교환 후</option><option value="2">둘째 · 교환 전</option><option value="3">둘째 · 교환 후</option><option value="l">내부 L</option><option value="u1">내부 R</option></select>
+<select id="swap" aria-label="글자 대응"><option value="BADC">A ↔ B · C ↔ D</option><option value="CDAB">A ↔ C · B ↔ D</option><option value="DCBA">A ↔ D · B ↔ C</option></select>
+<select id="arm" aria-label="개입 비교"><option value="write">가중치 교환</option><option value="sham1">직교 대조 1</option><option value="sham2">직교 대조 2</option><option value="restore">복원</option></select>
+</div>
+<div class="grid">
+<div>
+<div class="stat"><small>같은 입력에서 세 규칙 모두 지정 글자 선택</small><b class="big" id="allmaps"></b><small id="paircount"></small></div>
+<p id="arrow"></p><small>원래 정답과 지정 글자는 항상 다릅니다. 지정 글자를 따르는 것은 이 문제에서는 오답이 됩니다. ‘내부’에서는 L 또는 R의 목표를 기준으로 지정합니다.</small></div>
+<div class="dark" aria-live="polite"><small id="rtarget"></small><b class="big" id="rwin"></b><div id="rscore"></div><p id="rdiff"></p></div></div>
+<div class="scroll"><table><thead><tr><th>글자 순서</th><th>지정 글자</th><th>실제 선택</th><th>지정 성공 / 48</th><th>기존 목표 유지</th><th>평균 점수 차이</th></tr></thead><tbody id="written"></tbody></table></div>
+<small>순서는 A·B·C·D의 대응 결과입니다. 예를 들어 BADC는 A와 B를, C와 D를 서로 교환합니다. 모든 위치에 같은 행렬을 적용했습니다.</small>
+</section>
+<small>Qwen4-35B-A3B　·　사전에 고정한 한국어 94토큰 문항　·　실측 점수만 사용　·　오프라인에서 동작합니다.</small>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const db=JSON.parse(el("data").textContent), audit=db.audit;
+const names={clean:"원본",all:"세 층 전체",only55:"첫 괄호만 교체",keep55:"첫 괄호만 원복",only62:"둘째 괄호만 교체",keep62:"둘째 괄호만 원복",restore:"행렬 복원"};
+const kn={value:"값만 전달",full:"전체 효과",key:"키 단독",interaction:"상호작용",both:"키·값 직접",undo:"추가 취소"};
+const gateNames={"physical":"세 층 가중치 제거","second":"둘째 보기 손실 한도","only":"첫 괄호만 교체","keep":"첫 괄호만 원복","match.only":"첫 괄호만 교체 ≈ 전체 제거","match.keep":"첫 괄호만 원복 ≈ 원본"};
+for(const m of ["pass","cut"])for(const [code,label] of Object.entries({full:"전체 효과",key:"키 단독",interaction:"상호작용",key_larger:"키 단독 > 상호작용",interaction_larger:"상호작용 > 키 단독"}))gateNames[m+"."+code]=(m==="cut"?"복원":"전달")+" · "+label;
+let current="all";
+const dec=x=>Number(x.toFixed(3)),abc="ABCD";
+const put=(id,x)=>el(id).textContent=String(x);
+const html=(id,x)=>el(id).innerHTML=x;
+const tr=(items,active=false)=>'<tr'+(active?' class="selected"':'')+'>'+items.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+const leadingLetters=z=>[...abc].filter((_,i)=>z[i]===Math.max(...z)).join("·");
+const gap=(z,c)=>z[abc.indexOf(c)]-Math.max(...z.filter((v,i)=>abc[i]!==c));
+const tag=c=>["clean","restore"].includes(c)?c:el("kind").value+"."+c;
+const digits=x=>Math.max(1,Math.min(96,Math.round(Number(x)||1)));
+const target=(row,k)=>row.letters[["u1","1","2"].includes(k)?1:0];
+function scores(id,z,goal,ref){
+ const hi=Math.max(...z),lo=Math.min(...z);
+ put(id+"win",leadingLetters(ref)+" → "+leadingLetters(z));
+ html(id+"score",z.map((v,i)=>'<div class="score'+(abc[i]===goal?' target':'')+'"><span>'+abc[i]+'</span><i class="'+(v===hi?"best":"")+'" style="width:'+(3+97*(v-lo)/(hi-lo||1))+'%"></i><b>'+dec(v)+'</b></div>').join(""));
+ put(id+"diff","목표 "+goal+"의 점수 차이　"+dec(gap(ref,goal))+" → "+dec(gap(z,goal))+(leadingLetters(z)===goal?"　성공":"　미달"));
+}
+function weight(rows,ref,r,n){
+ const k=el("slot").value,kind=el("kind").value,key=tag(current),w=r.w[key],e=ref.effects[key];
+ for(const c in names)el(c).setAttribute("aria-pressed",String(c===current));
+ const second=["2","3"].includes(k),swap=["1","3"].includes(k);
+ const opts=r.options.slice(),letters=[...r.letters];
+ if(second)[opts[0],opts[1]]=[opts[1],opts[0]];
+ if(swap)[letters[0],letters[1]]=[letters[1],letters[0]];
+ put("question",r.q.split("\n")[1]);
+ put("numbers","목록　"+r.numbers.join("　"));
+ const desc={clean:"변경 없음",restore:"가중치를 비트 단위로 복원",all:"전체 94개 위치에 적용",only55:"55번 첫 괄호만 적용",only62:"62번 둘째 괄호만 적용",keep55:"55번 첫 괄호만 원래대로 유지",keep62:"62번 둘째 괄호만 원래대로 유지"};
+ const pos=[55,62,69,76];
+ html("strip",letters.map((c,j)=>{
+   const changed=current==="all"||current==="only"+pos[j]||(current.startsWith("keep")&&current!=="keep"+pos[j]);
+   const kept=current==="keep"+pos[j];
+   return '<span>['+c+'<b class="'+(changed?"removed":kept?"here":"")+'">]</b> '+opts[j]+'</span>';
+ }).join(""));
+ put("positions",desc[current]+" · 주황은 개입, 초록은 원복");
+ put("which",n+"번　원본 → "+names[current]);
+ scores("",w[k],target(r,k),r.w.clean[k]);
+ put("count",rows.filter(t=>leadingLetters(t.w[key][k])===target(t,k)).length+" / 96");
+ put("joint",e.joint+" / 96");put("swing",dec(e.swing));
+ const artificial=k==="l"||k==="u1";
+ const prompt=artificial?"내부 조건의 보기는 원본 순서로 표시합니다. L은 두 표지의 23층 상태를 교환했고 R은 여기에 24층의 첫 닫는 괄호 신호를 더했습니다.":"문장 속 실제 표지를 사용합니다. 첫째와 둘째는 정답 숫자가 있는 보기 위치를 뜻합니다.";
+ put("meaning",prompt+" 아래 표는 "+({erase:"표적 제거",sham1:"직교 대조 1",sham2:"직교 대조 2"})[kind]+"의 96문항 요약입니다.");
+ html("matrix",Object.keys(names).map(c=>{
+  const x=ref.effects[tag(c)];
+  return tr([names[c],x.joint,dec(x.swing),x.wins.slice(0,2).join(" · "),x.wins.slice(2).join(" · ")],c===current);
+ }).join(""));
+}
+function part(){
+ const c=el("part").value;
+ el("rot").disabled=["value","undo","both"].includes(c);
+ if(el("rot").disabled)el("rot").value="";
+ return c+el("rot").value;
+}
+function keyView(ref,r,n){
+ const m=el("mode").value,c=part(),t=ref.directions[m],z=t[c],q=r.k[m],goal=r.letters[m==="pass"?1:0];
+ put("ktarget",n+"번　값만 전달 → "+kn[el("part").value]+(el("rot").value?" 회전":""));
+ scores("k",q[c],goal,q.value);
+ put("kcount",z.wins+" / 96");
+ put("gains","새 성공 "+z.gain.length+"개　손실 "+z.loss.length+"개");
+ const note={value:"31층의 키는 수신자 상태로 둡니다.",both:"31층에서 키와 값을 실제로 옮긴 결과입니다.",full:"키 단독 효과와 상호작용을 합해 값에 더합니다. 직접 교환과 모든 점수가 같아야 합니다.",key:"값을 바꾸기 전에 키만 바꿨을 때 생기는 차이를 값에 더합니다.",interaction:"값을 바꾼 뒤 키의 효과가 얼마나 달라졌는지 그 차이만 값에 더합니다.",undo:"두 성분을 더했다가 다시 뺍니다. 값만 전달한 결과로 돌아와야 합니다."};
+ put("formula",note[el("part").value]+(el("rot").value?" 지금은 같은 크기를 유지하도록 회전한 대조입니다.":""));
+ html("keys",Object.keys(t).map(k=>tr([kn[k.replace(/[+-]$/,"")]+(k.endsWith("+")?" +90°":k.endsWith("-")?" −90°":""),t[k].wins,t[k].gain.length,t[k].loss.length,dec(t[k].margin)],k===c)).join(""));
+}
+function badge(ok,dual=false){return '<span class="'+(ok?"pass":"fail")+'">'+(ok?(dual?"재현":"통과"):"미달")+"</span>"}
+function extra(g,ref){
+ const s=db.followup;
+ const accuracy=k=>ref.effects[k].wins.slice(0,2).reduce((x,y)=>x+y,0)*100/192;
+ const percent=x=>x.toFixed(1)+"%",diff=x=>x.toFixed(1)+"%p";
+ const a=accuracy("clean"),b=accuracy("erase.only55"),c=accuracy("erase.keep55"),d=accuracy("erase.all");
+ html("factorial",tr(["다른 위치 유지",percent(a),percent(b),diff(a-b)])+tr(["다른 위치 제거",percent(c),percent(d),diff(c-d)]));
+ put("contrast",g+"번 표본에서 원래 표지와 교환한 표지의 정답률을 평균했습니다. 다른 위치도 제거했을 때 첫 괄호 제거 손실의 변화는 "+diff((c-d)-(a-b))+"입니다.");
+ const labels={accuracy:"첫 괄호 제거에 따른 정답률 손실 증가",gap:"첫 괄호 제거에 따른 점수 차이 손실 증가","key.choice":"복원 중 키 단독 성분에 의한 선택 손실","key.margin":"복원 중 키 단독 성분에 의한 점수 차이 손실"};
+ html("supp",Object.entries(labels).map(([k,label])=>tr([label,badge(s.discovery.verdict[k]),badge(s.held_out.verdict[k])])).join(""));
+ const here=g==="246"?s.discovery:s.held_out;
+ html("additional",Object.entries(here.tests).map(([k,t])=>tr([k,dec(t.mean),dec(Math.min(...t.lower)),dec(Math.min(...t.panels)),t.threshold,badge(t.pass)])).join(""));
+}
+function rewrite(){
+ const n=Math.min(48,digits(el("prior").value)),i=el("input").value,arm=el("arm").value,word=el("swap").value;
+ el("prior").value=n;
+ const item=db.pilot.rows[n-1],letters=db.pilot.labels[n-1],column=["0","1","2","3","l","u1"].indexOf(i);
+ const a=letters[[0,1,1,0,0,1][column]],idx=abc.indexOf(a),b=word[idx];
+ const report=db.pilot.report,summary=report.all_maps[arm];
+ put("allmaps",summary.target[column]+" / 48");
+ put("paircount","첫째 보기에서 두 표지 순서와 세 규칙 모두 성공　"+summary.paired[0]+" / 48");
+ put("arrow","기존 목표 "+a+" → 지정 글자 "+b+"　·　선택한 글자 순서 "+word);
+ put("rtarget","기존 문항 "+n+"　원본 → 선택 조건");
+ scores("r",item[word+"."+arm][i],b,item.clean[i]);
+ html("written",Object.keys(report.effects).map(x=>{
+   const v=report.effects[x][arm];
+   return tr([x,x[idx],leadingLetters(item[x+"."+arm][i]),v.target[column],v.retained[column],dec(v.margins[column])],x===word);
+ }).join(""));
+}
+for(const id of ["prior","input","swap","arm"])el(id).onchange=rewrite;
+rewrite();
+function render(){
+ const g=el("g").value,rows=db.rows[g],n=digits(el("n").value),ref=audit.groups[g];
+ el("n").value=n;
+ weight(rows,ref,rows[n-1],n);
+ keyView(ref,rows[n-1],n);
+ extra(g,ref);
+ html("gates",Object.entries(gateNames).map(([k,t])=>tr([t,badge(audit.groups["246"].verdict[k]),badge(audit.groups["247"].verdict[k]),badge(audit.replicated[k],true)])).join(""));
+ html("tests",Object.entries(ref.tests).map(([k,t])=>tr([k,dec(t.mean),dec(Math.min(...t.lower)),dec(Math.min(...t.panels)),t.threshold,badge(t.pass)])).join(""));
+ put("found","");
+}
+function jump(delta){
+ el("n").value=1+(digits(el("n").value)-1+delta+96)%96;render();
+}
+function findChange(which){
+ const g=el("g").value,k=el("slot").value,id=tag(current),rows=db.rows[g],d=audit.groups[g].directions[el("mode").value][part()];
+ for(let step=1;step<=96;step++){
+  const i=(digits(el("n").value)-1+step)%96,r=rows[i];
+  if(which==="flip"?leadingLetters(r.w[id][k])!==leadingLetters(r.w.clean[k]):d[which].includes(i+1)){
+    jump(step);put("found",(i+1)+"번 문항을 표시했습니다.");return;
+  }
+ }
+ put("found","선택한 조건에서 해당 사례가 없습니다.");
+ if(which==="flip")put("meaning","선택한 조건에서 원본과 답이 다른 문항이 없습니다.");
+}
+for(const id in names)el(id).onclick=()=>{current=id;render()};
+for(const id of ["slot","part","mode","rot","g","n"])el(id).onchange=render;
+el("kind").onchange=()=>{if(["clean","restore"].includes(current))current="all";render()};
+el("prev").onclick=()=>jump(-1);el("next").onclick=()=>jump(1);
+for(const id of ["flip","gain","loss"])el(id).onclick=()=>findChange(id);
+el("reset").onclick=()=>{current="all";el("kind").value="erase";el("slot").value="1";el("mode").value="cut";el("part").value="full";el("rot").value="";el("g").value="246";el("n").value=1;render()};
+render();
+</script>
