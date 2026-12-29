@@ -1,10 +1,12 @@
 # Circuit library · Qwen4
 
+**[A replicated transfer with a failed control](experiments/cale/MATCH.md)** In study 207, moving two label states reversed 2,318 of 3,046 correct choices. Blocking the same positions one layer later restored 2,314. A donor preserving the answer still caused 1,849 reversals. These states can transmit a switch, but the test cannot identify a stored answer. [View the trials](experiments/cale/match.html)
+
 [WSP timing review](experiments/cale/WSP_REVIEW.md) · [Programmed maze controls and intervention tests](experiments/cale/LOOPED_WSP.md) · [Track a run with Git](REPRODUCE.md#git-provenance)
 
 **[Where does the answer change?](experiments/cale/RESEARCH_PLAN.md)** Studies 201–205 trace an answer choice through two layers. Study 205 recovered the earlier choice in 218 of 240 reversals after blocking two positions. The effect depends on the source layout. [Recompute the scores](REPRODUCE.md#paired-choices) or inspect the [paired intervention protocol](experiments/cale/match_plan.py) for 206–207.
 
-**[Crossing a question with two new labels](REPRODUCE.md#question-crossover)** Studies 208–209 ask whether Qwen4 will choose B when the original answer was A and the donor answer is D. This prediction was fixed after inspecting 206, while 207 was running. [Protocol](experiments/cale/recombine_plan.py) · [Decision rules](experiments/cale/recombine_report.py)
+**[Crossing a question with two new labels](REPRODUCE.md#question-crossover)** Studies 208–209 ask whether Qwen4 will choose B when the original answer was A and the donor answer is D. This prediction was fixed after inspecting 206, while 207 was running. [Protocol](experiments/cale/recombine_plan.py) · [Decision rules](experiments/cale/recombine_report.py) Native questions passed both gates at 3,048 and 3,056 correct out of 3,072. The [unmodified scores](experiments/cale/recombine-native.json) establish eligibility only.
 
 [한국어 요약](README.ko.md) · [Results and limitations](RESULTS.md) · [GPU reproduction](REPRODUCE.md) · [Mask archive](evidence/qwen4-cross-masks.zip)
 

@@ -1,10 +1,12 @@
 # 회로 도서관 실험
 
+**[206·207번 결과](experiments/cale/MATCH.md)** 207번의 원본 정답 3,046건 중 2,318건이 23층 두 글자 이식으로 바뀌었고 그중 2,314건이 24층 차단으로 돌아왔다. 정답을 유지하는 대조에서도 1,849건이 바뀌어 완성된 답을 저장한다는 해석은 보류한다. [문항별 보기](experiments/cale/match.html)
+
 [WSP 가속 근거 검토](experiments/cale/WSP_REVIEW.md) · [미로의 편집·복원 검증](experiments/cale/LOOPED_WSP.md) · [Git 버전 확인](REPRODUCE.md#git-provenance)
 
 **[선택이 바뀌는 위치와 전달 경로](experiments/cale/RESEARCH_PLAN.md)** 205번에서 후보 글자 두 곳을 복구하자 뒤바뀐 240쌍 중 218쌍이 원래 선택으로 돌아왔다. 후보 배치를 유지하면 효과가 작아진다. [검산 방법](REPRODUCE.md#paired-choices) · [206·207번 사전 계획](experiments/cale/match_plan.py)
 
-**[질문과 글자를 교차하는 실험](REPRODUCE.md#question-crossover)** 208·209번은 원래 답이 A이고 출처의 답이 D일 때, 원래 질문에 새 글자를 적용한 B를 고르는지 확인한다. 206번 관찰 후 207번 계산 중에 정한 예측이다. [설계](experiments/cale/recombine_plan.py) · [판정 코드](experiments/cale/recombine_report.py)
+**[질문과 글자를 교차하는 실험](REPRODUCE.md#question-crossover)** 208·209번은 원래 답이 A이고 출처의 답이 D일 때, 원래 질문에 새 글자를 적용한 B를 고르는지 확인한다. 206번 관찰 후 207번 계산 중에 정한 예측이다. [설계](experiments/cale/recombine_plan.py) · [판정 코드](experiments/cale/recombine_report.py) [208·209번 원본](experiments/cale/recombine-native.json)은 각각 3,048/3,072건과 3,056/3,072건을 맞혀 두 묶음 모두 개입 전 기준을 넘었다.
 
 [English](README.md) · [실험별 결과와 한계](RESULTS.md) · [GPU 재현 방법](REPRODUCE.md)
 

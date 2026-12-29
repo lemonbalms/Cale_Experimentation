@@ -1,0 +1,17 @@
+{
+  "purpose": "BF16 arithmetic on synthetic layer inputs only",
+  "layer": 24,
+  "model": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+  "shape": [
+    8,
+    6,
+    8192
+  ],
+  "parameters": 851167424,
+  "branches": 26,
+  "exact_native": true,
+  "exact_keep": true,
+  "forward_unchanged": true,
+  "max_rotation_error": 0.0,
+  "plan": "c2aaa9417beef62e32b07991de1622c47bfea13516d0c05bacf3dc0eb931c942"
+}

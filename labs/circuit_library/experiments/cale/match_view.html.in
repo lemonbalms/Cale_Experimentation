@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>글자와 숫자는 어떻게 답이 될까 · Cale</title>
+<style>
+:root{--paper:#f7f7f2;--ink:#112e3e;--muted:#506574;--line:#d4deda;--teal:#006c61;--light:#e1f4eb;--red:#a04316;--peach:#fbe9dc}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:20px}nav,.bar,.line,.controls,.choice{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+nav,footer,.note,label{color:var(--muted);font-size:13px}a{color:var(--teal);text-underline-offset:4px}nav b,.k{font:700 13px ui-monospace,monospace;letter-spacing:1.5px;color:var(--teal)}
+h1{font-size:clamp(23px,4vw,34px);line-height:1.28;letter-spacing:-1px;margin:25px 0 6px}h2{font-size:19px;margin:0}p{margin:6px 0}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;margin:16px 0;padding:20px}
+button,input,select{background:#fff;border:1px solid #afbfbc;border-radius:8px;color:var(--ink);padding:7px 10px;cursor:pointer;font:inherit}button:hover{border-color:var(--teal)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #358ecb;outline-offset:2px}input{width:70px}
+.controls{justify-content:flex-start;margin:10px 0}.controls label{display:flex;gap:6px;align-items:center}
+#matrix{display:grid;grid-template-columns:1.1fr repeat(3,1fr);gap:6px;align-items:stretch;margin:14px 0 10px}
+#matrix>span{align-self:center;font-weight:650;font-size:14px}#matrix>span small{display:block;color:var(--muted);font-weight:400}
+#matrix button{position:relative;isolation:isolate;text-align:right;padding:9px 12px;font-size:16px;font-weight:650;overflow:hidden;border:1px solid var(--line)}
+#matrix button i{background:var(--peach);position:absolute;left:0;top:0;bottom:0;z-index:-1}
+#matrix button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-2px}
+#matrix button small{font-size:12px;font-weight:400}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.card{padding:15px;border:1px solid var(--line);border-radius:10px;background:#fafbf9}
+.option{display:flex;gap:4px;justify-content:center;align-items:center;padding:10px 3px;background:white;border:1px solid var(--line);font:600 17px ui-monospace,monospace;border-radius:7px}
+.option em{font-style:normal;padding:0 2px;border-radius:3px}.marked{background:#ffe8a3;box-shadow:inset 0 -2px #bc8504}.options{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0}
+.initial,.alt{display:inline-block;font-weight:700;padding:1px 6px;border-radius:4px}.initial{color:var(--teal);background:var(--light)}.alt{color:var(--red);background:var(--peach)}
+#question{font-weight:700;font-size:17px}#question b{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+#triplet{margin-top:9px;padding:12px 0;border-block:1px solid var(--line)}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.results div{padding:10px 13px;border-radius:9px;background:#f2f6f5}
+.results div>strong{display:block;font-size:16px;margin-top:4px}
+.results .active{outline:2px solid var(--ink);outline-offset:-2px}
+.trace{display:grid;grid-template-columns:minmax(132px,1fr) 2fr 58px 48px;gap:12px;align-items:center;border-bottom:1px solid #edf1f0;padding:8px 0}
+.trace strong,.trace span{text-align:right}.trace em{font-style:normal;text-align:center}
+.axis{height:13px;border-radius:3px;background:#edf1f0;position:relative}
+.axis i{display:block;position:absolute;top:0;bottom:0;border-radius:3px}
+.axis:after{position:absolute;left:50%;height:19px;top:-3px;width:1px;content:"";background:#617379}
+.pass{color:var(--teal)}.fail{color:var(--red)}
+summary{cursor:pointer;font-weight:650;margin:14px 0 6px}
+.overflow{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:7px 9px}td:first-child,th:first-child{text-align:left}
+footer{margin:20px 0 36px}#status{padding:22px 0}
+@media(max-width:670px){main{padding:13px}section{padding:13px}.pair{grid-template-columns:1fr}#matrix>span{font-size:12px}#matrix button{font-size:14px;padding:7px 4px}#matrix button small{display:block}.results div{font-size:12px;padding:6px}.results div>strong{font-size:14px}.trace{grid-template-columns:104px 1fr 45px 30px;gap:7px;font-size:12px}.trace em{padding:0}#question{font-size:15px}.option{font-size:15px}}
+</style>
+</head>
+<body><main>
+<nav><b>CALE　/　206 · 207</b><span>Qwen4-35B-A3B　·　<a href="MATCH.md">결과와 한계</a>　<a href="carry.html">앞선 실험</a></span></nav>
+<h1>보기의 글자와 숫자는 어떻게 답이 될까?</h1>
+<p>같은 문제를 두 번 풀되 두 번째에는 보기의 순서를 바꿉니다. 두 번째 문장의 23층 상태를 첫 문장에 일부만 옮겨, 답이 어느 쪽으로 움직이는지 살펴봅니다.</p>
+<div id="status" role="status">저장된 점수를 읽고 있습니다.</div>
+<div id="viewer" hidden>
+<section>
+<div class="line"><h2>어떤 개입에서 반대 답을 골랐을까?</h2><span class="k">01 / 03</span></div>
+<div class="controls">
+<label>문항 묶음<select id="group"><option value="206">206번</option><option value="207" selected>207번</option></select></label>
+<label>계산 조건<select id="layout"><option value="live">전체 재계산</option><option value="fixed">마지막 전문가 입력 일부 고정</option><option value="lock">앞쪽 위치 고정</option><option value="lock_fixed">두 조건 모두 고정</option></select></label>
+<label>측정 지점<select id="stage"><option value="edit">23층에 이식</option><option value="block">24층에서 차단</option><option value="keep">24층에서 유지</option></select></label>
+</div>
+<div id="matrix"></div>
+<p class="note">막대와 숫자는 원본 정답의 반대 후보가 단독 1위인 횟수입니다. 목록 96개를 각각 32가지로 바꾼 3,072건을 셌습니다. 첫 두 줄은 정답이 바뀌고, 아래 두 줄은 정답이 유지됩니다. 칸을 눌러 세부 결과를 확인하세요.</p>
+<div id="triplet"></div>
+<p id="verdict" class="note"></p>
+</section>
+<section>
+<div class="line"><h2>같은 문항에 세 가지 이식을 적용하면</h2><span class="k">02 / 03</span></div>
+<div class="controls">
+<button id="prev" aria-label="이전 문항">←</button>
+<label>문항<input type="number" min="1" max="3072" value="1" id="index"> / 3,072</label>
+<button id="next" aria-label="다음 문항">→</button>
+<button id="find">다음 부분 이식 사례</button>
+</div>
+<div id="question"></div>
+<div class="pair" id="pair"></div>
+<div id="row" class="note"></div>
+<div class="results" id="results"></div>
+<p class="note" id="rule"></p>
+</section>
+<section>
+<div class="line"><h2>24층에서 신호를 끊고 다시 넣으면</h2><span class="k">03 / 03</span></div>
+<p id="legend"></p>
+<div id="paths"></div>
+<p id="summary" aria-live="polite"></p>
+<details><summary>두 방향 대조와 다른 위치까지 비교하기</summary>
+<p class="note">방향 대조는 원래 변화의 길이를 토큰별로 맞춘 뒤 방향을 바꿉니다. 다른 위치 대조는 후보가 아닌 보기의 같은 종류 위치를 사용합니다. 각 열은 다음 글자의 점수이며 확률과 다릅니다.</p>
+<div class="overflow"><table><thead><tr><th>조건</th><th>A</th><th>B</th><th>C</th><th>D</th><th>선택</th></tr></thead><tbody id="details"></tbody></table></div>
+</details>
+</section>
+</div>
+<footer>층 번호는 0부터 시작합니다. 이 화면은 저장된 계산을 보여 줍니다. 하나의 예시만으로 전체 경로를 단정할 수 없습니다. <a href="match_plan.py">기본 검사</a> · <a href="match-factor-plan.json">부분 이식 가설</a> · <a href="match-audit.json">전체 판정</a></footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+(async()=>{
+"use strict";
+const el=id=>document.getElementById(id);
+const doc=JSON.parse(el("data").textContent);
+const letters=["A","B","C","D","동점"];
+const names={letter:"글자만 교환",number:"숫자만 교환",pair:"두 쌍 통째로 교환",outside:"다른 보기 글자 교환"};
+const siteName={tag:"글자 2곳",digits:"숫자 4곳",both:"여섯 곳 모두"};
+const arms={base:"원본",donor:"변경된 문장",edit:"23층 이식","edit.n0":"이식 방향 1","edit.n1":"이식 방향 2",other:"다른 위치 이식",block:"24층 차단","block.n0":"차단 방향 1","block.n1":"차단 방향 2",near:"다른 위치 차단",keep:"24층 유지","keep.n0":"유지 방향 1","keep.n1":"유지 방향 2",rescue:"차단 후 재삽입",revert:"원상복구"};
+const choices=["base","donor","edit","block","keep","rescue","revert"];
+const cache={},countCache=new Map();
+const N=3072,K=doc.keys.length;
+let donor="pair",site="tag",row=0;
+async function unpack(text){
+ const compressed=Uint8Array.from(atob(text),ch=>ch.charCodeAt(0));
+ const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream("deflate"));
+ const bytes=new Uint8Array(await new Response(stream).arrayBuffer());
+ const size=N*K*4;
+ if(bytes.length!==size*2)throw Error("점수 수 불일치");
+ const bits=new Uint32Array(size);
+ for(let i=0;i<size;i++)bits[i]=(bytes[i]<<16)|(bytes[i+size]<<24);
+ return new Float32Array(bits.buffer);
+}
+function read(g,m,l,i,arm){
+ if(arm==="donor"){i=i^doc.masks[m.split("-")[0]];arm="base"}
+ const off=arm==="base"?0:1+doc.arms.indexOf(arm)*4+doc.layouts.indexOf(l);
+ if(off<0||i<0||i>=N)throw Error("잘못된 인덱스");
+ const start=(i*K+off)*4;
+ return cache[g][m].subarray(start,start+4)
+}
+function win(s){let best=Math.max(...s);return s.indexOf(best)===s.lastIndexOf(best)?s.indexOf(best):4}
+function color(v,t){return v===t?"initial":v===(t^1)?"alt":""}
+function badge(v,t){return '<b class="'+color(v,t)+'">'+letters[v]+'</b>'}
+function count(g,m,l,a){
+ const key=[g,m,l,a].join("/");if(countCache.has(key))return countCache.get(key);
+ let n=0;
+ for(let i=0;i<N;i++)if(win(read(g,m,l,i,a))===(doc.groups[g].rows[i][4]^1))n++;
+ countCache.set(key,n);return n
+}
+function pattern(g,l,i,a){
+ const t=doc.groups[g].rows[i][4];
+ const [x,y,z]=doc.sites.map(s=>win(read(g,"pair-"+s,l,i,a)));
+ return x===(t^1)&&y===x&&z===t?"partial":x===t&&y===t&&z===t?"whole":"other"
+}
+function fmt(n){return n.toLocaleString("en-US")}
+function renderMatrix(g,l,a){
+ let grid="<span>바꾼 보기 ↓</span>"+doc.sites.map(s=>"<span>"+siteName[s]+"</span>").join("");
+ for(const d of Object.keys(doc.masks)){
+  grid+="<span>"+names[d]+"<small>정답 "+(doc.masks[d]<3?"변경":"유지")+"</small></span>";
+  for(const s of doc.sites){
+   const k=count(g,d+"-"+s,l,a);
+   grid+='<button id="'+d+"-"+s+'" aria-pressed="'+(s===site&&d===donor)+'" aria-label="'+names[d]+" "+siteName[s]+" "+k+'건"><i style="width:'+100*k/N+'%"></i>'+fmt(k)+' <small>'+ (k*100/N).toFixed(1)+'%</small></button>'
+  }
+ }
+ el("matrix").innerHTML=grid;
+ for(const d of Object.keys(doc.masks))for(const s of doc.sites)el(d+"-"+s).onclick=()=>{donor=d;site=s;refresh()};
+ const trip=doc.groups[g].patterns[l];
+ const pairCount=a==="block"?Array.from({length:N},(_,i)=>pattern(g,l,i,a)).reduce((x,k)=>{x[k]++;return x},{whole:0,partial:0,other:0}):trip[a];
+ el("triplet").innerHTML="<b>두 쌍을 통째로 교환한 문장에서 가져올 때</b><br>글자만·숫자만·모두 이식한 순서로 <b>반대·반대·원래 답</b>은 "+fmt(pairCount.partial)+"건, 세 번 모두 원래 답은 "+fmt(pairCount.whole)+"건, 나머지는 "+fmt(N-pairCount.partial-pairCount.whole)+"건입니다.";
+ const j=doc.joint.pooled.live_fixed,f=doc.factor.pooled.live_fixed;
+ function label(b){return b?'<b class="pass">통과</b>':'<b class="fail">미통과</b>'}
+ const evidence=(donor==="letter"||donor==="number")?j[donor+"-"+site]:null;
+ el("verdict").innerHTML="두 묶음과 기본·마지막 전문가 고정 조건을 함께 판정한 결과입니다. "+(evidence?"선택 전달 "+label(evidence.route)+" · 정답 유지 대조 포함 "+label(evidence.selective_route):"두 쌍 교환 실험의 선택 규칙 "+label(f.choice)+" · 24층 경로까지 "+label(f.path))+" · 전체 배치 평균 기준";
+}
+function renderCase(g,l,a){
+ const m=donor+"-"+site, rows=doc.groups[g].rows, x=rows[row], y=rows[row^doc.masks[donor]], t=x[4], rival=t^1;
+ const get=arm=>read(g,m,l,row,arm);
+ const pick=arm=>win(get(arm));
+ const delta=arm=>get(arm)[rival]-get(arm)[t];
+ const sign=v=>(v>0?"+":"")+v.toFixed(2);
+ function card(name,r,b){
+  const slots=Array.from(r[2],(letter,j)=>{
+   const marked=Math.floor(j/2)===(row>>4&1);
+   return '<div class="option"><em class="'+(marked&&site!=="digits"?"marked":"")+'">'+letter+'</em><em class="'+(marked&&site!=="tag"?"marked":"")+'">'+r[3][j]+'</em></div>';
+  }).join("");
+  return '<div class="card"><b>'+name+'</b><div class="options">'+slots+'</div>정답 '+badge(r[4],t)+'　모델 선택 '+badge(pick(b),t)+'</div>'
+ }
+ el("index").value=row+1;
+ el("question").innerHTML=x[1].map((v,j)=>j===(x[5]?3:0)?"<b>"+v+"</b>":v).join("　")+"　·　목록의 맨 "+(x[5]?"뒤":"앞")+"에 있는 수를 골라 주세요.";
+ el("pair").innerHTML=card("원본",x,"base")+card(names[donor],y,"donor");
+ el("row").textContent=x[0]+"　·　바꾼 보기에서 노란색 위치의 상태를 가져와 원본에 넣습니다.";
+ el("results").innerHTML=doc.sites.map(s=>{
+  const v=read(g,donor+"-"+s,l,row,a);
+  return '<div class="'+(s===site?"active":"")+'">'+siteName[s]+"<strong>"+badge(win(v),t)+"　"+sign(v[rival]-v[t])+"</strong></div>"
+ }).join("");
+ el("rule").innerHTML=arms[a]+" 결과 · "+(donor==="pair"?"답 전체가 전달되면 "+[t,t,t].map(v=>letters[v]).join("·")+", 두 요소가 따로 전달되고 결합되면 "+[rival,rival,t].map(v=>letters[v]).join("·")+"를 예상합니다.":"이식한 위치에서 바뀐 정보만 옮겨졌다고 가정할 때의 세 예상은 "+doc.sites.map(s=>letters[(donor==="letter"&&s!=="digits"||donor==="number"&&s!=="tag")?rival:t]).join("·")+"입니다.");
+ el("legend").innerHTML=siteName[site]+" · 왼쪽은 "+badge(t,t)+" 우세, 오른쪽은 "+badge(rival,t)+" 우세입니다. 숫자는 "+letters[rival]+" 점수에서 "+letters[t]+" 점수를 뺀 값입니다. 선택은 A~D 전체에서 정합니다.";
+ const scale=Math.max(1,...choices.map(k=>Math.abs(delta(k))));
+ el("paths").innerHTML=choices.map(k=>{
+  const v=delta(k),w=50*Math.abs(v)/scale;
+  return '<div class="trace"><div>'+arms[k]+'</div><div class="axis"><i style="background:var(--'+(v>0?"red":"teal")+');width:'+w+'%;left:'+(v>0?50:50-w)+'%"></i></div><span>'+sign(v)+'</span><em class="'+color(pick(k),t)+'">'+letters[pick(k)]+'</em></div>'
+ }).join("");
+ el("summary").innerHTML="선택은 이식 후 "+badge(pick("edit"),t)+", 해당 위치를 원본으로 복구하면 "+badge(pick("block"),t)+", 그 위치만 유지하면 "+badge(pick("keep"),t)+"입니다. 재삽입과 원상복구는 각각 이식·원본의 네 점수까지 일치했습니다.";
+ el("details").innerHTML=Object.keys(arms).map(k=>"<tr><td>"+arms[k]+"</td>"+Array.from(get(k),v=>"<td>"+v+"</td>").join("")+"<td>"+badge(pick(k),t)+"</td></tr>").join("");
+}
+function refresh(){
+ const g=el("group").value,l=el("layout").value,a=el("stage").value;
+ renderMatrix(g,l,a);renderCase(g,l,a);
+}
+function setRow(i){row=(i+N)%N;renderCase(el("group").value,el("layout").value,el("stage").value)}
+for(const k of ["group","layout","stage"])el(k).onchange=refresh;
+el("index").onchange=()=>setRow(Math.min(N,Math.max(1,Math.trunc(Number(el("index").value))||1))-1);
+el("prev").onclick=()=>setRow(row-1);el("next").onclick=()=>setRow(row+1);
+el("find").onclick=()=>{
+ for(let j=1;j<=N;j++){
+  const i=(row+j)%N;
+  if(pattern(el("group").value,el("layout").value,i,el("stage").value)==="partial"){
+   row=i;donor="pair";refresh();return;
+  }
+ }
+ el("row").textContent="현재 조건에서는 세 선택이 반대·반대·원래 답인 사례가 없습니다.";
+};
+try{
+ for(const [g,group] of Object.entries(doc.groups)){
+  cache[g]={};
+  for(const [k,v] of Object.entries(group.modes))cache[g][k]=await unpack(v);
+ }
+ refresh();el("status").hidden=true;el("viewer").hidden=false;
+}catch(e){el("status").textContent="점수를 불러오지 못했습니다. 최신 브라우저로 다시 열어 주세요. "+e.message; throw e}
+})();
+</script>
+</body></html>

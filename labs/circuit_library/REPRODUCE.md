@@ -91,7 +91,15 @@ python -m experiments.cale.carry_endpoint | cmp - experiments/cale/carry-endpoin
 python -m experiments.cale.match_data | cmp - experiments/cale/match-native.json
 node tests/cale_flank_viewer.cjs
 node tests/cale_carry_viewer.cjs
+python -m experiments.cale.match_report | cmp - experiments/cale/match-audit.json
+python -m experiments.cale.match_factor | cmp - experiments/cale/match-factor.json
+python -m experiments.cale.match_transitions | cmp - experiments/cale/match-transitions.json
+python -m experiments.cale.match_context | cmp - experiments/cale/match-context.json
+node tests/cale_match_viewer.cjs
+python -m experiments.cale.recombine_data | cmp - experiments/cale/recombine-native.json
 ```
+
+[Studies 206 and 207](experiments/cale/MATCH.md) include 144 trial files. The transition intersection is descriptive. The [number-context comparison](experiments/cale/MATCH_CONTEXT_PLAN.md) was defined after inspecting 206 and before inspecting the 207 directional aggregates. The [layer 24 decomposition](experiments/cale/write24-plan.json) is conditional on this transfer. It reuses the same items. Only its synthetic-input CPU check is included here. Run `python -m experiments.cale.write24_cpu "$SRC" | cmp - experiments/cale/write24-cpu.json` with the original checkpoint.
 
 ### Fresh GPU trials for 206 and 207
 
