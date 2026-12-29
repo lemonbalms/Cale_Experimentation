@@ -1,0 +1,560 @@
+{
+  "hashes": {
+    "crossing-251a/base-0.json": "0a9e6e92a0d50f29f6e0a779b269188fbee8203bb97868fe758e554b4b0f3dd2",
+    "crossing-251a/base-1.json": "605994566255a76c36267364d0d238dd49c443b2d2836268d94e0897223aaaa2",
+    "crossing-251a/base-2.json": "b657428c4105312654ed05334ed235420021dec21d9aca901a9463c37bbe2d15",
+    "crossing-251b/base-0.json": "ae0ec45891f13f37b1bff4f6c548fe55af888b0bd70a447c63f6931eb8b3f4ab",
+    "crossing-251b/base-1.json": "fbc64359161a7c172afc2c3102fc36af404e8f2d59f3da8635861901757bf597",
+    "crossing-251b/base-2.json": "9e9cdddb41a252b1a6ee62bce289471f0d9d63833feeadb8b2495a5cf05b3c8e",
+    "crossing-252a/base-0.json": "5decebec24dec46c757c0d5da5070c21323ebd0073a34f0a40482dca6cd7db39",
+    "crossing-252a/base-1.json": "21edca4148b9cdaa4a25c5196eec7211bdfb202e051ba608f149c6bee068085d",
+    "crossing-252a/base-2.json": "e3717efe12c680c57f175c1f3d6e5191e779c0747476d29247f477b60883c48f",
+    "crossing-252b/base-0.json": "f76968faa307596db3829bb135a657b9a91bcc851c31114cb7a584ae6e9aced1",
+    "crossing-252b/base-1.json": "acc1875994789a1236a9114143934003635f41603c349fe1a125d37a59f211e8",
+    "crossing-252b/base-2.json": "d5e59c2658793f513b6433f9e8fa5619d1a9d705be2990ed449775e21e80c1e1"
+  },
+  "inputs": "33bd78c3812067c306de98861e02defb513681ea9fc8d3d74cd2f3dfb7552c72",
+  "groups": {
+    "251": {
+      "original": {
+        "pass": true,
+        "counts": [
+          96,
+          96,
+          93,
+          94
+        ],
+        "pairs": [
+          96,
+          91,
+          93,
+          94
+        ],
+        "tests": {
+          "0.choice": {
+            "mean": 1.0,
+            "threshold": 0,
+            "panels": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "lower": [
+              1.0
+            ],
+            "pass": true
+          },
+          "1.choice": {
+            "mean": 1.0,
+            "threshold": 0,
+            "panels": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "lower": [
+              1.0
+            ],
+            "pass": true
+          },
+          "2.choice": {
+            "mean": 0.9375,
+            "threshold": 0,
+            "panels": [
+              1.0,
+              0.833333333,
+              1.0,
+              0.916666667
+            ],
+            "lower": [
+              0.770833333
+            ],
+            "pass": true
+          },
+          "3.choice": {
+            "mean": 0.958333333,
+            "threshold": 0,
+            "panels": [
+              1.0,
+              1.0,
+              1.0,
+              0.833333333
+            ],
+            "lower": [
+              0.833333333
+            ],
+            "pass": true
+          },
+          "0.margin": {
+            "mean": 9.773111979,
+            "threshold": 0,
+            "panels": [
+              9.4375,
+              9.619791667,
+              9.505208333,
+              10.529947917
+            ],
+            "lower": [
+              8.849609375,
+              8.842447917
+            ],
+            "pass": true
+          },
+          "1.margin": {
+            "mean": 10.110839844,
+            "threshold": 0,
+            "panels": [
+              9.631510417,
+              10.130208333,
+              9.777994792,
+              10.903645833
+            ],
+            "lower": [
+              9.257161458,
+              9.250488281
+            ],
+            "pass": true
+          },
+          "2.margin": {
+            "mean": 8.690429688,
+            "threshold": 0,
+            "panels": [
+              8.997395833,
+              8.48828125,
+              8.833333333,
+              8.442708333
+            ],
+            "lower": [
+              7.479166667,
+              7.484375
+            ],
+            "pass": true
+          },
+          "3.margin": {
+            "mean": 8.419108073,
+            "threshold": 0,
+            "panels": [
+              8.485677083,
+              8.727864583,
+              8.529296875,
+              7.93359375
+            ],
+            "lower": [
+              7.034667969,
+              7.025227865
+            ],
+            "pass": true
+          }
+        }
+      },
+      "matched": {
+        "pass": true,
+        "counts": [
+          96,
+          96,
+          96,
+          96
+        ],
+        "pairs": [
+          96,
+          96,
+          96,
+          96
+        ],
+        "tests": {
+          "0.choice": {
+            "mean": 1.0,
+            "threshold": 0,
+            "panels": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "lower": [
+              1.0
+            ],
+            "pass": true
+          },
+          "1.choice": {
+            "mean": 1.0,
+            "threshold": 0,
+            "panels": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "lower": [
+              1.0
+            ],
+            "pass": true
+          },
+          "2.choice": {
+            "mean": 1.0,
+            "threshold": 0,
+            "panels": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "lower": [
+              1.0
+            ],
+            "pass": true
+          },
+          "3.choice": {
+            "mean": 1.0,
+            "threshold": 0,
+            "panels": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "lower": [
+              1.0
+            ],
+            "pass": true
+          },
+          "0.margin": {
+            "mean": 9.37483724,
+            "threshold": 0,
+            "panels": [
+              8.91796875,
+              9.505208333,
+              9.082682292,
+              9.993489583
+            ],
+            "lower": [
+              8.787760417,
+              8.791503906
+            ],
+            "pass": true
+          },
+          "1.margin": {
+            "mean": 10.9296875,
+            "threshold": 0,
+            "panels": [
+              11.091145833,
+              11.018229167,
+              10.84375,
+              10.765625
+            ],
+            "lower": [
+              10.311848958,
+              10.322265625
+            ],
+            "pass": true
+          },
+          "2.margin": {
+            "mean": 8.164713542,
+            "threshold": 0,
+            "panels": [
+              8.0703125,
+              7.895833333,
+              8.763020833,
+              7.9296875
+            ],
+            "lower": [
+              7.374023438,
+              7.361979167
+            ],
+            "pass": true
+          },
+          "3.margin": {
+            "mean": 9.666503906,
+            "threshold": 0,
+            "panels": [
+              9.932291667,
+              9.592447917,
+              9.569661458,
+              9.571614583
+            ],
+            "lower": [
+              8.669433594,
+              8.680826823
+            ],
+            "pass": true
+          }
+        }
+      },
+      "all_correct": 756,
+      "total": 768
+    },
+    "252": {
+      "original": {
+        "pass": true,
+        "counts": [
+          96,
+          96,
+          95,
+          94
+        ],
+        "pairs": [
+          96,
+          93,
+          95,
+          94
+        ],
+        "tests": {
+          "0.choice": {
+            "mean": 1.0,
+            "threshold": 0,
+            "panels": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "lower": [
+              1.0
+            ],
+            "pass": true
+          },
+          "1.choice": {
+            "mean": 1.0,
+            "threshold": 0,
+            "panels": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "lower": [
+              1.0
+            ],
+            "pass": true
+          },
+          "2.choice": {
+            "mean": 0.979166667,
+            "threshold": 0,
+            "panels": [
+              1.0,
+              1.0,
+              1.0,
+              0.916666667
+            ],
+            "lower": [
+              0.875
+            ],
+            "pass": true
+          },
+          "3.choice": {
+            "mean": 0.958333333,
+            "threshold": 0,
+            "panels": [
+              1.0,
+              0.916666667,
+              1.0,
+              0.916666667
+            ],
+            "lower": [
+              0.8125
+            ],
+            "pass": true
+          },
+          "0.margin": {
+            "mean": 10.262207031,
+            "threshold": 0,
+            "panels": [
+              10.280598958,
+              11.005208333,
+              10.055989583,
+              9.70703125
+            ],
+            "lower": [
+              9.342773438,
+              9.342447917
+            ],
+            "pass": true
+          },
+          "1.margin": {
+            "mean": 9.775065104,
+            "threshold": 0,
+            "panels": [
+              9.819010417,
+              10.180989583,
+              9.220052083,
+              9.880208333
+            ],
+            "lower": [
+              8.860677083,
+              8.861653646
+            ],
+            "pass": true
+          },
+          "2.margin": {
+            "mean": 8.297851562,
+            "threshold": 0,
+            "panels": [
+              8.995442708,
+              8.69921875,
+              8.926432292,
+              6.5703125
+            ],
+            "lower": [
+              7.099121094,
+              7.12109375
+            ],
+            "pass": true
+          },
+          "3.margin": {
+            "mean": 8.208821615,
+            "threshold": 0,
+            "panels": [
+              9.131510417,
+              7.067708333,
+              8.533203125,
+              8.102864583
+            ],
+            "lower": [
+              6.901529948,
+              6.912272135
+            ],
+            "pass": true
+          }
+        }
+      },
+      "matched": {
+        "pass": true,
+        "counts": [
+          96,
+          96,
+          94,
+          96
+        ],
+        "pairs": [
+          96,
+          94,
+          94,
+          96
+        ],
+        "tests": {
+          "0.choice": {
+            "mean": 1.0,
+            "threshold": 0,
+            "panels": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "lower": [
+              1.0
+            ],
+            "pass": true
+          },
+          "1.choice": {
+            "mean": 1.0,
+            "threshold": 0,
+            "panels": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "lower": [
+              1.0
+            ],
+            "pass": true
+          },
+          "2.choice": {
+            "mean": 0.958333333,
+            "threshold": 0,
+            "panels": [
+              0.916666667,
+              0.916666667,
+              1.0,
+              1.0
+            ],
+            "lower": [
+              0.8125
+            ],
+            "pass": true
+          },
+          "3.choice": {
+            "mean": 1.0,
+            "threshold": 0,
+            "panels": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "lower": [
+              1.0
+            ],
+            "pass": true
+          },
+          "0.margin": {
+            "mean": 9.610839844,
+            "threshold": 0,
+            "panels": [
+              9.672526042,
+              9.665364583,
+              9.243489583,
+              9.861979167
+            ],
+            "lower": [
+              9.02734375,
+              9.024414062
+            ],
+            "pass": true
+          },
+          "1.margin": {
+            "mean": 10.943033854,
+            "threshold": 0,
+            "panels": [
+              11.415364583,
+              10.768229167,
+              11.466145833,
+              10.122395833
+            ],
+            "lower": [
+              10.244791667,
+              10.23828125
+            ],
+            "pass": true
+          },
+          "2.margin": {
+            "mean": 7.524414062,
+            "threshold": 0,
+            "panels": [
+              8.026041667,
+              7.221354167,
+              8.265625,
+              6.584635417
+            ],
+            "lower": [
+              6.466471354,
+              6.471679688
+            ],
+            "pass": true
+          },
+          "3.margin": {
+            "mean": 9.802408854,
+            "threshold": 0,
+            "panels": [
+              10.333984375,
+              9.355794271,
+              10.172200521,
+              9.34765625
+            ],
+            "lower": [
+              8.965901693,
+              8.965169271
+            ],
+            "pass": true
+          }
+        }
+      },
+      "all_correct": 758,
+      "total": 768
+    }
+  },
+  "eligible": true
+}

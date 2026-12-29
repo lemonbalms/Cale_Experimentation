@@ -2,6 +2,54 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Endpoint signals and component screens
+
+Studies 251 and 252 varied source and destination labels. Study 254 identified three sets of expert channels and one projection edit. The 255 screen used existing problems across ten tasks. No combination passed its registration criteria. Studies 256–259 used unforced vocabulary scores to test the selection of one letter from four. Only the Korean prompts cleared both native panels. Read [the interpretation and its limits](experiments/cale/PIVOT.md) before treating any change as a transferable skill.
+
+### CPU replay
+
+From `labs/circuit_library` use Python 3.12 and the dependencies in `requirements.txt`. Limit numerical libraries to one thread on shared machines. The reports print JSON to standard output. The regression tests compare the reconstructed summaries to the checked-in evidence, including every native miss.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.crossing_data
+python -m experiments.cale.crossing_report --physical
+python -m experiments.cale.shelf_report
+python -m experiments.cale.pivot_report
+python -m experiments.cale.pivot_gate
+python -m experiments.cale.pivot_readout
+python -m experiments.cale.pivot_sensitivity
+python -m pytest -q tests/test_cale_crossing*.py tests/test_cale_shelf*.py tests/test_cale_pivot*.py
+```
+
+The 251/252 position arms and study 253 were not run. Keep the physical-only flag. The 255 materialized question set is the canonical input for score checks. The branch includes numeric first-step scores for the alphabet and the top two vocabulary IDs, together with hash-bound plans. No token sequence was generated for the endpoint trials.
+
+### Model replay limits
+
+Exact GPU reruns require the original BF16 checkpoint, the packed trunk, the original matched channel bank from `specificity-3` and the private calibration tensors required by `readmap_gpu.calibrated`. The weight bundles and private tensors are excluded. A CPU audit can verify the archived outcomes and controls. Rebuilding the interventions requires these additional artifacts or a separately versioned replication. Keep a fresh output directory and never replace the checked-in hashes to make a new run pass.
+
+With these dependencies already present, set `SOURCE`, `PACKED`, `HISTORY` and a fresh `OUT`. Use one visible GPU per worker. Run each of the three shards exactly once per phase. The path phase validates all native shards against the frozen reference before running. Study 260 uses the same Korean lists and requires the exact study 259 score hashes. It is a batch sensitivity check. Count each list once. A new platform can change BF16 results and fail that check.
+
+```sh
+mkdir -p "$OUT/pivot-256" "$OUT/pivot-257" "$OUT/shelf-255"
+python -m experiments.cale.shelf_pack "$HISTORY" "$SOURCE" "$OUT/shelf-254"
+for job in 0 1 2; do
+  for wave in 0 1 2; do
+    python -m experiments.cale.shelf_gpu "$OUT/shelf-255" "$PACKED" "$SOURCE" "$OUT/shelf-254" "$job" "$wave"
+  done
+  python -m experiments.cale.pivot_gpu "$OUT/pivot-256" "$PACKED" "$SOURCE" "$OUT/shelf-254" "$job"
+  python -m experiments.cale.pivot_native_gpu "$OUT/pivot-257" "$PACKED" "$SOURCE" "$OUT/shelf-254" "$job"
+done
+for job in 0 1 2; do
+  python -m experiments.cale.pivot_path_gpu "$OUT/pivot-257" "$PACKED" "$SOURCE" "$OUT/shelf-254" "$job"
+done
+for job in 0 1 2; do
+  python -m experiments.cale.pivot_joint_gpu "$OUT/pivot-257" "$PACKED" "$SOURCE" "$OUT/shelf-254" "$job"
+done
+```
+
+To audit newly generated scores, call the report modules' `main(Path(...))` with the fresh output root. The default root always refers to the published reference scores.
+
 ## GPU environment
 
 Run from `labs/circuit_library` in a Python 3.12 virtual environment. The reference system had four 48 GB L40S cards, PyTorch 2.9.1+cu128 and Transformers 5.27.0. Install an appropriate PyTorch build for your platform. The original run used the following versions. These are research dependencies and may require the same package distribution channel as the original environment.

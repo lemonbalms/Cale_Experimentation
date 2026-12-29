@@ -1,0 +1,50 @@
+{
+  "280477": {
+    "seed": 280477,
+    "rows": "5464fc51110a6dd2eeb48c41000905c4be06df1715630b476bce5a563d560ff4",
+    "input": {
+      "prompts": "5e9b79667f148f86b200d468fa3e39d10ad92754ef5e989309025cdecb594f0e",
+      "tokens": "a7e791b96d191a7a83cbaab5966d4eedb9e9d30e14f6f4880bfa63614572cf64",
+      "lengths": [
+        94
+      ]
+    },
+    "rules": "fa907147c922f773a61416b0a23d42cdd03fe6e0bcf8ab91e83ec6af491b37fb"
+  },
+  "280484": {
+    "seed": 280484,
+    "rows": "a0d231fafde85912170f5638865e17b294fdf0da485863a735575eb28514c348",
+    "input": {
+      "prompts": "a7233ec5d1c5864547860a61111a2bda984bec00e27abce9ee1c1e8149c95c34",
+      "tokens": "55d3d392d2ef7a578e2b5bc5c0be09672b9ada6995e218d30a2fbfa323cd6d68",
+      "lengths": [
+        94
+      ]
+    },
+    "rules": "fa907147c922f773a61416b0a23d42cdd03fe6e0bcf8ab91e83ec6af491b37fb"
+  },
+  "280485": {
+    "seed": 280485,
+    "rows": "b40b60c76f2efed7756af7ba40a53b3c9f5c0946ab7c855a8f49746724e1240d",
+    "input": {
+      "prompts": "80c5b0895a6759e80072b1c8c318b9825a44cb7ee086186659718e14ca580c62",
+      "tokens": "72a25468fde0ecb709880954f0d34fb9eecf9d7e25ab2e66dc299c85ba218313",
+      "lengths": [
+        94
+      ]
+    },
+    "rules": "fa907147c922f773a61416b0a23d42cdd03fe6e0bcf8ab91e83ec6af491b37fb"
+  },
+  "280489": {
+    "seed": 280489,
+    "rows": "a1f8d5e80092125d5584b099bdf5070b79d57a42225ad84d62b5d2f1b3cce700",
+    "input": {
+      "prompts": "6de4ce33592893217002436c03e49dde64998888135af04206be192ce980e1ec",
+      "tokens": "68210cc6dbff80bd9d2450c3fc1934a3c0732ab6ac968c559032fc406aaeebd7",
+      "lengths": [
+        94
+      ]
+    },
+    "rules": "fa907147c922f773a61416b0a23d42cdd03fe6e0bcf8ab91e83ec6af491b37fb"
+  }
+}
