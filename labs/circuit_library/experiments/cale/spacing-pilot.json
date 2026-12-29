@@ -1,0 +1,123 @@
+{
+  "plan": {
+    "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+    "seed": 280350,
+    "lists": 12,
+    "masks": [
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "purpose": "Reuse only the first 12 lists in 210a. Assess whether arbitrary label orders and alternate token boundaries admit the original task. No activation edits. Measure all six layouts on identical questions, numbers, letters and slot choices.",
+    "rule": "Keep arbitrary label pairs for the planned confirmation if every form reaches 85% correct unique choices overall and at least 75% for each of six unordered pairs. Otherwise separate eligible and ineligible layouts and design the new study before collecting any new lists."
+  },
+  "files": [
+    "8168d0fb1de7a2116ef024414ccf196035d05d42cd035d5ac29c563ee4df9546",
+    "2ce2a2aa54258767f67bba5e94b62ac0eba65e9b492abf633305c1ace68143d2",
+    "c3a31ffce29e2e1088dd7b89c6278d60777760b2de3b18ff123c180860d13471"
+  ],
+  "input": {
+    "prompts": "e0de0658fdc000ce01e7ef405d6803400f094d848a96386e298323611f2f7972",
+    "tokens": "5c03caa81931b391c8a7921b630d343a6a4a99c9bbce8ab59aa269fa7d619006",
+    "lengths": [
+      94,
+      95
+    ]
+  },
+  "by_form": {
+    "-1": {
+      "n": 576,
+      "right": 574,
+      "ties": 0,
+      "by_pair": {
+        "AB": 96,
+        "AC": 96,
+        "AD": 96,
+        "BC": 94,
+        "BD": 96,
+        "CD": 96
+      },
+      "mean_margin": 9.54562717013889,
+      "pass": true
+    },
+    "0": {
+      "n": 576,
+      "right": 570,
+      "ties": 0,
+      "by_pair": {
+        "AB": 96,
+        "AC": 96,
+        "AD": 96,
+        "BC": 94,
+        "BD": 95,
+        "CD": 93
+      },
+      "mean_margin": 9.582661946614584,
+      "pass": true
+    },
+    "1": {
+      "n": 576,
+      "right": 568,
+      "ties": 0,
+      "by_pair": {
+        "AB": 95,
+        "AC": 96,
+        "AD": 96,
+        "BC": 92,
+        "BD": 94,
+        "CD": 95
+      },
+      "mean_margin": 9.717122395833334,
+      "pass": true
+    },
+    "2": {
+      "n": 576,
+      "right": 552,
+      "ties": 0,
+      "by_pair": {
+        "AB": 93,
+        "AC": 96,
+        "AD": 96,
+        "BC": 95,
+        "BD": 95,
+        "CD": 77
+      },
+      "mean_margin": 8.504692925347221,
+      "pass": true
+    },
+    "3": {
+      "n": 576,
+      "right": 554,
+      "ties": 0,
+      "by_pair": {
+        "AB": 93,
+        "AC": 96,
+        "AD": 95,
+        "BC": 96,
+        "BD": 84,
+        "CD": 90
+      },
+      "mean_margin": 8.540283203125,
+      "pass": true
+    },
+    "4": {
+      "n": 576,
+      "right": 569,
+      "ties": 0,
+      "by_pair": {
+        "AB": 96,
+        "AC": 96,
+        "AD": 96,
+        "BC": 94,
+        "BD": 95,
+        "CD": 92
+      },
+      "mean_margin": 9.462041219075521,
+      "pass": true
+    }
+  },
+  "pass": true
+}

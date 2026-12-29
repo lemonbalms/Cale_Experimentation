@@ -402,3 +402,89 @@ The separate [boundary check](experiments/cale/boundary_probe.py) reuses calibra
 ```sh
 CUDA_VISIBLE_DEVICES="" python -m experiments.cale.boundary_probe "$RUN/55-blend" | tail -n 1 | cmp - experiments/cale/boundary-probe.json
 ```
+
+## Matched token boundaries
+
+Run from this directory. The [Korean report](experiments/cale/SPACING.md) and [offline explorer](experiments/cale/single.html) distinguish natural choices, activation edits and same-input batch controls. The three stages used the same Qwen4 checkpoint, original experts, and four next-letter logits. A tie is a separate outcome. For a CPU replay use the commands under the final heading of the report. The last command checks the embedded scores against each original shard with Node.js.
+
+### Study order
+
+1. Calibration reused 12 lists from 210a and crossed every label permutation with two slots and six input forms. The pilot checks each spelling and each unordered front pair. It provides no independent evidence.
+2. Studies 212 and 213 used 192 unseen lists. Both failed the original native gate. Preserve the negative results in [spacing-native.json](experiments/cale/spacing-native.json). Do not collect interventions on them. The [BD diagnosis](experiments/cale/spacing-failures.json) motivated a paired prediction.
+3. Studies 214 and 215 used another 192 lists. The transfer test kept five forms, including a separate 94-token reference. The diagnostic crossed four letter pairs and both orders with four forms of the same 95-token text on the same lists. They share some prompts. The diagnostic does not contribute any activation edits. Check [single-native.json](experiments/cale/single-native.json) before running the latter.
+4. [Batch controls](experiments/cale/companions_plan.py) followed the discovery that some duplicate prompts changed winners in different batches. Interpret these controls as repeated measurements. The additional [slot and order decomposition](experiments/cale/single_partition.py) is descriptive. Both were specified during acquisition of the activation edits. An additional [first closing bracket contrast](experiments/cale/single-bracket-plan.json) was fixed after reading 214 and before inspecting the intervention scores of 215. Only 215 tests it. The public upload followed the run.
+
+### Fresh scores with the same checkpoint
+
+The original software environment, GPU, packed input weights at `$RUN/55-blend` and full source model at `$SRC` are described above. Use a clean output directory. Retain batch size, row order, absence of padding and intact shard IDs. In particular, do not pass alternate tokens through a decode/re-encode round trip. Keep each process on a single GPU with sufficient free memory. Run the following in Bash. On a different stack native outcomes may differ, in which case apply the original gates and keep the new raw records separate.
+
+```bash
+set -euo pipefail
+export CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+mkdir -p results
+out=$(mktemp -d results/boundaries.XXXXXXXX)
+mkdir "$out/spacing-pilot"
+for j in 0 1 2; do
+  python -m experiments.cale.spacing_native "$out/spacing-pilot" "$RUN/55-blend" "$SRC" "$j" --pilot
+done
+python - "$out" <<'PY'
+import sys
+from pathlib import Path
+from experiments.cale import full, spacing_pilot
+root = Path(sys.argv[1])
+r = spacing_pilot.report(root / "spacing-pilot")
+full.dump(root / "spacing-pilot.json", r)
+if not r["pass"]:
+    raise SystemExit("Pilot not qualified")
+PY
+for d in spacing-{212,213}{a,b} single-{214,215}{a,b}; do
+  mkdir "$out/$d"
+  cp experiments/cale/"$d"/{rules,predictions}.json "$out/$d/"
+  args=()
+  if [[ $d = single-* ]]; then args=(--single); fi
+  for j in 0 1 2; do
+    python -m experiments.cale.spacing_native "$out/$d" "$RUN/55-blend" "$SRC" "$j" "${args[@]}"
+  done
+done
+python -m experiments.cale.spacing_data "$out" > "$out/spacing-native.json"
+python -m experiments.cale.single_data "$out" > "$out/single-native.json"
+python - "$out" <<'PY'
+import sys
+from pathlib import Path
+from experiments.cale import single_data
+single_data.gate(Path(sys.argv[1]))
+PY
+for d in single-{214,215}{a,b}; do
+  for j in 0 1 2; do
+    python -m experiments.cale.single_gpu "$out/$d" "$RUN/55-blend" "$SRC" "$j"
+    python -m experiments.cale.companions_gpu "$out/$d" "$RUN/55-blend" "$SRC" "$j"
+  done
+done
+cp experiments/cale/{single_view.html.in,single-bracket-plan.json} "$out/"
+python - "$out" <<'PY'
+import json
+import sys
+from pathlib import Path
+from experiments.cale import (
+    companions_report, single_figure, single_partition, single_repeats,
+    single_report, single_bracket, spacing_failures, preflight,
+)
+root = Path(sys.argv[1])
+jobs = [
+    ("single-repeats", single_repeats),
+    ("single-audit", single_report),
+    ("single-partition", single_partition),
+    ("single-bracket", single_bracket),
+    ("companions-audit", companions_report),
+]
+if not any(v["pass"] for v in preflight.read(root / "spacing-native.json").values()):
+    jobs.append(("spacing-failures", spacing_failures))
+for key, module in jobs:
+    with (root / (key + ".json")).open("x") as f:
+        print(json.dumps(module.report(root), indent=2, allow_nan=False), file=f)
+with (root / "single.html").open("x") as f:
+    f.write(single_figure.build(root))
+PY
+```
+
+The local pre-run manifest bound 817 source and native input files to the exact private worktree revision. The public lab includes the runnable subset and no private Git repository, host settings, model weights, activation tensors or model-generated transcripts. Compare the trial references, protocol digests, paired logits and component checks. Execution times are allowed to differ.

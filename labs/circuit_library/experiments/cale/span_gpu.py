@@ -95,11 +95,13 @@ def initial(layer, b, h):
     return native.cpu(), {k: states[k].cpu() for k in p.ARMS}, log
 
 
-def propagate(lm, head, load, blocks, ref, offset):
+def propagate(
+    lm, head, load, blocks, ref, offset, *, spec=p, reader=data, splice=initial
+):
     layer = load(24)
     current, states, logs = [], [], []
     for b in blocks:
-        native, arms, log = initial(layer, b, b.pop("layer23").cuda())
+        native, arms, log = splice(layer, b, b.pop("layer23").cuda())
         current.append(native)
         states.append(arms)
         logs.append(log)
@@ -125,9 +127,9 @@ def propagate(lm, head, load, blocks, ref, offset):
     for j, b in enumerate(blocks):
         raw = [ref["scores"][k] for k in b["ids"]]
         dense = final.finish(
-            layer, b, current[j].cuda(), states[j], raw, lm, head, spec=p
+            layer, b, current[j].cuda(), states[j], raw, lm, head, spec=spec
         )
-        data.verify_scores(dense.numpy(), torch.tensor(raw).numpy())
+        reader.verify_scores(dense.numpy(), torch.tensor(raw).numpy())
         scores.append(dense)
         states[j] = None
     st.release(layer)
@@ -135,25 +137,27 @@ def propagate(lm, head, load, blocks, ref, offset):
 
 
 @torch.inference_mode()
-def run(folder, packed, source, job, smoke):
-    seed = p.verify(folder)
-    gates = data.gate(folder.parent)
+def run_study(
+    folder, packed, source, job, smoke, *, spec, reader, batches, splice, name
+):
+    seed = spec.verify(folder)
+    gates = reader.gate(folder.parent)
     ref = preflight.read(folder / f"plain-{job}.json")
-    cohort = next(k for k, seeds in p.COHORTS.items() if seed in seeds)
+    cohort = next(k for k, seeds in spec.COHORTS.items() if seed in seeds)
     check(
         lab_plan.digest(ref)
-        == gates[cohort]["references"][3 * p.COHORTS[cohort].index(seed) + job],
+        == gates[cohort]["references"][3 * spec.COHORTS[cohort].index(seed) + job],
         "reference drift",
     )
-    dst = folder / f"span-{job}.json"
+    dst = folder / f"{name}-{job}.json"
     check(not dst.exists() or smoke, "existing results")
     lm, head, tok = st.load_trunk(packed)
-    rows, blocks, info = n.batches(seed, job, tok, lm, spec=p)
-    meta = data.identity(rows, ref, job)
+    rows, blocks, info = batches(seed, job, tok, lm, spec=spec)
+    meta = reader.identity(rows, ref, job)
     check(
         ref["input"] == info
         and ref["rows"] == lab_plan.digest(rows)
-        and final.keys(p) == p.KEYS,
+        and final.keys(spec) == spec.KEYS,
         "input drift",
     )
     check(meta["ids"] == [i for b in blocks for i in b["ids"]], "batch order")
@@ -174,25 +178,33 @@ def run(folder, packed, source, job, smoke):
         for b in blocks:
             b["layer23"] = st.forward(layer, b, b["layer23"]).cpu()
         st.release(layer)
-    h = blocks[0]["layer23"]
+    h = max((b["layer23"] for b in blocks), key=torch.Tensor.numel)
     print("source", seed, job, tuple(h.shape), flush=True)
     # Keep at most 12 GiB of CPU states per shard. Never change the batch of eight.
     width = min(
-        32, int(12 * 2**30 // (h.numel() * h.element_size() * (len(p.ARMS) + 1)))
+        32, int(12 * 2**30 // (h.numel() * h.element_size() * (len(spec.ARMS) + 1)))
     )
     check(width >= 1, "state size")
     del h
     result, logs = [], []
     for offset in range(0, len(blocks), width):
         scores, chunk = propagate(
-            lm, head, load, blocks[offset : offset + width], ref, offset
+            lm,
+            head,
+            load,
+            blocks[offset : offset + width],
+            ref,
+            offset,
+            spec=spec,
+            reader=reader,
+            splice=splice,
         )
         result.append(scores)
         logs.extend(chunk)
         gc.collect()
         print("through", len(logs), round(time.monotonic() - start, 2), flush=True)
     if not smoke:
-        data.audit(logs)
+        reader.audit(logs)
         report = meta | {
             "logs": logs,
             "scores": torch.cat(result, 1).tolist(),
@@ -201,7 +213,22 @@ def run(folder, packed, source, job, smoke):
         full.atomic(
             dst, json.dumps(report, allow_nan=False, separators=(",", ":")) + "\n"
         )
-    print("span", seed, job, "smoke" if smoke else "complete", flush=True)
+    print(name, seed, job, "smoke" if smoke else "complete", flush=True)
+
+
+def run(folder, packed, source, job, smoke):
+    return run_study(
+        folder,
+        packed,
+        source,
+        job,
+        smoke,
+        spec=p,
+        reader=data,
+        batches=n.batches,
+        splice=initial,
+        name="span",
+    )
 
 
 if __name__ == "__main__":

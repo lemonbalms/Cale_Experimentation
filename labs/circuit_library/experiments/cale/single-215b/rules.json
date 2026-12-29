@@ -1,0 +1,140 @@
+{
+  "seed": 280383,
+  "rules": {
+    "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+    "cohorts": {
+      "214": [
+        280375,
+        280378
+      ],
+      "215": [
+        280380,
+        280383
+      ]
+    },
+    "prior": "New tests after BOTH 212 and 213 failed in cell 38, especially D in BD. No intervention or promotion of those cohorts. First four eligible seeds after 280367, exclude all 9168 prior lists. Keep failed six-form study separate.",
+    "design": "Each list has one question and two slots for the target. Only the front two numbers switch slots. Two complementary label families, both orders, yield each correct letter once at each slot. All 24 permutations at each slot twice per cue in every 24-list stratum. Same-list effects only. The question and role of distractors vary across lists.",
+    "forms": {
+      "-1": "94 original",
+      "0": "95 add one leading space, standard tokens",
+      "1": "95 first label fused",
+      "2": "95 second label fused",
+      "4": "95 third label fused, negative control"
+    },
+    "sites": {
+      "l": [
+        -40,
+        -33
+      ],
+      "b": [
+        -39,
+        -32
+      ],
+      "s": [
+        -38,
+        -31
+      ],
+      "j": [
+        -39,
+        -38,
+        -32,
+        -31
+      ],
+      "r": [
+        -35,
+        -34,
+        -28,
+        -27,
+        -26,
+        -25,
+        -24,
+        -23,
+        -22,
+        -21,
+        -20,
+        -19,
+        -18,
+        -17,
+        -16,
+        -15,
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "c": [
+        -25,
+        -18
+      ],
+      "d": [
+        -37,
+        -30
+      ],
+      "u": [
+        -39
+      ],
+      "v": [
+        -32
+      ]
+    },
+    "arms": [
+      "l",
+      "b",
+      "s",
+      "lb",
+      "ls",
+      "lj",
+      "lr",
+      "r",
+      "lc",
+      "ld",
+      "lu",
+      "lv",
+      "full",
+      "b.n0",
+      "b.n1",
+      "b.block",
+      "b.keep",
+      "b.near",
+      "b.block0",
+      "b.block1",
+      "b.keep0",
+      "b.keep1",
+      "b.rescue",
+      "b.revert",
+      "s.n0",
+      "s.n1",
+      "s.block",
+      "s.keep",
+      "s.near",
+      "s.block0",
+      "s.block1",
+      "s.keep0",
+      "s.keep1",
+      "s.rescue",
+      "s.revert"
+    ],
+    "native": "Before any intervention require each cohort separately, all 40 cells for the path task, 94 original and 95 with zero or one fusion with >=72/96 unique choices, >=64/96 simultaneously correct in each XOR 1..7 pairing within form, positive four panel means and 100000 draw adjusted lower bounds in both signed win and correct versus strongest competitor margin. No filtering. Preserve paired changes including 94 vs 95 and 95 alternate vs default.",
+    "primary": "Original 94, first slot, ascending front two labels. Independent extension to the same decoded 95 texts pooling masks 0,1,2,4 with equal weights. For X=B (closing brackets) or S (spaces), LX must prefer new, exceed L, X, LC (later brackets), LD (two tens), both displacements rotated at X and the other component LY. Require positive (LX-L)-(X-base) on new minus original. Test both metrics elsewhere. Report first and second bracket alone with L separately.",
+    "path": "After layer 23 contrast LJ (L plus B and S) vs L. At output 24 block or retain only X in this identical comparison. Require LJ and keep to favor new, L and block to favor original. Keep must be closer to LJ than L, block, opposite keep, both keep rotations. Block closer to L than LJ, keep, opposite block, adjacent reset at L and both block rotations. Distances are absolute new-versus-strongest margin difference and winner disagreement with ties fifth. Require the same component site gate. Exact four-score replay of LJ and L on rescue and revert, exact natural peer when all live positions moved. No claim about a unique path.",
+    "order": "Does L-only favor a descending-to-ascending switch over ascending-to-descending? Compare separately by slot at 94 and pooled 95. Holding the target letter and pair fixed requires changing order when the target moves, so use the full factorial. An order effect is not an intrinsic effect of any particular letter.",
+    "slot": "For each of 94 and pooled 95, predict (LJ-LR) first exceeds second for both front orders averaged, also test ascending and descending separately. Test stronger LJ than LR at slot one, stronger LR than LJ at slot two, averaging both orders within a list. Contrast results and separate inequalities must not be conflated.",
+    "boundary": "95 only. Matching the same decoded text and order, define E=LB-LS. Test both directions for changes in E from fusing just the queried label versus standard, fusing its neighbor, or fusing the third label. Require superiority to all three in both metrics, separately for each slot, averaging both label orders. Also test if intact target preference drops from fusing second vs standard and third, separately by slot. Report 94-95 as bundled input changes, never as isolated token effects.",
+    "stats": "A list contributes one paired mean per test. For both cohorts independently require four positive 24-list means and positive lower bound at 0.025/2048 using the fixed 100000 stratified PCG64 draws. Require both recalculated and fixed last-expert variants with the original receiver background. Joint cap 2048 including native tests. Score target versus strongest and signed unique win (+1 else -1), including all misses and ties. No model fitting or reranking. Distinguish descriptive counts and registered claims. Native-only diagnostic uses the same cutoff in each cohort, not repeated across expert settings. No confirmation from 212/213 or the pilot.",
+    "diagnostic": "Separate 32 native rows on each of these very same lists. Do not pool them with the path cells or treat duplicated prompts as new trials. Same second target number, 4 label pairs BD AD CD BC in both directions with the two remaining labels in balanced order. Same visible text within a mask quartet. Require baseline mask 0, ascending BD, at least 72 correct and both metrics positive by panel and lower bound for error attribution. Independent of path eligibility. No activation edits on these rows.",
+    "failure": "Query slot 2 with BD in ascending order (answer D). Predict a larger fall in intact correct margin and signed unique win for double fusion (3) versus standard (0) than for any of AD, CD, BC in the same lists. Also require 0,1,2 each better than 3 in BD. Separately require more unique B after 3 than 0, and B more frequent than A or C under 3 for BD. Additional test of nonadditivity requires 1+2-0-3 positive in both metrics, independent of those effects. Opposite orders descriptive. No claim that B denotes position rather than a literal distractor."
+  },
+  "inputs": "8f494fe80ec112f3676549133c599bb2defc0ed000e3c8f329eb9363f9678cf9",
+  "rows": "2c6ac5a5c231058e36d6ac4760a4f958204b59a76b1f28d48651f6c2b1a38978",
+  "predictions": "40e4d7b12501cb0a6c7c9f25f4166140749f97b92e312280c9b0292ed982179a"
+}

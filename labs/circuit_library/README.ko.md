@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+**[어느 쪽 괄호의 상태가 영향을 줬는가](experiments/cale/SPACING.md)**　215번의 첫 보기 오름차순 192쌍에서 글자 두 곳만 옮기면 2쌍이 새 답을 골랐다. 첫째 닫는 괄호를 더하면 187쌍, 둘째 닫는 괄호를 더하면 3쌍이었다. 24층에서 두 괄호를 함께 검증한 경로는 원문에서 통과했고 95토큰 네 조건 평균에서는 통과하지 못했다. [문항과 반례](experiments/cale/single.html) · [재현](REPRODUCE.md#matched-token-boundaries)
+
 **[글자 바로 뒤의 상태가 답을 바꾸는가](experiments/cale/SPAN.md)**　211번 첫 보기 AB 384쌍에서 글자만 옮기면 21쌍, 닫는 괄호도 옮기면 311쌍이 B였다. 글자에 괄호·공백을 더했을 때 A에서 B로 바뀐 288쌍 중 280쌍은 24층 차단과 유지에서 모두 예측이 맞았다. 둘째 보기에서는 다른 위치의 영향이 컸다. [문항별 보기](experiments/cale/span.html) · [재현 방법](REPRODUCE.md#token-positions-after-the-labels)
 
 **[질문과 글자를 교차한 결과](experiments/cale/RECOMBINE.md)**　209번의 3,072건 중 2,296건에서 새 글자를 원래 질문에 적용했고, 4건은 출처의 답을 골랐다. 첫 번째 보기의 방향 편향은 재현됐다. 두 부분이 함께 필요하다는 별도 검정은 하한이 90%에 미달했다. [문항별 비교](experiments/cale/recombine.html)와 [숫자 위치 분리](experiments/cale/split-context.html)에서 반례를 확인할 수 있다.

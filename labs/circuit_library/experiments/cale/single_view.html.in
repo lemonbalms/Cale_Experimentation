@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>같은 문장, 다른 선택 | Cale 214 · 215</title>
+<style>
+:root{color-scheme:light;--ink:#142c39;--muted:#536975;--paper:#f9f8f4;--line:#d7dedb;--a:#096951;--b:#aa4323;--soft:#e2f1e8}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:30px clamp(16px,5vw,58px) 56px;max-width:1176px;background:var(--paper);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--a);text-underline-offset:4px}
+header, .line,.bar,.tools,.score{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{color:var(--a);font-weight:750;font-size:.82rem;letter-spacing:.1em;padding-bottom:15px;border-bottom:1px solid var(--line)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.9rem,4.1vw,3.4rem);line-height:1.19;letter-spacing:-.05em;margin:28px 0 14px}
+h2{font-size:1.45rem;line-height:1.3;letter-spacing:-.03em;margin-bottom:10px}
+h3{font-size:1.05rem;margin-bottom:12px}
+section{padding:28px 0 20px;border-bottom:1px solid var(--line)}
+label{display:inline-grid;gap:4px;font-size:.85rem;color:var(--muted)}
+input,select,button{color:var(--ink);padding:9px 11px;border-radius:8px;background:white;border:1px solid #94a7ac;font:inherit;font-size:.95rem;min-height:42px;max-width:100%}
+button{font-weight:600;cursor:pointer}
+input{width:74px}
+button:hover,button[aria-pressed=true]{border-color:var(--a);background:var(--soft);color:var(--a)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #286cc5;outline-offset:2px}
+.tools{margin:14px 0;align-items:flex-end}
+.note,.key,footer{font-size:.91rem;color:var(--muted)}
+.note{margin-top:10px}
+.grid,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+strong,.good{color:var(--a)}
+.bad{color:var(--b)}
+.bar{font-size:.95rem;display:grid;grid-template-columns:6.3em 1fr 4.3em;padding:4px 0}
+.bar b{text-align:right}
+.track{height:12px;border-radius:4px;background:#edf1ee;overflow:hidden}
+.track i{display:block;height:100%;background:var(--a)}
+.track i.loss{background:var(--b)}
+.number{font-size:1.5rem;letter-spacing:-.03em}
+.question{white-space:pre-line;font-weight:600}
+.mono,.token,code{font-family:ui-monospace,Menlo,monospace}
+.mono{line-height:1.9;white-space:pre-wrap;font-weight:650}
+.token{border-radius:5px;background:#e8edef;margin:0 2px;padding:4px 7px;display:inline-block;font-weight:600}
+.fused{background:#ffe0c9;color:#7e2d13}
+.packet{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;min-height:45px}
+.choice{font-weight:720;display:inline-block}
+table{width:100%;border-collapse:collapse;font-size:.91rem}
+th,td{padding:10px 6px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td.high{font-weight:740;background:var(--soft)}
+td.prior{font-weight:740;background:#e1eaf4;color:#153e63}td.third{font-weight:740;background:#fbebd0}td.miss{font-weight:740;background:#fce9dc;color:var(--b)}
+th{color:var(--muted)}
+.hold{overflow-x:auto}
+details{margin-top:14px}
+summary{font-weight:600;cursor:pointer}
+footer{padding:20px 0}
+[hidden]{display:none!important}
+@media(max-width:740px){body{font-size:15px;padding-top:15px}.grid,.pair{grid-template-columns:1fr}.card{padding:14px}.bar{grid-template-columns:6.2em 1fr 3.9em}td,th{padding:9px 4px}table{font-size:.8rem}.tools{gap:7px}.mono{font-size:.9rem}h2{font-size:1.25rem}section{padding-top:20px}}
+</style>
+<header><span>CALE　/　QWEN4</span><span>실험 214 · 215</span></header>
+<main>
+<h1>같은 문장인데 왜 답이 달라질까?</h1>
+<p>모델이 읽는 글자와 공백은 그대로 두고 토큰 경계만 바꿨습니다. 둘째 숫자를 가리키는 글자를 찾을 때, 첫째와 둘째 글자를 각각 여는 괄호와 묶으면 어떤 일이 생길까요?</p>
+<section>
+<div class="line"><h2>01　정답이 D일 때</h2><label>검증 문항<select id="cohort"><option value="214">214번 · 첫 검증</option><option value="215" selected>215번 · 독립 문항</option></select></label></div>
+<div class="grid">
+<div class="card"><h3>앞의 두 보기가 B, D인 문항</h3><div id="headline"></div><div id="bars"></div></div>
+<div class="card"><h3>같은 숫자 배치에서 글자만 바꾼 결과</h3><div class="hold"><table><thead><tr><th>보기</th><th>정답</th><th>기본</th><th>둘 다 묶음</th><th>변화</th></tr></thead><tbody id="comparisons"></tbody></table></div>
+<p class="note">각 행은 같은 96개 목록입니다. 앞 두 글자를 바꾸면 뒤의 글자 배치도 바뀔 수 있습니다. BC 조건의 정답은 C입니다.</p></div>
+</div>
+<p class="note">정답이 단독 1위가 된 횟수입니다. 동점은 정답에 포함하지 않았습니다. 적색은 두 경계를 함께 바꾼 조건입니다.</p>
+</section>
+<section>
+<h2>02　같은 문장 네 번 읽기</h2>
+<div class="tools">
+<label>앞 두 글자<select id="pair"></select></label>
+<label>목록 번호<input type="number" step="1" value="1" id="idx" min="1" max="96"></label>
+<button id="prev" aria-label="이전 목록">←</button><button id="next" aria-label="다음 목록">→</button>
+<button id="lost">정답을 잃은 예</button><button id="kept">정답을 유지한 예</button>
+</div>
+<div class="line"><div class="key" id="id"></div><span id="notice" role="status"></span></div>
+<div class="pair">
+<div class="card"><p class="question" id="question"></p><p class="mono" id="choices"></p><p>Answer with one letter only.</p></div>
+<div class="card"><h3>모델 입력의 앞 두 보기</h3><div id="tokens"></div>
+<p class="note">각 칸이 토큰 하나입니다. ␣는 공백입니다. 보기 사이의 공백 중 앞의 한 칸과 숫자는 생략했습니다.</p></div>
+</div>
+<div class="hold"><table><thead><tr><th>묶은 위치</th><th>A</th><th>B</th><th>C</th><th>D</th><th>1위</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="note">다음에 올 글자 네 개의 원점수입니다. 확률이 아닙니다. 녹색은 정답, 적색은 오답이 단독 1위인 경우입니다.</p>
+</section>
+<section id="batch" hidden>
+<h2>03　같이 계산한 문장이 영향을 줬을까?</h2>
+<p>위에서 선택한 목록의 BD 문장만 다시 읽었습니다. 정답은 D입니다. 열은 BD 문장에서 괄호와 묶은 글자를 나타냅니다.</p>
+<div class="hold"><table><thead><tr><th>계산 조건</th><th>기본</th><th>첫째</th><th>둘째</th><th>둘 다</th></tr></thead><tbody id="batchRows"></tbody></table></div>
+<p class="note">앞의 두 행은 다른 일곱 문장의 토큰 분할을 고정했습니다. 마지막 행에서는 한 번의 계산에 BD의 네 가지 분할을 모두 포함했습니다. 이 표는 같은 표본의 재측정입니다.</p>
+</section>
+<section id="path" hidden>
+<h2>04　글자 뒤의 상태가 전달되는 경로</h2>
+<p>앞의 오답 시험과 구별되는 실험입니다. 같은 목록에서 앞 두 글자를 맞바꾼 문장의 상태를 23층에서 옮깁니다. 24층에서는 괄호와 공백 중 한 종류의 변화만 막거나 남깁니다.</p>
+<p class="note">215번 원문에서 첫째 보기가 정답이고 글자가 오름차순인 192쌍 중 글자만 옮기면 2쌍, 첫째 괄호도 옮기면 187쌍, 둘째 괄호도 옮기면 3쌍이 새 답을 골랐습니다. 아래 표는 한 문항의 실제 결과입니다.</p>
+<div class="tools">
+<label>입력 형식<select id="form"><option>원문 · 94</option><option>기본 · 95</option><option>첫째 묶음</option><option>둘째 묶음</option><option>셋째 묶음</option></select></label>
+<label>대상 위치<select id="side"><option>첫째</option><option>둘째</option></select></label>
+<label>보기 순서<select id="layout"></select></label>
+<label>마지막 전문가<select id="view"><option>재계산</option><option>마지막 위치만 갱신</option></select></label>
+</div>
+<p class="mono" id="pathQuestion"></p><p id="target"></p><p class="note">파란색은 원래 답, 녹색은 교환 뒤 답, 노란색은 나머지 글자가 1위일 때 표시됩니다.</p>
+<div class="hold"><table><thead><tr><th>개입</th><th>A</th><th>B</th><th>C</th><th>D</th><th>1위</th></tr></thead><tbody id="pathRows"></tbody></table></div>
+<details><summary>나머지 대조와 복원 점수</summary><div class="hold"><table><thead><tr><th>개입</th><th>A</th><th>B</th><th>C</th><th>D</th><th>1위</th></tr></thead><tbody id="controls"></tbody></table></div></details>
+<p class="note">차단과 유지는 글자만 옮긴 상태와 글자·괄호·공백을 함께 옮긴 상태를 기준으로 합니다. 24층 괄호 두 곳과 공백 두 곳은 따로 비교합니다. 한 문항의 결과와 전체 검정 판정은 다를 수 있습니다.</p>
+</section>
+</main>
+<footer><a href="SPACING.md">실험과 판정 근거</a>　·　<a href="single-native.json">원본 점수 요약</a>　·　<a href="spacing-native.json">이전 원본 기준 미달</a></footer>
+<script type="application/json" id="data">{{MEASUREMENTS}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const raw=JSON.parse($('data').textContent);
+const letters="ABCD", types=["기본","첫째만","둘째만","둘 다"];
+const pairNames=["BD","DB","AD","DA","CD","DC","BC","CB"];
+const scoreNames={base:"원문",l:"글자",lu:"글자 + 첫째 괄호",lv:"글자 + 둘째 괄호",lb:"글자 + 두 괄호",ls:"글자 + 공백",lj:"글자 + 괄호·공백",lr:"글자 + 나머지","b.block":"괄호 차단","b.keep":"괄호 유지","s.block":"공백 차단","s.keep":"공백 유지",full:"전체 교환"};
+let idx=0, group, pages, path, peers;
+function unpack(encoded){
+  const bytes=atob(encoded),words=new Uint32Array(bytes.length/2);
+  for(let i=0;i<words.length;i++) words[i]=(bytes.charCodeAt(i*2)|(bytes.charCodeAt(i*2+1)<<8))<<16;
+  return new Float32Array(words.buffer);
+}
+function read(arr,i){ return Array.from(arr.subarray(4*i,4*i+4)); }
+function winner(v){
+  const m=Math.max(...v);
+  return v.indexOf(m)===v.lastIndexOf(m)?letters[v.indexOf(m)]:"동점";
+}
+function scoreRow(name,v,goal,prior){
+  const w=winner(v);
+  let t="<tr><th>"+name+"</th>";
+  v.forEach((n,i)=>{t+='<td title="'+n+'" class="'+(letters[i]===w?(w===goal?"high":!prior?"miss":w===prior?"prior":"third"):"")+'">'+n.toFixed(3)+'</td>';});
+  return t+"<td>"+w+"</td></tr>";
+}
+function verdict(w,goal){
+  return '<td class="'+(w===goal?"high":w==="동점"?"":"miss")+'">'+w+'</td>';
+}
+function renderSummary(){
+  const rows=group.conditions.BD;
+  $("headline").innerHTML='<span class="number"><strong>'+rows[0].right+'</strong> → <b class="bad">'+rows[3].right+'</b></span> / 96건 정답';
+  $("bars").innerHTML=types.map((t,i)=>'<div class="bar"><span>'+t+'</span><div class="track"><i class="'+(i===3?'loss':'')+'" style="width:'+rows[i].right/96*100+'%"></i></div><b>'+rows[i].right+'건</b></div>').join("");
+  $("comparisons").innerHTML=["BD","AD","CD","BC"].map(name=>{
+    const counts=group.conditions[name],a=counts[0].right,b=counts[3].right;
+    return '<tr><th>'+name+'</th><td>'+name[1]+'</td><td>'+a+'</td><td>'+b+'</td><td>'+(b-a)+'</td></tr>';
+  }).join("");
+}
+function prompt(labels,numbers){return numbers.map((n,i)=>"["+labels[i]+"] "+n).join("  ");}
+function packet(label,join){
+  const tokens=join?["␣","["+label,"]"]:["␣[",label,"]"];
+  return '<span>'+tokens.map((t,i)=>'<span class="token'+(join&&i===1?" fused":"")+'">'+t+'</span>').join("")+'</span>';
+}
+function describeKey(k){
+  const simple={b:"두 괄호",s:"두 공백",r:"나머지 문맥",lc:"글자 + 뒤 괄호",ld:"글자 + 십의 자리"};
+  if(k in simple)return simple[k];
+  const [cut,mode]=k.split(".");
+  const label={n0:"입력 대조 1",n1:"입력 대조 2",near:"글자 차단",block0:"차단 대조 1",block1:"차단 대조 2",keep0:"유지 대조 1",keep1:"유지 대조 2",rescue:"재삽입",revert:"원복"}[mode];
+  return label?(cut==="b"?"괄호 · ":"공백 · ")+label:k;
+}
+function drawPath(){
+  if(!path)return;
+  const page=group.lists[idx],side=$("side").selectedIndex,choice=$("layout").selectedIndex;
+  const slot=4*Math.floor(choice/2)+2*side+(choice%2),f=$("form").selectedIndex;
+  const [order,numbers]=page.path[slot],goal=order[1-side],peer=page.path[slot^1][0];
+  $("pathQuestion").textContent=prompt(order,numbers)+"\n→ "+prompt(peer,numbers);
+  $("target").textContent="찾는 숫자 "+numbers[side]+" · 원래 답 "+order[side]+" · 교환 뒤 정답 "+goal;
+  const arm=k=>k!=="base"&&$("view").selectedIndex?k+".fixed":k;
+  const measure=k=>read(path,((idx*5+f)*8+slot)*raw.keys.length+raw.keys.indexOf(arm(k)));
+  $("pathRows").innerHTML=Object.entries(scoreNames).map(([k,t])=>scoreRow(t,measure(k),goal,order[side])).join("");
+  $("controls").innerHTML=raw.keys.filter(k=>!k.endsWith(".fixed")&&!(k in scoreNames)).map(k=>scoreRow(describeKey(k),measure(k),goal,order[side])).join("");
+}
+function measure(n,m,j){return read(pages,(n*4+m)*8+j);}
+function render(){
+  const page=group.lists[idx], j=$("pair").selectedIndex, labels=page.failure[j];
+  $("idx").value=idx+1;
+  $("id").textContent="목록 "+(idx+1)+" / 96　·　"+page.seed+" / "+page.block+"　·　정답 "+labels[1];
+  $("question").textContent=page.question;
+  $("choices").textContent=" "+prompt(labels,page.options);
+  $("tokens").innerHTML=types.map((t,m)=>'<div class="packet"><span style="width:4.3em">'+t+'</span>'+packet(labels[0],m&1)+packet(labels[1],m&2)+'</div>').join("");
+  $("scores").innerHTML=types.map((t,m)=>scoreRow(t,measure(idx,m,j),labels[1])).join("");
+  $("batch").hidden=!peers;
+  if(peers)$("batchRows").innerHTML=["나머지 기본","나머지 둘 다 묶음","단독 실행","네 분할 동시 입력"].map((name,k)=>'<tr><th>'+name+'</th>'+types.map((_,m)=>verdict(winner(read(peers,(idx*4+k)*4+m)),"D")).join("")+'</tr>').join("");
+  $("path").hidden=!path;
+  if(path){
+    const before=$("layout").selectedIndex;
+    $("layout").innerHTML=[0,1,4,5].map(k=>'<option>'+page.path[k][0]+'</option>').join("");
+    $("layout").selectedIndex=Math.max(before,0);
+    drawPath();
+  }
+}
+function seek(lose,first=false){
+  const j=$("pair").selectedIndex,goal=pairNames[j][1];
+  $("notice").textContent="";
+  for(let t=0;t<96;t++){
+    const i=(idx+t+(first?0:1))%96;
+    const ok=types.map((_,m)=>winner(measure(i,m,j))===goal);
+    if(ok[0]&&ok[3]!==lose&&(!first||(ok[1]&&ok[2]&&winner(measure(i,3,j))==="B"))){
+      idx=i;render();return;
+    }
+  }
+  $("notice").textContent="조건에 맞는 목록이 없습니다.";
+  render();
+}
+function setGroup(){
+  group=raw.groups[$("cohort").value];pages=unpack(group.native);
+  path=group.path&&unpack(group.path);peers=group.peers&&unpack(group.peers);
+  renderSummary();render();
+}
+$("pair").innerHTML=pairNames.map(t=>'<option>'+t+'</option>').join("");
+$("cohort").onchange=setGroup;
+$("pair").onchange=()=>{$("notice").textContent="";render();};
+$("idx").onchange=()=>{idx=Math.max(0,Math.min(95,Math.round(Number($("idx").value)||1)-1));$("notice").textContent="";render();};
+for(const [k,d] of [["prev",95],["next",1]])$(k).onclick=()=>{idx=(idx+d)%96;$("notice").textContent="";render();};
+for(const k of ["side","layout","view","form"])$(k).onchange=drawPath;
+$("lost").onclick=()=>seek(true);
+$("kept").onclick=()=>seek(false);
+setGroup();seek(true,true);
+</script>
+</html>

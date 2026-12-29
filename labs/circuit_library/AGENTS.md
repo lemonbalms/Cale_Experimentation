@@ -1,5 +1,7 @@
 # Circuit library contributor notes
 
+For studies 212–215 keep the failed original studies, token boundary checks, matched eligibility and batch reruns separate. Use the [paired score replay](experiments/cale/SPACING.md) and [protocol](REPRODUCE.md#matched-token-boundaries). Never count a repeated diagnostic as an additional list.
+
 For studies 210 and 211, follow [the recorded score checks](REPRODUCE.md#token-positions-after-the-labels). Preserve the two cohorts and both expert settings. The reciprocal prediction uses study 211 alone as confirmation. Keep tokenizer calibration separate from measured model choices.
 
 ## Scope
