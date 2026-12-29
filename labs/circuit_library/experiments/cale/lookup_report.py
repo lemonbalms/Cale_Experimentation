@@ -16,17 +16,18 @@ NATIVE = "label.plain.anchor"
 CUTOFF = 0.025 / 512
 
 
-@lru_cache(maxsize=1)
-def weights():
+@lru_cache(maxsize=2)
+def weights(size=24):
+    check(size in (12, 24), "stratum size")
     gen = np.random.default_rng(291953)
     strata = []
     for _ in range(4):
-        draws = gen.integers(0, 24, (100000, 24))
+        draws = gen.integers(0, size, (100000, size))
         bins = np.bincount(
-            (draws + 24 * np.arange(100000)[:, None]).ravel(), minlength=2400000
+            (draws + size * np.arange(100000)[:, None]).ravel(), minlength=100000 * size
         )
-        strata.append(bins.reshape(-1, 24))
-    return np.hstack(strata) / 96
+        strata.append(bins.reshape(-1, size))
+    return np.hstack(strata) / (4 * size)
 
 
 def bound(x):

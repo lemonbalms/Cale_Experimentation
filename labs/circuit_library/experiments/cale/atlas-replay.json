@@ -1,0 +1,48 @@
+{
+  "hashes": {
+    "atlas-225a/replay-0.json": "d70240c3fcbae32f4ec4566195da8f3065eb93fc7861526d2c40b295ce8ae633",
+    "atlas-225a/replay-1.json": "fec8d936675b5777a766c4ea0cf46944e6181da0e4f825de06e29fefaca9d67b",
+    "atlas-225a/replay-2.json": "f96d5cc7a39ff1094362bd2fc7183ff4f40ff55aa3109d3ee76a7af7d32d38bd",
+    "atlas-225b/replay-0.json": "a24d0d22c703d65213b891f05a272c45557392491cbebf4e3a8fe8e9f3d86980",
+    "atlas-225b/replay-1.json": "13067dafa2c459688444d4aa19396fe6bce5311399de5d2e74041f8a7367189c",
+    "atlas-225b/replay-2.json": "cd5f7fce67cf4da9b0613746f74191c13a6e0ed67a3753b6e2c3af01f6dc2f29",
+    "atlas-226a/replay-0.json": "1d16f0cce6fdd1f8ad09ba3d391cc10fb8c9ef8d85fd466b6593b172da0c0483",
+    "atlas-226a/replay-1.json": "69dce0f35fea53088b14f1cad6d4f4ff377047f1474e5fbabc18dcf300aa75ca",
+    "atlas-226a/replay-2.json": "c6c6b8a3c1d5b45cb6f0cee91113cfc615086f9cea59378fbb7a26990a9b9e6f",
+    "atlas-226b/replay-0.json": "653cb29c153cc620a05015e7a2a0a1c5065707ce590dc8c94021efdecca175c9",
+    "atlas-226b/replay-1.json": "2d7baa283449ddeebc5f22e777c0d6157348c1408763c25843b947b604d3f843",
+    "atlas-226b/replay-2.json": "357907292fcbf18d78a1b3cd1f68e19c503964be0d9877432f9ddb774766bd73"
+  },
+  "groups": {
+    "225": {
+      "l_replayed": 96,
+      "direct": {
+        "n": 96,
+        "chose_wrong_destination": 82,
+        "alone_new": 33,
+        "with_l_new": 95
+      },
+      "star": {
+        "n": 48,
+        "chose_wrong_destination": 41,
+        "alone_new": 34,
+        "with_l_new": 47
+      }
+    },
+    "226": {
+      "l_replayed": 96,
+      "direct": {
+        "n": 96,
+        "chose_wrong_destination": 77,
+        "alone_new": 32,
+        "with_l_new": 93
+      },
+      "star": {
+        "n": 48,
+        "chose_wrong_destination": 41,
+        "alone_new": 34,
+        "with_l_new": 48
+      }
+    }
+  }
+}

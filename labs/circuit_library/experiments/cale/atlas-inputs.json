@@ -1,0 +1,86 @@
+{
+  "calibration": {
+    "records": {
+      "0": "6b7d369f3779b498125ca3df3e11d1d5d1cafe561ed57e686ed61c08d9af1cff",
+      "1": "515653aa05425e313889f30067d28da049a56a9e67e898996363df66f4bf82c0",
+      "2": "2669528d6526ed1545a584959eaf8e7db3189919757c77bda40e9753849e1ab9"
+    },
+    "geometry": {
+      "BC": {
+        "size": 8192,
+        "sha256": "701966daf2086f014c019546cec5fa308b8bbf108bda1f0d53e0120bb877a018",
+        "norm": 14.740171083452005,
+        "cosine": 0.923097150052204,
+        "relative_error": 0.38666052392864936
+      },
+      "BD": {
+        "size": 8192,
+        "sha256": "ccf94a70a26670253fd547dac038e57129f756304f12a13324efcbde084d1872",
+        "norm": 18.309199495320886,
+        "cosine": 0.9652070863474141,
+        "relative_error": 0.2615714374858677
+      },
+      "CD": {
+        "size": 8192,
+        "sha256": "3969187809fc9a1a8b2d7cc1a5ac3cf41e4cd26a711b869df3c477741445544e",
+        "norm": 16.927681791584785,
+        "cosine": 0.9510474106863163,
+        "relative_error": 0.3343703227864725
+      }
+    }
+  },
+  "panels": {
+    "280421": {
+      "seed": 280421,
+      "donor": 280428,
+      "rows": "76df22210ce7a95c5658c7a8b87de24263a123e74d2a6c69c9e0edaf7ac4cb03",
+      "inputs": {
+        "prompts": "538e34a76fd6443c2a91f71d1ee89c5998ea8b2e2461003a0b822be53e0b2c0c",
+        "tokens": "cf35504069633239baa2281097c8278f18756b55fb9c8e38632439f0ea7e1084",
+        "lengths": [
+          94
+        ]
+      },
+      "rules": "dcc765e81997ae9ce24f80b70f2ea8f30dde5e26225898ed8e6785e1f0300401"
+    },
+    "280422": {
+      "seed": 280422,
+      "donor": 280431,
+      "rows": "be92d056046b669cee385ed4f8e60134eb9b87ea135c9959744f9edc48cf3a98",
+      "inputs": {
+        "prompts": "56662e10f8777bd70a77ae9eab39c30695faa90b961e57df1d56d5c0427825c6",
+        "tokens": "21cb204e36917b339f7ffbbde767d89dd976ae15c968da58872f4235661e0631",
+        "lengths": [
+          94
+        ]
+      },
+      "rules": "dcc765e81997ae9ce24f80b70f2ea8f30dde5e26225898ed8e6785e1f0300401"
+    },
+    "280424": {
+      "seed": 280424,
+      "donor": 280433,
+      "rows": "fc82ba5678cc6532c6385b2d7c0eafc0c6b6f5829c38ad12733d43a4db527125",
+      "inputs": {
+        "prompts": "20c25cf7b43f5796cc56b9aeabcfed8b5e489f71e352c670c8cab774a7ba6aa1",
+        "tokens": "bb745f3274897dccaa2fe3d9fae734070d7030ac529eaf17add4ab808e38ecf0",
+        "lengths": [
+          94
+        ]
+      },
+      "rules": "dcc765e81997ae9ce24f80b70f2ea8f30dde5e26225898ed8e6785e1f0300401"
+    },
+    "280427": {
+      "seed": 280427,
+      "donor": 280434,
+      "rows": "a2525b92d50b1db4a3cc15a16c2abd3c58af501223245c35170347bb639e9753",
+      "inputs": {
+        "prompts": "af14230dd46ffc8db6679b2f341da7eaac6e56a0c186043a2a5727529c8a2020",
+        "tokens": "4e89a84a26487ca5fc54ef67b2515c9314534e67e399ef0cfa459780a0ee1d64",
+        "lengths": [
+          94
+        ]
+      },
+      "rules": "dcc765e81997ae9ce24f80b70f2ea8f30dde5e26225898ed8e6785e1f0300401"
+    }
+  }
+}

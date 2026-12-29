@@ -86,7 +86,11 @@ def match(left, right):
 
 def generate(seed):
     check(seed in SEEDS, "panel")
-    a, b = [old.prior.prev.first.old.prior.layout_rows(s) for s in (seed, DONORS[seed])]
+    return paired_rows(seed, DONORS[seed])
+
+
+def paired_rows(seed, donor):
+    a, b = [old.prior.prev.first.old.prior.layout_rows(s) for s in (seed, donor)]
     pairs = match(a, b)
     rows = []
     for k in range(48):
@@ -127,6 +131,11 @@ def contract(seed, rows, info):
 
 def tokens(seed, tok):
     rows = generate(seed)
+    ids, info = encode(rows, tok)
+    return ids, contract(seed, rows, info)
+
+
+def encode(rows, tok):
     ids, info = spacing_inputs.encode(rows, tok)
     for k in range(48):
         z = ids[16 * k : 16 * k + 16]
@@ -137,7 +146,7 @@ def tokens(seed, tok):
             and all(tok.decode([x[-39]]) == "]" for x in z),
             "tokens",
         )
-    return ids, contract(seed, rows, info)
+    return ids, info
 
 
 def inputs():

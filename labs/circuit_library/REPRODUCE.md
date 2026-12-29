@@ -606,3 +606,49 @@ done
 ```
 
 In 221, `first` records differences at the first divergent layer as changed components, changed rows and maximum absolute difference. In the grouped baselines for 222 and 223, each five-by-five table of bitmasks compares the two originals, forward swap and restoration, then reverse swap and restoration. Columns are prefix inputs to experts, top-k identities, routing weights, expert outputs and layer outputs. A set bit means a mismatch at that layer. Probe 53 is the last position before either label, whereas position 93 reads the final answer. The separate grid prefix masks track all seven input pairs through the 40 layers. The 23/24 edits save measurements only, and `d.` identifies branches from the cross-list additive edit. No raw hidden tensors or model files are included.
+
+## Frozen first-letter vectors
+
+[Studies 224–226](experiments/cale/ATLAS.md) • [interactive geometry and individual failures](experiments/cale/atlas.html) • [prespecified comparisons](experiments/cale/atlas_plan.py). The 96 calibration examples come entirely from study 222. The two 96-list cohorts each contain a 48-list subset for testing three held-out directions. The separate recipient-only replay checks implementation dependence, using the same examples. The extra bracket-only measurement is exploratory.
+
+```bash
+set -eo pipefail
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m experiments.cale.atlas_data | cmp - experiments/cale/atlas-native.json
+python -m experiments.cale.atlas_report | cmp - experiments/cale/atlas-report.json
+python -m experiments.cale.atlas_check | cmp - experiments/cale/atlas-replay.json
+python -m experiments.cale.atlas_figure | cmp - experiments/cale/atlas.html
+node tests/cale_atlas_viewer.cjs
+python -m pytest -q tests/test_cale_atlas*.py
+```
+
+Use the [fixed expert grid environment](#fixed-expert-grid-and-cross-list-transfer) and a fresh output directory. For exact replay use identical hardware, software and numeric precision. Make one GPU visible per process. Preserve any divergent run separately. Keep the six derived tensors in the private output directory. The archive contains digests, scalar diagnostics and four-choice scores.
+
+```bash
+set -eo pipefail
+: "${ROOT:?fresh result parent}" "${PACK:?backbone}" "${MODEL_DIR:?source}"
+umask 077
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+mkdir "$ROOT/atlas-224"
+for j in 0 1 2; do
+  python -m experiments.cale.atlas_calib "$ROOT/atlas-224" "$PACK" "$MODEL_DIR" "$j"
+  cmp "$ROOT/atlas-224/calib-$j.json" "experiments/cale/atlas-224/calib-$j.json"
+done
+python -m experiments.cale.atlas_plan "$PACK" "$ROOT/atlas-224" | cmp - experiments/cale/atlas-inputs.json
+for phase in base edit replay; do
+  for pair in atlas-225a:280421 atlas-225b:280422 atlas-226a:280424 atlas-226b:280427; do
+    name=${pair%:*}
+    if test "$phase" = base; then mkdir "$ROOT/$name"; fi
+    for j in 0 1 2; do
+      if test "$phase" = replay; then
+        python -m experiments.cale.atlas_replay "$ROOT/$name" "$PACK" "$MODEL_DIR" "${pair##*:}" "$j"
+      else
+        python -m experiments.cale.atlas_gpu "$ROOT/$name" "$PACK" "$MODEL_DIR" "${pair##*:}" "$j" "$phase"
+      fi
+      cmp "$ROOT/$name/$phase-$j.json" "experiments/cale/$name/$phase-$j.json"
+    done
+  done
+done
+```
+
+Rows 0 and 1 are the recipient and its label swap. The primary study runs donor rows 12 and 13 for the per-question benchmark only. In the replay, only rows 0 and 1 are constructed. The two label states still come from row 1. `direct.add` uses a frozen mean, `star.add` uses two differences from A and `paired` is the per-question benchmark. Each prefix bit records a mismatch at a layer. Check both restoration directions and the same-start, wrong-end control before interpreting any success rate.

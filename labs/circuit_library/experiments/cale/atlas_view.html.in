@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>첫 글자 벡터 조합과 전달 · Cale</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f1;color:#183541;font:16px/1.6 system-ui,sans-serif;word-break:keep-all}
+main{width:min(1020px,94%);margin:auto;padding:32px 0 58px}
+header,.controls,.results,.pair,.chain{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+header{justify-content:space-between;letter-spacing:.06em;font-size:.86rem}
+a{color:#176460}h1{font-size:clamp(1.6rem,4.6vw,2.55rem);letter-spacing:-.045em;line-height:1.2;margin:22px 0 10px}
+h2{font-size:1.18rem;margin:.1em 0}p{margin:.55em 0;color:#405a64}small{color:#455f69}
+select,button,input{font:inherit;border:1px solid #b1c1c1;border-radius:8px;background:white;color:inherit;min-height:40px;padding:5px 11px}
+select,button,summary{cursor:pointer}input{width:76px}button:hover{background:#e6f0ee}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #cc671c;outline-offset:2px}
+section,.pair article{background:white;border:1px solid #d4dedd;border-radius:14px;padding:clamp(14px,2.4vw,26px);margin-top:14px}
+.controls{margin-top:18px}.results{margin:15px 0;padding:12px 16px;background:#153d47;color:white;border-radius:10px;justify-content:space-around}
+.pair,.chain{align-items:stretch}.pair article{flex:1 1 340px}.pair article:first-child{border-top:4px solid #007576}.pair article+article{border-top:4px solid #b65528}
+.prompt{white-space:pre-line;margin:8px 0}.opts{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+code{font:600 .99rem/1.5 ui-monospace,monospace;white-space:nowrap}mark{background:#ffdfad;color:#652800}em{font-style:normal;border-bottom:3px solid #168179}
+#equation{font-size:1.05rem;font-weight:600;background:#eef4f2;padding:10px;border-radius:8px}
+.chain article{background:#f3f5f6;flex:1 1 150px;padding:12px;border-radius:10px;border-bottom:4px solid #83969b}
+.chain article.before{border-color:#007576}.chain article.after{border-color:#c25822}
+.chain strong{display:block;font-size:1.65rem}.chain small{display:block}
+.frame{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.93rem}
+td,th{padding:7px;border-bottom:1px solid #e4e8e7}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;background:#e6f1f0}summary{font-weight:650;padding:12px 0}
+#bars{max-width:800px}.bar{display:grid;grid-template-columns:135px 1fr 60px;align-items:center;gap:12px;margin:8px 0;font-size:.9rem}
+.track{background:#e3eeee;overflow:hidden;border-radius:3px;height:12px}.track i{background:#087369;height:100%;display:block}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:580px){body{font-size:.93rem}.chain article{flex-basis:41%}.bar{grid-template-columns:105px 1fr 55px;gap:6px}.controls{gap:6px}input{width:64px}.opts{gap:8px}}
+</style>
+<main>
+<header><b>CALE　/　224 – 226　/　QWEN4</b><a href="ATLAS.md">근거와 한계</a></header>
+<h1>세 벡터로 다른 글자 쌍을 만들 수 있을까?</h1>
+<p>기존 문항 16개에서 첫째 보기의 닫는 괄호 <code>]</code>가 어떻게 달라졌는지 평균을 냈습니다. 글자 쌍마다 평균을 그대로 쓰는 방법과 A를 출발점으로 하는 세 평균을 조합하는 방법을 비교합니다.</p>
+<section>
+<header><h2>보정 자료에서 측정한 벡터</h2><select id="edge" aria-label="글자 쌍"><option value="BC">B → C</option><option value="BD">B → D</option><option value="CD">C → D</option></select></header>
+<div class="pair"><div id="plot" style="flex:1 1 320px"></div><div style="flex:1 1 300px"><p id="formula"></p><p id="metrics"></p><small>두 벡터가 이루는 평면을 그렸습니다. 쌍마다 평면은 다릅니다. 두 끝점의 거리는 합성 오차입니다. 방향이 가까워도 같은 답이 나온다고 단정할 수 없습니다.</small></div></div>
+</section>
+<div id="decision" class="results"></div>
+<div class="controls">
+<select id="group" aria-label="표본"><option value="225">225번 · 첫 검증</option><option value="226">226번 · 독립 검증</option></select>
+<select id="mode" aria-label="전달 방식"><option value="direct">직접 평균 · 6쌍</option><option value="star">A 기준 합성 · 3쌍</option></select>
+<button id="prev" aria-label="이전 문항">←</button>
+<label><input id="number" type="number" min="1" max="96" value="1"> / <span id="size">96</span></label>
+<button id="next" aria-label="다음 문항">→</button>
+<button id="miss">다음 경로 미충족 사례</button>
+</div>
+<div class="pair">
+<article><h2>검증 질문</h2><div id="to"></div></article>
+<article><h2>문항별 비교에만 쓴 질문</h2><div id="from"></div></article>
+</div>
+<section>
+<header><h2>23층에서 옮기는 값</h2><small id="index"></small></header>
+<div id="equation"></div>
+<p>같은 질문의 두 글자를 맞바꿔 얻은 상태를 두 글자 위치에 옮깁니다. 그 위에 고정된 변화를 첫 괄호 한 곳에만 더합니다. 밑줄은 정답 숫자입니다. 비교 질문의 값은 문항별 방식에서만 씁니다.</p>
+<div class="frame" id="compare"></div>
+<p id="cosine"></p>
+</section>
+<section>
+<header><h2>24층의 첫 괄호를 통한 전달</h2>
+</header>
+<p id="target"></p>
+<div id="cards" class="chain" aria-live="polite"></div>
+<p>③과 ④는 각각 24층에서 시작합니다. ③은 ②의 첫 괄호만 ①의 값으로 되돌립니다. ④는 반대로 ①의 첫 괄호에만 ②의 값을 넣습니다. 동점은 단독 선택으로 세지 않습니다.</p>
+<div id="bars"></div><p id="all"></p>
+<details><summary>이 문항의 전체 조건과 A~D 점수</summary>
+<p>가장 높은 점수를 모두 강조했습니다. 0·1은 받는 원문과 앞 글자 교환, 2는 뒤 글자 교환, 4·5는 둘째 보기가 정답인 쌍입니다. 8·9는 제공 쪽의 첫째 보기, 12·13은 둘째 보기가 정답인 쌍입니다. direct는 직접 평균, star는 합성, reverse는 역방향, second는 둘째 보기가 정답인 대조입니다.</p>
+<div id="full" class="frame"></div></details>
+</section>
+<section>
+<h2>왜 계산 방식을 바꿨나</h2>
+
+<p>같은 문장의 뒤쪽 토큰이 어느 전문가에 몇 번 배정되는지에 따라 앞쪽 계산도 달라졌습니다. 이번에는 전문가마다 모든 94개 위치를 계산한 뒤, 실제 선택된 8개 결과만 합쳤습니다. 이 방식은 특정 연산을 구별하기 위한 실험용 대조입니다.</p>
+</section>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),data=JSON.parse($("data").textContent);
+const win=z=>"ABCD".split("").filter((_,i)=>z[i]===Math.max(...z)).join("·");
+const names={l:"글자만",paired:"문항별 비교", "direct.add":"직접 평균 더하기", "star.add":"합성해서 더하기"};
+for(const m of ["direct","star"]) for(const [k,n] of Object.entries({minus:"반대 방향",wrong:"다른 도착 글자",rot0:"방향 대조 1",rot1:"방향 대조 2"})) names[m+"."+k]=(m==="star"?"합성 · ":"직접 · ")+n;
+function table(z,keys){
+ let rows="<table><thead><tr><th>조건</th><th>1위</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody>";
+ for(const k of keys){
+   const v=z[k];
+   rows+="<tr><td>"+(names[k]||k)+"</td><td>"+win(v)+"</td>"+v.map(x=>'<td class="'+(x===Math.max(...v)?"best":"")+'">'+x+"</td>").join("")+"</tr>";
+ }
+ return rows+"</tbody></table>";
+}
+function show(q,slot){
+ const s=q.letters,opts=q.options.map((v,j)=>"<code>["+s[j]+(j?"]":"<mark>]</mark>")+" "+(j===slot?"<em>"+v+"</em>":v)+"</code>").join("");
+ return '<div class="prompt">'+q.question+'</div><div class="opts">'+opts+"</div><b>원래 정답 "+s[slot]+"　→　글자 교환 뒤 "+s[1-slot]+"</b>";
+}
+function diagram(){
+ const edge=$("edge").value,[a,b]=edge,v=data.vectors[edge],q=v.cosine;
+ const x=28+15*v.direct,u=28+15*v.norm*q,w=158-15*v.norm*Math.sqrt(1-q*q);
+ $("plot").innerHTML='<svg viewBox="0 0 380 198" role="img" aria-label="직접 평균과 A 기준 합성의 각도 및 길이"><path d="M'+x+' 158 L'+u+' '+w+'" stroke="#87979d" stroke-dasharray="4 4"/><path d="M28 158 H'+x+'" stroke="#007576" stroke-width="4"/><path d="M28 158 L'+u+' '+w+'" stroke="#b65528" stroke-width="4"/><circle cx="'+x+'" cy="158" r="6" fill="#007576"/><circle cx="'+u+'" cy="'+w+'" r="6" fill="#b65528"/><circle cx="28" cy="158" r="4"/><text x="28" y="185" fill="#007576">직접 평균 '+v.direct.toFixed(2)+'</text><text x="'+u+'" y="'+(w-15)+'" text-anchor="end" fill="#a64c1c">합성 '+v.norm.toFixed(2)+'</text></svg>';
+ $("formula").textContent=a+"→"+b+" 합성 = (A→"+b+") − (A→"+a+")";
+ $("metrics").textContent="각도 "+(Math.acos(q)*180/Math.PI).toFixed(1)+"°　코사인 "+q.toFixed(3)+"　상대 오차 "+(100*v.relative_error).toFixed(1)+"%";
+}
+$("edge").onchange=diagram;diagram();
+$("decision").innerHTML=["direct","star"].map(m=>"<span>"+(m==="direct"?"직접 평균":"합성")+" · 양쪽 표본 경로 검정 "+(data.decisions[m].path?"통과":"미통과")+"</span>").join("");
+const group=()=>data.rows.filter(r=>r.group===$("group").value&&($("mode").value==="direct"||"star.add" in r.scores));
+const index=()=>Math.max(0,Math.min(group().length-1,(Math.trunc(+$("number").value)||1)-1));
+function trace(r){
+ const p=$("mode").value+".";
+ const [a,b]=r.recipient.letters;
+ const choices=["l",p+"add",p+"u.block",p+"u.keep"].map(k=>win(r.scores[k]));
+ const ok=choices.map((x,j)=>x===(j%2?b:a));
+ return {choices,ok,all:ok.every(Boolean)};
+}
+function render(){
+ const rows=group(),i=index(),r=rows[i],z=r.scores,[a,b]=r.recipient.letters;
+ const n=rows.length,p=$("mode").value+".";
+ $("size").textContent=n;$("number").max=n;
+ $("number").value=i+1;$("prev").disabled=i===0;$("next").disabled=i===n-1;
+ $("to").innerHTML=show(r.recipient,0);$("from").innerHTML=show(r.donor,1);
+ $("index").textContent="원래 문항 "+r.number+" · 시드 "+r.seed+" · 목록 "+(r.index+1);
+ $("equation").textContent="글자만 교환 + "+(p==="star."?"(A→"+b+") − (A→"+a+")":a+"→"+b+"의 평균");
+ $("compare").innerHTML=table(z,["l","paired","direct.add","star.add",p+"minus",p+"wrong",p+"rot0",p+"rot1"].filter(k=>k in z));
+ $("full").innerHTML=table(z,Object.keys(z));
+ $("cosine").textContent=p==="star."?"합성 표본 48개는 직접 평균 표본 96개 중 B→C, B→D, C→D만 골랐습니다.":"합성값은 출발 글자가 A인 경우에는 계산하지 않았습니다.";
+ $("target").textContent="이 사례의 예상 순서는 "+[a,b,a,b].join(" → ")+"입니다.";
+ const titles=["① 글자만","② 벡터 추가","③ 차단","④ 유지"];
+ const t=trace(r);
+ $("cards").innerHTML=t.choices.map((x,j)=>'<article class="'+(x===a?"before":x===b?"after":"")+'">'+titles[j]+"<strong>"+x+"</strong><small>"+(t.ok[j]?"예상과 일치":"예상과 다름")+"</small></article>").join("");
+ const states=rows.map(trace),joint=states.filter(v=>v.all).length;
+ const counts=titles.map((_,j)=>states.filter(v=>v.ok[j]).length);
+ $("bars").innerHTML=[...counts,joint].map((v,j)=>'<div class="bar"><span>'+(titles[j]||"네 조건 모두")+'</span><div class="track"><i style="width:'+(100*v/n)+'%"></i></div><b>'+v+'/'+n+'</b></div>').join("");
+ $("all").textContent="이 표본에서 같은 문항이 네 조건을 모두 충족한 경우는 "+joint+"개입니다. 위 판정은 위치·방향 대조와 점수 차이도 함께 검정한 결과입니다.";
+ $("miss").disabled=joint===n;
+}
+$("number").onchange=render;
+for(const id of ["mode","group"])$(id).onchange=()=>{$("number").value=1;render()};
+$("prev").onclick=()=>{$("number").value=index();render()};
+$("next").onclick=()=>{$("number").value=index()+2;render()};
+$("miss").onclick=()=>{const rows=group(),i=index();for(let j=1;j<=rows.length;j++){const k=(i+j)%rows.length;if(!trace(rows[k]).all){$("number").value=k+1;render();break}}};
+render();
+</script>
+</html>

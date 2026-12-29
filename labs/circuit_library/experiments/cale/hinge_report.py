@@ -13,8 +13,8 @@ from experiments.cale.recombine_data import strength
 from experiments.cale.spacing_data import tests
 
 
-def diagnostics(records, batch):
-    check(len(records) == 96, "sample")
+def diagnostics(records, batch, *, n=96):
+    check(len(records) == n and n in (48, 96), "sample")
     size = {"outside24": (55, 38), "prefix23": (54, 68)}
     signals = ("edit", "block", "keep")
     for record in records:

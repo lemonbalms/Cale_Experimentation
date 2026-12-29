@@ -15,20 +15,23 @@ SHAPE = (96, 6, 2, 2, 2)
 BUDGET = 2048
 
 
-def tests(terms):
+def tests(terms, *, size=24):
     names = list(terms)
     a = np.column_stack([terms[k] for k in names])
     check(
-        len(names) <= BUDGET and a.shape == (96, len(names)) and np.isfinite(a).all(),
+        size in (12, 24)
+        and len(names) <= BUDGET
+        and a.shape == (4 * size, len(names))
+        and np.isfinite(a).all(),
         "paired list means",
     )
-    panels = a.reshape(4, 24, -1).mean(1)
+    panels = a.reshape(4, size, -1).mean(1)
     bounds = a[0].copy()
     varying = np.flatnonzero((a != a[0]).any(0))
     for i in range(0, len(varying), 32):
         ix = varying[i : i + 32]
         bounds[ix] = np.quantile(
-            lookup_report.weights() @ a[:, ix], 0.025 / BUDGET, axis=0
+            lookup_report.weights(size) @ a[:, ix], 0.025 / BUDGET, axis=0
         )
     means = a.mean(0)
     return {
