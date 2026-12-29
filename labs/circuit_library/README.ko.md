@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+**[다른 질문에서 가져온 글자 정보](experiments/cale/BANK.md)**　두 글자 위치를 바꾼 뒤 제공 문장의 첫 괄호에서 측정한 변화를 더했다. 제공 문장의 정답과 첫 글자는 서로 반대였다. 독립 표본 96쌍에서 더하면 ${c.delta.new}개, 빼면 ${c.minus.new}개가 새 답을 선택했다. 차단과 유지까지 네 조건을 모두 만족한 경우는 ${r.joint.all_four}개다. [문항별 비교](experiments/cale/bank.html) · [재현](REPRODUCE.md#fixed-expert-grid-and-cross-list-transfer)
+
 **[첫째 닫는 괄호의 경로](experiments/cale/HINGE.md)**　앞 두 글자가 오름차순이고 첫째 보기가 정답인 독립 표본 96개에서 23층 글자만 옮기면 단독 실행 4개, 첫째 괄호까지 옮기면 92개가 새 답을 골랐다. 24층 차단·유지까지 모두 맞은 문항은 단독 86개, 전문가 분리 89개다. 둘째 보기는 다르게 작동했다. [문항별 비교](experiments/cale/hinge.html) · [재현](REPRODUCE.md#single-recipient-bracket-tests)
 
 **[같은 질문의 답이 바뀌는 이유](experiments/cale/DRIFT.md)**　함께 계산하는 일곱 문장을 바꿨다. 다른 문장 대신 각 전문가에 같은 수의 0행을 채우면 기존 목록 768회 모두에서 상대편의 40개 층과 최종 점수가 재현됐다. 0층 출력만 옮겨 네 점수를 재현한 경우는 없었다. [문항별 보기](experiments/cale/drift.html) · [새 목록 192개의 검산](experiments/cale/loads-audit.json) · [재현 방법](REPRODUCE.md#routing-count-replay)

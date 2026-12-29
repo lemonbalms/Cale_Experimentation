@@ -1,5 +1,7 @@
 # Circuit library contributor notes
 
+For 221–223 distinguish prefix probes at position 53 from answer readout at 93. Study 221 reuses 24 old lists. Each subsequent cohort has 96 independent recipient–donor pairs. Check the [fixed-grid protocol](REPRODUCE.md#fixed-expert-grid-and-cross-list-transfer). Preserve the opposite donor answer, sign and permutation controls, and the [failed examples](experiments/cale/BANK.md). Pair-level summaries of correct originals and letter breakdowns are exploratory.
+
 For 219–220 keep the 94-token frame and a single recipient. Require both native cohorts, verify each primary arithmetic mode separately and retain all failures. Follow the [replay instructions](REPRODUCE.md#single-recipient-bracket-tests). Distinguish the post hoc prefix split from the prespecified [position and path tests](experiments/cale/HINGE.md).
 
 For studies 216–218 preserve the target row, eight-row batch and measurement precision. Treat 216 as reuse of 214 and 215, 217 as new BD numbers and 218 as a separate template extension. Check the [count controls](experiments/cale/DRIFT.md) and [replay protocol](REPRODUCE.md#routing-count-replay). Report tied maxima, all-score equality and hidden-state equality separately.

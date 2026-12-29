@@ -1,0 +1,218 @@
+{
+  "protocol": "b196aecfd837063cc950adf47ed2de3d9690e33b226a23d013a7e545d3af9b46",
+  "files": [
+    "4f389e73eb0f100f2e166e99b0f7174f43ed04b8c30448beb774cff4817dffe7",
+    "a87a29d7c1a05152898381d8277950940d49ce568e23371c95ade20c241ec717",
+    "34e013de309199f61835fa235c2b3bfc6e0520e6a39cba9b8925ef138a9ee69c"
+  ],
+  "localized": 24,
+  "onsets": {
+    "0": 18,
+    "1": 5,
+    "2": 1
+  },
+  "equal_load_at_onset": 0,
+  "matches": {
+    "native": {
+      "all_layers": 0,
+      "prefix_probe": 0,
+      "end": 0,
+      "fields": {
+        "input": 0,
+        "index": 0,
+        "weights": 0,
+        "expert": 0,
+        "layer": 0
+      }
+    },
+    "split": {
+      "all_layers": 24,
+      "prefix_probe": 24,
+      "end": 0,
+      "fields": {
+        "input": 24,
+        "index": 24,
+        "weights": 24,
+        "expert": 24,
+        "layer": 24
+      }
+    },
+    "fixed": {
+      "all_layers": 24,
+      "prefix_probe": 24,
+      "end": 0,
+      "fields": {
+        "input": 24,
+        "index": 24,
+        "weights": 24,
+        "expert": 24,
+        "layer": 24
+      }
+    },
+    "0.swap": {
+      "all_layers": 24,
+      "prefix_probe": 24,
+      "end": 0,
+      "fields": {
+        "input": 24,
+        "index": 24,
+        "weights": 24,
+        "expert": 24,
+        "layer": 24
+      }
+    },
+    "0.back": {
+      "all_layers": 24,
+      "prefix_probe": 24,
+      "end": 24,
+      "fields": {
+        "input": 24,
+        "index": 24,
+        "weights": 24,
+        "expert": 24,
+        "layer": 24
+      }
+    },
+    "0.zero": {
+      "all_layers": 24,
+      "prefix_probe": 24,
+      "end": 24,
+      "fields": {
+        "input": 24,
+        "index": 24,
+        "weights": 24,
+        "expert": 24,
+        "layer": 24
+      }
+    },
+    "1.swap": {
+      "all_layers": 24,
+      "prefix_probe": 24,
+      "end": 0,
+      "fields": {
+        "input": 24,
+        "index": 24,
+        "weights": 24,
+        "expert": 24,
+        "layer": 24
+      }
+    },
+    "1.back": {
+      "all_layers": 24,
+      "prefix_probe": 24,
+      "end": 24,
+      "fields": {
+        "input": 24,
+        "index": 24,
+        "weights": 24,
+        "expert": 24,
+        "layer": 24
+      }
+    },
+    "1.zero": {
+      "all_layers": 24,
+      "prefix_probe": 24,
+      "end": 24,
+      "fields": {
+        "input": 24,
+        "index": 24,
+        "weights": 24,
+        "expert": 24,
+        "layer": 24
+      }
+    }
+  },
+  "answers": {
+    "native": {
+      "correct": [
+        24,
+        24
+      ],
+      "different_from_native": [
+        0,
+        0
+      ],
+      "top_set_changes": [
+        0,
+        0
+      ]
+    },
+    "swap": {
+      "correct": [
+        24,
+        24
+      ],
+      "different_from_native": [
+        24,
+        24
+      ],
+      "top_set_changes": [
+        0,
+        0
+      ]
+    },
+    "back": {
+      "correct": [
+        24,
+        24
+      ],
+      "different_from_native": [
+        0,
+        0
+      ],
+      "top_set_changes": [
+        0,
+        0
+      ]
+    },
+    "zero": {
+      "correct": [
+        24,
+        24
+      ],
+      "different_from_native": [
+        0,
+        0
+      ],
+      "top_set_changes": [
+        0,
+        0
+      ]
+    },
+    "split": {
+      "correct": [
+        24,
+        24
+      ],
+      "different_from_native": [
+        24,
+        24
+      ],
+      "top_set_changes": [
+        0,
+        0
+      ]
+    },
+    "fixed": {
+      "correct": [
+        24,
+        24
+      ],
+      "different_from_native": [
+        24,
+        24
+      ],
+      "top_set_changes": [
+        0,
+        0
+      ]
+    }
+  },
+  "decision": {
+    "first_projection": true,
+    "counts": true,
+    "split": true,
+    "fixed": true,
+    "eligible": true
+  }
+}

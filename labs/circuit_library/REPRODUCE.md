@@ -565,3 +565,44 @@ done
 ```
 
 Each shard contains 16 lists in steps of three. Keys 0, 1, 2, 4 and 5 denote the original target, swapped labels, swapped irrelevant labels, second slot and its label swap. Each entry stores logits in A–D order. The `checks` fields count changed positions before the first changed label in two pairs at output 23, and before and after the first closing bracket comparing L with LU at output 24. Permutation diagnostics measure change length, relative error and cosines. The GPU run checks the restored tensors in memory. CPU replay independently checks the saved logits and summaries. No activation tensors are distributed.
+
+## Fixed expert grid and cross-list transfer
+
+Studies 221–223 share a [study note](experiments/cale/BANK.md) and [offline viewer](experiments/cale/bank.html). Study 221 reuses 24 lists from 219a. Each of 222 and 223 uses 96 previously unseen pairs of disjoint recipient and donor lists. The comparisons are specified in [bank_plan.py](experiments/cale/bank_plan.py) and [bank_transfer.py](experiments/cale/bank_transfer.py). From `labs/circuit_library` run the following CPU checks with the same dependencies as the single-recipient tests.
+
+```bash
+set -eo pipefail
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m experiments.cale.bank_report | cmp - experiments/cale/bank-audit.json
+python -m experiments.cale.bank_data | cmp - experiments/cale/bank-native.json
+python -m experiments.cale.bank_audit | cmp - experiments/cale/bank-transfer.json
+python -m experiments.cale.bank_figure | cmp - experiments/cale/bank.html
+node tests/cale_bank_viewer.cjs
+python -m pytest -q tests/test_cale_bank*.py
+```
+
+For an exact GPU replay, use the [same source and execution environment](#single-recipient-bracket-tests), one visible device per process and an empty results parent. The backbone comes from the packed directory. All 256 expert tensors in each layer come from the full source. Compare the native evidence before editing. Preserve a mismatch as a separate run on a different backend.
+
+```bash
+set -eo pipefail
+: "${ROOT:?fresh result parent}" "${PACK:?backbone}" "${MODEL_DIR:?full source}"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+mkdir "$ROOT/bank-221"
+for j in 0 1 2; do
+  python -m experiments.cale.bank_probe "$ROOT/bank-221" "$PACK" "$MODEL_DIR" "$j"
+  cmp "$ROOT/bank-221/probe-$j.json" "experiments/cale/bank-221/probe-$j.json"
+done
+python -m experiments.cale.bank_transfer "$PACK" | cmp - experiments/cale/bank-inputs.json
+for phase in base edit; do
+  for pair in bank-222a:280407 bank-222b:280408 bank-223a:280409 bank-223b:280411; do
+    name=${pair%:*}
+    if test "$phase" = base; then mkdir "$ROOT/$name"; fi
+    for j in 0 1 2; do
+      python -m experiments.cale.bank_gpu "$ROOT/$name" "$PACK" "$MODEL_DIR" "${pair##*:}" "$j" "$phase"
+      cmp "$ROOT/$name/$phase-$j.json" "experiments/cale/$name/$phase-$j.json"
+    done
+  done
+done
+```
+
+In 221, `first` records differences at the first divergent layer as changed components, changed rows and maximum absolute difference. In the grouped baselines for 222 and 223, each five-by-five table of bitmasks compares the two originals, forward swap and restoration, then reverse swap and restoration. Columns are prefix inputs to experts, top-k identities, routing weights, expert outputs and layer outputs. A set bit means a mismatch at that layer. Probe 53 is the last position before either label, whereas position 93 reads the final answer. The separate grid prefix masks track all seven input pairs through the 40 layers. The 23/24 edits save measurements only, and `d.` identifies branches from the cross-list additive edit. No raw hidden tensors or model files are included.

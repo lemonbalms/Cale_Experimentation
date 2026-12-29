@@ -1,0 +1,206 @@
+{
+  "280407": {
+    "seed": 280407,
+    "donor": 280415,
+    "rows": "494ffa6e8c7ae0ffe824c63db45f63125f7c680454aa40665f95f1e74b90847e",
+    "inputs": {
+      "prompts": "fbe67691e20d64d9d20651285a8d662d215c2aca0734f2ec193b78bea98ccb38",
+      "tokens": "36d6ebf64cd843be34ee1d09c3759a4867788fd6ad48546ca648fc39ebc19716",
+      "lengths": [
+        94
+      ]
+    },
+    "rules": "fb9f23731152a62239de5ca6df0f6b3bb61b02e8183522d9d49b516fa2a7c7ea",
+    "joint": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        9,
+        13
+      ]
+    ]
+  },
+  "280408": {
+    "seed": 280408,
+    "donor": 280416,
+    "rows": "2bf76580a598a0f53bcdb6051fd71f6b1f35f3a4add45e03a2051e00cd5f46a7",
+    "inputs": {
+      "prompts": "11f9c1ac96b575e3751460e6bf9adf3113fba67dcbea9be205a76d604d438092",
+      "tokens": "8fb441ad6ff89df5f47a45abd5dbf94270662aabf52370c015577d2afe931552",
+      "lengths": [
+        94
+      ]
+    },
+    "rules": "fb9f23731152a62239de5ca6df0f6b3bb61b02e8183522d9d49b516fa2a7c7ea",
+    "joint": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        9,
+        13
+      ]
+    ]
+  },
+  "280409": {
+    "seed": 280409,
+    "donor": 280419,
+    "rows": "89f927e905dc6e867285b897f38bc65e75d49f7bec01362e4ceed85fd7349b15",
+    "inputs": {
+      "prompts": "83248119feb3bcfcfeeb13feec8454228554caf78eb79a8dc7cc11a9dc8c44e3",
+      "tokens": "6d4fff816e5f20c0d7da45ea65b0a1b358cfb1e47b00c5f96596af6849ec8bb2",
+      "lengths": [
+        94
+      ]
+    },
+    "rules": "fb9f23731152a62239de5ca6df0f6b3bb61b02e8183522d9d49b516fa2a7c7ea",
+    "joint": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        9,
+        13
+      ]
+    ]
+  },
+  "280411": {
+    "seed": 280411,
+    "donor": 280420,
+    "rows": "e4af99ef0d0e543f602edd945c6111c3775691041b1de63dcfa80d36a77367ef",
+    "inputs": {
+      "prompts": "789fb6d2833d35c2d485e4269815fd30b8f6cde5a0c74c41961af9ae05579287",
+      "tokens": "bac2ffef9f9b9e5f43169661be5a584d42803dc85d0efee6feba5eb8b94d311f",
+      "lengths": [
+        94
+      ]
+    },
+    "rules": "fb9f23731152a62239de5ca6df0f6b3bb61b02e8183522d9d49b516fa2a7c7ea",
+    "joint": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        9,
+        13
+      ]
+    ]
+  }
+}
