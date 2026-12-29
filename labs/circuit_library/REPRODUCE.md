@@ -71,3 +71,62 @@ Follow [the 1,000-item protocol](LIBRARY.md#run-from-an-existing-study) to prepa
 ## Stage 16
 
 Use the [30-seed replication](REPLICATION.md#reproduce-on-gpu) to run an independent panel with the original, packed, arithmetic and prior random controls. The CPU command `python -m experiments.cale.replication_report evidence` reconstructs every mask and the paired confidence intervals.
+
+## Paired choices
+
+[Research questions](experiments/cale/RESEARCH_PLAN.md) · [201–203](experiments/cale/FLANK.md) · [204–205](experiments/cale/CARRY.md)
+
+Run these checks from `labs/circuit_library` with the CPU requirements installed. The commands rebuild the selection, native gates and paired statistics from the published scores. Use Node.js for the two offline HTML checks. If the bytes differ, check NumPy and BLAS rounding as well as the inputs.
+
+```sh
+set -e
+python -m experiments.cale.flank_baseline screen | cmp - experiments/cale/flank-selection.json
+python -m experiments.cale.flank_repeat grade | cmp - experiments/cale/flank-repeat.json
+python -m experiments.cale.flank_baseline | cmp - experiments/cale/flank-native.json
+python -m experiments.cale.flank_report | cmp - experiments/cale/flank-audit.json
+python -m experiments.cale.flank_exposure | cmp - experiments/cale/flank-exposure.json
+python -m experiments.cale.carry_data | cmp - experiments/cale/carry-native.json
+python -m experiments.cale.carry_report | cmp - experiments/cale/carry-audit.json
+python -m experiments.cale.carry_endpoint | cmp - experiments/cale/carry-endpoint.json
+python -m experiments.cale.match_data | cmp - experiments/cale/match-native.json
+node tests/cale_flank_viewer.cjs
+node tests/cale_carry_viewer.cjs
+```
+
+### Fresh GPU trials for 206 and 207
+
+Use the pinned snapshot in `SRC` and prepare the shared trunk in `RUN/55-blend` following the [export procedure](PACKED.md). The runners stream the original BF16 expert weights from `SRC` at each layer. Each job processes batches of eight on one GPU. This example serializes the three jobs. Run the final loop only after confirming the native gate for both groups.
+
+```sh
+set -e
+mkdir -p results
+batch=$(mktemp -d results/paired.XXXXXXXX)
+for d in match-206a match-206b match-207a match-207b; do
+  mkdir "$batch/$d"
+  cp "experiments/cale/$d/rules.json" "experiments/cale/$d/predictions.json" "$batch/$d/"
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=0 python -m experiments.cale.match_native "$batch/$d" "$RUN/55-blend" "$SRC" "$j"
+  done
+done
+python - "$batch" <<'GATES'
+import json
+import sys
+from pathlib import Path
+from experiments.cale import match_data, match_plan
+match_plan.ROOT = Path(sys.argv[1])
+gates = match_data.native()
+print(json.dumps(gates, indent=2))
+if not all(item["pass"] for item in gates.values()):
+    raise SystemExit("Native checks failed")
+GATES
+```
+
+```sh
+for d in match-206a match-206b match-207a match-207b; do
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=0 python -m experiments.cale.match_gpu "$batch/$d" "$RUN/55-blend" "$SRC" "$j"
+  done
+done
+```
+
+Each file records A–D scores, control distances, input references and timings. Compare scores and paired effects across new executions. Wall times and hashes of files containing wall times may vary. Keep independent trials separate from this snapshot.
