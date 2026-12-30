@@ -2,6 +2,86 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Protected decoder intervention and stream confirmation
+
+[Studies 453–456](experiments/cale/PIVOT_OAK.md) hold out 96 new stems for the previously exploratory stream pair. The same C output row and its stored inverse change are used for every item. All layers through the last hidden state keep their original model parameters. Only the last-token readout is scored. The perturbations, clamping and stream swaps are controlled diagnostics.
+
+### Reconstruct from archived scores
+
+Run in `labs/circuit_library` using NumPy, Pytest and Node.js. Three tensor tests additionally require PyTorch and safetensors. The grid records A, B, C, D, first letter, then full-vocabulary top two IDs and their scores. Ties do not count as strict wins. Worker indices alternate by stem modulo three. Endpoint order within each stem is randomized and reversed during analysis when necessary.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+python - "$OUT" <<'PY'
+import json,sys,pytest
+from pathlib import Path
+from experiments.cale import pivot_oak as p, pivot_oak_report as r, pivot_oak_view as v
+for name,data in (("pivot-oak-inputs.json",p.spec()),("pivot-oak.json",r.main()),("pivot-oak.html",v.build())):
+    f=Path(sys.argv[1])/name
+    f.write_text(data if name.endswith(".html") else json.dumps(data,indent=2,allow_nan=False)+"\n")
+    if f.read_bytes()!=(p.ROOT/name).read_bytes():
+        raise RuntimeError(name)
+    print(name,"matched",flush=True)
+raise SystemExit(pytest.main(["-q",*sorted(map(str,Path("tests").glob("test_cale_pivot_oak*.py")))]))
+PY
+node tests/test_cale_pivot_oak_view.cjs
+```
+
+### Recreate the calibration and evaluation on Qwen4
+
+Start with the verified PACKED and SOURCE directories from 433. The experiment uses the exact checkpoint, device type and numerical environment of 449. Keep intermediate tensors private. Each loop below can run serially on one GPU. Do not reuse the output directory. Capture checks the full original scores and the compact direct endpoint against the archived reference on all 4,608 earlier prompts.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/private" "$OUT/pivot-449" "$OUT/pivot-453"
+for j in 0 1 2; do
+  python -m experiments.cale.pivot_oak_capture "$OUT/pivot-449" "$PACKED" "$SOURCE" "$OUT/private" "$j"
+done
+python -m experiments.cale.pivot_oak_fit "$OUT/private"
+python - "$OUT/private/calibration.json" <<'PY'
+from pathlib import Path
+import hashlib,sys
+assert hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest()=="46929c8acaff2583789d038fb93e692eaa85328499dfb3f47abd1ecd7f032c26"
+PY
+for j in 0 1 2; do
+  python -m experiments.cale.pivot_oak_gpu "$OUT/pivot-453" "$PACKED" "$SOURCE" "$OUT/private" "$j"
+  cmp "$OUT/pivot-453/oak-$j.json" "experiments/cale/pivot-453/oak-$j.json"
+done
+```
+
+The two readout files in the private directory store the edited rows in BF16 and the differences needed for recovery in FP32. The public records contain digests and geometry, without the tensors. A successful restoration must reproduce each full logit vector exactly. The CPU audit also checks restoration and compares independently reconstructed effects, counts and 5,088 tests against the archived report.
+
+Verify the new token sequence separately against the archived worker hashes.
+
+```sh
+python - "$PACKED" <<'PY'
+import json,sys
+from pathlib import Path
+from experiments.cale import preflight,lab_plan,pivot_oak as p
+t=preflight.check_tokenizer(Path(sys.argv[1]))
+rows=p.pairs()
+encode=p.fit.r.arrow.ruler.phrase.anchor.prev.prev.prev.p.task.encode
+tasks=tuple((p.fit.r.arrow.ruler.phrase.anchor.TASKS[0][0].replace("copy",v).replace("Reply",r),("first","last")) for v,r,c in p.FRAMES[::2])
+digests=[]
+for j in range(3):
+    sets=[]
+    for group in range(3):
+        batch=[encode(t,w,tasks) for pair in rows[96*group+j:96*(group+1):3] for w in pair]
+        assert len(batch)==64 and all(len(item)==8 for item in batch)
+        for a,word in zip(batch,(w for pair in rows[96*group+j:96*(group+1):3] for w in pair),strict=True):
+            assert all(len(q)==64 and q[40:56:3]==[ord(x)-33 for x in word] for q in a)
+        sets.extend([list(x)for x in zip(*batch,strict=True)])
+    digests.append(lab_plan.digest(sets))
+assert digests==json.loads((p.ROOT/"pivot-oak.json").read_bytes())["tokens"]
+print("Matched all worker digests")
+PY
+```
+
 ## Individual letters and the final projection
 
 [Studies 449–452](experiments/cale/PIVOT_ASPEN.md) test the effect on the individual A and C logits, the effect on their difference and the sensitivity to the two decoder rows. The ordinary A/C and B/D lists share each five-letter prefix. Their four endings are aligned within each worker. For parallel and cross interventions the donors differ by XOR 1 and 3 on the zero-based uppercase IDs. The B/D-starting A/C panel uses only within-panel donors.

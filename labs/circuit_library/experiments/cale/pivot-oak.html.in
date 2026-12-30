@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404번 복원 경로 · Cale 453–456</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5ef;color:#193637;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{width:min(1040px,100%);margin:auto;padding:24px 18px 54px}
+header,section,.filters{border-radius:16px;padding:20px 26px;margin-bottom:15px;background:white;border:1px solid #dde5dd}
+header{background:#113c3b;color:white;border:0;padding:28px}
+header small{color:#c3eecc;letter-spacing:1px}h1,h2,p{margin:0}h1{font-size:clamp(23px,4vw,35px);letter-spacing:-.03em;margin:6px 0}
+h2{font-size:21px;letter-spacing:-.02em;margin-bottom:6px}h2 span{font-size:15px;color:#087764;margin-right:10px}
+p{max-width:59em}header p{color:#d6e9e1}.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:15px 22px}
+label{font-size:14px;font-weight:650;min-width:0}select{display:block;width:100%;margin-top:3px;font:inherit;font-weight:500;border:1px solid #bbcec4;border-radius:7px;color:#123e39;background:#f6faf7;padding:9px 7px}
+select:focus-visible{outline:3px solid #c59335}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}table{border-collapse:collapse;text-align:right;width:100%;margin:14px 0;font-size:15px}
+th,td{padding:7px 8px;border-bottom:1px solid #e0e9e2}th{font-size:14px;color:#465f5d;background:#f5f8f5}th:first-child,td:first-child{text-align:left}
+.em{background:#e8f3ef}#chart svg{display:block;width:100%;max-height:265px}#chart{text-align:center;color:#446665;font-size:14px}
+.key{display:flex;gap:15px;justify-content:center}.green{color:#006959}.rust{color:#a34419}
+.note,footer{color:#486261;font-size:14px;margin:10px 0 0}.box{padding:12px 15px;background:#edf5ee;border-radius:9px;margin:10px 0;font-weight:560}
+.bars{margin-top:12px}.bar{display:grid;grid-template-columns:115px 1fr 72px;align-items:center;gap:10px;font-size:15px;line-height:2}
+.track{height:14px;border-radius:3px;background:linear-gradient(to right,#edf1ef 49.7%,#9daea9 49.7% 50.3%,#edf1ef 50.3%);position:relative}
+.track i{position:absolute;height:100%;border-radius:2px}.bar b{text-align:right}
+.bar i.pos{background:#087866}.bar i.neg{background:#b4572a}
+h3{font-size:15px;margin:12px 0 4px}a{color:#006758}footer{padding:4px 6px}
+@media(max-width:730px){main{padding:10px}.filters{grid-template-columns:1fr 1fr;padding:12px}.layout{grid-template-columns:100%;gap:0}section,header{padding:15px}body{font-size:15px}h2{font-size:18px}.bar{grid-template-columns:94px 1fr 55px;gap:6px;font-size:13px}th,td{font-size:13px;padding:6px 3px}#chart svg{max-height:220px}.note{font-size:13px}}
+
+#metric{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.card{background:#edf5ee;border-radius:10px;padding:12px 16px;font-size:15px}.card b{display:block;font-size:28px}
+.card small{color:#345d55;font-size:13px}
+#streams .bar{grid-template-columns:100px 1fr 76px}
+#pairs td,#decoder td{font-variant-numeric:tabular-nums}
+.keyline{display:flex;gap:16px;margin:8px 0;font-size:14px}
+@media(max-width:730px){.card{padding:9px 6px;font-size:12px}.card b{font-size:19px}.card small{font-size:11px}#metric{gap:5px}.keyline{font-size:12px}#streams .bar{grid-template-columns:80px 1fr 58px}#pairs td,#pairs th{font-size:12px}#pairs th{white-space:nowrap}select{font-size:13px;padding-left:5px}}
+#counts{display:grid;gap:9px;margin:20px 0}
+.path{display:grid;grid-template-columns:106px auto 64px;align-items:center;gap:10px;font-size:15px}
+.path b{text-align:right}.meter{background:#edf1ef;border-radius:4px;height:14px}.meter i{display:block;border-radius:4px;height:100%;background:#6a8582}
+.strong .meter i{background:#087866}.strong{font-weight:670;color:#006758}
+#trial{max-width:360px}h3{font-size:17px;margin-top:18px}.scroll{overflow:auto}
+#words{letter-spacing:2px;font-size:20px;font-weight:680}
+#trace td{white-space:nowrap}
+@media(max-width:730px){.path{font-size:13px;grid-template-columns:91px auto 57px;gap:6px}#trace th,#trace td,#cost th,#cost td{font-size:12px}#metric b{font-size:18px}}
+</style>
+<main>
+<header><small>CALE　 /　 QWEN4-35B-A3B　 /　 453–456</small>
+<h1>정답을 복구하는 신호만 줄일 수 있을까?</h1>
+<p>목록의 마지막 글자를 묻고 38층의 신호를 바꿨습니다. 404번 채널이 어느 경로로 답에 영향을 미치는지, 출력 가중치 한 행을 편집한 뒤 평소 정답이 유지되는지 살펴봅니다.</p></header>
+<div class="filters">
+<label>끝 글자<select id="ending"><option value="C">C　일반</option><option>A</option><option value="C*">C　B·D 시작</option><option value="A*">A　B·D 시작</option><option>B</option><option>D</option></select></label>
+<label>입력 변화<select id="mode"><option value="core">짝과 신호 교환</option><option value="pulse">모두 같은 방향 +36</option></select></label>
+<label>질문 문구<select id="phrase"><option value="all">네 문구 전체</option><option>copy.Reply</option><option>copy.Answer</option><option>report.Reply</option><option>report.Answer</option></select></label>
+<label>편집할 C 출력 행<select id="edit"><option value="protected">원래·고정 점수 보호</option><option value="bare">성분 직접 제거</option><option value="clean">원래 점수만 보호</option><option value="half">편집량 절반</option><option value="amplify">편집 방향 반전</option><option value="plus">직교 대조 +</option><option value="minus">직교 대조 −</option></select></label>
+</div>
+<div aria-live="polite">
+<section><h2><span>01</span>어느 경로를 열면 정답으로 돌아올까?</h2>
+<p id="scope"></p><div id="counts"></div><p class="box" id="overlap"></p>
+<p class="note" id="evidence"></p></section>
+<section><h2><span>02</span>출력 행 편집에 따르는 비용</h2>
+<p>세 조건을 비교합니다. ① 신호를 바꾸기 전, ② 신호를 바꾼 뒤 404번을 원래 값에 고정했을 때, ③ 404번이 반응하고 마지막 층까지 다시 계산했을 때입니다.</p>
+<div id="metric"></div>
+<div class="scroll"><table><thead><tr><th>조건</th><th>정답 전 → 후</th><th>C 변화</th><th>절대 변화</th></tr></thead><tbody id="cost"></tbody></table></div>
+<p id="account"></p><p class="note" id="verdict"></p>
+</section>
+<section><h2><span>03</span>같은 문항을 따라가기</h2>
+<label>문항 번호와 문구<select id="trial"></select></label>
+<p id="words"></p><p class="note">편집 전후의 1위 답과 점수입니다. 정답 우위는 정답 점수에서 다른 모든 토큰 중 가장 높은 점수를 뺀 값입니다. 0은 공동 1위입니다.</p>
+<div class="scroll"><table><thead><tr><th>경로</th><th>1위</th><th>C−A</th><th>정답 우위</th></tr></thead><tbody id="trace"></tbody></table></div>
+<p id="details" class="note"></p></section>
+</div>
+<footer>점수 단위는 로짓입니다. 문구 네 가지는 96개 배경을 공유합니다. <a href="PIVOT_OAK.md">실험과 판정</a> · <a href="pivot-oak.json">전체 검정</a></footer>
+<script id="data" type="application/json">@@DATA@@</script>
+</main>
+<script>
+const el=id=>document.getElementById(id),data=JSON.parse(el("data").textContent);
+const fmt=x=>x.toFixed(3).replace("-0.000","0.000").replace("-","−");
+const put=(id,v)=>{el(id).textContent=v};
+const tr=(cells,em=false)=>'<tr'+(em?' class="em"':'')+'>'+cells.map(v=>'<td>'+v+'</td>').join("")+'</tr>';
+const titles={native:"원래 입력",drop:"404 고정",s0:"0번만",s3:"3번만",pair:"0과 3",other:"1과 2",direct:"네 갈래",live:"39층 재계산"};
+const winner=t=>t<0?"동점":t>=32&&t<58?String.fromCharCode(t+33):"#"+t;
+const arrow=(a,b,f)=>f(a)+" → "+f(b);
+function rows(){
+ const group=el("ending").value+"."+el("mode").value+".",phr=el("phrase").value;
+ return Object.keys(data.points).filter(k=>k.startsWith(group)&&(phr==="all"||k.endsWith("."+phr)));
+}
+function trace(){
+ const [n,str]=el("trial").value.split("|"),i=Number(n),e=data.rows.indexOf(el("edit").value),end=el("ending").value;
+ const f=data.points[str];
+ put("words",data.labels[end][i].split("").join("  "));
+ el("trace").innerHTML=data.states.map((key,k)=>{
+    const a=f.grid[k][0][i],b=f.grid[k][e][i];
+    return tr([titles[key],...a.map((v,t)=>arrow(v,b[t],t?fmt:winner))],key==="live");
+ }).join("");
+ put("details","화살표의 왼쪽은 편집 전, 오른쪽은 편집 후입니다. 1위가 알파벳 대문자 이외의 토큰이면 번호를 표시합니다.");
+}
+function render(){
+ const end=el("ending").value,x=end[0],j="CD".includes(x)?1:0,e=el("edit").value;
+ const keys=rows(),r=keys.map(k=>data.points[k]);
+ const sum=fn=>r.reduce((s,a)=>s+Number(fn(a)),0),avg=fn=>fmt(sum(fn)/r.length);
+ const risk=sum(a=>a.recovery.risk[j]),live=sum(a=>a.recovery.original.live[j]);
+ const count=k=>sum(a=>a.recovery.original[k][j]),passes=k=>sum(a=>a.tests[k])+"/"+r.length;
+ const label={A:"C",C:"A",B:"D",D:"B"}[x];
+ put("scope","원래 "+x+"를 맞힌 뒤 404번을 고정하자 "+label+"가 단독 1위가 된 "+risk+"회에서 출발합니다. 막대는 가중치를 편집하기 전, 각 경로에서 "+x+"가 다시 단독 1위가 된 횟수입니다.");
+ el("counts").innerHTML=["s0","s3","pair","other","direct","live"].map(k=>'<div class="path '+(k==="pair"?"strong":"")+'"><span>'+titles[k]+'</span><div class="meter"><i style="width:'+100*count(k)/Math.max(1,risk)+'%"></i></div><b>'+count(k)+' / '+risk+'</b></div>').join("");
+ put("overlap",risk?"0번과 3번을 따로 열면 둘 다 실패했지만 함께 열면 복구된 경우는 "+sum(a=>a.recovery.joint_only[j])+"회입니다. 0·3번에서 복구된 "+count("pair")+"회 중 "+sum(a=>a.recovery.also_live[j])+"회는 39층을 재계산해도 복구됐습니다.":"조건에 맞는 오답이 없어 복구율은 판단할 수 없습니다.");
+ put("evidence","1·2번보다 0·3번에서 정답이 더 많이 복구된다는 검정을 통과한 문구는 "+passes("recovery")+"개입니다. 각 문구를 따로 검정하며 동점은 복구에서 제외합니다.");
+ const keep=sum(a=>a.baseline[e].held[j]),old=sum(a=>a.baseline.original.wins[j]);
+ const stats=[["원래 정답 유지",keep+"/"+old],["C−A 반응 전",avg(a=>a.delta.live.original[j])],["C−A 반응 후",avg(a=>a.delta.live[e][j])]];
+ el("metric").innerHTML=stats.map(([name,v])=>'<div class="card">'+name+'<b>'+v+'</b></div>').join("");
+ const at=(a,k)=>k==="native"?a.baseline:a.states[k];
+ el("cost").innerHTML=["native","drop","live"].map(k=>tr([titles[k],sum(a=>at(a,k).original.wins[j])+" → "+sum(a=>at(a,k)[e].wins[j]),avg(a=>at(a,k)[e].drift[j]),avg(a=>at(a,k)[e].mae[j])],k==="live")).join("");
+ put("account","정답 수는 "+96*r.length+"회 전체 기준입니다. C−A 반응은 ③과 ②의 점수 차입니다. 39층까지 재계산해 복원한 "+live+"회 중 "+sum(a=>a.recovery.live_retained[e][j])+"회가 편집 뒤에도 정답이었습니다.");
+ put("verdict",e==="protected"?"C−A 반응 감소가 대조와 보존 기준을 통과한 문구는 전체 경로 "+passes("live")+"개, 직접 전달 "+passes("direct")+"개입니다. 주 검증 대상은 C로 끝난 목록입니다.":"선택한 행은 비교 조건입니다. 주 검정은 원래 점수와 404번 고정 점수를 함께 보호한 편집에 적용합니다.");
+ const prev=el("trial").value||"0|",i=Number(prev.split("|")[0]);
+ el("trial").innerHTML=keys.map(k=>data.labels[end].map((w,n)=>'<option value="'+n+'|'+k+'">'+(n+1)+' · '+k.split(".").slice(-2).join(".")+' · '+w+'</option>').join("")).join("");
+ const former=prev.split("|")[1].split(".").slice(-2).join(".");
+ el("trial").value=i+"|"+(keys.find(k=>k.endsWith("."+former))||keys[0]);
+ trace();
+}
+for(const id of ["ending","mode","phrase","edit"])el(id).addEventListener("change",render);
+el("trial").addEventListener("change",trace);render();
+</script></html>
