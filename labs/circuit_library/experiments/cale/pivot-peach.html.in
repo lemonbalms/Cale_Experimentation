@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지시와 값의 교환 · Cale 517–520</title>
+<style>
+:root{color-scheme:light;--ink:#112e36;--sub:#465d64;--rule:#cedbd8;--pos:#006f5f;--neg:#a0452b;--paper:#f5f6f1}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1100px;padding:32px clamp(14px,4vw,46px) 60px;margin:auto}
+header{border-top:4px solid;padding-top:12px}
+small,label,th{color:var(--sub);font-size:14px;font-weight:600}
+.top{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.045em;line-height:1.2;margin:24px 0 10px}
+h2{font-size:22px;letter-spacing:-.03em;margin:24px 0 8px}
+p{margin:7px 0 13px;color:var(--sub);max-width:850px}
+section{margin:26px 0;padding-top:1px;border-top:1px solid var(--rule)}
+.controls,.stats{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+select{display:block;width:100%;margin-top:4px;padding:10px;color:var(--ink);border-radius:6px;border:1px solid #9daead;font:inherit;background:white}
+:focus-visible{outline:3px solid #ce7026;outline-offset:3px}
+.stats{grid-template-columns:repeat(3,1fr);margin:12px 0}
+article{background:white;padding:13px 17px;border-top:3px solid #718789}
+article.exact{border-color:var(--pos)}
+article strong{display:block;font-size:clamp(20px,3vw,30px);letter-spacing:-.03em}
+article span{display:block;color:var(--sub);font-size:14px}
+#ids{color:var(--pos);font-weight:650;overflow-wrap:anywhere}
+table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:left;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}
+th:first-child{width:23%}
+th:last-child{width:17%}
+tbody th{color:var(--ink)}
+td span{display:block;font-size:12px;color:var(--sub)}
+b{color:var(--pos)}
+b.neg{color:var(--neg)}
+.track{position:relative;height:13px;background:linear-gradient(to right,#e1e8e5 49.7%,#849792 49.7%,#849792 50.3%,#e1e8e5 50.3%);margin:4px 0}
+.track i{position:absolute;top:2px;height:9px;background:var(--pos)}
+.track i.neg{background:var(--neg)}
+#note{border-left:3px solid var(--pos);padding-left:14px}
+details{margin-top:16px;color:var(--sub)}
+summary{cursor:pointer;color:var(--ink);font-weight:650}
+footer{font-size:14px;border-top:1px solid var(--rule);padding-top:14px;color:var(--sub)}
+@media(max-width:650px){
+ main{padding-top:16px}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats{grid-template-columns:1fr;gap:6px}article{padding:9px 12px}article strong{float:right;font-size:18px}article span{clear:both}
+ table,th,td,td span{font-size:12px}td,th{padding:7px 3px;overflow-wrap:anywhere}
+ th:first-child{width:19%}th:last-child{width:19%}h2{font-size:19px}p{font-size:14px}
+}
+
+</style>
+<main>
+<header><div class="top"><small>CALE　/　QWEN4 · 39층</small><small>517–520　·　6,144개 입력</small></div>
+<h1>같은 값도 지시에 따라 다르게 읽힐까?</h1>
+<p>여섯 글자 중 처음 또는 마지막 글자를 묻습니다. 두 질문 사이에서 채널 하나의 값만 옮긴 뒤 두 글자의 점수 차이가 어떻게 달라지는지 비교합니다.</p></header>
+<div class="controls">
+<label>끝 글자<select id="letter"><option value="C">C</option><option value="A">A</option><option value="D">D</option><option value="B">B</option></select></label>
+<label>공유 채널과 측정값<select id="group"><option value="c129">129 · C−A</option><option value="c116">116 · D−B</option></select></label>
+<label>출력 열<select id="arm"><option value="raw">어휘 방향 제거</option><option value="original">원본</option></select></label>
+<label>받는 쪽 지시<select id="cue"><option value="last">마지막 글자</option><option value="first">첫 글자</option></select></label>
+</div>
+<p id="ids" aria-live="polite"></p>
+<section>
+<h2>1　혼합기를 다시 계산하면</h2>
+<p>같은 질문에서 복원 전후의 값을 넣었습니다. 고정 효과와 추가 변화의 합이 전체 효과입니다. 숫자는 정답률과 별개인 평균 로짓 차이의 변화량입니다.</p>
+<div class="stats" id="stats"></div>
+<p id="note"></p>
+<table><thead><tr><th>바꾼 경로</th><th>집단 1</th><th>집단 2</th><th>통과<br>양 / 음</th></tr></thead><tbody id="rows"></tbody></table>
+<details><summary>각 경로와 대조의 의미</summary>
+<p>고정 상태에서는 혼합기로 들어가는 값만 바꿉니다. 직접 정규화는 혼합에 쓰는 역 RMS만 바꾸는 실험입니다. 게이트를 바꿀 때는 게이트에 들어가는 값과 역 RMS를 따로 바꿀 수도 있습니다. 두 경로를 함께 바꾼 효과에서 각 효과를 뺀 나머지를 결합분으로 표시합니다.</p>
+<p>문구 4종과 독립 집단 2개에서 같은 방향이 8회 모두 통과해야 재현으로 봅니다. 각 비교에서 0과 회전 대조 두 개의 절댓값을 넘어야 합니다. 녹색은 양수, 갈색은 음수입니다. 색은 정답 여부와 무관합니다.</p></details>
+</section>
+<section>
+<h2>2　어느 질문에서 값을 가져왔을까?</h2>
+<p>받는 쪽 지시만 고정하고, 채널의 복원 전후 두 값을 한 쌍으로 옮겼습니다. 다른 목록은 같은 끝 글자를 가진 다음 표본에서 가져와 참고로만 표시했습니다.</p>
+<table><thead><tr><th>값의 출처</th><th>집단 1</th><th>집단 2</th><th>전체 효과<br>양 / 음</th></tr></thead><tbody id="terms"></tbody></table>
+</section>
+<section>
+<h2>3　값과 문맥 중 하나만 바꾸면</h2>
+<p>아래는 두 지시를 함께 씁니다. 위의 받는 쪽 선택을 바꿔도 같은 비교입니다. 변화량은 마지막 글자 지시에서 첫 글자 지시를 뺀 방향입니다.</p>
+<label>비교할 효과<select id="effect"><option value="live">전체 효과</option><option value="frozen">고정 효과</option><option value="update">추가 변화</option><option value="rms">직접 정규화</option><option value="gate">게이트</option><option value="gate_value">게이트의 값 입력</option><option value="gate_rms">게이트의 역 RMS</option></select></label>
+<table><thead><tr><th>고정한 조건</th><th>집단 1</th><th>집단 2</th><th>통과<br>양 / 음</th></tr></thead><tbody id="cues"></tbody></table>
+<p>값을 고정한 두 행은 받는 문맥의 차이를, 문맥을 고정한 두 행은 옮긴 값의 차이를 측정합니다. 상호작용은 고정값 두 행의 차이입니다.</p>
+</section>
+<footer>집단마다 서로 다른 목록 96개에 질문 문구 4개를 적용했습니다. 같은 목록을 반복한 네 문구는 한 표본으로 묶습니다. 두 어휘 행의 점수만 FP64로 읽습니다. 다른 단어나 모델에 적용할 수 있는지는 확인하지 않았습니다.</footer>
+</main>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id);
+const keys=["letter","group","arm","cue","effect"];
+const dec=x=>(x>0?"+":"")+x.toFixed(5);
+const pct=x=>x===null?"보류":(100*x).toFixed(2)+"%";
+function draw(){
+ const [c,g,m,q,f]=keys.map(k=>el(k).value);
+ const pair="AC".includes(c)?"AC":"BD", names=[pair+"1",pair+"2"];
+ const own=q+".own", tag=s=>[c,g,m,s].join(".");
+ const get=(s,k)=>names.map(n=>data.panels[n+"."+tag(s)][k]);
+ const cal=names.map(n=>data.calibration[n+"."+tag(own)]);
+ el("ids").textContent=names.join(" / ")+"　·　끝 글자 "+c+"　·　"+(q==="last"?"마지막":"첫")+" 글자 질문　·　"+(g==="c129"?"C−A":"D−B")+" 변화";
+ el("stats").innerHTML=[["고정 효과","frozen"],["추가 변화","update"],["전체 효과","live"]].map(([t,k])=>"<article>"+t+"<strong>"+get(own,k).map(dec).join(" / ")+"</strong><span>집단 1 / 집단 2</span></article>").join("");
+ el("note").textContent="선형 예측의 상대 오차는 고정 시 "+cal.map(v=>pct(v.frozen.relative)).join(" / ")+", 전체 계산 시 "+cal.map(v=>pct(v.live.relative)).join(" / ")+"입니다. 추가 변화가 고정 효과와 반대였던 횟수는 "+cal.map(v=>v.opposing+"/384").join(", ")+"입니다.";
+ function table(id,rows){
+   const max=Math.max(1e-12,...rows.flatMap(([,s,k])=>get(s,k).map(Math.abs)));
+   function cell(v){
+     const w=Math.abs(v)*50/max, x=v<0?50-w:50, cls=v<0?"neg":"";
+     return '<td><b class="'+cls+'">'+dec(v)+'</b><div class="track"><i class="'+cls+'" style="left:'+x+'%;width:'+w+'%"></i></div></td>';
+   }
+   el(id).innerHTML=rows.map(([label,s,k])=>{
+      const n=data.counts[tag(s)];
+      return "<tr><th>"+label+"</th>"+get(s,k).map(cell).join("")+"<td>"+(n?n.pos[k]+" / "+n.neg[k]:"참고")+"</td></tr>";
+   }).join("");
+ }
+ table("rows",[["고정","frozen"],["전체","live"],["추가 변화","update"],["직접 정규화","rms"],["게이트","gate"],["두 경로 결합분","joint"],["게이트의 값 입력","gate_value"],["게이트의 역 RMS","gate_rms"],["게이트 안 결합분","gate_joint"]].map(([t,k])=>[t,own,k]));
+ table("terms",[["같은 지시","own"],["다른 지시","cross"],["반대 끝 글자","opposite"],["다른 목록","foreign"]].map(([t,k])=>[t,q+"."+k,"live"]));
+ table("cues",[["둘 다 변경","natural"],["마지막 지시의 값","context_last"],["첫 지시의 값","context_first"],["마지막 문맥","scalar_last"],["첫 문맥","scalar_first"],["상호작용","interaction"]].map(([t,k])=>[t,"cue."+k,f]));
+}
+for(const id of keys)el(id).addEventListener("change",draw);
+draw();
+</script>
+</html>

@@ -2,6 +2,55 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Mixer paths
+
+[Studies 517–520](experiments/cale/PIVOT_PEACH.md) ask how a single shared channel changes a letter score when the final mixer responds to its input. Work from `labs/circuit_library` with the same Python 3.12, NumPy, pytest, Node and GPU dependencies as study 513. The CPU tests include synthetic cue exchanges and a deliberately failed control. Raw worker measurements are required for the independent audit.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_peach.py tests/test_cale_pivot_peach_report.py tests/test_cale_pivot_peach_pipeline.py
+```
+
+Start with the same original SOURCE, packed experts PACKED, tokenizer and 406 reference used for 513. Rerun in a private disposable checkout. Keep individual measurements local. The offline viewer has no external assets.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-517" "$OUT/private"
+python -m pytest -q tests/test_cale_pivot_peach_gpu.py
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_peach_gpu "$OUT/pivot-517" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-peach.json"
+test ! -e "$dest/pivot-peach.html"
+mkdir -p "$dest/pivot-517"
+for j in 0 1 2; do
+  file="pivot-517/peach-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_peach_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-peach.json"
+python -m experiments.cale.pivot_peach_view > "$dest/pivot-peach.html"
+python -m pytest -q tests/test_cale_pivot_peach*.py
+node tests/test_cale_pivot_peach_view.cjs
+```
+
+Each of four panels has 96 new stems, two endings, four prompt wordings and two cues. The first five symbols, middle four and complete six are held out as unordered sets using the exclusions in the input plan. Historical overlaps in the final five are counted by the split test. Each worker processes one third of every panel. Keep these partitions unchanged for the token digests and next-stem donors.
+
+At layer 39 hold attention fixed and exchange incoming streams 0, 2, 3 at the final token. Form the switched and host scalar pair at channel 129 or 116. Insert just that pair in the recipient under the original down projection or after removing its raw C−A or D−B component. Check a zero column, endpoint equivalence, restoration of weights, and full recipient logits. The two target rows are read in FP64 on the native mixer. For each restored value enumerate eight combinations of direct inverse RMS, gate value input and gate inverse RMS input. Slot 8 is the switched origin. The two rotations repeat the whole grid. Only slots 0, 1, 2, 4, 6, 7 and 8 enter the registered linear estimands.
+
+Both directions of the cue exchange are saved with the last cue. Compare recipient contexts at fixed donor and donors at fixed recipient on the same list. Subtract paired controls before taking magnitudes. The next-stem donor is descriptive only. Count a replication only if the same direction passes all eight panel and wording cells including baseline and geometry, all four 24-stem blocks, and exact one-sided tests against zero and both absolute rotations at p < 0.025 / 262144. The report checks 139,776 tails. Resample stems with the four wordings together for 10,000 bootstrap draws within each panel. Relative errors with observed mediator corrections measure closure. Only the original linear estimate is a blind prediction.
+
 ## Readout precision
 
 [Studies 513–516](experiments/cale/PIVOT_MANGO.md) localize numerical error in the transfer from one shared scalar to a pair of vocabulary scores. Run the checks from `labs/circuit_library` with Python 3.12, NumPy and pytest, plus Node for the HTML check. Use the PyTorch environment of study 509 for model execution. The small tensor tests check the 16 settings, constant controls and exact reversal on native endpoints.

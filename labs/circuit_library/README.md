@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 517–520](experiments/cale/PIVOT_PEACH.md) · [Local replay](REPRODUCE.md#mixer-paths). With the same two channel 129 values from a last-letter cue, the direct inverse RMS path attenuated the C−A response more in the last-letter context than in the first-letter context on lists ending in C. This held across both panels and four wordings with the original and edited columns. The context contrast for the total response fell short of the replication rule.
+
 [Studies 513–516](experiments/cale/PIVOT_MANGO.md) · [Local replay](REPRODUCE.md#readout-precision). On held-out last-letter prompts after removal of channel 116’s raw vocabulary component, upgrading only the vocabulary read reduced relative error under a fixed final mixer from 22.55–31.31% to 2.49–3.55%. Rounding separate predicted scores reduced error on the unchanged BF16 path to 11.52–19.92%. That forecast missed the threshold for channel 129.
 
 [Studies 509–512](experiments/cale/PIVOT_KIWI.md) · [Local replay](REPRODUCE.md#readout-transport). Removing the raw D−B component of shared channel 116 left about 47% of its paired response. Correcting the direction for the learned final normalization weights before removal brought that response close to zero with a small sign reversal. The difference replicated across both endings, four wordings and two panels. Relative prediction error on individual prompts was 22.46–29.30%, above the prespecified 20% limit.
