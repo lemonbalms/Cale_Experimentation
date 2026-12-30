@@ -2,6 +2,101 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Matched contexts and directional path effects
+
+[Studies 430–432](experiments/cale/PIVOT_ELM.md) reuse the 414 axes and 426 readout with 96 fresh paired backgrounds. Study 430 evaluates the previously selected B/D readout. Studies 431 and 432 use A/C on the same backgrounds and change only the first letter in a second panel. All three analyses share inputs. Only the selected two-row edit enters the readout decision.
+
+### Replay the CPU report and interactive view
+
+Run in `labs/circuit_library` with the CPU environment and Node.js. The independent audit reconstructs all 6,648 paired tests from individual logits and decisions, including the six possible orders for opening the three later writes. The two tensor tests for the 427 worker and the one for 430 require the model environment.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+python - "$OUT" <<'PY'
+from pathlib import Path
+from importlib import import_module
+import json,sys
+out=Path(sys.argv[1])
+for name in ("elm",):
+    plan=import_module("experiments.cale.pivot_"+name)
+    report=import_module("experiments.cale.pivot_"+name+"_report")
+    for suffix,value in (("-inputs.json",plan.spec()),(".json",report.main())):
+        dest=out/("pivot-"+name+suffix)
+        dest.write_text(json.dumps(value,indent=2,allow_nan=False)+"\n")
+        if dest.read_bytes()!=(plan.ROOT/dest.name).read_bytes():
+            raise RuntimeError(dest)
+    print(name,"matched",flush=True)
+PY
+python -m experiments.cale.pivot_elm_view > "$OUT/pivot-elm.html"
+cmp "$OUT/pivot-elm.html" experiments/cale/pivot-elm.html
+node tests/test_cale_pivot_elm_view.cjs
+python -m pytest -q tests/test_cale_pivot_flint*.py tests/test_cale_pivot_elm*.py
+```
+
+### Recompute with the checkpoint
+
+Use the [packed model instructions](#head-selection-and-fresh-six-item-lists) with absolute `SOURCE` and `PACKED` paths. Expose one GPU and run each worker in sequence. Retain the published calibration bytes and keep the saved output rows private. Hardware and numerical libraries can affect exact byte comparisons.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-430" "$OUT/scratch"
+cp -R experiments/cale/pivot-406 experiments/cale/pivot-426 "$OUT/"
+for name in ledger lattice filament-calibration cedar elm-inputs; do
+  cp "experiments/cale/pivot-$name.json" "$OUT/"
+done
+for j in 0 1 2; do
+  python - "$OUT" "$PACKED" "$SOURCE" "$j" <<'PY'
+from pathlib import Path
+from experiments.cale import pivot_elm_gpu as m
+import sys,torch
+root,packed,source=map(Path,sys.argv[1:4])
+m.p.ROOT=m.g.iris.r.p.ROOT=m.g.base.g.port.p.ROOT=root
+torch.set_num_threads(2)
+m.run(root/"pivot-430",packed,source,root/"scratch",int(sys.argv[4]))
+PY
+done
+python - "$OUT" <<'PY'
+from pathlib import Path
+from experiments.cale import pivot_elm_report as r
+import json,sys
+root=Path(sys.argv[1])
+with (root/"pivot-elm.json").open("x") as stream:
+    print(json.dumps(r.main(root),indent=2,allow_nan=False),file=stream)
+PY
+cmp "$OUT/pivot-elm.json" experiments/cale/pivot-elm.json
+```
+
+Verify the held-out inputs separately using full prompts with exactly 64 tokens and six list positions.
+
+```sh
+python - "$PACKED" <<'PY'
+import json,sys
+from pathlib import Path
+from experiments.cale import preflight,lab_plan,pivot_elm as p
+t=preflight.check_tokenizer(Path(sys.argv[1]))
+rows=p.pairs()
+encode=p.fit.r.arrow.ruler.phrase.anchor.prev.prev.prev.p.task.encode
+tasks=tuple((p.fit.r.arrow.ruler.phrase.anchor.TASKS[0][0].replace("copy",v).replace("Reply",r),("first","last")) for v,r,c in p.FRAMES[::2])
+digests=[]
+for j in range(3):
+    sets=[]
+    for group in range(3):
+        batch=[encode(t,w,tasks) for pair in rows[96*group+j:96*(group+1):3] for w in pair]
+        assert len(batch)==64 and all(len(item)==8 for item in batch)
+        for a,word in zip(batch,(w for pair in rows[96*group+j:96*(group+1):3] for w in pair),strict=True):
+            assert all(len(q)==64 and q[40:56:3]==[ord(x)-33 for x in word] for q in a)
+        sets.extend([list(x)for x in zip(*batch,strict=True)])
+    digests.append(lab_plan.digest(sets))
+assert digests==json.loads((p.ROOT/"pivot-elm.json").read_bytes())["tokens"]
+print("Matched all worker digests")
+PY
+```
+
 ## Per-item protection and joint readout
 
 [Studies 426–429](experiments/cale/PIVOT_FLINT.md) test whether a readout that is stable on individual inputs can also reverse switches induced at layer 38. Study 426 uses the archived 418/419 sample for calibration. Studies 427–429 share a new sample of 96 list pairs for each of three letter pairs. Both cues and four wordings use those same lists.

@@ -1,5 +1,9 @@
 # Circuit library · Qwen4
 
+[Studies 430–432](experiments/cale/PIVOT_ELM.md) · [Explore the eight paths](experiments/cale/pivot-elm.html) · [Reproduce](REPRODUCE.md#matched-contexts-and-directional-path-effects)
+
+With layer 39 live, holding the layer 38 MLP contribution at its original value let an axis swap switch 150 C answers to A on lists starting outside A–D. Recomputing that contribution returned 134 of the same prompts to C. Equal-distance edits also affected A/C scores on the first-letter control. The frozen B/D readout restored 576 of 581 live switches and all 602 clamped switches on new lists.
+
 [Studies 426–429](experiments/cale/PIVOT_FLINT.md) · [Explore stability and interference](experiments/cale/pivot-flint.html) · [Reproduce](REPRODUCE.md#per-item-protection-and-joint-readout)
 
 On new B/D lists, a fixed two-row edit retained all 764 initially correct last-letter choices and kept 744 of 768 original score gaps within one logit. It reversed 572 of 576 switches with later computations active and 576 of 576 with their contributions held fixed. Neither J/E nor A/C met the same criteria in all eight conditions. Applying all three edits together changed some winners on both of those tasks.

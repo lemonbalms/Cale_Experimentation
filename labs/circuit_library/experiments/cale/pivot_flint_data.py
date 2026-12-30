@@ -128,10 +128,11 @@ def choose(logits, top, val, answer, endpoint, original):
     }
 
 
-def align(jobs, i):
+def align(jobs, i, *, plan=p):
     g = i // 8
-    panel = p.PANELS[g]
-    words = p.pairs()[96 * g : 96 * (g + 1)]
+    panel = plan.PANELS[g]
+    check(panel == p.PANELS[g], "vocabulary pair")
+    words = plan.pairs()[96 * g : 96 * (g + 1)]
     flip = [x[-1] != panel[0] for x, y in words]
     correct = (
         np.array([[ord(x[0]) - 33] * 2 for x, _ in words])

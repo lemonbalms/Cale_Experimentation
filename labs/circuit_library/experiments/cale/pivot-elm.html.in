@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A와 C를 바꾸는 세 연산 · Cale 430–432</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#152e32;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{width:min(1040px,94%);margin:38px auto}small,footer,.note{font-size:14px;color:#476265}
+header small{font-weight:700;letter-spacing:1.5px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(25px,4vw,39px);line-height:1.27;letter-spacing:-.05em;margin-top:5px}h2{font-size:20px;letter-spacing:-.03em}
+section,.filters{background:white;border:1px solid #d7e1de;border-radius:15px;padding:21px;margin:16px 0}
+.filters{color:#e7f4ed;background:#123b40;display:flex;flex-wrap:wrap;gap:16px;align-items:end}
+label,legend{font-size:14px;font-weight:600}select{font:inherit;display:block;min-height:38px;border:0;border-radius:7px;padding:0 8px;color:#14373a;background:#fff;margin-top:4px}
+fieldset{border:0;padding:0;margin:0;min-width:0}fieldset div{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}fieldset label{padding:7px 8px;background:#275055;border-radius:7px;cursor:pointer}fieldset label:has(input:checked){background:#bde9d7;color:#103a3e}input{accent-color:#0c6056;vertical-align:middle;margin:0 3px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.track{height:24px;background:linear-gradient(to right,#eff2f2 49.8%,#658287 49.8% 50.2%,#eff2f2 50.2%);position:relative;border-radius:4px;margin:6px 0 12px}.track i{height:14px;position:absolute;top:5px;border-radius:3px}.track em{height:100%;position:absolute;width:3px;background:#182c32;transform:translateX(-50%)}
+.a{background:#087b6b}.c{background:#bc5922}strong{color:#066358}.num{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.num b{font-size:18px}
+#lead{font-weight:650;background:#edf6f2;border-radius:9px;padding:11px 14px;margin-top:5px}table{border-collapse:collapse;font-size:15px;width:100%;margin-bottom:9px}th,td{padding:9px 5px;border-bottom:1px solid #e2ebe8;text-align:right}th{font-size:13px;color:#466365}th:first-child,td:first-child{text-align:left;font-weight:600}td:first-child{color:#133c40}
+a{color:#11665b}footer{padding-bottom:24px}aside{padding:15px 0 0}#axis{display:flex;justify-content:space-between;font-size:13px;color:#4e6666}p:last-child{margin-bottom:0}
+@media(max-width:780px){.cols{grid-template-columns:1fr;gap:14px}section,.filters{padding:14px}main{margin-top:20px}.filters{gap:12px}table{font-size:14px}td,th{padding:8px 3px}.num{font-size:14px}.num b{font-size:16px}fieldset label{font-size:13px;padding:8px 5px}.filters label{flex:auto}select{width:100%}}
+</style>
+<main>
+<header><small>CALE　 /　 QWEN4-35B-A3B　 /　 430–432</small>
+<h1>같은 거리만큼 밀면 A와 C는 서로 바뀔까?</h1>
+<p>여섯 글자 목록에서 마지막 글자를 묻습니다. 38층에서 답에 관련된 신호를 반대 글자 쪽으로 옮기고, 이어지는 세 연산을 선택해 다시 계산합니다.</p>
+</header>
+<div class="filters">
+<label>첫 글자<select id="group"><option value="AC">E∼Z 중 하나</option><option value="AC_BD">B 또는 D</option></select></label>
+<label>개입 거리<select id="level"><option value="core">목록별 교환</option><option>24</option><option selected>36</option><option>48</option></select></label>
+<label>질문 문구<select id="phrase"><option value="all">네 문구 전체</option><option>copy.Reply</option><option>copy.Answer</option><option>report.Reply</option><option>report.Answer</option></select></label>
+<fieldset><legend>체크하면 다시 계산 · 해제하면 원래 값 고정</legend><div>
+<label><input id="m1" type="checkbox" checked>38층 MLP</label><label><input id="m2" type="checkbox" checked>39층 어텐션</label><label><input id="m4" type="checkbox" checked>39층 MLP</label></div></fieldset></div>
+<section>
+<h2>정답이 상대 글자보다 몇 점 앞설까?</h2>
+<p class="note">검은 선은 원래 점수 차이, 색 막대는 개입 후 차이입니다. 0보다 작으면 상대 글자가 앞섭니다. 단위는 로짓입니다.</p>
+<div id="axis"><span>← 상대 우세</span><span>0</span><span>정답 우세 →</span></div>
+<div id="bars"></div><p id="lead" aria-live="polite"></p>
+<p class="note" id="specific"></p>
+</section>
+<div class="cols">
+<section><h2>실제로 1위가 바뀐 경우</h2>
+<table><thead><tr><th>방향</th><th>원래 정답</th><th>둘의 순위 반전</th><th>상대 1위</th></tr></thead><tbody id="wins"></tbody></table>
+<p id="other" class="note"></p>
+</section>
+<section><h2>각 연산이 더 깎은 점수</h2>
+<table><thead><tr><th>연산</th><th>A</th><th>C</th><th>A − C</th></tr></thead><tbody id="effects"></tbody></table>
+<p class="note">음수는 정답의 우위가 커졌다는 뜻입니다. 모두 고정한 뒤 하나씩 여는 여섯 순서의 평균입니다. 이 표에는 위의 체크 상태가 영향을 주지 않습니다.</p></section>
+</div>
+<section><h2>같은 목록에서 B와 D를 바꿔 본 결과</h2>
+<p>이전 실험의 출력 가중치 두 행을 그대로 편집했습니다. 이 표는 질문 문구 선택만 반영합니다.</p>
+<table><thead><tr><th>뒤쪽 세 연산</th><th>상대 1위</th><th>정답 복원</th><th>강한 기준 통과</th></tr></thead><tbody id="bd"></tbody></table>
+<p class="note" id="stable"></p></section>
+<footer>동일한 96개 목록을 네 문구로 반복했습니다. 평균과 횟수는 기술 통계입니다. 판정은 문구별로 했습니다. <a href="PIVOT_ELM.md">실험 해설</a> · <a href="pivot-elm.json">전체 검정 결과</a></footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const el=id=>document.getElementById(id), frames=JSON.parse(el("data").textContent);
+const fmt=x=>x.toFixed(2).replace("-0.00","0.00").replace("-","−");
+const row=items=>"<tr>"+items.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+const sum=(a,f)=>a.reduce((s,x)=>s+Number(f(x)),0);
+function render(){
+ const selected=Object.entries(frames).filter(([k])=>el("phrase").value==="all"||k===el("phrase").value).map(x=>x[1]);
+ const group=el("group").value,level=el("level").value;
+ const mask=[1,2,4].reduce((m,b)=>el("m"+b).checked?m+b:m,0);
+ const panels=selected.map(v=>v[group]), levels=panels.map(v=>v.levels[level]), results=levels.map(x=>x.masks[mask]);
+ const n=panels.length, start=[0,1].map(j=>sum(panels,v=>v.native[j])/n), end=[0,1].map(j=>sum(results,v=>v.gap[j])/n);
+ const axis=Math.max(20,...start.map(Math.abs),...end.map(Math.abs))*1.05;
+ const position=x=>50+50*x/axis;
+ el("bars").innerHTML=end.map((z,j)=>'<div class="num"><b>'+("AC"[j])+' 정답</b><span>'+fmt(start[j])+' → <b>'+fmt(z)+'</b>　감소 '+fmt(start[j]-z)+'</span></div><div class="track"><i class="'+("ac"[j])+'" style="left:'+Math.min(50,position(z))+'%;width:'+Math.abs(position(z)-50)+'%"></i><em style="left:'+position(start[j])+'%"></em></div>').join("");
+ el("lead").textContent="C와 A의 우위 차이는 원래 "+fmt(start[1]-start[0])+"점입니다. A 쪽의 추가 감소분 "+fmt((start[0]-end[0])-(start[1]-end[1]))+"점을 더하면 "+fmt(end[1]-end[0])+"점입니다.";
+ const tally=(k,j)=>sum(results,z=>z[k][j]);
+ el("wins").innerHTML=[0,1].map(j=>row([["A → C","C → A"][j],sum(panels,z=>sum(z.last.wins,x=>x[j])),tally("flip",j),tally("T",j)])).join("");
+ el("other").textContent="방향별 "+n*96+"회 중 원래 맞힌 경우만 셉니다. 두 방향 합계에서 다른 목록 글자 1위 "+sum(results,x=>x.listed[0]+x.listed[1])+"회, 목록 밖 1위 "+sum(results,x=>x.outside[0]+x.outside[1])+"회, 동점 "+sum(results,x=>x.tie[0]+x.tie[1])+"회입니다.";
+ const passed=sum(results,x=>x.specific.filter(Boolean).length);
+ el("specific").textContent="끝 글자 질문에서의 점수 감소가 첫 글자 질문과 두 방향 대조를 넘고 정답 보존 기준도 통과한 조건은 "+passed+" / "+(2*n)+"개입니다. "+(passed===2*n?"":"이 효과를 끝 글자에만 해당한다고 보기 어렵습니다.");
+ el("effects").innerHTML=Object.entries({mlp38:"38층 MLP",attention39:"39층 어텐션",mlp39:"39층 MLP"}).map(([key,label])=>{
+  const [a,b]=[0,1].map(j=>sum(levels,v=>v.writes[key].average[j])/n);
+  return row([label,fmt(a),fmt(b),fmt(a-b)]);
+ }).join("");
+ const bd=selected.flatMap(v=>Object.values(v.BD.cells).map(x=>x.edit));
+ el("bd").innerHTML=["held","live"].map((k,j)=>row([["모두 고정","모두 재계산"][j],sum(bd,x=>x.paths[k].original),sum(bd,x=>x.paths[k].restored),sum(bd,x=>x.paths[k].strong)+" / "+bd.length])).join("");
+ const ok=sum(selected,v=>sum(v.BD.last.scores["native.clean"],s=>s.C));
+ el("stable").textContent="원래 정답 "+ok+"회 중 "+sum(bd,v=>v.kept)+"회 유지 · 편집 전후의 B와 D 점수 차이 변화가 1 이내인 경우 "+sum(bd,v=>v.stable)+" / "+(n*192)+"회";
+}
+for(const id of ["group","level","phrase","m1","m2","m4"])el(id).addEventListener("change",render);
+render();
+</script></html>

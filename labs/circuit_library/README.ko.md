@@ -1,5 +1,9 @@
 # 회로 도서관 실험
 
+[430~432번 결과](experiments/cale/PIVOT_ELM.md) · [세 연산 비교](experiments/cale/pivot-elm.html) · [재현 절차](REPRODUCE.md#matched-contexts-and-directional-path-effects)
+
+39층을 재계산하고 38층 MLP 기여를 고정했을 때, E∼Z로 시작하는 목록에서 C가 A로 150회 바뀌었다. 고정을 풀자 그중 134회가 C로 돌아왔다. 거리를 고정한 개입은 첫 글자 질문의 A·C 점수에도 영향을 줬다. 새 B·D 문항에서 이전 출력 편집은 뒤층 재계산에서 576/581회, 고정에서 602/602회 바뀐 답을 복원했다.
+
 [426~429번 결과](experiments/cale/PIVOT_FLINT.md) · [정답·점수·간섭 비교](experiments/cale/pivot-flint.html) · [재현 절차](REPRODUCE.md#per-item-protection-and-joint-readout)
 
 새 B·D 목록에서 출력 두 행을 고정된 방향으로 편집해 원래 정답 764회를 모두 지키고 768회 중 744회는 원래 점수 차이도 1로짓 이내로 유지했다. 38층 신호 교환으로 바뀐 답을 뒤층 재계산에서 572/576회, 뒤층 기여 고정에서 576/576회 되돌렸다. J·E와 A·C는 모든 조건을 통과하지 못했고 세 쌍을 함께 편집했을 때 일부 답도 달라졌다.
