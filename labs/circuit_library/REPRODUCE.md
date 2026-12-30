@@ -2,6 +2,45 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Shared input coordinates
+
+[Studies 573–576](experiments/cale/PIVOT_ANISE.md) test the four incoming directions on new strings. In a disposable checkout complete [569–572](#shared-channel-roles) first and keep its private OUT directory. Use the same environment, checkpoint and working directory. Keep all weights, activations, per-item scores, membership lists and generated reports private.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_anise*.py
+PREVIOUS=$OUT
+OUT=$(mktemp -d)
+dest=experiments/cale
+data=$dest/pivot-573
+mkdir "$OUT/private" "$data"
+PAIR_DIR="$PREVIOUS/private"
+cp "$PAIR_DIR"/path-[012].safetensors "$OUT/private/"
+run_stage() {
+  pids=""
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_anise_$1" "$data" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+    pids="$pids $!"
+  done
+  rc=0
+  for pid in $pids; do wait "$pid" || rc=1; done
+  test "$rc" = 0
+}
+run_stage gpu
+python -m experiments.cale.pivot_anise_strata > "$data/strata.json"
+cp "$data/strata.json" "$OUT/strata.json"
+run_stage replay
+cmp "$data/strata.json" "$OUT/strata.json"
+python -m experiments.cale.pivot_anise_report > "$dest/pivot-anise.json"
+python -m pytest -q tests/test_cale_pivot_anise*.py
+python -m experiments.cale.pivot_anise_view > "$dest/pivot-anise.html"
+node tests/test_cale_pivot_anise_view.cjs
+```
+
+Read the [protocol](experiments/cale/pivot_anise.py) before inspecting the answers. The stratum file uses the twelve smallest signed original margins in each cell and is hashed before replay. Recompute all 512 shared intermediates in the original input dtype. Verify full-vocabulary restoration. Require the independent audit to reproduce 67,968 tails, diagnostics gates and all paired intervals. In `words`, check both `rot` and `peer` signs across both panels and wordings. `add_span` inserts the four-coordinate minimum-norm signal. `cut_span` removes it from the native input. `bypass` clamps the two products, and `through` subtracts that effect. The half test subtracts half the total shared effect from the candidate only. Use `majority` for the joint negative-B test. The energy share is a ratio of squared input lengths.
+
 ## Shared channel roles
 
 [Studies 569–572](experiments/cale/PIVOT_SUMAC.md) separate the two channels on 192 fresh stems with six boundary layouts. Complete [565–568](#shared-channel-replay), including the pair archive. Keep its private output directory as PREVIOUS. Run from the same disposable checkout and use the same checkpoint. Keep all private assets and item-level outputs local.

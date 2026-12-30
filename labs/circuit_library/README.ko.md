@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[573~576번 네 입력 방향의 역할](experiments/cale/PIVOT_ANISE.md) · [재현 절차](REPRODUCE.md#shared-input-coordinates). D가 답일 때 39층의 네 입력 방향만 옮겨 공유 전문가 경로의 B 점수 하락 중 86.7~94.7%를 재현했다. 받는 쪽을 고정하고 반대 질문의 신호를 옮기면 BD·DB에서는 평균 부호도 바뀌었다. 정답률 개선은 확인되지 않았다.
+
 [569~572번 두 채널과 질문 위치](experiments/cale/PIVOT_SUMAC.md) · [재현 절차](REPRODUCE.md#shared-channel-roles). D가 답이면 첫 글자와 끝 글자 모두에서 223번과 140번이 B 점수를 낮췄다. 140번은 B가 정답일 때도 B 점수를 낮췄다. 4,608개 입력에서 두 열을 지워도 단독 정답 판정은 바뀌지 않았다.
 
 [565~568번 두 출력 채널의 이식과 복원](experiments/cale/PIVOT_FENNEL.md) · [재현 절차](REPRODUCE.md#shared-channel-replay). D가 답일 때 39층 223번과 140번을 함께 옮기면 공유 전문가 경로가 만든 B 점수 하락의 96.8~101.2%를 재현했다. 두 출력 열만 복원해 9,216개 상태에서 원래 어휘 점수를 회복했다. 삭제해도 정답은 유지됐다.

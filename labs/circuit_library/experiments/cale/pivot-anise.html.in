@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>네 방향의 인과 검증 · Cale 573–576</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#1a3037;font:16px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1050px;margin:auto;padding:32px 26px 68px}
+header{border-top:4px solid #15353b;padding-top:14px}
+small,.note{color:#506268;font-size:14px}header small{letter-spacing:.05em;font-weight:650}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4.7vw,40px);letter-spacing:-.05em;line-height:1.25;margin:15px 0 10px}h2{font-size:21px;margin-bottom:8px;letter-spacing:-.03em}
+section{margin-top:25px;padding:20px 22px;border-radius:14px;background:#fff;border:1px solid #d9dfdb}
+form{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+label{font-size:14px;font-weight:680;min-width:0}select{display:block;background:white;border:1px solid #95a5a6;border-radius:8px;padding:10px 8px;color:inherit;font:inherit;width:100%;margin-top:4px;min-height:44px}
+select:focus-visible,summary:focus-visible{outline:3px solid #176884;outline-offset:3px}
+.wide{grid-column:1/-1}#status{margin:13px 0 0;padding-left:11px;border-left:3px solid #127065}
+.chart{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin:15px 0 6px}.card{background:#f0f4f2;padding:13px;border-radius:9px}.card strong{display:block;font-size:26px;font-weight:650}
+.neg{color:#9e4619}.pos{color:#006758}.neg .bar{background:#bd5624}.pos .bar{background:#168375}
+.line{display:grid;grid-template-columns:155px minmax(40px,1fr) 87px 100px;align-items:center;gap:10px;margin-top:10px}
+.track{position:relative;background:#f0f4f3;height:16px;border-radius:3px}.track:after{content:"";position:absolute;left:50%;height:100%;width:1px;background:#536469}
+.bar{position:absolute;top:2px;bottom:2px;border-radius:2px}b{text-align:right}em{font-style:normal;text-align:right;font-size:13px}
+p.note{margin:10px 0 2px}summary{cursor:pointer;font-weight:bold;padding:10px 0}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}th,td{text-align:right;padding:9px 4px;border-bottom:1px solid #e0e5e3}th:first-child,td:first-child{text-align:left}thead{background:#eff4f3}footer{margin-top:28px;color:#415359;font-size:14px}strong{font-weight:660}.scroll{overflow:auto}
+@media(max-width:680px){main{padding:16px 13px 42px}body{font-size:15px}form{grid-template-columns:1fr 1fr}section{padding:15px 12px;margin-top:16px}.chart{gap:5px}.card{padding:8px}.card strong{font-size:18px}.card small{font-size:12px}.line{grid-template-columns:100px 1fr 61px;gap:5px;font-size:13px;margin-top:11px}.line em{grid-column:1/-1;font-size:12px;line-height:1.1}td,th{font-size:12px;padding:9px 2px}h2{font-size:19px}}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.bin{padding:13px;background:#f5f6f4;border-radius:10px}
+.current{background:#e5f0ef;box-shadow:inset 0 0 0 1px #8cb7b0}
+.arrow{color:#47646b;font-size:17px;padding:0 3px}
+legend{font-size:14px}h3{font-size:16px;margin:0}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.arrow{font-size:13px}.bin{padding:10px}.line{grid-template-columns:109px 1fr 60px}.card strong{font-size:16px}}
+
+.pipeline{display:grid;grid-template-columns:1fr auto 1.2fr auto 1fr;align-items:center;gap:16px;margin-top:22px}
+.step{padding:15px;background:#e7efeb;border-radius:10px;min-height:132px}
+.step.mid{background:#193e46;color:white}.step.mid small{color:#bfd7d6}
+.step b{display:block;text-align:left;font-size:24px;line-height:1.2;margin:8px 0}
+.step strong{font-size:15px}
+.dot{color:#846040}
+#verdict{border-left:3px solid #196e63;padding-left:14px;margin-top:14px}
+summary{margin-top:18px}
+@media(max-width:680px){.pipeline{grid-template-columns:1fr;gap:4px}.step{padding:10px;min-height:0}.step b{display:inline-block;margin:0 14px;font-size:19px}.pipeline .arrow{transform:rotate(90deg);justify-self:center}}
+</style></head><body><main>
+<header><small>CALE　/　573–576　　QWEN4　·　38층에서 39층으로</small>
+<h1>두 채널이 읽는 네 방향</h1>
+<p>글자 여섯 개의 첫 글자나 끝 글자를 물었습니다. 질문에 따라 39층에 들어오는 신호가 어떻게 달라지고, 그중 얼마나 작은 부분이 B 점수에 영향을 줄까요?</p></header>
+<form>
+<label>첫 글자 · 끝 글자<select id="code"><option>ND</option><option>NB</option><option>BN</option><option>BD</option><option>DN</option><option>DB</option></select></label>
+<label>질문<select id="cue"><option value="last">끝 글자</option><option value="first">첫 글자</option></select></label>
+<label>지시 문구<select id="word"><option value="copy">copy · Reply</option><option value="report">report · Answer</option></select></label>
+<label>문항 묶음<select id="panel"><option value="1">1 · 96개</option><option value="2">2 · 96개</option></select></label>
+<label>측정값<select id="metric"><option value="B">B 점수</option><option value="gap">D − B</option></select></label>
+<label>대조 조건<select id="family"><option value="rot">39층 방향 회전</option><option value="peer">다른 채널 쌍</option></select></label>
+
+<label>개입<select id="op"><option value="add">네 방향 이식</option><option value="cut">네 방향 차단</option></select></label>
+</form>
+<p id="status" role="status"></p>
+<div class="pipeline">
+<div class="step"><strong>38층 5번 헤드</strong><b id="total"></b><small>U 복원 후 전체 효과</small></div><span class="arrow">→</span>
+<div class="step mid"><strong>39층 공유 전문가</strong><b id="shared"></b><small>다른 경로를 고정한 효과</small></div><span class="arrow">→</span>
+<div class="step"><strong>네 방향만 개입</strong><b id="four"></b><small id="energy"></small></div>
+</div>
+<p id="verdict"></p>
+<section><h2>어느 입력이 점수를 움직였나?</h2>
+<p class="note" id="explain"></p>
+<div id="bars"></div>
+<p class="note">왼쪽은 점수 하락, 오른쪽은 상승을 나타냅니다. ‘양쪽 통과’는 두 대조 방식 모두에서 두 문구와 두 묶음이 같은 방향으로 통과했다는 뜻입니다. ‘미확인’에는 표본 간 차이와 불충분한 증거가 포함됩니다.</p>
+</section>
+<section>
+<h2>두 채널 밖으로도 전달됐나?</h2>
+<p class="note">나머지 510개 채널을 그대로 계산하면서 223번·140번의 곱만 개입 전 값에 고정했습니다. 남은 변화와 두 채널을 풀었을 때의 차이를 따로 표시합니다.</p>
+<div class="scroll"><table><thead><tr><th>경로</th><th>평균</th><th>대조 1</th><th>대조 2</th><th>판정</th></tr></thead><tbody id="pairs"></tbody></table></div>
+<p class="note" id="diag"></p>
+</section>
+<section><h2>정답이 바뀌었나?</h2>
+<p class="note" id="stress"></p>
+<div class="scroll"><table><thead><tr><th>상태</th><th>정답 상실</th><th>정답 획득</th><th>하위 12개 상실</th><th>하위 12개 획득</th></tr></thead><tbody id="edits"></tbody></table></div>
+<p class="note">모든 변화는 원본과 비교했습니다. 하위 12개는 개입 전 정답과 최고 경쟁 토큰 간 점수 차이로 골랐습니다. 이 부분집합에서는 별도 유의성 주장을 하지 않습니다.</p></section>
+<details><summary>대조군과 95% 구간 보기</summary>
+<div class="scroll"><table><thead><tr><th>개입</th><th>하한</th><th>상한</th><th>대조 1</th><th>대조 2</th></tr></thead><tbody id="effects"></tbody></table></div>
+<p class="note">같은 문항 96개를 짝지어 10,000회 재표집했습니다. 판정은 다중비교 보정한 별도 부호 검정을 따릅니다. ‘한쪽 통과’는 선택한 대조 방식만 네 조건에서 통과했다는 뜻입니다. ‘조건 미달’은 원본 정답률이나 대조군이 허용 범위 밖인 경우입니다.</p></details>
+<footer>4,608개 입력 · 192개 문항 집합 · 67,968개 단측 검정 · N은 문항마다 다른 대문자입니다. 점수는 확률 변환 전 값입니다.</footer>
+</main><script>
+"use strict";
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const ids=["code","cue","word","panel","metric","family","op"];
+const fmt=x=>(x>0?"+":"")+x.toFixed(3);
+const color=x=>x<0?"neg":x>0?"pos":"";
+const paths=[["ga","223 게이트"],["ua","223 입력값"],["a","223 두 입력"],["gb","140 게이트"],["ub","140 입력값"],["b","140 두 입력"],["span","네 방향"],["other","반대 질문 신호"],["cue","질문 간 차이"]];
+const routes=[["span","전체"],["through","두 채널 경유"],["bypass","나머지 경로"],["prefa","223 게이트 − 입력"],["prefb","140 게이트 − 입력"]];
+function show(){
+ const [code,cue,w,panel,m,f,op]=ids.map(k=>$(k).value);
+ const key=panel+"."+cue+"."+w, row=data.frames[key][code];
+ const tag=(k,family=f)=>[code,family,op,k].join("_");
+ const get=(k,family=f)=>data.cells[key][tag(k,family)+"."+m];
+ const mark=k=>{
+   const a=get(k)[5],b=get(k,f==="rot"?"peer":"rot")[5];
+   return !row.gates[tag(k)]?"조건 미달":a&&b===a?"양쪽 통과":a?"한쪽 통과":"미확인";
+ };
+ const q=m==="B"?0:1;
+ $("status").textContent="정답 "+code[cue==="last"?1:0]+"　·　원본 "+row.wins.reduce((a,b)=>a+b,0)+" / 96　·　"+(m==="B"?"B 점수":"D − B 점수");
+ $("total").textContent=fmt(row.live[q]);
+ $("shared").textContent=fmt(row.value[q]);
+ $("four").textContent=fmt(get("span")[0][0]);
+ $("energy").textContent="입력 변화 제곱합의 "+(100*row.share).toFixed(2)+"%";
+ $("verdict").textContent=(m==="B"?(data.majority[cue][code]?"B 점수 하락의 절반을 넘는다는 검정을 이식·차단·두 채널 경로 조건에서 모두 통과했습니다.":"이 조건에서는 두 채널을 거쳐 B 점수 하락의 절반을 넘게 전달했다는 결론을 보류합니다."):"D와 B의 점수 차이에 대한 결과입니다. 양수이면 D 쪽이 상대적으로 더 유리합니다.");
+ $("explain").textContent=op==="add"?"U를 뺀 상태의 입력에 선택한 성분만 더합니다. 512개 채널을 다시 계산한 뒤 점수가 얼마나 바뀌는지 봅니다.":"원본 입력에서 선택한 성분만 뺐습니다. 원본에서 차단 후 점수를 빼서 사라진 효과를 나타냅니다.";
+ const max=Math.max(1e-8,...paths.map(([k])=>Math.abs(get(k)[0][0])));
+ $("bars").innerHTML=paths.map(([k,title])=>{
+   const v=get(k)[0][0],pct=50*v/max;
+   return '<div class="line '+color(v)+'"><span>'+title+'</span><div class="track"><span class="bar" style="left:'+(50+Math.min(pct,0))+'%;width:'+Math.abs(pct)+'%"></span></div><b>'+fmt(v)+'</b><em>'+mark(k)+'</em></div>';
+ }).join("");
+ const tr=items=>"<tr>"+items.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+ $("effects").innerHTML=paths.map(([k,title])=>{
+   const [v,lo,hi]=get(k);return tr([title,...[lo,hi,...v.slice(1)].map(fmt)]);
+ }).join("");
+ $("pairs").innerHTML=routes.map(([k,title])=>tr([title,...get(k)[0].map(fmt),mark(k)])).join("");
+ const geo=row.diagnostics[op].span, diag=geo[f];
+ $("diag").textContent="네 방향 실측 변화량의 대조군 비율 "+(diag.zero?"계산 불가":diag.low.toFixed(3)+"~"+diag.high.toFixed(3))+" · 네 좌표의 상대 오차 "+(geo.relative===null?"계산 불가":(geo.relative*100).toFixed(1)+"%")+" · 반대 질문 신호는 같은 글자열에서 질문 위치만 바꿔 얻었습니다.";
+ $("stress").textContent="하위 12개 중 원본 정답 "+row.stressWins+"개 · 이 묶음의 점수 차이 상한 "+fmt(row.maxStressLead);
+ const count=(label,x)=>tr([label,...x.all,...x.stress]);
+ const shift=row.moves[op+"_span"];
+ $("edits").innerHTML=count("U 제거",row.moves.liveR)+count("공유 경로 초기화",row.moves.start)+count("네 방향 개입",shift[0])+count("대조 1",shift[f==="rot"?1:3])+count("대조 2",shift[f==="rot"?2:4]);
+}
+for(const k of ids)$(k).addEventListener("change",show);
+show();
+</script></body></html>

@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 573–576](experiments/cale/PIVOT_ANISE.md) · [Reproduction](REPRODUCE.md#shared-input-coordinates). On D answers, four incoming directions reproduced 86.7–94.7% of the B-logit drop through the shared expert. Swapping the donor question reversed the mean sign on BD and DB. Strict accuracy gains remain unconfirmed.
+
 [Studies 569–572](experiments/cale/PIVOT_SUMAC.md) · [Reproduction](REPRODUCE.md#shared-channel-roles). Both channels lower the B logit when the requested endpoint is D. Channel 140 also lowers it when B is correct. Deleting either or both output columns left strict correctness unchanged on 4,608 inputs.
 
 [Studies 565–568](experiments/cale/PIVOT_FENNEL.md) · [Reproduction](REPRODUCE.md#shared-channel-replay). On D-last prompts, switching shared channels 223 and 140 reproduced 96.8–101.2% of the B-logit suppression along the layer 39 shared path. Reloading just their two output columns recovered all vocabulary scores in 9,216 states. Deletion did not change the winning answers.
