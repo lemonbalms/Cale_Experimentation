@@ -102,11 +102,11 @@ def load(root):
     return jobs, hashes
 
 
-def cell(jobs, i, frame):
+def cell(jobs, i, frame, *, pairs=None, frames=p.FRAMES):
     panel = p.PANELS[i]
-    words = p.pairs()[i * 96 : (i + 1) * 96]
+    words = (p.pairs() if pairs is None else pairs)[i * 96 : (i + 1) * 96]
     flip = np.array([x[-1] != "J" for x, _ in words])
-    rows = [job[3 * i + p.FRAMES.index(frame)] for job in jobs]
+    rows = [job[len(frames) * i + frames.index(frame)] for job in jobs]
 
     def col(get):
         arr = np.asarray([get(row) for row in rows])
@@ -116,7 +116,9 @@ def cell(jobs, i, frame):
 
     target = np.array(
         [
-            [ord(x[0]) - 65] * 2 if frame == "first" else [9, ord(panel[1]) - 65]
+            [ord(x[0]) - 65] * 2
+            if frame.split("_")[-1] == "first"
+            else [9, ord(panel[1]) - 65]
             for x, _ in words
         ]
     )

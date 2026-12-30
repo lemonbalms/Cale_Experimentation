@@ -1,0 +1,4089 @@
+{
+  "spec": {
+    "plan": "05e594ec1ad1b3c4f7aa244a89c5d2dc01faabefce03268f140ac0ed25fdda04",
+    "index": "0e83dee470bca51ebfd44394ac57cd7136e3ce497660af7c47c171348242e947"
+  },
+  "hashes": {
+    "pivot-bilinear.json": "cf3ffdf15089fe402cf363e66f3b1042f470ee2e51817c8fc7deb620caca1e16",
+    "pivot-corners.json": "287c4b199e1e40da4c0d0337714ebd631d216bdae791ef8f918eb9745dfc3c9f",
+    "pivot-prism.json": "857b2763dacabaa6bf5804ac04c06ef07c9455009516b7aa27f19d6397689a66",
+    "pivot-ledger.json": "94840511d5713a395edd9f350c28a0ff9f143a63ed4db3cadbf4e29834883784",
+    "pivot-386/port-0.json": "c1fc74a591b4c2ec9225aaf5a906a324a2968cc9a4663e532e598655fc8aa43c",
+    "pivot-386/port-1.json": "51c00567486b9eaf1d1ef81464da290995c61bfb38d86fabf49853484adcfd6a",
+    "pivot-386/port-2.json": "b86c29b1417c7ed95cc8cfae8743d84f1097fcb90e55495176deb53a63a58c4b",
+    "pivot-388/prism-0.json": "c9386f2a94726237ed5c1b22ebd859d18b385093d992c07a9211a9cbd7051582",
+    "pivot-388/prism-1.json": "d4edd9be0526bcd9735890a40fb795eb90766c68ea4c6d92422b69df9146b542",
+    "pivot-388/prism-2.json": "305a9ab97c1e54b04ed7fb4876b77148cd1bdc040c3136eb0ba84fbcf30f2c9d",
+    "pivot-389/splithead-0.json": "9807cc22e702b9052d106821a9c5a4f7142b9b3b67d41a7439a46cc1435237c9",
+    "pivot-389/splithead-1.json": "607a539a77577c5f2f1d8f5d387fe943ab3d2285e75ef1b64826091ae04c6adb",
+    "pivot-389/splithead-2.json": "7d8c6330b4ceacec355766ebefb2f7ff271b01e3243618da6d372d1231859cd1",
+    "pivot-390/corners-0.json": "4edc0de536730fe21a35316c401e533b6372d426330d806c847a53fee638b4b0",
+    "pivot-390/corners-1.json": "2b9a1abd78fbbcd7cf1269f808dfc8bf141a416194bc44ebfd439fe621517e40",
+    "pivot-390/corners-2.json": "10a12a6c4da518f21db28275a45ba795da748a0b31ab5b0d95695d1244831343",
+    "pivot-391/bilinear-0.json": "b061b702cd557933ab06d7f4bbef68989c4d66a8c2df3f11f781701e335758e9",
+    "pivot-391/bilinear-1.json": "b03c0234b7835b9d87e79755984de15e4d4039010215ff1d2c27f69428283d5e",
+    "pivot-391/bilinear-2.json": "94b4692f99b3248382cd43f2b37c1459b893f79103059b28a62c4854d9d0ccfb",
+    "pivot-392/perp-0.json": "aaf3f80c9ccfb9a14be7caae678ed946e40eac9a296bf8c1525e14b360d50ced",
+    "pivot-392/perp-1.json": "1b7ee47374126af082f53baed412596e73e3491800c5f2777e0ffb49a74de4aa",
+    "pivot-392/perp-2.json": "00d8a07bd195ed1835b818d6a92083784f93ebc751d4e45be6ff6715f13a6878"
+  },
+  "tests": 1284,
+  "original": {
+    "clean": true,
+    "identity": true,
+    "transfer": true,
+    "scores": false,
+    "strict": false,
+    "linear": true,
+    "peer": false,
+    "mechanism": false
+  },
+  "sensitivity": {
+    "clean": true,
+    "identity": true,
+    "transfer": true,
+    "scores": true,
+    "strict": false,
+    "linear": true,
+    "peer": true,
+    "mechanism": true
+  },
+  "cells": {
+    "JB.copy_last": {
+      "last": {
+        "insert.gate": {
+          "stationary": 0,
+          "max_error": 0.004176313404212095,
+          "max_cosine": 0.0018817505001071425,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            63,
+            43,
+            27,
+            37,
+            18,
+            4
+          ]
+        },
+        "insert.up": {
+          "stationary": 0,
+          "max_error": 0.0033593109617656713,
+          "max_cosine": 0.0017752475065100051,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            84,
+            44,
+            23,
+            24,
+            12,
+            5
+          ]
+        },
+        "insert.both": {
+          "stationary": 0,
+          "max_error": 0.001177419585681072,
+          "max_cosine": 0.001169044163215211,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            63,
+            44,
+            32,
+            29,
+            16,
+            8
+          ]
+        },
+        "repair.gate": {
+          "stationary": 0,
+          "max_error": 0.0017783796599682988,
+          "max_cosine": 0.0018429285476282038,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            51,
+            49,
+            33,
+            37,
+            16,
+            6
+          ]
+        },
+        "repair.up": {
+          "stationary": 0,
+          "max_error": 0.0016217919084069443,
+          "max_cosine": 0.0040583494281244544,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            70,
+            33,
+            35,
+            27,
+            15,
+            12
+          ]
+        },
+        "repair.both": {
+          "stationary": 0,
+          "max_error": 0.0019483923218193144,
+          "max_cosine": 0.0012438415193919675,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            57,
+            38,
+            34,
+            36,
+            10,
+            17
+          ]
+        },
+        "linear": {
+          "stationary": 0,
+          "max_error": 0.0009101236168520543,
+          "max_cosine": 0.0007567877736899934,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            55,
+            36,
+            33,
+            30,
+            24,
+            14
+          ]
+        },
+        "peer": {
+          "stationary": 0,
+          "max_error": 0.0006340670990412356,
+          "max_cosine": 0.0006502258845805397,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            59,
+            43,
+            25,
+            26,
+            24,
+            15
+          ]
+        }
+      },
+      "first": {
+        "insert.gate": {
+          "stationary": 21,
+          "max_error": 0.011475726037480927,
+          "max_cosine": 0.0014409775895028337,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            110,
+            45,
+            18,
+            14,
+            3,
+            2
+          ]
+        },
+        "insert.up": {
+          "stationary": 128,
+          "max_error": 0.0016267510731988732,
+          "max_cosine": 0.001349956944069443,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            162,
+            13,
+            11,
+            5,
+            1,
+            0
+          ]
+        },
+        "insert.both": {
+          "stationary": 15,
+          "max_error": 0.011475726037480927,
+          "max_cosine": 0.0018866008739649347,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            100,
+            51,
+            19,
+            13,
+            5,
+            4
+          ]
+        },
+        "repair.gate": {
+          "stationary": 21,
+          "max_error": 0.012119697345155611,
+          "max_cosine": 0.0033282127746570443,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            94,
+            47,
+            25,
+            19,
+            6,
+            1
+          ]
+        },
+        "repair.up": {
+          "stationary": 132,
+          "max_error": 0.002815466745643369,
+          "max_cosine": 0.0003348614294596825,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            167,
+            11,
+            10,
+            3,
+            1,
+            0
+          ]
+        },
+        "repair.both": {
+          "stationary": 15,
+          "max_error": 0.012119697345155611,
+          "max_cosine": 0.00277269437529719,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            92,
+            49,
+            25,
+            19,
+            6,
+            1
+          ]
+        },
+        "linear": {
+          "stationary": 15,
+          "max_error": 0.011475726037480927,
+          "max_cosine": 0.0018866008739649347,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            97,
+            52,
+            21,
+            13,
+            5,
+            4
+          ]
+        },
+        "peer": {
+          "stationary": 0,
+          "max_error": 0.004723792296500218,
+          "max_cosine": 0.0014498032762964293,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            93,
+            44,
+            20,
+            28,
+            3,
+            4
+          ]
+        }
+      },
+      "geometry": {
+        "insert.gate": true,
+        "insert.up": true,
+        "insert.both": true,
+        "repair.gate": true,
+        "repair.up": true,
+        "repair.both": true,
+        "linear": true,
+        "peer": true
+      },
+      "comparisons": {
+        "insert.gate": true,
+        "insert.up": true,
+        "insert.both": true,
+        "repair.gate": true,
+        "repair.up": true,
+        "repair.both": true,
+        "linear": true,
+        "peer": true
+      },
+      "contrasts": {
+        "insert.gate.positive.lead.margin": {
+          "mean": 0.110677083,
+          "threshold": 0,
+          "panels": [
+            0.119791667,
+            0.130208333,
+            0.119791667,
+            0.072916667
+          ],
+          "lower": [
+            0.055989583,
+            0.0546875
+          ],
+          "pass": true
+        },
+        "insert.gate.positive.diff.margin": {
+          "mean": 0.146484375,
+          "threshold": 0,
+          "panels": [
+            0.153645833,
+            0.166666667,
+            0.1484375,
+            0.1171875
+          ],
+          "lower": [
+            0.100911458,
+            0.100911458
+          ],
+          "pass": true
+        },
+        "insert.gate.positive.cue.margin": {
+          "mean": 0.145182292,
+          "threshold": 0,
+          "panels": [
+            0.15625,
+            0.161458333,
+            0.140625,
+            0.122395833
+          ],
+          "lower": [
+            0.096354167,
+            0.097005208
+          ],
+          "pass": true
+        },
+        "insert.gate.negative.lead.margin": {
+          "mean": 0.114583333,
+          "threshold": 0,
+          "panels": [
+            0.130208333,
+            0.145833333,
+            0.119791667,
+            0.0625
+          ],
+          "lower": [
+            0.0546875,
+            0.053385417
+          ],
+          "pass": true
+        },
+        "insert.gate.negative.diff.margin": {
+          "mean": 0.147786458,
+          "threshold": 0,
+          "panels": [
+            0.143229167,
+            0.177083333,
+            0.153645833,
+            0.1171875
+          ],
+          "lower": [
+            0.102213542,
+            0.1015625
+          ],
+          "pass": true
+        },
+        "insert.gate.negative.cue.margin": {
+          "mean": 0.145182292,
+          "threshold": 0,
+          "panels": [
+            0.138020833,
+            0.174479167,
+            0.145833333,
+            0.122395833
+          ],
+          "lower": [
+            0.096354167,
+            0.097005208
+          ],
+          "pass": true
+        },
+        "insert.up.positive.lead.margin": {
+          "mean": 0.486979167,
+          "threshold": 0,
+          "panels": [
+            0.458333333,
+            0.489583333,
+            0.526041667,
+            0.473958333
+          ],
+          "lower": [
+            0.33203125,
+            0.330729167
+          ],
+          "pass": true
+        },
+        "insert.up.positive.diff.margin": {
+          "mean": 0.761067708,
+          "threshold": 0,
+          "panels": [
+            0.802083333,
+            0.778645833,
+            0.71875,
+            0.744791667
+          ],
+          "lower": [
+            0.681640625,
+            0.682291667
+          ],
+          "pass": true
+        },
+        "insert.up.positive.cue.margin": {
+          "mean": 0.761067708,
+          "threshold": 0,
+          "panels": [
+            0.802083333,
+            0.776041667,
+            0.721354167,
+            0.744791667
+          ],
+          "lower": [
+            0.682942708,
+            0.682942708
+          ],
+          "pass": true
+        },
+        "insert.up.negative.lead.margin": {
+          "mean": 0.493489583,
+          "threshold": 0,
+          "panels": [
+            0.484375,
+            0.479166667,
+            0.526041667,
+            0.484375
+          ],
+          "lower": [
+            0.329427083,
+            0.33203125
+          ],
+          "pass": true
+        },
+        "insert.up.negative.diff.margin": {
+          "mean": 0.768880208,
+          "threshold": 0,
+          "panels": [
+            0.802083333,
+            0.763020833,
+            0.734375,
+            0.776041667
+          ],
+          "lower": [
+            0.688151042,
+            0.688151042
+          ],
+          "pass": true
+        },
+        "insert.up.negative.cue.margin": {
+          "mean": 0.768880208,
+          "threshold": 0,
+          "panels": [
+            0.799479167,
+            0.763020833,
+            0.736979167,
+            0.776041667
+          ],
+          "lower": [
+            0.688802083,
+            0.688151042
+          ],
+          "pass": true
+        },
+        "insert.both.positive.lead.margin": {
+          "mean": 0.30078125,
+          "threshold": 0,
+          "panels": [
+            0.28125,
+            0.307291667,
+            0.317708333,
+            0.296875
+          ],
+          "lower": [
+            0.190104167,
+            0.188802083
+          ],
+          "pass": true
+        },
+        "insert.both.positive.diff.margin": {
+          "mean": 0.488932292,
+          "threshold": 0,
+          "panels": [
+            0.526041667,
+            0.489583333,
+            0.4609375,
+            0.479166667
+          ],
+          "lower": [
+            0.414713542,
+            0.412760417
+          ],
+          "pass": true
+        },
+        "insert.both.positive.cue.margin": {
+          "mean": 0.492838542,
+          "threshold": 0,
+          "panels": [
+            0.53125,
+            0.5,
+            0.46875,
+            0.471354167
+          ],
+          "lower": [
+            0.415364583,
+            0.414713542
+          ],
+          "pass": true
+        },
+        "insert.both.negative.lead.margin": {
+          "mean": 0.328125,
+          "threshold": 0,
+          "panels": [
+            0.286458333,
+            0.328125,
+            0.359375,
+            0.338541667
+          ],
+          "lower": [
+            0.213541667,
+            0.216145833
+          ],
+          "pass": true
+        },
+        "insert.both.negative.diff.margin": {
+          "mean": 0.5234375,
+          "threshold": 0,
+          "panels": [
+            0.549479167,
+            0.515625,
+            0.505208333,
+            0.5234375
+          ],
+          "lower": [
+            0.447265625,
+            0.445963542
+          ],
+          "pass": true
+        },
+        "insert.both.negative.cue.margin": {
+          "mean": 0.527994792,
+          "threshold": 0,
+          "panels": [
+            0.557291667,
+            0.526041667,
+            0.510416667,
+            0.518229167
+          ],
+          "lower": [
+            0.448567708,
+            0.447916667
+          ],
+          "pass": true
+        },
+        "repair.gate.positive.lead.margin": {
+          "mean": 0.2109375,
+          "threshold": 0,
+          "panels": [
+            0.223958333,
+            0.229166667,
+            0.197916667,
+            0.192708333
+          ],
+          "lower": [
+            0.139322917,
+            0.141927083
+          ],
+          "pass": true
+        },
+        "repair.gate.positive.diff.margin": {
+          "mean": 0.26171875,
+          "threshold": 0,
+          "panels": [
+            0.283854167,
+            0.302083333,
+            0.221354167,
+            0.239583333
+          ],
+          "lower": [
+            0.216796875,
+            0.216145833
+          ],
+          "pass": true
+        },
+        "repair.gate.positive.cue.margin": {
+          "mean": 0.260416667,
+          "threshold": 0,
+          "panels": [
+            0.286458333,
+            0.302083333,
+            0.21875,
+            0.234375
+          ],
+          "lower": [
+            0.2109375,
+            0.2109375
+          ],
+          "pass": true
+        },
+        "repair.gate.negative.lead.margin": {
+          "mean": 0.216145833,
+          "threshold": 0,
+          "panels": [
+            0.203125,
+            0.21875,
+            0.21875,
+            0.223958333
+          ],
+          "lower": [
+            0.145833333,
+            0.1484375
+          ],
+          "pass": true
+        },
+        "repair.gate.negative.diff.margin": {
+          "mean": 0.260416667,
+          "threshold": 0,
+          "panels": [
+            0.278645833,
+            0.255208333,
+            0.252604167,
+            0.255208333
+          ],
+          "lower": [
+            0.207682292,
+            0.208333333
+          ],
+          "pass": true
+        },
+        "repair.gate.negative.cue.margin": {
+          "mean": 0.259765625,
+          "threshold": 0,
+          "panels": [
+            0.28125,
+            0.255208333,
+            0.252604167,
+            0.25
+          ],
+          "lower": [
+            0.204427083,
+            0.206380208
+          ],
+          "pass": true
+        },
+        "repair.up.positive.lead.margin": {
+          "mean": 0.565104167,
+          "threshold": 0,
+          "panels": [
+            0.53125,
+            0.557291667,
+            0.588541667,
+            0.583333333
+          ],
+          "lower": [
+            0.447916667,
+            0.447916667
+          ],
+          "pass": true
+        },
+        "repair.up.positive.diff.margin": {
+          "mean": 0.692057292,
+          "threshold": 0,
+          "panels": [
+            0.71875,
+            0.708333333,
+            0.658854167,
+            0.682291667
+          ],
+          "lower": [
+            0.621744792,
+            0.623046875
+          ],
+          "pass": true
+        },
+        "repair.up.positive.cue.margin": {
+          "mean": 0.692057292,
+          "threshold": 0,
+          "panels": [
+            0.721354167,
+            0.705729167,
+            0.658854167,
+            0.682291667
+          ],
+          "lower": [
+            0.622395833,
+            0.624348958
+          ],
+          "pass": true
+        },
+        "repair.up.negative.lead.margin": {
+          "mean": 0.557291667,
+          "threshold": 0,
+          "panels": [
+            0.520833333,
+            0.541666667,
+            0.604166667,
+            0.5625
+          ],
+          "lower": [
+            0.436197917,
+            0.4375
+          ],
+          "pass": true
+        },
+        "repair.up.negative.diff.margin": {
+          "mean": 0.677083333,
+          "threshold": 0,
+          "panels": [
+            0.697916667,
+            0.705729167,
+            0.6484375,
+            0.65625
+          ],
+          "lower": [
+            0.611979167,
+            0.610677083
+          ],
+          "pass": true
+        },
+        "repair.up.negative.cue.margin": {
+          "mean": 0.677083333,
+          "threshold": 0,
+          "panels": [
+            0.700520833,
+            0.703125,
+            0.6484375,
+            0.65625
+          ],
+          "lower": [
+            0.612630208,
+            0.611328125
+          ],
+          "pass": true
+        },
+        "repair.both.positive.lead.margin": {
+          "mean": 0.42578125,
+          "threshold": 0,
+          "panels": [
+            0.401041667,
+            0.416666667,
+            0.46875,
+            0.416666667
+          ],
+          "lower": [
+            0.311197917,
+            0.313802083
+          ],
+          "pass": true
+        },
+        "repair.both.positive.diff.margin": {
+          "mean": 0.537760417,
+          "threshold": 0,
+          "panels": [
+            0.5625,
+            0.544270833,
+            0.53125,
+            0.513020833
+          ],
+          "lower": [
+            0.454427083,
+            0.456380208
+          ],
+          "pass": true
+        },
+        "repair.both.positive.cue.margin": {
+          "mean": 0.541015625,
+          "threshold": 0,
+          "panels": [
+            0.5625,
+            0.546875,
+            0.533854167,
+            0.520833333
+          ],
+          "lower": [
+            0.456380208,
+            0.457682292
+          ],
+          "pass": true
+        },
+        "repair.both.negative.lead.margin": {
+          "mean": 0.438802083,
+          "threshold": 0,
+          "panels": [
+            0.40625,
+            0.411458333,
+            0.463541667,
+            0.473958333
+          ],
+          "lower": [
+            0.329427083,
+            0.333333333
+          ],
+          "pass": true
+        },
+        "repair.both.negative.diff.margin": {
+          "mean": 0.547526042,
+          "threshold": 0,
+          "panels": [
+            0.575520833,
+            0.53125,
+            0.518229167,
+            0.565104167
+          ],
+          "lower": [
+            0.470703125,
+            0.472005208
+          ],
+          "pass": true
+        },
+        "repair.both.negative.cue.margin": {
+          "mean": 0.55078125,
+          "threshold": 0,
+          "panels": [
+            0.575520833,
+            0.536458333,
+            0.518229167,
+            0.572916667
+          ],
+          "lower": [
+            0.4765625,
+            0.4765625
+          ],
+          "pass": true
+        },
+        "linear.positive.lead.margin": {
+          "mean": 0.376302083,
+          "threshold": 0,
+          "panels": [
+            0.375,
+            0.359375,
+            0.40625,
+            0.364583333
+          ],
+          "lower": [
+            0.248697917,
+            0.247395833
+          ],
+          "pass": true
+        },
+        "linear.positive.diff.margin": {
+          "mean": 0.610677083,
+          "threshold": 0,
+          "panels": [
+            0.666666667,
+            0.611979167,
+            0.572916667,
+            0.591145833
+          ],
+          "lower": [
+            0.528645833,
+            0.528645833
+          ],
+          "pass": true
+        },
+        "linear.positive.cue.margin": {
+          "mean": 0.61328125,
+          "threshold": 0,
+          "panels": [
+            0.669270833,
+            0.619791667,
+            0.580729167,
+            0.583333333
+          ],
+          "lower": [
+            0.527994792,
+            0.529947917
+          ],
+          "pass": true
+        },
+        "linear.negative.lead.margin": {
+          "mean": 0.3828125,
+          "threshold": 0,
+          "panels": [
+            0.401041667,
+            0.380208333,
+            0.380208333,
+            0.369791667
+          ],
+          "lower": [
+            0.252604167,
+            0.256510417
+          ],
+          "pass": true
+        },
+        "linear.negative.diff.margin": {
+          "mean": 0.615885417,
+          "threshold": 0,
+          "panels": [
+            0.6875,
+            0.5859375,
+            0.578125,
+            0.611979167
+          ],
+          "lower": [
+            0.537109375,
+            0.5390625
+          ],
+          "pass": true
+        },
+        "linear.negative.cue.margin": {
+          "mean": 0.618489583,
+          "threshold": 0,
+          "panels": [
+            0.6953125,
+            0.588541667,
+            0.583333333,
+            0.606770833
+          ],
+          "lower": [
+            0.537109375,
+            0.539713542
+          ],
+          "pass": true
+        },
+        "peer.positive.lead.margin": {
+          "mean": 0.967447917,
+          "threshold": 0,
+          "panels": [
+            0.880208333,
+            1.041666667,
+            1.046875,
+            0.901041667
+          ],
+          "lower": [
+            0.6796875,
+            0.6953125
+          ],
+          "pass": true
+        },
+        "peer.positive.diff.margin": {
+          "mean": 1.151692708,
+          "threshold": 0,
+          "panels": [
+            1.122395833,
+            1.223958333,
+            1.127604167,
+            1.1328125
+          ],
+          "lower": [
+            0.955078125,
+            0.953125
+          ],
+          "pass": true
+        },
+        "peer.positive.cue.margin": {
+          "mean": 1.033854167,
+          "threshold": 0,
+          "panels": [
+            1.057291667,
+            1.096354167,
+            0.9921875,
+            0.989583333
+          ],
+          "lower": [
+            0.829427083,
+            0.828125
+          ],
+          "pass": true
+        },
+        "peer.negative.lead.margin": {
+          "mean": 0.9609375,
+          "threshold": 0,
+          "panels": [
+            0.895833333,
+            1.067708333,
+            1.005208333,
+            0.875
+          ],
+          "lower": [
+            0.666666667,
+            0.6796875
+          ],
+          "pass": true
+        },
+        "peer.negative.diff.margin": {
+          "mean": 1.166666667,
+          "threshold": 0,
+          "panels": [
+            1.1171875,
+            1.268229167,
+            1.114583333,
+            1.166666667
+          ],
+          "lower": [
+            0.978515625,
+            0.963541667
+          ],
+          "pass": true
+        },
+        "peer.negative.cue.margin": {
+          "mean": 1.050130208,
+          "threshold": 0,
+          "panels": [
+            1.0546875,
+            1.1484375,
+            0.9765625,
+            1.020833333
+          ],
+          "lower": [
+            0.848958333,
+            0.837239583
+          ],
+          "pass": true
+        }
+      },
+      "retained": 77,
+      "original": {
+        "clean": true,
+        "identity": true,
+        "transfer": true,
+        "scores": false,
+        "strict": false,
+        "linear": true,
+        "peer": false,
+        "mechanism": false
+      },
+      "sensitivity": {
+        "clean": true,
+        "identity": true,
+        "transfer": true,
+        "strict": false,
+        "scores": true,
+        "linear": true,
+        "peer": true,
+        "mechanism": true
+      }
+    },
+    "JB.report_last": {
+      "last": {
+        "insert.gate": {
+          "stationary": 2,
+          "max_error": 0.006625589274551036,
+          "max_cosine": 0.002534534475378465,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            83,
+            50,
+            28,
+            21,
+            6,
+            4
+          ]
+        },
+        "insert.up": {
+          "stationary": 0,
+          "max_error": 0.020369698191636143,
+          "max_cosine": 0.0019270047340119697,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            82,
+            45,
+            25,
+            29,
+            7,
+            4
+          ]
+        },
+        "insert.both": {
+          "stationary": 1,
+          "max_error": 0.005824188355445958,
+          "max_cosine": 0.004347896603840583,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            78,
+            50,
+            30,
+            21,
+            9,
+            4
+          ]
+        },
+        "repair.gate": {
+          "stationary": 2,
+          "max_error": 0.007561580881270236,
+          "max_cosine": 0.00237662044747734,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            82,
+            52,
+            32,
+            18,
+            6,
+            2
+          ]
+        },
+        "repair.up": {
+          "stationary": 0,
+          "max_error": 0.009223515581208708,
+          "max_cosine": 0.0025158898461323923,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            66,
+            54,
+            33,
+            21,
+            8,
+            10
+          ]
+        },
+        "repair.both": {
+          "stationary": 1,
+          "max_error": 0.007958168011706013,
+          "max_cosine": 0.0026658031628023163,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            82,
+            51,
+            35,
+            16,
+            3,
+            5
+          ]
+        },
+        "linear": {
+          "stationary": 1,
+          "max_error": 0.005500396777831318,
+          "max_cosine": 0.004012893562593135,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            82,
+            47,
+            28,
+            23,
+            6,
+            6
+          ]
+        },
+        "peer": {
+          "stationary": 0,
+          "max_error": 0.00045601021043251144,
+          "max_cosine": 0.0003994143563642843,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            37,
+            40,
+            33,
+            38,
+            26,
+            18
+          ]
+        }
+      },
+      "first": {
+        "insert.gate": {
+          "stationary": 53,
+          "max_error": 0.005312242544811552,
+          "max_cosine": 0.0012264074355072033,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            115,
+            40,
+            26,
+            7,
+            2,
+            2
+          ]
+        },
+        "insert.up": {
+          "stationary": 135,
+          "max_error": 0.004859989158305433,
+          "max_cosine": 0.0017608183574464415,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            161,
+            13,
+            8,
+            5,
+            2,
+            3
+          ]
+        },
+        "insert.both": {
+          "stationary": 39,
+          "max_error": 0.005349259999659628,
+          "max_cosine": 0.001894469862887158,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            110,
+            39,
+            24,
+            13,
+            4,
+            2
+          ]
+        },
+        "repair.gate": {
+          "stationary": 53,
+          "max_error": 0.01529757702558876,
+          "max_cosine": 0.0008560332923276688,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            109,
+            44,
+            18,
+            14,
+            3,
+            4
+          ]
+        },
+        "repair.up": {
+          "stationary": 132,
+          "max_error": 0.00641113122483028,
+          "max_cosine": 0.0016104550142797788,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            157,
+            19,
+            4,
+            8,
+            4,
+            0
+          ]
+        },
+        "repair.both": {
+          "stationary": 39,
+          "max_error": 0.01529757702558876,
+          "max_cosine": 0.0016104550142797788,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            106,
+            40,
+            18,
+            17,
+            6,
+            5
+          ]
+        },
+        "linear": {
+          "stationary": 39,
+          "max_error": 0.005349259999659628,
+          "max_cosine": 0.001894469862887158,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            110,
+            39,
+            24,
+            13,
+            4,
+            2
+          ]
+        },
+        "peer": {
+          "stationary": 4,
+          "max_error": 0.00698841053741428,
+          "max_cosine": 0.0020315124632932407,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            90,
+            35,
+            35,
+            20,
+            6,
+            6
+          ]
+        }
+      },
+      "geometry": {
+        "insert.gate": true,
+        "insert.up": true,
+        "insert.both": true,
+        "repair.gate": true,
+        "repair.up": true,
+        "repair.both": true,
+        "linear": true,
+        "peer": true
+      },
+      "comparisons": {
+        "insert.gate": true,
+        "insert.up": true,
+        "insert.both": true,
+        "repair.gate": true,
+        "repair.up": true,
+        "repair.both": true,
+        "linear": true,
+        "peer": true
+      },
+      "contrasts": {
+        "insert.gate.positive.lead.margin": {
+          "mean": 0.15625,
+          "threshold": 0,
+          "panels": [
+            0.145833333,
+            0.145833333,
+            0.140625,
+            0.192708333
+          ],
+          "lower": [
+            0.106770833,
+            0.106770833
+          ],
+          "pass": true
+        },
+        "insert.gate.positive.diff.margin": {
+          "mean": 0.168619792,
+          "threshold": 0,
+          "panels": [
+            0.184895833,
+            0.1640625,
+            0.140625,
+            0.184895833
+          ],
+          "lower": [
+            0.128255208,
+            0.128255208
+          ],
+          "pass": true
+        },
+        "insert.gate.positive.cue.margin": {
+          "mean": 0.16796875,
+          "threshold": 0,
+          "panels": [
+            0.182291667,
+            0.1640625,
+            0.140625,
+            0.184895833
+          ],
+          "lower": [
+            0.128255208,
+            0.12890625
+          ],
+          "pass": true
+        },
+        "insert.gate.negative.lead.margin": {
+          "mean": 0.143229167,
+          "threshold": 0,
+          "panels": [
+            0.151041667,
+            0.114583333,
+            0.125,
+            0.182291667
+          ],
+          "lower": [
+            0.100260417,
+            0.100260417
+          ],
+          "pass": true
+        },
+        "insert.gate.negative.diff.margin": {
+          "mean": 0.162109375,
+          "threshold": 0,
+          "panels": [
+            0.166666667,
+            0.15625,
+            0.151041667,
+            0.174479167
+          ],
+          "lower": [
+            0.123697917,
+            0.125
+          ],
+          "pass": true
+        },
+        "insert.gate.negative.cue.margin": {
+          "mean": 0.166666667,
+          "threshold": 0,
+          "panels": [
+            0.169270833,
+            0.15625,
+            0.15625,
+            0.184895833
+          ],
+          "lower": [
+            0.12890625,
+            0.130208333
+          ],
+          "pass": true
+        },
+        "insert.up.positive.lead.margin": {
+          "mean": 0.35546875,
+          "threshold": 0,
+          "panels": [
+            0.3125,
+            0.364583333,
+            0.385416667,
+            0.359375
+          ],
+          "lower": [
+            0.268229167,
+            0.268229167
+          ],
+          "pass": true
+        },
+        "insert.up.positive.diff.margin": {
+          "mean": 0.419270833,
+          "threshold": 0,
+          "panels": [
+            0.432291667,
+            0.447916667,
+            0.4296875,
+            0.3671875
+          ],
+          "lower": [
+            0.354166667,
+            0.35546875
+          ],
+          "pass": true
+        },
+        "insert.up.positive.cue.margin": {
+          "mean": 0.419921875,
+          "threshold": 0,
+          "panels": [
+            0.432291667,
+            0.447916667,
+            0.4296875,
+            0.369791667
+          ],
+          "lower": [
+            0.353515625,
+            0.354166667
+          ],
+          "pass": true
+        },
+        "insert.up.negative.lead.margin": {
+          "mean": 0.356770833,
+          "threshold": 0,
+          "panels": [
+            0.302083333,
+            0.364583333,
+            0.369791667,
+            0.390625
+          ],
+          "lower": [
+            0.265625,
+            0.265625
+          ],
+          "pass": true
+        },
+        "insert.up.negative.diff.margin": {
+          "mean": 0.4140625,
+          "threshold": 0,
+          "panels": [
+            0.408854167,
+            0.447916667,
+            0.403645833,
+            0.395833333
+          ],
+          "lower": [
+            0.348307292,
+            0.348958333
+          ],
+          "pass": true
+        },
+        "insert.up.negative.cue.margin": {
+          "mean": 0.4140625,
+          "threshold": 0,
+          "panels": [
+            0.408854167,
+            0.447916667,
+            0.403645833,
+            0.395833333
+          ],
+          "lower": [
+            0.348307292,
+            0.348958333
+          ],
+          "pass": true
+        },
+        "insert.both.positive.lead.margin": {
+          "mean": 0.166666667,
+          "threshold": 0,
+          "panels": [
+            0.135416667,
+            0.1875,
+            0.182291667,
+            0.161458333
+          ],
+          "lower": [
+            0.09765625,
+            0.100260417
+          ],
+          "pass": true
+        },
+        "insert.both.positive.diff.margin": {
+          "mean": 0.201171875,
+          "threshold": 0,
+          "panels": [
+            0.197916667,
+            0.236979167,
+            0.2109375,
+            0.158854167
+          ],
+          "lower": [
+            0.136067708,
+            0.138671875
+          ],
+          "pass": true
+        },
+        "insert.both.positive.cue.margin": {
+          "mean": 0.199869792,
+          "threshold": 0,
+          "panels": [
+            0.200520833,
+            0.239583333,
+            0.2109375,
+            0.1484375
+          ],
+          "lower": [
+            0.135416667,
+            0.137369792
+          ],
+          "pass": true
+        },
+        "insert.both.negative.lead.margin": {
+          "mean": 0.170572917,
+          "threshold": 0,
+          "panels": [
+            0.151041667,
+            0.197916667,
+            0.166666667,
+            0.166666667
+          ],
+          "lower": [
+            0.102864583,
+            0.104166667
+          ],
+          "pass": true
+        },
+        "insert.both.negative.diff.margin": {
+          "mean": 0.203125,
+          "threshold": 0,
+          "panels": [
+            0.190104167,
+            0.2421875,
+            0.1953125,
+            0.184895833
+          ],
+          "lower": [
+            0.145182292,
+            0.143880208
+          ],
+          "pass": true
+        },
+        "insert.both.negative.cue.margin": {
+          "mean": 0.19921875,
+          "threshold": 0,
+          "panels": [
+            0.1875,
+            0.2421875,
+            0.190104167,
+            0.177083333
+          ],
+          "lower": [
+            0.139973958,
+            0.138020833
+          ],
+          "pass": true
+        },
+        "repair.gate.positive.lead.margin": {
+          "mean": 0.220052083,
+          "threshold": 0,
+          "panels": [
+            0.21875,
+            0.229166667,
+            0.208333333,
+            0.223958333
+          ],
+          "lower": [
+            0.16796875,
+            0.169270833
+          ],
+          "pass": true
+        },
+        "repair.gate.positive.diff.margin": {
+          "mean": 0.225911458,
+          "threshold": 0,
+          "panels": [
+            0.223958333,
+            0.234375,
+            0.2265625,
+            0.21875
+          ],
+          "lower": [
+            0.186197917,
+            0.186197917
+          ],
+          "pass": true
+        },
+        "repair.gate.positive.cue.margin": {
+          "mean": 0.223307292,
+          "threshold": 0,
+          "panels": [
+            0.221354167,
+            0.2265625,
+            0.223958333,
+            0.221354167
+          ],
+          "lower": [
+            0.1796875,
+            0.180989583
+          ],
+          "pass": true
+        },
+        "repair.gate.negative.lead.margin": {
+          "mean": 0.22265625,
+          "threshold": 0,
+          "panels": [
+            0.21875,
+            0.223958333,
+            0.213541667,
+            0.234375
+          ],
+          "lower": [
+            0.177083333,
+            0.177083333
+          ],
+          "pass": true
+        },
+        "repair.gate.negative.diff.margin": {
+          "mean": 0.227213542,
+          "threshold": 0,
+          "panels": [
+            0.213541667,
+            0.252604167,
+            0.229166667,
+            0.213541667
+          ],
+          "lower": [
+            0.190104167,
+            0.188802083
+          ],
+          "pass": true
+        },
+        "repair.gate.negative.cue.margin": {
+          "mean": 0.228515625,
+          "threshold": 0,
+          "panels": [
+            0.213541667,
+            0.247395833,
+            0.231770833,
+            0.221354167
+          ],
+          "lower": [
+            0.1875,
+            0.186848958
+          ],
+          "pass": true
+        },
+        "repair.up.positive.lead.margin": {
+          "mean": 0.3671875,
+          "threshold": 0,
+          "panels": [
+            0.375,
+            0.328125,
+            0.354166667,
+            0.411458333
+          ],
+          "lower": [
+            0.2890625,
+            0.287760417
+          ],
+          "pass": true
+        },
+        "repair.up.positive.diff.margin": {
+          "mean": 0.386067708,
+          "threshold": 0,
+          "panels": [
+            0.393229167,
+            0.40625,
+            0.354166667,
+            0.390625
+          ],
+          "lower": [
+            0.330729167,
+            0.331380208
+          ],
+          "pass": true
+        },
+        "repair.up.positive.cue.margin": {
+          "mean": 0.386067708,
+          "threshold": 0,
+          "panels": [
+            0.393229167,
+            0.408854167,
+            0.3515625,
+            0.390625
+          ],
+          "lower": [
+            0.330078125,
+            0.330078125
+          ],
+          "pass": true
+        },
+        "repair.up.negative.lead.margin": {
+          "mean": 0.3515625,
+          "threshold": 0,
+          "panels": [
+            0.359375,
+            0.328125,
+            0.34375,
+            0.375
+          ],
+          "lower": [
+            0.28125,
+            0.282552083
+          ],
+          "pass": true
+        },
+        "repair.up.negative.diff.margin": {
+          "mean": 0.388671875,
+          "threshold": 0,
+          "panels": [
+            0.411458333,
+            0.393229167,
+            0.3828125,
+            0.3671875
+          ],
+          "lower": [
+            0.3359375,
+            0.3359375
+          ],
+          "pass": true
+        },
+        "repair.up.negative.cue.margin": {
+          "mean": 0.388020833,
+          "threshold": 0,
+          "panels": [
+            0.411458333,
+            0.395833333,
+            0.377604167,
+            0.3671875
+          ],
+          "lower": [
+            0.335286458,
+            0.3359375
+          ],
+          "pass": true
+        },
+        "repair.both.positive.lead.margin": {
+          "mean": 0.203125,
+          "threshold": 0,
+          "panels": [
+            0.192708333,
+            0.213541667,
+            0.208333333,
+            0.197916667
+          ],
+          "lower": [
+            0.135416667,
+            0.13671875
+          ],
+          "pass": true
+        },
+        "repair.both.positive.diff.margin": {
+          "mean": 0.209635417,
+          "threshold": 0,
+          "panels": [
+            0.200520833,
+            0.216145833,
+            0.2265625,
+            0.1953125
+          ],
+          "lower": [
+            0.143880208,
+            0.145833333
+          ],
+          "pass": true
+        },
+        "repair.both.positive.cue.margin": {
+          "mean": 0.213541667,
+          "threshold": 0,
+          "panels": [
+            0.203125,
+            0.2265625,
+            0.231770833,
+            0.192708333
+          ],
+          "lower": [
+            0.147135417,
+            0.146484375
+          ],
+          "pass": true
+        },
+        "repair.both.negative.lead.margin": {
+          "mean": 0.1953125,
+          "threshold": 0,
+          "panels": [
+            0.213541667,
+            0.197916667,
+            0.197916667,
+            0.171875
+          ],
+          "lower": [
+            0.12890625,
+            0.130208333
+          ],
+          "pass": true
+        },
+        "repair.both.negative.diff.margin": {
+          "mean": 0.211588542,
+          "threshold": 0,
+          "panels": [
+            0.21875,
+            0.223958333,
+            0.216145833,
+            0.1875
+          ],
+          "lower": [
+            0.149739583,
+            0.151692708
+          ],
+          "pass": true
+        },
+        "repair.both.negative.cue.margin": {
+          "mean": 0.212239583,
+          "threshold": 0,
+          "panels": [
+            0.221354167,
+            0.231770833,
+            0.216145833,
+            0.1796875
+          ],
+          "lower": [
+            0.147135417,
+            0.149088542
+          ],
+          "pass": true
+        },
+        "linear.positive.lead.margin": {
+          "mean": 0.208333333,
+          "threshold": 0,
+          "panels": [
+            0.166666667,
+            0.239583333,
+            0.234375,
+            0.192708333
+          ],
+          "lower": [
+            0.131510417,
+            0.131510417
+          ],
+          "pass": true
+        },
+        "linear.positive.diff.margin": {
+          "mean": 0.247395833,
+          "threshold": 0,
+          "panels": [
+            0.2421875,
+            0.299479167,
+            0.25,
+            0.197916667
+          ],
+          "lower": [
+            0.1796875,
+            0.178385417
+          ],
+          "pass": true
+        },
+        "linear.positive.cue.margin": {
+          "mean": 0.24609375,
+          "threshold": 0,
+          "panels": [
+            0.244791667,
+            0.302083333,
+            0.25,
+            0.1875
+          ],
+          "lower": [
+            0.177734375,
+            0.177734375
+          ],
+          "pass": true
+        },
+        "linear.negative.lead.margin": {
+          "mean": 0.208333333,
+          "threshold": 0,
+          "panels": [
+            0.177083333,
+            0.223958333,
+            0.229166667,
+            0.203125
+          ],
+          "lower": [
+            0.130208333,
+            0.130208333
+          ],
+          "pass": true
+        },
+        "linear.negative.diff.margin": {
+          "mean": 0.251302083,
+          "threshold": 0,
+          "panels": [
+            0.244791667,
+            0.2890625,
+            0.255208333,
+            0.216145833
+          ],
+          "lower": [
+            0.182942708,
+            0.180989583
+          ],
+          "pass": true
+        },
+        "linear.negative.cue.margin": {
+          "mean": 0.247395833,
+          "threshold": 0,
+          "panels": [
+            0.2421875,
+            0.2890625,
+            0.25,
+            0.208333333
+          ],
+          "lower": [
+            0.1796875,
+            0.177083333
+          ],
+          "pass": true
+        },
+        "peer.positive.lead.margin": {
+          "mean": 1.651041667,
+          "threshold": 0,
+          "panels": [
+            1.541666667,
+            1.494791667,
+            1.692708333,
+            1.875
+          ],
+          "lower": [
+            1.380208333,
+            1.385416667
+          ],
+          "pass": true
+        },
+        "peer.positive.diff.margin": {
+          "mean": 1.75390625,
+          "threshold": 0,
+          "panels": [
+            1.729166667,
+            1.708333333,
+            1.770833333,
+            1.807291667
+          ],
+          "lower": [
+            1.592447917,
+            1.595703125
+          ],
+          "pass": true
+        },
+        "peer.positive.cue.margin": {
+          "mean": 1.649739583,
+          "threshold": 0,
+          "panels": [
+            1.645833333,
+            1.588541667,
+            1.651041667,
+            1.713541667
+          ],
+          "lower": [
+            1.486328125,
+            1.485026042
+          ],
+          "pass": true
+        },
+        "peer.negative.lead.margin": {
+          "mean": 1.639322917,
+          "threshold": 0,
+          "panels": [
+            1.578125,
+            1.46875,
+            1.671875,
+            1.838541667
+          ],
+          "lower": [
+            1.354166667,
+            1.348958333
+          ],
+          "pass": true
+        },
+        "peer.negative.diff.margin": {
+          "mean": 1.76953125,
+          "threshold": 0,
+          "panels": [
+            1.786458333,
+            1.71875,
+            1.716145833,
+            1.856770833
+          ],
+          "lower": [
+            1.616536458,
+            1.618489583
+          ],
+          "pass": true
+        },
+        "peer.negative.cue.margin": {
+          "mean": 1.667317708,
+          "threshold": 0,
+          "panels": [
+            1.7109375,
+            1.604166667,
+            1.598958333,
+            1.755208333
+          ],
+          "lower": [
+            1.508463542,
+            1.509765625
+          ],
+          "pass": true
+        }
+      },
+      "retained": 77,
+      "original": {
+        "clean": true,
+        "identity": true,
+        "transfer": true,
+        "scores": false,
+        "strict": false,
+        "linear": true,
+        "peer": false,
+        "mechanism": false
+      },
+      "sensitivity": {
+        "clean": true,
+        "identity": true,
+        "transfer": true,
+        "strict": false,
+        "scores": true,
+        "linear": true,
+        "peer": true,
+        "mechanism": true
+      }
+    },
+    "JD.copy_last": {
+      "last": {
+        "insert.gate": {
+          "stationary": 0,
+          "max_error": 0.0026197351121826085,
+          "max_cosine": 0.001711208020118162,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            59,
+            50,
+            36,
+            33,
+            9,
+            5
+          ]
+        },
+        "insert.up": {
+          "stationary": 0,
+          "max_error": 0.004225169327518374,
+          "max_cosine": 0.001474460073622585,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            71,
+            44,
+            25,
+            30,
+            11,
+            11
+          ]
+        },
+        "insert.both": {
+          "stationary": 0,
+          "max_error": 0.0021419329620713246,
+          "max_cosine": 0.0010070825042157471,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            41,
+            51,
+            29,
+            47,
+            13,
+            11
+          ]
+        },
+        "repair.gate": {
+          "stationary": 0,
+          "max_error": 0.0016016778625185246,
+          "max_cosine": 0.0010328893778757246,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            51,
+            52,
+            38,
+            31,
+            13,
+            7
+          ]
+        },
+        "repair.up": {
+          "stationary": 0,
+          "max_error": 0.0038395560171914367,
+          "max_cosine": 0.0016776282699766402,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            67,
+            43,
+            36,
+            24,
+            12,
+            10
+          ]
+        },
+        "repair.both": {
+          "stationary": 0,
+          "max_error": 0.0017793894893483042,
+          "max_cosine": 0.0012642013232318557,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            47,
+            41,
+            34,
+            42,
+            13,
+            15
+          ]
+        },
+        "linear": {
+          "stationary": 0,
+          "max_error": 0.001037537597013971,
+          "max_cosine": 0.0006893509906262516,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            46,
+            39,
+            42,
+            47,
+            13,
+            5
+          ]
+        },
+        "peer": {
+          "stationary": 0,
+          "max_error": 0.0013064333190668798,
+          "max_cosine": 0.0010346692230254674,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            51,
+            42,
+            27,
+            37,
+            14,
+            21
+          ]
+        }
+      },
+      "first": {
+        "insert.gate": {
+          "stationary": 14,
+          "max_error": 0.018178554772244948,
+          "max_cosine": 0.0014149645782581234,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            97,
+            44,
+            31,
+            16,
+            4,
+            0
+          ]
+        },
+        "insert.up": {
+          "stationary": 139,
+          "max_error": 0.0013555080886037407,
+          "max_cosine": 0.00032464515965138383,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            163,
+            11,
+            12,
+            4,
+            2,
+            0
+          ]
+        },
+        "insert.both": {
+          "stationary": 15,
+          "max_error": 0.020776577438302635,
+          "max_cosine": 0.0013594883404157935,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            100,
+            47,
+            27,
+            14,
+            4,
+            0
+          ]
+        },
+        "repair.gate": {
+          "stationary": 14,
+          "max_error": 0.026361910966284707,
+          "max_cosine": 0.003899184540203126,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            102,
+            45,
+            24,
+            10,
+            7,
+            4
+          ]
+        },
+        "repair.up": {
+          "stationary": 139,
+          "max_error": 0.009046143457479117,
+          "max_cosine": 0.0007286166625232084,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            161,
+            18,
+            7,
+            4,
+            2,
+            0
+          ]
+        },
+        "repair.both": {
+          "stationary": 15,
+          "max_error": 0.026361910966284707,
+          "max_cosine": 0.004023482704502329,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            96,
+            48,
+            28,
+            11,
+            5,
+            4
+          ]
+        },
+        "linear": {
+          "stationary": 15,
+          "max_error": 0.020776577438302635,
+          "max_cosine": 0.0013594883404157935,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            100,
+            46,
+            28,
+            14,
+            4,
+            0
+          ]
+        },
+        "peer": {
+          "stationary": 0,
+          "max_error": 0.0040944503759696715,
+          "max_cosine": 0.00179265034191357,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            74,
+            40,
+            43,
+            22,
+            6,
+            7
+          ]
+        }
+      },
+      "geometry": {
+        "insert.gate": true,
+        "insert.up": true,
+        "insert.both": true,
+        "repair.gate": true,
+        "repair.up": true,
+        "repair.both": true,
+        "linear": true,
+        "peer": true
+      },
+      "comparisons": {
+        "insert.gate": true,
+        "insert.up": true,
+        "insert.both": true,
+        "repair.gate": true,
+        "repair.up": true,
+        "repair.both": true,
+        "linear": true,
+        "peer": true
+      },
+      "contrasts": {
+        "insert.gate.positive.lead.margin": {
+          "mean": 0.122395833,
+          "threshold": 0,
+          "panels": [
+            0.151041667,
+            0.104166667,
+            0.098958333,
+            0.135416667
+          ],
+          "lower": [
+            0.0546875,
+            0.055989583
+          ],
+          "pass": true
+        },
+        "insert.gate.positive.diff.margin": {
+          "mean": 0.158203125,
+          "threshold": 0,
+          "panels": [
+            0.166666667,
+            0.145833333,
+            0.171875,
+            0.1484375
+          ],
+          "lower": [
+            0.106770833,
+            0.106770833
+          ],
+          "pass": true
+        },
+        "insert.gate.positive.cue.margin": {
+          "mean": 0.158854167,
+          "threshold": 0,
+          "panels": [
+            0.174479167,
+            0.145833333,
+            0.171875,
+            0.143229167
+          ],
+          "lower": [
+            0.103515625,
+            0.102213542
+          ],
+          "pass": true
+        },
+        "insert.gate.negative.lead.margin": {
+          "mean": 0.126302083,
+          "threshold": 0,
+          "panels": [
+            0.161458333,
+            0.104166667,
+            0.119791667,
+            0.119791667
+          ],
+          "lower": [
+            0.059895833,
+            0.061197917
+          ],
+          "pass": true
+        },
+        "insert.gate.negative.diff.margin": {
+          "mean": 0.166666667,
+          "threshold": 0,
+          "panels": [
+            0.177083333,
+            0.151041667,
+            0.1875,
+            0.151041667
+          ],
+          "lower": [
+            0.112630208,
+            0.112630208
+          ],
+          "pass": true
+        },
+        "insert.gate.negative.cue.margin": {
+          "mean": 0.166666667,
+          "threshold": 0,
+          "panels": [
+            0.182291667,
+            0.1484375,
+            0.184895833,
+            0.151041667
+          ],
+          "lower": [
+            0.110026042,
+            0.108072917
+          ],
+          "pass": true
+        },
+        "insert.up.positive.lead.margin": {
+          "mean": 0.497395833,
+          "threshold": 0,
+          "panels": [
+            0.510416667,
+            0.541666667,
+            0.421875,
+            0.515625
+          ],
+          "lower": [
+            0.338541667,
+            0.346354167
+          ],
+          "pass": true
+        },
+        "insert.up.positive.diff.margin": {
+          "mean": 0.785807292,
+          "threshold": 0,
+          "panels": [
+            0.794270833,
+            0.807291667,
+            0.744791667,
+            0.796875
+          ],
+          "lower": [
+            0.720703125,
+            0.721354167
+          ],
+          "pass": true
+        },
+        "insert.up.positive.cue.margin": {
+          "mean": 0.784505208,
+          "threshold": 0,
+          "panels": [
+            0.791666667,
+            0.807291667,
+            0.744791667,
+            0.794270833
+          ],
+          "lower": [
+            0.71875,
+            0.720052083
+          ],
+          "pass": true
+        },
+        "insert.up.negative.lead.margin": {
+          "mean": 0.5078125,
+          "threshold": 0,
+          "panels": [
+            0.546875,
+            0.546875,
+            0.4375,
+            0.5
+          ],
+          "lower": [
+            0.348958333,
+            0.352864583
+          ],
+          "pass": true
+        },
+        "insert.up.negative.diff.margin": {
+          "mean": 0.78515625,
+          "threshold": 0,
+          "panels": [
+            0.8046875,
+            0.807291667,
+            0.770833333,
+            0.7578125
+          ],
+          "lower": [
+            0.712890625,
+            0.713541667
+          ],
+          "pass": true
+        },
+        "insert.up.negative.cue.margin": {
+          "mean": 0.784505208,
+          "threshold": 0,
+          "panels": [
+            0.8046875,
+            0.807291667,
+            0.770833333,
+            0.755208333
+          ],
+          "lower": [
+            0.711588542,
+            0.713541667
+          ],
+          "pass": true
+        },
+        "insert.both.positive.lead.margin": {
+          "mean": 0.309895833,
+          "threshold": 0,
+          "panels": [
+            0.276041667,
+            0.359375,
+            0.296875,
+            0.307291667
+          ],
+          "lower": [
+            0.196614583,
+            0.19921875
+          ],
+          "pass": true
+        },
+        "insert.both.positive.diff.margin": {
+          "mean": 0.48828125,
+          "threshold": 0,
+          "panels": [
+            0.450520833,
+            0.536458333,
+            0.489583333,
+            0.4765625
+          ],
+          "lower": [
+            0.403645833,
+            0.402994792
+          ],
+          "pass": true
+        },
+        "insert.both.positive.cue.margin": {
+          "mean": 0.48828125,
+          "threshold": 0,
+          "panels": [
+            0.4453125,
+            0.53125,
+            0.494791667,
+            0.481770833
+          ],
+          "lower": [
+            0.401041667,
+            0.400390625
+          ],
+          "pass": true
+        },
+        "insert.both.negative.lead.margin": {
+          "mean": 0.315104167,
+          "threshold": 0,
+          "panels": [
+            0.28125,
+            0.348958333,
+            0.3125,
+            0.317708333
+          ],
+          "lower": [
+            0.205729167,
+            0.20703125
+          ],
+          "pass": true
+        },
+        "insert.both.negative.diff.margin": {
+          "mean": 0.490885417,
+          "threshold": 0,
+          "panels": [
+            0.46875,
+            0.510416667,
+            0.489583333,
+            0.494791667
+          ],
+          "lower": [
+            0.412109375,
+            0.415364583
+          ],
+          "pass": true
+        },
+        "insert.both.negative.cue.margin": {
+          "mean": 0.488932292,
+          "threshold": 0,
+          "panels": [
+            0.463541667,
+            0.5078125,
+            0.494791667,
+            0.489583333
+          ],
+          "lower": [
+            0.407552083,
+            0.409505208
+          ],
+          "pass": true
+        },
+        "repair.gate.positive.lead.margin": {
+          "mean": 0.274739583,
+          "threshold": 0,
+          "panels": [
+            0.286458333,
+            0.270833333,
+            0.25,
+            0.291666667
+          ],
+          "lower": [
+            0.196614583,
+            0.196614583
+          ],
+          "pass": true
+        },
+        "repair.gate.positive.diff.margin": {
+          "mean": 0.294270833,
+          "threshold": 0,
+          "panels": [
+            0.302083333,
+            0.270833333,
+            0.296875,
+            0.307291667
+          ],
+          "lower": [
+            0.2265625,
+            0.2265625
+          ],
+          "pass": true
+        },
+        "repair.gate.positive.cue.margin": {
+          "mean": 0.289713542,
+          "threshold": 0,
+          "panels": [
+            0.2890625,
+            0.260416667,
+            0.299479167,
+            0.309895833
+          ],
+          "lower": [
+            0.22265625,
+            0.220703125
+          ],
+          "pass": true
+        },
+        "repair.gate.negative.lead.margin": {
+          "mean": 0.266927083,
+          "threshold": 0,
+          "panels": [
+            0.286458333,
+            0.276041667,
+            0.229166667,
+            0.276041667
+          ],
+          "lower": [
+            0.188802083,
+            0.188802083
+          ],
+          "pass": true
+        },
+        "repair.gate.negative.diff.margin": {
+          "mean": 0.283854167,
+          "threshold": 0,
+          "panels": [
+            0.291666667,
+            0.276041667,
+            0.286458333,
+            0.28125
+          ],
+          "lower": [
+            0.223958333,
+            0.22265625
+          ],
+          "pass": true
+        },
+        "repair.gate.negative.cue.margin": {
+          "mean": 0.278645833,
+          "threshold": 0,
+          "panels": [
+            0.286458333,
+            0.260416667,
+            0.286458333,
+            0.28125
+          ],
+          "lower": [
+            0.220052083,
+            0.21875
+          ],
+          "pass": true
+        },
+        "repair.up.positive.lead.margin": {
+          "mean": 0.66015625,
+          "threshold": 0,
+          "panels": [
+            0.697916667,
+            0.671875,
+            0.604166667,
+            0.666666667
+          ],
+          "lower": [
+            0.5546875,
+            0.559895833
+          ],
+          "pass": true
+        },
+        "repair.up.positive.diff.margin": {
+          "mean": 0.7265625,
+          "threshold": 0,
+          "panels": [
+            0.776041667,
+            0.739583333,
+            0.697916667,
+            0.692708333
+          ],
+          "lower": [
+            0.6640625,
+            0.661458333
+          ],
+          "pass": true
+        },
+        "repair.up.positive.cue.margin": {
+          "mean": 0.727213542,
+          "threshold": 0,
+          "panels": [
+            0.776041667,
+            0.7421875,
+            0.697916667,
+            0.692708333
+          ],
+          "lower": [
+            0.666015625,
+            0.663411458
+          ],
+          "pass": true
+        },
+        "repair.up.negative.lead.margin": {
+          "mean": 0.639322917,
+          "threshold": 0,
+          "panels": [
+            0.6875,
+            0.640625,
+            0.59375,
+            0.635416667
+          ],
+          "lower": [
+            0.5390625,
+            0.540364583
+          ],
+          "pass": true
+        },
+        "repair.up.negative.diff.margin": {
+          "mean": 0.694010417,
+          "threshold": 0,
+          "panels": [
+            0.71875,
+            0.697916667,
+            0.682291667,
+            0.677083333
+          ],
+          "lower": [
+            0.62890625,
+            0.627604167
+          ],
+          "pass": true
+        },
+        "repair.up.negative.cue.margin": {
+          "mean": 0.692708333,
+          "threshold": 0,
+          "panels": [
+            0.713541667,
+            0.697916667,
+            0.682291667,
+            0.677083333
+          ],
+          "lower": [
+            0.627604167,
+            0.626953125
+          ],
+          "pass": true
+        },
+        "repair.both.positive.lead.margin": {
+          "mean": 0.470052083,
+          "threshold": 0,
+          "panels": [
+            0.484375,
+            0.447916667,
+            0.453125,
+            0.494791667
+          ],
+          "lower": [
+            0.37109375,
+            0.372395833
+          ],
+          "pass": true
+        },
+        "repair.both.positive.diff.margin": {
+          "mean": 0.520833333,
+          "threshold": 0,
+          "panels": [
+            0.536458333,
+            0.494791667,
+            0.53125,
+            0.520833333
+          ],
+          "lower": [
+            0.43359375,
+            0.438802083
+          ],
+          "pass": true
+        },
+        "repair.both.positive.cue.margin": {
+          "mean": 0.522135417,
+          "threshold": 0,
+          "panels": [
+            0.5390625,
+            0.505208333,
+            0.528645833,
+            0.515625
+          ],
+          "lower": [
+            0.434244792,
+            0.436848958
+          ],
+          "pass": true
+        },
+        "repair.both.negative.lead.margin": {
+          "mean": 0.46484375,
+          "threshold": 0,
+          "panels": [
+            0.473958333,
+            0.453125,
+            0.447916667,
+            0.484375
+          ],
+          "lower": [
+            0.360677083,
+            0.365885417
+          ],
+          "pass": true
+        },
+        "repair.both.negative.diff.margin": {
+          "mean": 0.51953125,
+          "threshold": 0,
+          "panels": [
+            0.520833333,
+            0.526041667,
+            0.510416667,
+            0.520833333
+          ],
+          "lower": [
+            0.436197917,
+            0.436197917
+          ],
+          "pass": true
+        },
+        "repair.both.negative.cue.margin": {
+          "mean": 0.520833333,
+          "threshold": 0,
+          "panels": [
+            0.515625,
+            0.5390625,
+            0.510416667,
+            0.518229167
+          ],
+          "lower": [
+            0.434895833,
+            0.435546875
+          ],
+          "pass": true
+        },
+        "linear.positive.lead.margin": {
+          "mean": 0.3984375,
+          "threshold": 0,
+          "panels": [
+            0.411458333,
+            0.432291667,
+            0.385416667,
+            0.364583333
+          ],
+          "lower": [
+            0.270833333,
+            0.2734375
+          ],
+          "pass": true
+        },
+        "linear.positive.diff.margin": {
+          "mean": 0.613932292,
+          "threshold": 0,
+          "panels": [
+            0.611979167,
+            0.622395833,
+            0.6171875,
+            0.604166667
+          ],
+          "lower": [
+            0.529296875,
+            0.529947917
+          ],
+          "pass": true
+        },
+        "linear.positive.cue.margin": {
+          "mean": 0.614583333,
+          "threshold": 0,
+          "panels": [
+            0.606770833,
+            0.619791667,
+            0.622395833,
+            0.609375
+          ],
+          "lower": [
+            0.527994792,
+            0.530598958
+          ],
+          "pass": true
+        },
+        "linear.negative.lead.margin": {
+          "mean": 0.388020833,
+          "threshold": 0,
+          "panels": [
+            0.395833333,
+            0.411458333,
+            0.364583333,
+            0.380208333
+          ],
+          "lower": [
+            0.255208333,
+            0.26171875
+          ],
+          "pass": true
+        },
+        "linear.negative.diff.margin": {
+          "mean": 0.60546875,
+          "threshold": 0,
+          "panels": [
+            0.614583333,
+            0.606770833,
+            0.6015625,
+            0.598958333
+          ],
+          "lower": [
+            0.525390625,
+            0.527994792
+          ],
+          "pass": true
+        },
+        "linear.negative.cue.margin": {
+          "mean": 0.604817708,
+          "threshold": 0,
+          "panels": [
+            0.609375,
+            0.606770833,
+            0.606770833,
+            0.596354167
+          ],
+          "lower": [
+            0.5234375,
+            0.524739583
+          ],
+          "pass": true
+        },
+        "peer.positive.lead.margin": {
+          "mean": 1.013020833,
+          "threshold": 0,
+          "panels": [
+            1.078125,
+            1.083333333,
+            0.869791667,
+            1.020833333
+          ],
+          "lower": [
+            0.69140625,
+            0.705729167
+          ],
+          "pass": true
+        },
+        "peer.positive.diff.margin": {
+          "mean": 1.155598958,
+          "threshold": 0,
+          "panels": [
+            1.192708333,
+            1.205729167,
+            1.182291667,
+            1.041666667
+          ],
+          "lower": [
+            0.889322917,
+            0.895833333
+          ],
+          "pass": true
+        },
+        "peer.positive.cue.margin": {
+          "mean": 0.93359375,
+          "threshold": 0,
+          "panels": [
+            1.026041667,
+            0.953125,
+            0.90625,
+            0.848958333
+          ],
+          "lower": [
+            0.654296875,
+            0.661458333
+          ],
+          "pass": true
+        },
+        "peer.negative.lead.margin": {
+          "mean": 1.022135417,
+          "threshold": 0,
+          "panels": [
+            1.15625,
+            1.072916667,
+            0.859375,
+            1.0
+          ],
+          "lower": [
+            0.6953125,
+            0.705729167
+          ],
+          "pass": true
+        },
+        "peer.negative.diff.margin": {
+          "mean": 1.163411458,
+          "threshold": 0,
+          "panels": [
+            1.166666667,
+            1.2109375,
+            1.192708333,
+            1.083333333
+          ],
+          "lower": [
+            0.895833333,
+            0.897786458
+          ],
+          "pass": true
+        },
+        "peer.negative.cue.margin": {
+          "mean": 0.946614583,
+          "threshold": 0,
+          "panels": [
+            1.002604167,
+            0.96875,
+            0.916666667,
+            0.8984375
+          ],
+          "lower": [
+            0.658203125,
+            0.666666667
+          ],
+          "pass": true
+        }
+      },
+      "retained": 77,
+      "original": {
+        "clean": true,
+        "identity": true,
+        "transfer": true,
+        "scores": true,
+        "strict": false,
+        "linear": true,
+        "peer": false,
+        "mechanism": false
+      },
+      "sensitivity": {
+        "clean": true,
+        "identity": true,
+        "transfer": true,
+        "strict": false,
+        "scores": true,
+        "linear": true,
+        "peer": true,
+        "mechanism": true
+      }
+    },
+    "JD.report_last": {
+      "last": {
+        "insert.gate": {
+          "stationary": 2,
+          "max_error": 0.004195798108211801,
+          "max_cosine": 0.006432851338808512,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            80,
+            53,
+            32,
+            18,
+            2,
+            7
+          ]
+        },
+        "insert.up": {
+          "stationary": 0,
+          "max_error": 0.0158947586914453,
+          "max_cosine": 0.00864946352014717,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            85,
+            47,
+            32,
+            14,
+            9,
+            5
+          ]
+        },
+        "insert.both": {
+          "stationary": 1,
+          "max_error": 0.004584991225993651,
+          "max_cosine": 0.0030443472733742115,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            82,
+            50,
+            31,
+            18,
+            5,
+            6
+          ]
+        },
+        "repair.gate": {
+          "stationary": 2,
+          "max_error": 0.014177972510334147,
+          "max_cosine": 0.002887349980383077,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            101,
+            41,
+            24,
+            15,
+            6,
+            5
+          ]
+        },
+        "repair.up": {
+          "stationary": 0,
+          "max_error": 0.01938249226779143,
+          "max_cosine": 0.002912981195704951,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            75,
+            58,
+            26,
+            17,
+            5,
+            11
+          ]
+        },
+        "repair.both": {
+          "stationary": 1,
+          "max_error": 0.012432971037764307,
+          "max_cosine": 0.0033476641463674795,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            88,
+            41,
+            29,
+            20,
+            10,
+            4
+          ]
+        },
+        "linear": {
+          "stationary": 1,
+          "max_error": 0.004584991225993651,
+          "max_cosine": 0.0023412992759120387,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            69,
+            54,
+            36,
+            24,
+            2,
+            7
+          ]
+        },
+        "peer": {
+          "stationary": 0,
+          "max_error": 0.0003821364031277863,
+          "max_cosine": 0.0003745010440066126,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            47,
+            46,
+            30,
+            29,
+            15,
+            25
+          ]
+        }
+      },
+      "first": {
+        "insert.gate": {
+          "stationary": 62,
+          "max_error": 0.006954822530267357,
+          "max_cosine": 0.002379638314369834,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            111,
+            45,
+            19,
+            9,
+            8,
+            0
+          ]
+        },
+        "insert.up": {
+          "stationary": 139,
+          "max_error": 0.014084108676567508,
+          "max_cosine": 0.0012049927209500655,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            171,
+            9,
+            4,
+            3,
+            4,
+            1
+          ]
+        },
+        "insert.both": {
+          "stationary": 49,
+          "max_error": 0.014837861649377948,
+          "max_cosine": 0.002608376175634362,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            108,
+            45,
+            20,
+            10,
+            8,
+            1
+          ]
+        },
+        "repair.gate": {
+          "stationary": 61,
+          "max_error": 0.004873535760574921,
+          "max_cosine": 0.0018360976390829028,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            116,
+            40,
+            19,
+            10,
+            4,
+            3
+          ]
+        },
+        "repair.up": {
+          "stationary": 140,
+          "max_error": 0.006653785966702186,
+          "max_cosine": 0.0005184371581387279,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            171,
+            5,
+            5,
+            7,
+            2,
+            2
+          ]
+        },
+        "repair.both": {
+          "stationary": 49,
+          "max_error": 0.006653785966702186,
+          "max_cosine": 0.0018360976390829028,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            114,
+            41,
+            18,
+            12,
+            5,
+            2
+          ]
+        },
+        "linear": {
+          "stationary": 49,
+          "max_error": 0.014837861649377948,
+          "max_cosine": 0.002608376175634362,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            108,
+            45,
+            21,
+            10,
+            7,
+            1
+          ]
+        },
+        "peer": {
+          "stationary": 2,
+          "max_error": 0.01610519640443986,
+          "max_cosine": 0.0022870523906916166,
+          "bad": 0,
+          "valid": true,
+          "masks": [
+            88,
+            44,
+            33,
+            15,
+            7,
+            5
+          ]
+        }
+      },
+      "geometry": {
+        "insert.gate": true,
+        "insert.up": true,
+        "insert.both": true,
+        "repair.gate": true,
+        "repair.up": true,
+        "repair.both": true,
+        "linear": true,
+        "peer": true
+      },
+      "comparisons": {
+        "insert.gate": true,
+        "insert.up": true,
+        "insert.both": true,
+        "repair.gate": true,
+        "repair.up": true,
+        "repair.both": true,
+        "linear": true,
+        "peer": true
+      },
+      "contrasts": {
+        "insert.gate.positive.lead.margin": {
+          "mean": 0.145833333,
+          "threshold": 0,
+          "panels": [
+            0.15625,
+            0.130208333,
+            0.145833333,
+            0.151041667
+          ],
+          "lower": [
+            0.09375,
+            0.09375
+          ],
+          "pass": true
+        },
+        "insert.gate.positive.diff.margin": {
+          "mean": 0.19140625,
+          "threshold": 0,
+          "panels": [
+            0.197916667,
+            0.190104167,
+            0.190104167,
+            0.1875
+          ],
+          "lower": [
+            0.145182292,
+            0.145833333
+          ],
+          "pass": true
+        },
+        "insert.gate.positive.cue.margin": {
+          "mean": 0.184895833,
+          "threshold": 0,
+          "panels": [
+            0.1953125,
+            0.177083333,
+            0.1875,
+            0.1796875
+          ],
+          "lower": [
+            0.139973958,
+            0.139973958
+          ],
+          "pass": true
+        },
+        "insert.gate.negative.lead.margin": {
+          "mean": 0.145833333,
+          "threshold": 0,
+          "panels": [
+            0.166666667,
+            0.114583333,
+            0.140625,
+            0.161458333
+          ],
+          "lower": [
+            0.091145833,
+            0.08984375
+          ],
+          "pass": true
+        },
+        "insert.gate.negative.diff.margin": {
+          "mean": 0.180338542,
+          "threshold": 0,
+          "panels": [
+            0.1875,
+            0.177083333,
+            0.177083333,
+            0.1796875
+          ],
+          "lower": [
+            0.134114583,
+            0.134765625
+          ],
+          "pass": true
+        },
+        "insert.gate.negative.cue.margin": {
+          "mean": 0.173177083,
+          "threshold": 0,
+          "panels": [
+            0.182291667,
+            0.1640625,
+            0.171875,
+            0.174479167
+          ],
+          "lower": [
+            0.126302083,
+            0.127604167
+          ],
+          "pass": true
+        },
+        "insert.up.positive.lead.margin": {
+          "mean": 0.330729167,
+          "threshold": 0,
+          "panels": [
+            0.395833333,
+            0.3125,
+            0.302083333,
+            0.3125
+          ],
+          "lower": [
+            0.22265625,
+            0.223958333
+          ],
+          "pass": true
+        },
+        "insert.up.positive.diff.margin": {
+          "mean": 0.454427083,
+          "threshold": 0,
+          "panels": [
+            0.466145833,
+            0.505208333,
+            0.463541667,
+            0.3828125
+          ],
+          "lower": [
+            0.375,
+            0.37109375
+          ],
+          "pass": true
+        },
+        "insert.up.positive.cue.margin": {
+          "mean": 0.453776042,
+          "threshold": 0,
+          "panels": [
+            0.46875,
+            0.5,
+            0.458333333,
+            0.388020833
+          ],
+          "lower": [
+            0.374348958,
+            0.369791667
+          ],
+          "pass": true
+        },
+        "insert.up.negative.lead.margin": {
+          "mean": 0.330729167,
+          "threshold": 0,
+          "panels": [
+            0.380208333,
+            0.302083333,
+            0.333333333,
+            0.307291667
+          ],
+          "lower": [
+            0.223958333,
+            0.225260417
+          ],
+          "pass": true
+        },
+        "insert.up.negative.diff.margin": {
+          "mean": 0.451822917,
+          "threshold": 0,
+          "panels": [
+            0.4609375,
+            0.502604167,
+            0.471354167,
+            0.372395833
+          ],
+          "lower": [
+            0.371744792,
+            0.373046875
+          ],
+          "pass": true
+        },
+        "insert.up.negative.cue.margin": {
+          "mean": 0.451822917,
+          "threshold": 0,
+          "panels": [
+            0.463541667,
+            0.497395833,
+            0.46875,
+            0.377604167
+          ],
+          "lower": [
+            0.369791667,
+            0.371744792
+          ],
+          "pass": true
+        },
+        "insert.both.positive.lead.margin": {
+          "mean": 0.154947917,
+          "threshold": 0,
+          "panels": [
+            0.171875,
+            0.171875,
+            0.135416667,
+            0.140625
+          ],
+          "lower": [
+            0.087239583,
+            0.08203125
+          ],
+          "pass": true
+        },
+        "insert.both.positive.diff.margin": {
+          "mean": 0.21484375,
+          "threshold": 0,
+          "panels": [
+            0.190104167,
+            0.278645833,
+            0.208333333,
+            0.182291667
+          ],
+          "lower": [
+            0.143880208,
+            0.141927083
+          ],
+          "pass": true
+        },
+        "insert.both.positive.cue.margin": {
+          "mean": 0.222005208,
+          "threshold": 0,
+          "panels": [
+            0.192708333,
+            0.291666667,
+            0.208333333,
+            0.1953125
+          ],
+          "lower": [
+            0.149088542,
+            0.147786458
+          ],
+          "pass": true
+        },
+        "insert.both.negative.lead.margin": {
+          "mean": 0.153645833,
+          "threshold": 0,
+          "panels": [
+            0.1875,
+            0.15625,
+            0.135416667,
+            0.135416667
+          ],
+          "lower": [
+            0.0859375,
+            0.084635417
+          ],
+          "pass": true
+        },
+        "insert.both.negative.diff.margin": {
+          "mean": 0.223307292,
+          "threshold": 0,
+          "panels": [
+            0.2265625,
+            0.2734375,
+            0.21875,
+            0.174479167
+          ],
+          "lower": [
+            0.151041667,
+            0.152994792
+          ],
+          "pass": true
+        },
+        "insert.both.negative.cue.margin": {
+          "mean": 0.231770833,
+          "threshold": 0,
+          "panels": [
+            0.231770833,
+            0.286458333,
+            0.223958333,
+            0.184895833
+          ],
+          "lower": [
+            0.158854167,
+            0.16015625
+          ],
+          "pass": true
+        },
+        "repair.gate.positive.lead.margin": {
+          "mean": 0.200520833,
+          "threshold": 0,
+          "panels": [
+            0.239583333,
+            0.192708333,
+            0.182291667,
+            0.1875
+          ],
+          "lower": [
+            0.143229167,
+            0.14453125
+          ],
+          "pass": true
+        },
+        "repair.gate.positive.diff.margin": {
+          "mean": 0.240234375,
+          "threshold": 0,
+          "panels": [
+            0.239583333,
+            0.260416667,
+            0.244791667,
+            0.216145833
+          ],
+          "lower": [
+            0.197916667,
+            0.197916667
+          ],
+          "pass": true
+        },
+        "repair.gate.positive.cue.margin": {
+          "mean": 0.240234375,
+          "threshold": 0,
+          "panels": [
+            0.231770833,
+            0.265625,
+            0.247395833,
+            0.216145833
+          ],
+          "lower": [
+            0.1953125,
+            0.197265625
+          ],
+          "pass": true
+        },
+        "repair.gate.negative.lead.margin": {
+          "mean": 0.204427083,
+          "threshold": 0,
+          "panels": [
+            0.260416667,
+            0.197916667,
+            0.182291667,
+            0.177083333
+          ],
+          "lower": [
+            0.1484375,
+            0.149739583
+          ],
+          "pass": true
+        },
+        "repair.gate.negative.diff.margin": {
+          "mean": 0.2421875,
+          "threshold": 0,
+          "panels": [
+            0.260416667,
+            0.25,
+            0.229166667,
+            0.229166667
+          ],
+          "lower": [
+            0.19921875,
+            0.200520833
+          ],
+          "pass": true
+        },
+        "repair.gate.negative.cue.margin": {
+          "mean": 0.238932292,
+          "threshold": 0,
+          "panels": [
+            0.25,
+            0.25,
+            0.229166667,
+            0.2265625
+          ],
+          "lower": [
+            0.192708333,
+            0.193359375
+          ],
+          "pass": true
+        },
+        "repair.up.positive.lead.margin": {
+          "mean": 0.350260417,
+          "threshold": 0,
+          "panels": [
+            0.411458333,
+            0.338541667,
+            0.3125,
+            0.338541667
+          ],
+          "lower": [
+            0.25390625,
+            0.256510417
+          ],
+          "pass": true
+        },
+        "repair.up.positive.diff.margin": {
+          "mean": 0.419270833,
+          "threshold": 0,
+          "panels": [
+            0.442708333,
+            0.463541667,
+            0.393229167,
+            0.377604167
+          ],
+          "lower": [
+            0.348958333,
+            0.347005208
+          ],
+          "pass": true
+        },
+        "repair.up.positive.cue.margin": {
+          "mean": 0.41796875,
+          "threshold": 0,
+          "panels": [
+            0.442708333,
+            0.458333333,
+            0.393229167,
+            0.377604167
+          ],
+          "lower": [
+            0.347005208,
+            0.345703125
+          ],
+          "pass": true
+        },
+        "repair.up.negative.lead.margin": {
+          "mean": 0.352864583,
+          "threshold": 0,
+          "panels": [
+            0.40625,
+            0.359375,
+            0.307291667,
+            0.338541667
+          ],
+          "lower": [
+            0.260416667,
+            0.26171875
+          ],
+          "pass": true
+        },
+        "repair.up.negative.diff.margin": {
+          "mean": 0.419921875,
+          "threshold": 0,
+          "panels": [
+            0.432291667,
+            0.473958333,
+            0.393229167,
+            0.380208333
+          ],
+          "lower": [
+            0.350260417,
+            0.350260417
+          ],
+          "pass": true
+        },
+        "repair.up.negative.cue.margin": {
+          "mean": 0.419921875,
+          "threshold": 0,
+          "panels": [
+            0.427083333,
+            0.473958333,
+            0.395833333,
+            0.3828125
+          ],
+          "lower": [
+            0.350260417,
+            0.350911458
+          ],
+          "pass": true
+        },
+        "repair.both.positive.lead.margin": {
+          "mean": 0.178385417,
+          "threshold": 0,
+          "panels": [
+            0.197916667,
+            0.182291667,
+            0.15625,
+            0.177083333
+          ],
+          "lower": [
+            0.10546875,
+            0.10546875
+          ],
+          "pass": true
+        },
+        "repair.both.positive.diff.margin": {
+          "mean": 0.229166667,
+          "threshold": 0,
+          "panels": [
+            0.21875,
+            0.291666667,
+            0.223958333,
+            0.182291667
+          ],
+          "lower": [
+            0.154947917,
+            0.153645833
+          ],
+          "pass": true
+        },
+        "repair.both.positive.cue.margin": {
+          "mean": 0.224609375,
+          "threshold": 0,
+          "panels": [
+            0.213541667,
+            0.28125,
+            0.221354167,
+            0.182291667
+          ],
+          "lower": [
+            0.150390625,
+            0.1484375
+          ],
+          "pass": true
+        },
+        "repair.both.negative.lead.margin": {
+          "mean": 0.1796875,
+          "threshold": 0,
+          "panels": [
+            0.192708333,
+            0.177083333,
+            0.161458333,
+            0.1875
+          ],
+          "lower": [
+            0.104166667,
+            0.104166667
+          ],
+          "pass": true
+        },
+        "repair.both.negative.diff.margin": {
+          "mean": 0.227864583,
+          "threshold": 0,
+          "panels": [
+            0.213541667,
+            0.270833333,
+            0.236979167,
+            0.190104167
+          ],
+          "lower": [
+            0.154296875,
+            0.153645833
+          ],
+          "pass": true
+        },
+        "repair.both.negative.cue.margin": {
+          "mean": 0.229166667,
+          "threshold": 0,
+          "panels": [
+            0.213541667,
+            0.270833333,
+            0.236979167,
+            0.1953125
+          ],
+          "lower": [
+            0.157552083,
+            0.15234375
+          ],
+          "pass": true
+        },
+        "linear.positive.lead.margin": {
+          "mean": 0.197916667,
+          "threshold": 0,
+          "panels": [
+            0.21875,
+            0.208333333,
+            0.166666667,
+            0.197916667
+          ],
+          "lower": [
+            0.118489583,
+            0.1171875
+          ],
+          "pass": true
+        },
+        "linear.positive.diff.margin": {
+          "mean": 0.270182292,
+          "threshold": 0,
+          "panels": [
+            0.2578125,
+            0.333333333,
+            0.255208333,
+            0.234375
+          ],
+          "lower": [
+            0.19140625,
+            0.189453125
+          ],
+          "pass": true
+        },
+        "linear.positive.cue.margin": {
+          "mean": 0.276692708,
+          "threshold": 0,
+          "panels": [
+            0.2578125,
+            0.346354167,
+            0.255208333,
+            0.247395833
+          ],
+          "lower": [
+            0.195963542,
+            0.195963542
+          ],
+          "pass": true
+        },
+        "linear.negative.lead.margin": {
+          "mean": 0.184895833,
+          "threshold": 0,
+          "panels": [
+            0.208333333,
+            0.1875,
+            0.15625,
+            0.1875
+          ],
+          "lower": [
+            0.102864583,
+            0.1015625
+          ],
+          "pass": true
+        },
+        "linear.negative.diff.margin": {
+          "mean": 0.277994792,
+          "threshold": 0,
+          "panels": [
+            0.268229167,
+            0.348958333,
+            0.260416667,
+            0.234375
+          ],
+          "lower": [
+            0.202473958,
+            0.201171875
+          ],
+          "pass": true
+        },
+        "linear.negative.cue.margin": {
+          "mean": 0.286458333,
+          "threshold": 0,
+          "panels": [
+            0.2734375,
+            0.361979167,
+            0.265625,
+            0.244791667
+          ],
+          "lower": [
+            0.2109375,
+            0.208984375
+          ],
+          "pass": true
+        },
+        "peer.positive.lead.margin": {
+          "mean": 1.489583333,
+          "threshold": 0,
+          "panels": [
+            1.6875,
+            1.291666667,
+            1.34375,
+            1.635416667
+          ],
+          "lower": [
+            1.147135417,
+            1.140625
+          ],
+          "pass": true
+        },
+        "peer.positive.diff.margin": {
+          "mean": 1.763020833,
+          "threshold": 0,
+          "panels": [
+            1.854166667,
+            1.674479167,
+            1.723958333,
+            1.799479167
+          ],
+          "lower": [
+            1.587239583,
+            1.587890625
+          ],
+          "pass": true
+        },
+        "peer.positive.cue.margin": {
+          "mean": 1.66015625,
+          "threshold": 0,
+          "panels": [
+            1.7265625,
+            1.611979167,
+            1.604166667,
+            1.697916667
+          ],
+          "lower": [
+            1.472005208,
+            1.473958333
+          ],
+          "pass": true
+        },
+        "peer.negative.lead.margin": {
+          "mean": 1.502604167,
+          "threshold": 0,
+          "panels": [
+            1.619791667,
+            1.338541667,
+            1.4375,
+            1.614583333
+          ],
+          "lower": [
+            1.139322917,
+            1.147135417
+          ],
+          "pass": true
+        },
+        "peer.negative.diff.margin": {
+          "mean": 1.755859375,
+          "threshold": 0,
+          "panels": [
+            1.807291667,
+            1.661458333,
+            1.7734375,
+            1.78125
+          ],
+          "lower": [
+            1.600911458,
+            1.600911458
+          ],
+          "pass": true
+        },
+        "peer.negative.cue.margin": {
+          "mean": 1.645182292,
+          "threshold": 0,
+          "panels": [
+            1.658854167,
+            1.609375,
+            1.638020833,
+            1.674479167
+          ],
+          "lower": [
+            1.471354167,
+            1.464192708
+          ],
+          "pass": true
+        }
+      },
+      "retained": 77,
+      "original": {
+        "clean": true,
+        "identity": true,
+        "transfer": true,
+        "scores": false,
+        "strict": false,
+        "linear": true,
+        "peer": false,
+        "mechanism": false
+      },
+      "sensitivity": {
+        "clean": true,
+        "identity": true,
+        "transfer": true,
+        "strict": false,
+        "scores": true,
+        "linear": true,
+        "peer": true,
+        "mechanism": true
+      }
+    }
+  }
+}

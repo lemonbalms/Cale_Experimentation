@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>두 값과 곱의 방향 · Cale</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#142e39;font:16px/1.58 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}main{max-width:1050px;margin:auto;padding:2.4rem 1.1rem 4rem}h1,h2,h3,p{margin:0 0 .65rem}h1{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.045em;line-height:1.25}h2{font-size:1.3rem;letter-spacing:-.03em}h3{font-size:1.02rem}section{background:white;border:1px solid #d9e0db;padding:clamp(1rem,2vw,1.6rem);border-radius:1.1rem;margin-top:1rem}.row,.nav{display:flex;gap:.7rem;justify-content:space-between;align-items:center;flex-wrap:wrap}.nav{margin:1.5rem 0 .8rem;justify-content:flex-start}label{display:flex;gap:.4rem;align-items:center}button,select{font:inherit;color:inherit;border:1px solid #b2c6c5;background:#fff;padding:.42rem .65rem;border-radius:.55rem;cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #6353d1}.nav button{font-size:1.1rem;line-height:1.38}input{accent-color:#196958;width:100%;min-width:4rem}.plot{margin:.5rem 0;padding:.5rem 0;background:#fcfcf8;border-radius:.55rem}svg{display:block;width:100%;height:auto}svg text{font:15px system-ui,sans-serif;fill:#465e63}.eyebrow,.tag{font-weight:700;color:#105f52}.eyebrow{letter-spacing:.13em}.note,small{color:#465f65;font-size:.92rem}.chart{display:grid;grid-template-columns:1.45fr 1fr;gap:1.5rem;align-items:center}.slider{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.65rem;padding:.3rem 1rem}#at{font-size:.93rem;text-align:center}.box{padding:.8rem 1rem;background:#e9f2ee;border-left:3px solid #196958;color:#1d4b41;margin:.85rem 0;line-height:1.58}.orange{color:#a43f23}.swatch{display:inline-block;height:.68rem;width:.68rem;background:currentColor;border-radius:50%;margin-right:.28rem}.values{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.9rem 0}.values>div{background:#f3f6f5;padding:.85rem;border-radius:.6rem}.values b{display:block;font-size:1.4rem;line-height:1.3}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;font-size:.93rem;white-space:nowrap}th,td{padding:.46rem .3rem;border-bottom:1px solid #e2eae8}th:first-child,td:first-child{text-align:left}.term{display:grid;grid-template-columns:8.3rem 1fr 6rem;align-items:center;gap:.6rem;margin:.44rem 0}.term b{text-align:right}.bar{height:1rem;background:linear-gradient(90deg,#f3f5f3 49.8%,#96aca6 49.8% 50.2%,#f3f5f3 50.2%);position:relative;border-radius:.2rem}.bar i{display:block;height:100%;position:absolute;border-radius:.18rem}.pos{color:#106756}.neg{color:#a43f23}footer{margin-top:1.25rem}a{color:#105f52}#stem{font-family:ui-monospace,monospace}#case{font-weight:700;font-size:1.08rem}
+@media(max-width:790px){.chart{display:block}main{padding:.95rem .67rem 2rem}.values>div{padding:.55rem}.values b{font-size:1.08rem}.term{grid-template-columns:6.6rem 1fr 5rem;font-size:.88rem;gap:.35rem}.nav{gap:.45rem}svg text{font-size:19px}label{font-size:.94rem}#case{font-size:.95rem}.nav button{min-width:2.4rem}}
+</style>
+<main>
+<p class="eyebrow">CALE　/　QWEN4　·　390 — 392</p>
+<h1>두 값이 가까워질 때, 곱은 왜 멀어질까?</h1>
+<p>여섯 글자 목록의 끝 글자만 바꿔 두 문항을 만들었습니다. J 문항의 38층 5번 헤드에 상대 문항의 신호를 넣고, 39층 241번에서 만난 게이트 g와 상향 투영 u를 측정했습니다.</p>
+<div class="nav">
+<label>목록<select id="panel"><option value="JB">J ↔ B</option><option value="JD">J ↔ D</option></select></label>
+<label>표현<select id="style"><option value="copy">copy</option><option value="report">report</option></select></label>
+<label>요청<select id="cue"><option value="last">마지막 글자</option><option value="first">첫 글자</option></select></label>
+</div>
+<section>
+<div class="row"><h2>01　한 쌍의 내부 값</h2>
+<div class="nav" style="margin:0"><button id="prev" aria-label="이전 문항">←</button><label>문항<select id="stem"></select></label><button id="next" aria-label="다음 문항">→</button></div></div>
+<div id="case"></div>
+<div class="chart">
+<div>
+<div class="plot">
+<svg viewBox="0 0 560 276" id="plot" role="img" aria-label="두 입력을 같은 비율로 옮긴 수학적 곱과 헤드 교환 후 곱의 높이"></svg>
+<label class="slider"><input aria-label="보간 비율" id="mix" type="range" min="0" max="100" step="1" value="15"><output id="percent"></output></label>
+<div id="at" aria-live="polite"></div>
+</div>
+<p class="note"><span class="pos"><i class="swatch"></i>곡선</span>은 두 값을 같은 비율로 옮겨 곱한 계산입니다. <span class="orange">주황 점선</span>은 실제 5번 교환 후 곱의 높이입니다. 모델은 두 값을 서로 다른 비율로 움직일 수 있습니다.</p>
+</div>
+<div>
+<p class="tag">실측한 세 상태</p>
+<div class="scroll"><table><thead><tr><th>상태</th><th>g</th><th>u</th><th>곱</th></tr></thead><tbody id="states"></tbody></table></div>
+<p id="example" class="box"></p><p class="note">곡선과 표의 곱은 반올림 전 값입니다. 실제 연산에서 BF16으로 저장된 곱은 <span id="rounded"></span>입니다.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>02　같은 조건의 J 문항 96개</h2>
+<div class="values" id="facts"></div>
+<p id="explain"></p>
+<div id="parts"></div>
+<p class="note">상대 문항과 원래 문항의 곱 차이를 d, 5번을 교환한 뒤 곱의 변화를 e로 두고 Σ(de) / Σ(d²)를 계산했습니다. 양수는 상대 방향, 음수는 반대 방향입니다. 각 항은 같은 기준으로 계산했으며 정답률과 단위가 다릅니다.</p>
+</section>
+<section>
+<h2>03　실제 정답 점수의 변화</h2>
+<p>정답 여유는 요청한 글자의 점수에서 가장 높은 다른 토큰 점수를 뺀 값입니다. 양수면 요청한 글자가 단독 1위입니다.</p>
+<div class="scroll"><table><thead><tr><th>개입</th><th>비교 기준</th><th>평균 변화</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p id="decision" class="box"></p>
+<h3>같은 문항에서 대조 방향만 바꾸면?</h3>
+<p id="sensitivity"></p>
+<p class="note">첫 글자 지시는 대조 조건입니다. 96쌍을 두 지시와 두 표현에서 반복했으므로 각 목록 묶음의 독립 표본은 96쌍입니다. 392번은 같은 문항을 다시 검사했습니다.</p>
+</section>
+<footer><a href="PIVOT_BILINEAR.md">실험 해석</a>　·　<a href="pivot-bilinear.json">391번 검정</a>　·　<a href="pivot-perp.json">392번 대조</a>　·　<a href="pivot-prism.html">32개 헤드 탐색</a></footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), data=JSON.parse($("data").textContent);
+const fmt=x=>x.toFixed(3), signed=x=>(x>0?"+":"")+fmt(x), pct=x=>signed(100*x)+"%";
+const get=() => data.cells[$("panel").value+"."+$("style").value+"_"+$("cue").value];
+function curve(){
+ const [stem,g,u,h,v,G,U,p,q,r]=get().items[Number($("stem").value)];
+ const letter=$("panel").value[1],t=Number($("mix").value)/100;
+ const a=s=>g+s*(G-g), b=s=>u+s*(U-u), y=s=>a(s)*b(s);
+ $("case").textContent=stem.split("").join("  ")+"  J　↔　"+stem.split("").join("  ")+"  "+letter;
+ const ys=Array.from({length:101},(_,i)=>y(i/100)), min=Math.min(0,h*v,...ys),max=Math.max(0,h*v,...ys);
+ const X=s=>55+478*s,Y=z=>221-192*(z-min)/(max-min||1);
+ const line=(z,color,dash="")=>'<line x1="55" y1="'+Y(z)+'" x2="533" y2="'+Y(z)+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>';
+ const dot=(s,z,color)=>'<circle cx="'+X(s)+'" cy="'+Y(z)+'" r="5.5" fill="'+color+'" stroke="white" stroke-width="1.5"/>';
+ $("plot").innerHTML=[min,max].map(z=>line(z,"#e0e7e5")+'<text x="50" text-anchor="end" y="'+(Y(z)+5)+'">'+z.toFixed(1)+'</text>').join("")+
+  line(0,"#a5b7b5")+line(h*v,"#b34a2b","7 5")+
+  '<polyline fill="none" stroke="#126758" stroke-width="3.5" points="'+ys.map((z,i)=>X(i/100)+","+Y(z)).join(" ")+'"/>'+
+  '<line x1="'+X(t)+'" x2="'+X(t)+'" y1="25" y2="226" stroke="#5562aa" stroke-dasharray="4 3"/>'+
+  dot(0,y(0),"#126758")+dot(1,y(1),"#126758")+dot(t,y(t),"#5155aa")+
+  '<text x="55" y="253">J 원래 값</text><text x="293" text-anchor="middle" y="253">50%</text><text x="533" text-anchor="end" y="253">'+letter+' 원래 값</text>';
+ $("percent").textContent=Math.round(100*t)+"%";
+ $("at").textContent=fmt(a(t))+" × ("+fmt(b(t))+") = "+fmt(y(t));
+ $("states").innerHTML=[["J 원래",g,u],["5번 교환",h,v],[letter+" 원래",G,U]].map(([l,a,b])=>"<tr><td>"+l+"</td><td>"+fmt(a)+"</td><td>"+fmt(b)+"</td><td>"+fmt(a*b)+"</td></tr>").join("");
+ const between=(g-h)*(G-h)<0&&(u-v)*(U-v)<0,signal=(G*U-g*u)*(h*v-g*u);
+ $("example").textContent=(between?"두 입력이 각각 두 원래 값 사이로 이동했습니다. ":"적어도 한 입력이 두 원래 값 사이에 들어오지 않았습니다. ")+(signal===0?"곱의 이동 방향을 구분할 수 없습니다.":signal<0?"곱은 상대 문항과 반대 방향으로 갔습니다.":"곱은 상대 문항 쪽으로 움직였습니다.");
+ $("rounded").textContent=[p,q,r].map(fmt).join(" / ");
+}
+function render(){
+ const c=get(),i=+$("stem").value||0;
+ $("stem").innerHTML=c.items.map(([x],n)=>'<option value="'+n+'">'+(n+1)+" · "+x+'</option>').join("");$("stem").value=String(i);
+ curve();
+ const z=c.curve;
+ $("facts").innerHTML=[["두 입력 모두 사이로",z.both_closer],["곱은 반대 방향",z.opposite],["두 현상 동시 발생",z.together]].map(([k,n])=>"<div>"+k+"<b>"+n+" / 96</b></div>").join("");
+ const rounded=c.items.filter(([,g,u,h,v,G,U,p,q,r])=>(g-h)*(G-h)<0&&(u-v)*(U-v)<0&&(q-p)*(r-p)<0).length;
+ $("explain").textContent="위 수치는 반올림 전입니다. 실제 BF16 곱에서 두 현상이 함께 나타난 경우는 "+rounded+"/96입니다. 아래는 BF16 곱의 이동률을 네 항으로 나눈 결과입니다. 곱셈 반올림을 양쪽에서 제외하면 "+pct(c.ratio.unrounded)+"입니다.";
+ const terms=[["u × Δg","gate"],["g × Δu","up"],["Δg × Δu","interaction"],["곱 반올림","rounding"],["전체","total"]],max=Math.max(.001,...terms.map(x=>Math.abs(c.ratio[x[1]])));
+ $("parts").innerHTML=terms.map(([name,k])=>{const v=c.ratio[k],w=50*Math.abs(v)/max;return '<div class="term"><span>'+name+'</span><div class="bar"><i style="width:'+w+'%;left:'+(v<0?50-w:50)+'%;background:'+(v<0?"#b6502b":"#167967")+'"></i></div><b>'+pct(v)+'</b></div>';}).join("");
+ const rows=[["5번 헤드 교환","h5"],["게이트만 이식","h5:insert.gate"],["상향 투영만 이식","h5:insert.up"],["둘 다 이식","h5:insert.both"],["교차항 제거","linear"],["교차항 두 배","double"],["상대 문항의 곱","peer"],["게이트만 복원","h5:repair.gate"],["상향 투영만 복원","h5:repair.up"],["둘 다 복원","h5:repair.both"]];
+ $("scores").innerHTML=rows.map(([l,k])=>{const v=c.scores[k]??c.edits[k];return "<tr><td>"+l+"</td><td>"+(k.includes("repair")?"5번 교환 후":"원래 상태")+'</td><td class="'+(v<0?"neg":"pos")+'">'+signed(v)+"</td></tr>";}).join("");
+ const status=v=>v?"통과":"미통과";
+ $("sensitivity").textContent="391번은 일부 대조가 원래 신호와 너무 비슷했습니다. 392번에서 새로 만든 두 직각 대조를 썼을 때 네 조건의 점수 검정은 "+status(data.sensitivity.mechanism)+", 단독 정답 검정은 "+status(data.sensitivity.strict)+"입니다.";
+ $("decision").textContent="원래 정답 "+c.n+"/96 · "+(c.verdict?"이 조건의 전체 점수 검정 "+status(c.verdict.mechanism):"첫 글자 대조 조건")+" · 네 조건 종합 "+status(data.verdict.mechanism)+" · 단독 정답 검정 "+status(data.verdict.strict);
+}
+for(const k of ["panel","style","cue"])$(k).addEventListener("change",render);
+for(const [key,delta] of [["prev",-1],["next",1]])$(key).addEventListener("click",()=>{$("stem").value=String((Number($("stem").value)+96+delta)%96);curve()});
+$("stem").addEventListener("change",curve);$("mix").addEventListener("input",curve);render();
+</script></html>

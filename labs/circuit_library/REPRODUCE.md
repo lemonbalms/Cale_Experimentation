@@ -2,6 +2,71 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Product arithmetic and independent prompts
+
+[Studies 390–392](experiments/cale/PIVOT_BILINEAR.md) decompose the product at 241 and track the signed changes after the output projection. Study 392 reruns 391 on the same items with alternate controls. Preserve the original 391 verdict. Its published report digest is pinned in the sensitivity script. The CPU replay uses the score files and scalar diagnostics, including all pilot rows. The GPU rerun additionally tests whether the original hidden states, expert packing and 389 scores still agree. Work from `labs/circuit_library` with the CPU setup and Node.js.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+for name in corners bilinear perp; do
+  python -m "experiments.cale.pivot_${name}" > "$OUT/pivot-$name-inputs.json"
+  python -m "experiments.cale.pivot_${name}_report" > "$OUT/pivot-$name.json"
+  for suffix in -inputs.json .json; do
+    cmp "$OUT/pivot-$name$suffix" "experiments/cale/pivot-$name$suffix"
+  done
+done
+for name in bilinear; do
+  python -m "experiments.cale.pivot_${name}_view" > "$OUT/pivot-$name.html"
+  cmp "$OUT/pivot-$name.html" "experiments/cale/pivot-$name.html"
+  node "tests/test_cale_pivot_${name}_view.cjs"
+done
+python -m pytest -q tests/test_cale_pivot_corners*.py tests/test_cale_pivot_bilinear*.py tests/test_cale_pivot_perp*.py
+```
+
+For the GPU rerun use the [same packed model and source checkpoint](#head-selection-and-fresh-six-item-lists) with one visible CUDA device. Paths for `PACKED` and `SOURCE` must be absolute. The 390 program requires exact agreement with every original 389 intervention. If the pilot misses its fixed criterion, stop before 391. Never pool pilot and confirmatory subjects. The new scalar trace is calculated in FP64. Its output displacement can differ slightly from the earlier FP32 subtraction. The audit bounds this discrepancy by twice FP32 machine epsilon, with no absolute tolerance. The recorded 389 data still need to replay exactly.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/unused"
+for n in 384 385 386 388 389; do
+  cp -R "experiments/cale/pivot-$n" "$OUT/"
+done
+cp experiments/cale/pivot-ledger.json experiments/cale/pivot-prism.json "$OUT/"
+for name in ferry ledger port prism splithead corners bilinear perp; do
+  cp "experiments/cale/pivot-$name-inputs.json" "$OUT/"
+done
+python - "$OUT" "$PACKED" "$SOURCE" <<'PY'
+import json, subprocess, sys
+from pathlib import Path
+from importlib import import_module
+root, packed, source = map(Path, sys.argv[1:])
+for i, name in enumerate(("corners","bilinear","perp"),390):
+    ident = "experiments.cale.pivot_" + name
+    dest = root / f"pivot-{i}"
+    dest.mkdir()
+    for j in range(3):
+        code = """
+import importlib, sys, torch
+from pathlib import Path
+module = importlib.import_module(sys.argv[1])
+module.p.ROOT = Path(sys.argv[2])
+module.g.port.p.ROOT = module.p.ROOT
+torch.set_num_threads(2)
+module.run(*map(Path,sys.argv[3:7]),int(sys.argv[7]))
+"""
+        subprocess.run([sys.executable,"-c",code,ident+"_gpu",root,dest,packed,source,root/"unused",str(j)],check=True)
+    out = root / f"pivot-{name}.json"
+    report = import_module(ident+"_report").main(root)
+    with out.open("x") as fp:
+        print(json.dumps(report, indent=2, allow_nan=False), file=fp)
+    print(name, "published match", out.read_bytes()==(Path("experiments/cale")/out.name).read_bytes())
+PY
+```
+
 ## Head selection and fresh six-item lists
 
 [Studies 388 and 389](experiments/cale/PIVOT_PRISM.md) separate a single layer 38 head, the complementary 31 heads, a full value exchange and a full attention write. Study 388 reuses the five-item lists from 386. Both rankings independently chose head 5. Study 389 uses two new sets of 96 pairs. From `labs/circuit_library`, use the CPU environment and Node.js described below. The report checks the original scores and regenerates both bootstrap tails. Use one BLAS thread.

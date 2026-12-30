@@ -88,7 +88,7 @@ def layer38(layer, b, h, arm, cache):
         return st.forward(layer, b, h)
 
 
-def factor_scores(lm, head, w, c0, v0, c, v):
+def factor_scores(lm, head, w, c0, v0, c, v, *, observe=None):
     last = {"last": torch.zeros(64, device=w.device, dtype=torch.long)}
     out = {}
     distances = {}
@@ -102,6 +102,8 @@ def factor_scores(lm, head, w, c0, v0, c, v):
             x = ferry.replace(d, here, peer, key)
             z = edit.project(x, w)
             read(mode + "." + key, d, z)
+            if observe is not None and key != "gate186":
+                observe(mode, key, d, here, peer, w, x, z)
             if key != "gate186":
                 mirror, stats = ferry.reflect(d["shared"], z)
                 distances[mode + "." + key] = stats.tolist()
@@ -109,7 +111,7 @@ def factor_scores(lm, head, w, c0, v0, c, v):
     return out, distances
 
 
-def step(layer, lm, head, i, t):
+def step(layer, lm, head, i, t, *, observers=None):
     if i < 38:
         port.step(layer, lm, head, i, t)
         return
@@ -142,7 +144,10 @@ def step(layer, lm, head, i, t):
                     "response": scan.measures(reference, actual),
                 }
                 if arm in p.SITES or "." in arm:
-                    scores, deltas = factor_scores(lm, head, w, c0, v0, c, v)
+                    observer = None if observers is None else observers.get(arm)
+                    scores, deltas = factor_scores(
+                        lm, head, w, c0, v0, c, v, observe=observer
+                    )
                     record.update(local=scores, mirror=deltas)
                 responses[arm] = record
             if arm == "clean":
