@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C를 복구하는 경로 · Cale 457–460</title>
+<style>
+:root{--ink:#172f35;--soft:#546b70;--bg:#f5f5f0;--line:#d2ddd8;--teal:#006857;--blue:#2168a9;--rust:#ad4322}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1010px;margin:auto;padding:34px 24px 80px}
+h1{font-size:clamp(27px,4vw,42px);letter-spacing:-.045em;margin:15px 0 8px;line-height:1.25}
+h2{font-size:21px;line-height:1.3;letter-spacing:-.025em;margin:0 0 10px}
+p{margin:6px 0;color:var(--soft)}
+header>div,small{font-size:12px;color:var(--teal);letter-spacing:.09em;font-weight:800}
+section{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:17px;padding:24px}
+.catch{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:22px 0 4px}
+label,.muted,footer,.hint{font-size:14px;color:var(--soft)}
+select{display:block;background:white;padding:10px 9px;margin:4px 0 0;border:1px solid #a6b9b4;color:var(--ink);border-radius:8px;font-size:15px;width:100%;font-family:inherit}
+.flex{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+label{min-width:0}
+#pos{min-width:126px}
+#bars{margin:19px 0 12px}
+.bar{display:grid;grid-template-columns:156px minmax(60px,1fr) 78px 95px;align-items:center;gap:13px;padding:4px 0;font-size:14px}
+.track{position:relative;height:23px;background:#f3f6f5;border-radius:3px}
+.track:after{content:"";position:absolute;left:50%;background:#587172;top:-1px;bottom:-1px;width:1px}
+.track i{position:absolute;height:100%;border-radius:3px}
+.bar b,.bar span:last-child{text-align:right}
+.bar span:last-child{font-size:13px}
+.seal{color:var(--teal);font-weight:750}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:15px 0}
+.cards div{background:#f6faf9;padding:12px 14px;font-size:14px}
+.cards b{font-weight:650;font-size:25px;display:block;letter-spacing:-.02em}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+button{padding:8px 13px;border:1px solid #a2b7af;border-radius:8px;background:white;font-family:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:white}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid #e59934}
+table{margin:16px 0;width:100%;border-collapse:collapse;font-size:15px}
+th,td{font-weight:450;text-align:right;padding:9px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;background:#f4f7f6;color:var(--soft)}
+th:first-child,td:first-child{text-align:left}
+hr{border:none;border-top:1px solid var(--line);margin:24px 0}
+.note{color:var(--ink);background:#f1f6f4;padding:13px 15px;border-radius:8px;font-size:15px}
+footer{margin:20px 5px}
+a{color:var(--teal)}
+@media(max-width:650px){main{padding:22px 12px 40px}section{padding:16px}body{font-size:15px}.catch{grid-template-columns:1fr 1fr;gap:9px}.catch label:first-child{grid-column:1/-1}.bar{grid-template-columns:98px 1fr 53px;gap:8px;font-size:13px;padding-top:7px}.bar span:last-child{grid-column:1/4;text-align:left;font-size:12px;margin-top:-6px}.cards div{padding:10px 6px;font-size:12px}.cards b{font-size:18px}.hint{font-size:13px}td,th{padding:8px 3px;font-size:13px}button{padding:7px 9px}h2{font-size:19px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div>CALE　/　QWEN4-35B-A3B　·　457–460</div>
+<h1>C를 복구하는 신호는 어디를 지날까?</h1>
+<p>여섯 글자 목록에서 처음 또는 끝 글자를 묻습니다. 38층 공유 전문가의 404번 채널은 잘못된 답을 C로 되돌리는 데 기여합니다. 이 신호를 읽는 C 출력 가중치를 바꾸면 다른 질문에서도 C 점수가 달라질까요?</p>
+</header>
+<div class="catch">
+<label>목록 종류<select id="panel"><option value="AC">일반 목록 · C로 끝남</option><option value="AC_BD">B 또는 D로 시작 · C로 끝남</option><option value="BD">일반 목록 · D로 끝남</option></select></label>
+<label>38층 입력 교란<select id="mode"><option value="pulse">고정량 +36</option><option value="core">짝과 교환</option></select></label>
+<label>질문 문구<select id="phrase"><option>copy.Reply</option><option>copy.Answer</option><option>report.Reply</option><option>report.Answer</option></select></label>
+</div>
+<section>
+<div class="flex"><div><small>01　/　같은 96개 배경</small><h2>404번을 고정해도 남는 변화</h2></div>
+<label>질문 위치<select id="pos"><option value="first">처음 글자</option><option value="last">끝 글자</option></select></label></div>
+<p>아래 숫자는 가중치 편집으로 C 점수가 얼마나 낮아졌는지 나타냅니다. 양수는 하락, 음수는 상승입니다. 단위는 로짓입니다.</p>
+<div class="cards" id="drops"></div>
+<p id="balance" class="note"></p>
+<div id="bars" aria-live="polite"></div>
+<p class="hint">다섯 신호를 바꾸는 순서 120개의 평균입니다. 막대의 합은 404번을 고정한 값에서 교란 전 값을 뺀 변화량입니다. 대조 통과 표시는 이 문구에서 0과 네 대조의 절댓값을 같은 방향으로 모두 넘었을 때만 붙습니다.</p>
+<hr>
+<div class="flex"><h2>경로 조합을 직접 바꿔 보세요</h2>
+<label>39층 계산<select id="grid"><option value="frozen">두 출력을 각각 고정</option><option value="recomputed">38층에 맞춰 재계산</option></select></label></div>
+<p class="hint">켜진 항목에는 교란한 값을 넣습니다. 나머지는 원래 값으로 유지합니다. 38층 전문가에는 공통 배율이 포함됩니다.</p>
+<div class="pills" id="switches">
+<button id="b0" aria-pressed="true">38층 잔차</button>
+<button id="b1" aria-pressed="true">38층 공유</button>
+<button id="b2" aria-pressed="true">38층 전문가</button>
+<button id="b3" aria-pressed="true">39층 주의</button>
+<button id="b4" aria-pressed="true">39층 MLP</button>
+</div>
+<div class="pills"><button id="clear">모두 끄기</button><button id="all">모두 켜기</button><button id="only">404번만 이식</button></div>
+<p id="cell" class="muted"></p>
+<table><thead><tr><th>출력 가중치</th><th>C 점수</th><th>정답 여유</th><th>정답 수</th></tr></thead><tbody id="reading"></tbody></table>
+<p class="hint">정답 여유는 정답과 전체 어휘 중 가장 강한 오답의 점수 차이입니다. 동점은 실패로 셉니다. 이식은 404번의 곱만 바꾸고 39층을 재계산합니다.</p>
+</section>
+<section>
+<small id="size"></small>
+<h2>끝 글자 질문에서 되찾은 정답</h2>
+<p id="base"></p>
+<div class="cards" id="counts"></div>
+<p id="lost" class="note"></p>
+<table><thead><tr><th>같은 문항끼리 비교</th><th>정방향</th><th>역방향</th><th>판정</th></tr></thead><tbody id="stats"></tbody></table>
+<p id="gate"></p>
+<p class="hint">선택한 문구에서 차이가 없는 쌍을 빼고 단측 부호 검정을 적용했습니다. 통과하려면 p &lt; 0.025 / 16,384이며 네 구간에서 모두 정방향이 많아야 합니다. 위 다섯 검정과 별도로 점수 보존 및 대조 조건도 확인합니다.</p>
+</section>
+<footer>새 입력을 실행하지 않고 저장된 개입 결과를 표시합니다. <a href="PIVOT_ALDER.md">실험 해설</a> · <a href="pivot-alder.json">검정 원자료</a></footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const el=id=>document.getElementById(id), info=JSON.parse(el("data").textContent);
+const dims=["panel","mode","phrase","pos","grid"];
+const names=["38층 잔차","38층 공유","38층 전문가","39층 주의","39층 MLP"];
+const symbols=["carry","shared","experts","attention","mlp"];
+const fmt=x=>x.toFixed(3).replace("-0.000","0.000").replace("-","−");
+const cards=(id,items)=>el(id).innerHTML=items.map(([s,v])=>"<div>"+s+"<b>"+v+"</b></div>").join("");
+const row=xs=>"<tr>"+xs.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+let mask=31,only=false;
+function paint(){
+ const [panel,k,phrase,pos,grid]=dims.map(t=>el(t).value),key=[panel,phrase,k].join(".");
+ const q=info.paths[key][pos],f=info.frames[key],d=q.drop-q.native;
+ cards("drops",[["교란 전",fmt(q.native)],["404번 고정",fmt(q.drop)],["전체 재계산",fmt(q.live)]]);
+ el("balance").textContent="교란 전과 비교해 고정 상태에서 "+fmt(d)+"만큼 변했습니다. 여기서 404번을 풀면 "+fmt(q.live-q.drop)+"만큼 더 변합니다.";
+ const extent=Math.max(.001,...Object.values(q.shares).map(Math.abs));
+ el("bars").innerHTML=symbols.map((s,i)=>{
+   const v=q.shares[s],width=Math.abs(v)*50/extent,pass=q.passes[s];
+   const ok=v>0?pass.positive:pass.negative;
+   const label=q.eligible?(ok?"대조 통과":"미통과"):"판정 보류";
+   return '<div class="bar"><span>'+names[i]+'</span><div class="track"><i style="background:var(--'+(v>=0?"teal":"rust")+');width:'+width+'%;left:'+(v>=0?50:50-width)+'%"></i></div><b>'+fmt(v)+'</b><span class="'+(ok?"seal":"")+'">'+label+'</span></div>';
+ }).join("");
+ const replay=grid==="recomputed",idx=only?8:(mask&(replay?7:31));
+ for(let i=0;i<5;i++){
+  const btn=el("b"+i);
+  btn.disabled=replay&&i>=3;
+  btn.setAttribute("aria-pressed",String(!only&&!btn.disabled&&!!(mask&(1<<i))));
+ }
+ el("only").setAttribute("aria-pressed",String(only));
+ const st=q.states[grid];
+ const drop=st.original.C[idx]-st.protected.C[idx];
+ el("cell").textContent=(only?"404번 단독 이식":(replay?"39층 재계산":"39층 개별 고정")+" · 조합 "+idx)+"　/　편집으로 낮아진 C 점수 "+fmt(drop);
+ el("reading").innerHTML=["original","protected"].map((e,i)=>row([i?"보호 편집":"원래 행",fmt(st[e].C[idx]),fmt(st[e].lead[idx]),st[e].wins[idx]+" / 96"])).join("");
+ const n=panel==="AC"?960:96,label=panel==="BD"?"D":"C";
+ el("size").textContent="02　/　독립 배경 "+n+"개";
+ el("base").textContent="원래 "+label+"를 맞힌 "+f.ok+"개 중 교란 후 404번을 고정하자 "+f.risk+"개가 "+(label==="C"?"A":"B")+"로 바뀌었습니다. 아래는 그중 "+label+"로 돌아온 수입니다. 0부터 3은 404번의 신호를 전달하는 네 갈래 잔차 경로입니다.";
+ cards("counts",[["경로 0과 3",f.counts.pair],["경로 1과 2",f.counts.other],["전체 재계산",f.counts.live]]);
+ el("lost").textContent="전체 재계산에서 복구한 "+f.counts.live+"개 중 보호 편집 후 "+f.retained.protected+"개가 남았습니다. 두 직교 편집에서는 각각 "+f.retained.plus+"개와 "+f.retained.minus+"개가 남았습니다.";
+ const titles=["0·3 복구 우세","편집 후 복구 소실","직교 편집 + 대비","직교 편집 − 대비","정답 순손실"];
+ el("stats").innerHTML=Object.values(f.tests).map((t,i)=>row([titles[i],t.for,t.against,t.pass?"통과":"미통과"])).join("");
+ el("gate").textContent=panel==="AC"?("일반 C 끝 문항의 네 문구 종합 판정은 "+(info.decisions[k].confirmed?"통과":"미통과")+"입니다."):"이 목록은 96개 범위 대조군입니다. 주 판정에 합산하지 않습니다.";
+}
+dims.forEach(t=>el(t).addEventListener("change",()=>{if(t==="grid")only=false;paint()}));
+for(let i=0;i<5;i++)el("b"+i).addEventListener("click",()=>{if(only)mask=0;only=false;mask^=1<<i;paint()});
+el("all").addEventListener("click",()=>{only=false;mask=31;paint()});
+el("clear").addEventListener("click",()=>{only=false;mask=0;paint()});
+el("only").addEventListener("click",()=>{only=true;el("grid").value="recomputed";paint()});
+paint();
+</script>
+</body>
+</html>

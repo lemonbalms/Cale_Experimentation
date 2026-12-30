@@ -2,6 +2,94 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Frozen C row and five downstream signals
+
+[Studies 457–460](experiments/cale/PIVOT_ALDER.md) reuse the exact 453 edit. Block 0 has an ordinary AC panel and two scope controls on 96 new shared stems. Blocks 1–3 contribute 288 more AC stems each. Only the ordinary AC panel has 960 stems. Four wordings and two questions per list share stems. They never enter a paired test as independent observations.
+
+### Replay the four input manifests, scores and explorer
+
+Run from `labs/circuit_library` with Python 3.12, NumPy, pytest and Node.js. Two tensor tests also use PyTorch and safetensors. The CPU audit enumerates the 120 permutations separately and checks all 16,128 one-sided tests. Bootstrap intervals are descriptive and use joint stem draws across all four wordings. Use the same NumPy environment and single-threaded BLAS for byte comparisons.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+python - "$OUT" <<'PY'
+import json,sys,pytest
+from pathlib import Path
+from experiments.cale import pivot_alder as p, pivot_alder_report as r, pivot_alder_view as v
+def compare(name,data):
+    f=Path(sys.argv[1])/name
+    f.write_text(data if name.endswith(".html") else json.dumps(data,indent=2,allow_nan=False)+"\n")
+    if f.read_bytes()!=(p.ROOT/name).read_bytes():
+        raise RuntimeError(name)
+    print(name,"matched",flush=True)
+for b,key in enumerate(p.KEYS):
+    compare(f"pivot-{key}-inputs.json",p.spec(b))
+compare("pivot-alder.json",r.main())
+compare("pivot-alder.html",v.build())
+raise SystemExit(pytest.main(["-q",*sorted(map(str,Path("tests").glob("test_cale_pivot_alder*.py")))]))
+PY
+node tests/test_cale_pivot_alder_view.cjs
+```
+
+### Recreate the four GPU blocks
+
+First reproduce the private calibration below for study 453. Keep the environment variables PACKED, SOURCE and PRIVATE pointing to the packed checkpoint, original checkpoint and regenerated private calibration directory. Each worker can run sequentially. The script checks the calibration hash before each run.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+for b in 1 2 3 0; do
+  group=pivot-$((457+b))
+  mkdir "$OUT/$group"
+  for j in 0 1 2; do
+    if [ "$b" = 0 ]; then
+      key=alder
+      python -m experiments.cale.pivot_alder_gpu "$OUT/$group" "$PACKED" "$SOURCE" "$PRIVATE" "$j"
+    else
+      key=alder$b
+      python -m experiments.cale.pivot_alder_extend "$OUT/$group" "$PACKED" "$SOURCE" "$PRIVATE" "$j" "$b"
+    fi
+    cmp "$OUT/$group/$key-$j.json" "experiments/cale/$group/$key-$j.json"
+  done
+done
+```
+
+The original readout records use the 453 format. The block 0 factor grids store A, B, C, D, the first letter, the best two non-C token IDs, their scores, then the C scores after protected, plus and minus edits. Only C can change. We check each full vocabulary vector and undo on the GPU. Bits 1, 2 and 4 of the bit mask switch the layer 38 carry, gated shared output, and routed output with the common gain. Bits 8 and 16 replace the two layer 39 writes with those from the clamped state. The recomputed grid uses the first three bits with layer 39 rerun. Its ninth entry transfers only the 404 product into the native state.
+
+Reconstruct the token hashes with the original tokenizer.
+
+```sh
+python - "$PACKED" <<'PY'
+import json,sys
+from pathlib import Path
+from experiments.cale import preflight,lab_plan,pivot_alder as p
+t=preflight.check_tokenizer(Path(sys.argv[1]))
+encode=p.fit.r.arrow.ruler.phrase.anchor.prev.prev.prev.p.task.encode
+tasks=tuple((p.fit.r.arrow.ruler.phrase.anchor.TASKS[0][0].replace("copy",v).replace("Reply",r),("first","last")) for v,r,c in p.FRAMES[::2])
+all_hashes=[]
+for b in range(4):
+    rows=p.layout(b)
+    digests=[]
+    for j in range(3):
+        sets=[]
+        for group in range(3):
+            batch=[encode(t,w,tasks) for pair in rows[96*group+j:96*(group+1):3] for w in pair]
+            assert len(batch)==64 and all(len(item)==8 for item in batch)
+            for a,word in zip(batch,(w for pair in rows[96*group+j:96*(group+1):3] for w in pair),strict=True):
+                assert all(len(q)==64 and q[40:56:3]==[ord(x)-33 for x in word] for q in a)
+            sets.extend([list(x)for x in zip(*batch,strict=True)])
+        digests.append(lab_plan.digest(sets))
+    all_hashes.append(digests)
+    print("block",b,digests)
+assert len(set(h for z in all_hashes for h in z))==12
+assert all_hashes==[entry["tokens"] for entry in json.loads((p.ROOT/"pivot-alder.json").read_bytes())["meta"]]
+PY
+```
+
 ## Protected decoder intervention and stream confirmation
 
 [Studies 453–456](experiments/cale/PIVOT_OAK.md) hold out 96 new stems for the previously exploratory stream pair. The same C output row and its stored inverse change are used for every item. All layers through the last hidden state keep their original model parameters. Only the last-token readout is scored. The perturbations, clamping and stream swaps are controlled diagnostics.
