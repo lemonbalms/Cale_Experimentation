@@ -2,6 +2,79 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Which part of the expert block
+
+[Studies 354–365](experiments/cale/PIVOT_EXPERTS.md) hold the later attention writes fixed and test five-item lists on the same Qwen4 checkpoint. The [offline comparison](experiments/cale/pivot-experts.html) includes the individual stems, controls, four ending groups and the two cohorts. The first study varies the input to routed experts separately from the indices and their weights. The second uses disjoint lists to separate the shared output, its scalar gate and the four injection gains. A separate prediction compares ending families on the second study. Keep this analysis separate from the primary decisions.
+
+Recalculate the reports from this directory. The Python tests independently recount the 78,336 first-token comparisons including natural, repeated and restoration conditions. The statistical units are the 96 stems per cohort in each study.
+
+```sh
+set -e
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+python -m experiments.cale.pivot_dispatch_gate
+for key in dispatch injection injection_boundary; do
+  python -m "experiments.cale.pivot_${key}_report" > "$OUT/$key.json"
+  name=$(printf '%s' "$key" | tr _ -)
+  cmp "$OUT/$key.json" "experiments/cale/pivot-$name.json"
+done
+python -m experiments.cale.pivot_experts_view > "$OUT/experts.html"
+cmp "$OUT/experts.html" experiments/cale/pivot-experts.html
+node tests/test_cale_pivot_experts_view.cjs
+python -m pytest -q tests/test_cale_pivot_dispatch*.py tests/test_cale_pivot_injection*.py
+```
+
+For fresh measurements, use the GPU worker environment and matching checkpoint of 338. Set `PACKED` and `SOURCE` as below, with one visible GPU per worker. Preserve the batch of 64, grouped BF16 operations, tokenization and checkpoint. Keep the published tree for calibration and digest checks. Run from this directory with a fresh output location.
+
+```sh
+set -e
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/unused" "$OUT/pivot-354check"
+cp experiments/cale/pivot-tap.json "$OUT/"
+for key in dispatch injection; do
+  python -m "experiments.cale.pivot_$key" "$PACKED" > "$OUT/in-$key.json"
+  cmp "$OUT/in-$key.json" "experiments/cale/pivot-$key-inputs.json"
+done
+python -m experiments.cale.pivot_dispatch_pilot "$OUT/pivot-354check" "$PACKED" "$SOURCE" "$OUT/unused" 0
+python - "$OUT" <<'PY'
+from experiments.cale.pivot_dispatch_gate import eligibility
+from pathlib import Path
+import sys
+pilot = eligibility(Path(sys.argv[1]))
+print(pilot)
+if not pilot["pass"]:
+    raise SystemExit("ineligible pilot")
+PY
+for key in dispatch injection; do
+  case "$key" in
+    dispatch) runs="354 356 358" ;;
+    injection) runs="360 362 364" ;;
+  esac
+  for n in $runs; do
+    mkdir "$OUT/pivot-$n"
+    for job in 0 1 2; do
+      python -m "experiments.cale.pivot_${key}_gpu" "$OUT/pivot-$n" "$PACKED" "$SOURCE" "$OUT/unused" "$job"
+    done
+  done
+done
+python - "$OUT" <<'PY'
+from importlib import import_module
+import json, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+for key in ("dispatch", "injection", "injection_boundary"):
+    result = import_module("experiments.cale.pivot_"+key+"_report").main(root)
+    path = root / ("pivot-"+key.replace("_","-")+".json")
+    with path.open("x") as f:
+        print(json.dumps(result, indent=2, allow_nan=False), file=f)
+    print(key, result["repeated"])
+PY
+```
+
+The initial synthetic dispatch test rejected a shape assertion before any intervention jobs ran. The corrected check respects the flattened token dimension. Each rotation includes the same separate natural rows and an in-batch clean row. Keep the recorded differences between clean rows, including runner-up changes. The workers check the original checkpoint columns, actual post-attention residual, shared term and addition at every site. The boundary prediction was fixed after the first study, while the second was running and before its scores were inspected. Its 64 comparisons fit alongside 200 primary comparisons in the same 512-test budget. No prompt from the first study counts as a new item in the second.
+
 ## Which rival and which path
 
 [Two-input means](experiments/cale/PIVOT_MIDPOINT.md), [four-way controls](experiments/cale/PIVOT_QUARTET.md) and [clamped downstream writes](experiments/cale/PIVOT_CARRY.md) test the cause of the score transfer observed in 338–343. Use the [prefix explorer](experiments/cale/pivot-rival.html) offline. Each prefix is the statistical unit. Keep the matched cues and head controls paired.

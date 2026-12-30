@@ -1,0 +1,756 @@
+{
+  "prediction": "54367559bf6142a15aee0910cc72327a77b5c6df7a01ed42acaabbd20e26def3",
+  "primary": "fc6d7a5569347499f7742285356d55dc9f25796008d3d1c418b6bce8b82ed72b",
+  "win_divisor": {
+    "each": 24,
+    "mean": 72
+  },
+  "cohorts": {
+    "A": {
+      "amplification.WXYZ.raw.margin": {
+        "mean": 0.135959201,
+        "threshold": 0,
+        "panels": [
+          0.135959201
+        ],
+        "lower": [
+          0.090928819,
+          0.091037326
+        ],
+        "pass": true
+      },
+      "amplification.QRST.raw.margin": {
+        "mean": 0.080078125,
+        "threshold": 0,
+        "panels": [
+          0.080078125
+        ],
+        "lower": [
+          0.034722222,
+          0.035481771
+        ],
+        "pass": true
+      },
+      "amplification.JKLM.raw.margin": {
+        "mean": 0.146592882,
+        "threshold": 0,
+        "panels": [
+          0.146592882
+        ],
+        "lower": [
+          0.097547743,
+          0.097113715
+        ],
+        "pass": true
+      },
+      "amplification.mean.raw.margin": {
+        "mean": 0.120876736,
+        "threshold": 0,
+        "panels": [
+          0.120876736
+        ],
+        "lower": [
+          0.084490741,
+          0.084707755
+        ],
+        "pass": true
+      },
+      "amplification.WXYZ.adjusted.margin": {
+        "mean": 0.135850694,
+        "threshold": 0,
+        "panels": [
+          0.135850694
+        ],
+        "lower": [
+          0.085286458,
+          0.085069444
+        ],
+        "pass": true
+      },
+      "amplification.QRST.adjusted.margin": {
+        "mean": 0.072699653,
+        "threshold": 0,
+        "panels": [
+          0.072699653
+        ],
+        "lower": [
+          0.020724826,
+          0.021809896
+        ],
+        "pass": true
+      },
+      "amplification.JKLM.adjusted.margin": {
+        "mean": 0.146809896,
+        "threshold": 0,
+        "panels": [
+          0.146809896
+        ],
+        "lower": [
+          0.101671007,
+          0.101996528
+        ],
+        "pass": true
+      },
+      "amplification.mean.adjusted.margin": {
+        "mean": 0.118453414,
+        "threshold": 0,
+        "panels": [
+          0.118453414
+        ],
+        "lower": [
+          0.077690972,
+          0.077835648
+        ],
+        "pass": true
+      },
+      "shared_and_gain.WXYZ.raw.margin": {
+        "mean": 0.131727431,
+        "threshold": 0,
+        "panels": [
+          0.131727431
+        ],
+        "lower": [
+          0.086914062,
+          0.08734809
+        ],
+        "pass": true
+      },
+      "shared_and_gain.QRST.raw.margin": {
+        "mean": 0.065321181,
+        "threshold": 0,
+        "panels": [
+          0.065321181
+        ],
+        "lower": [
+          0.012261285,
+          0.012912326
+        ],
+        "pass": true
+      },
+      "shared_and_gain.JKLM.raw.margin": {
+        "mean": 0.121853299,
+        "threshold": 0,
+        "panels": [
+          0.121853299
+        ],
+        "lower": [
+          0.074761285,
+          0.073676215
+        ],
+        "pass": true
+      },
+      "shared_and_gain.mean.raw.margin": {
+        "mean": 0.106300637,
+        "threshold": 0,
+        "panels": [
+          0.106300637
+        ],
+        "lower": [
+          0.064019097,
+          0.064163773
+        ],
+        "pass": true
+      },
+      "shared_and_gain.WXYZ.adjusted.margin": {
+        "mean": 0.129557292,
+        "threshold": 0,
+        "panels": [
+          0.129557292
+        ],
+        "lower": [
+          0.084418403,
+          0.084743924
+        ],
+        "pass": true
+      },
+      "shared_and_gain.QRST.adjusted.margin": {
+        "mean": 0.060546875,
+        "threshold": 0,
+        "panels": [
+          0.060546875
+        ],
+        "lower": [
+          -0.003146701,
+          -0.002387153
+        ],
+        "pass": false
+      },
+      "shared_and_gain.JKLM.adjusted.margin": {
+        "mean": 0.1171875,
+        "threshold": 0,
+        "panels": [
+          0.1171875
+        ],
+        "lower": [
+          0.069661458,
+          0.069769965
+        ],
+        "pass": true
+      },
+      "shared_and_gain.mean.adjusted.margin": {
+        "mean": 0.102430556,
+        "threshold": 0,
+        "panels": [
+          0.102430556
+        ],
+        "lower": [
+          0.056206597,
+          0.056134259
+        ],
+        "pass": true
+      },
+      "amplification.WXYZ.raw.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "amplification.QRST.raw.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "amplification.JKLM.raw.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "amplification.mean.raw.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "amplification.WXYZ.adjusted.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "amplification.QRST.adjusted.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "amplification.JKLM.adjusted.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "amplification.mean.adjusted.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "shared_and_gain.WXYZ.raw.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "shared_and_gain.QRST.raw.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "shared_and_gain.JKLM.raw.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "shared_and_gain.mean.raw.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "shared_and_gain.WXYZ.adjusted.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "shared_and_gain.QRST.adjusted.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "shared_and_gain.JKLM.adjusted.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "shared_and_gain.mean.adjusted.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      }
+    },
+    "B": {
+      "amplification.WXYZ.raw.margin": {
+        "mean": 0.125651042,
+        "threshold": 0,
+        "panels": [
+          0.125651042
+        ],
+        "lower": [
+          0.077907986,
+          0.077690972
+        ],
+        "pass": true
+      },
+      "amplification.QRST.raw.margin": {
+        "mean": 0.099609375,
+        "threshold": 0,
+        "panels": [
+          0.099609375
+        ],
+        "lower": [
+          0.060438368,
+          0.060221354
+        ],
+        "pass": true
+      },
+      "amplification.JKLM.raw.margin": {
+        "mean": 0.157226562,
+        "threshold": 0,
+        "panels": [
+          0.157226562
+        ],
+        "lower": [
+          0.11078559,
+          0.110677083
+        ],
+        "pass": true
+      },
+      "amplification.mean.raw.margin": {
+        "mean": 0.12749566,
+        "threshold": 0,
+        "panels": [
+          0.12749566
+        ],
+        "lower": [
+          0.089445891,
+          0.089265046
+        ],
+        "pass": true
+      },
+      "amplification.WXYZ.adjusted.margin": {
+        "mean": 0.127387153,
+        "threshold": 0,
+        "panels": [
+          0.127387153
+        ],
+        "lower": [
+          0.066948785,
+          0.067057292
+        ],
+        "pass": true
+      },
+      "amplification.QRST.adjusted.margin": {
+        "mean": 0.095811632,
+        "threshold": 0,
+        "panels": [
+          0.095811632
+        ],
+        "lower": [
+          0.047092014,
+          0.047200521
+        ],
+        "pass": true
+      },
+      "amplification.JKLM.adjusted.margin": {
+        "mean": 0.150173611,
+        "threshold": 0,
+        "panels": [
+          0.150173611
+        ],
+        "lower": [
+          0.097330729,
+          0.096896701
+        ],
+        "pass": true
+      },
+      "amplification.mean.adjusted.margin": {
+        "mean": 0.124457465,
+        "threshold": 0,
+        "panels": [
+          0.124457465
+        ],
+        "lower": [
+          0.077148438,
+          0.076895255
+        ],
+        "pass": true
+      },
+      "shared_and_gain.WXYZ.raw.margin": {
+        "mean": 0.11469184,
+        "threshold": 0,
+        "panels": [
+          0.11469184
+        ],
+        "lower": [
+          0.071831597,
+          0.072157118
+        ],
+        "pass": true
+      },
+      "shared_and_gain.QRST.raw.margin": {
+        "mean": 0.094509549,
+        "threshold": 0,
+        "panels": [
+          0.094509549
+        ],
+        "lower": [
+          0.049587674,
+          0.048936632
+        ],
+        "pass": true
+      },
+      "shared_and_gain.JKLM.raw.margin": {
+        "mean": 0.124023438,
+        "threshold": 0,
+        "panels": [
+          0.124023438
+        ],
+        "lower": [
+          0.077148438,
+          0.076931424
+        ],
+        "pass": true
+      },
+      "shared_and_gain.mean.raw.margin": {
+        "mean": 0.111074942,
+        "threshold": 0,
+        "panels": [
+          0.111074942
+        ],
+        "lower": [
+          0.074508102,
+          0.074905961
+        ],
+        "pass": true
+      },
+      "shared_and_gain.WXYZ.adjusted.margin": {
+        "mean": 0.119466146,
+        "threshold": 0,
+        "panels": [
+          0.119466146
+        ],
+        "lower": [
+          0.06781684,
+          0.066623264
+        ],
+        "pass": true
+      },
+      "shared_and_gain.QRST.adjusted.margin": {
+        "mean": 0.102864583,
+        "threshold": 0,
+        "panels": [
+          0.102864583
+        ],
+        "lower": [
+          0.064561632,
+          0.06391059
+        ],
+        "pass": true
+      },
+      "shared_and_gain.JKLM.adjusted.margin": {
+        "mean": 0.118381076,
+        "threshold": 0,
+        "panels": [
+          0.118381076
+        ],
+        "lower": [
+          0.075086806,
+          0.074869792
+        ],
+        "pass": true
+      },
+      "shared_and_gain.mean.adjusted.margin": {
+        "mean": 0.113570602,
+        "threshold": 0,
+        "panels": [
+          0.113570602
+        ],
+        "lower": [
+          0.08025897,
+          0.079788773
+        ],
+        "pass": true
+      },
+      "amplification.WXYZ.raw.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "amplification.QRST.raw.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "amplification.JKLM.raw.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "amplification.mean.raw.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "amplification.WXYZ.adjusted.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "amplification.QRST.adjusted.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "amplification.JKLM.adjusted.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "amplification.mean.adjusted.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "shared_and_gain.WXYZ.raw.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "shared_and_gain.QRST.raw.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "shared_and_gain.JKLM.raw.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "shared_and_gain.mean.raw.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "shared_and_gain.WXYZ.adjusted.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "shared_and_gain.QRST.adjusted.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "shared_and_gain.JKLM.adjusted.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      },
+      "shared_and_gain.mean.adjusted.wins": {
+        "mean": 0.0,
+        "threshold": 0,
+        "panels": [
+          0.0
+        ],
+        "lower": [
+          0.0
+        ],
+        "pass": false
+      }
+    }
+  },
+  "repeated": {
+    "amplification.margin": true,
+    "amplification.wins": false,
+    "shared_and_gain.margin": false,
+    "shared_and_gain.wins": false
+  }
+}

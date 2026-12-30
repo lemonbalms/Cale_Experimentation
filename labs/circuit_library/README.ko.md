@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+**[전문가 층 안의 경로](experiments/cale/PIVOT_EXPERTS.md)**　다섯 글자 목록에서 공유 전문가의 벡터가 반응하면 섞은 글자의 상대 점수가 0.105와 0.107 올랐다. 전체 증폭은 모든 구간에서 나타나야 한다는 기준을 넘지 못했다. ABCD 구간의 약세는 재현됐고 원래 오답 한 건이 정답으로 바뀌었다. [문항 비교](experiments/cale/pivot-experts.html) · [재현 방법](REPRODUCE.md#which-part-of-the-expert-block)
+
 **[경쟁 글자의 신호가 전달되는 경로](experiments/cale/PIVOT_CARRY.md)**　34층 18·19번 헤드에 경쟁 글자 신호를 섞었다. 후속 출력 11개를 고정해도 상대 점수 변화가 88.8%와 89.1% 남았다. 모든 조건에서 원래 글자가 768/768회 1위였다. [문항 비교](experiments/cale/pivot-rival.html) · [재현 방법](REPRODUCE.md#which-rival-and-which-path)
 
 **[두 헤드의 제거와 교환](experiments/cale/PIVOT_SPLIT.md)**　새 목록에서 두 헤드의 신호를 교환하면 짝 글자의 상대 점수가 올랐다. [두 신호의 평균](experiments/cale/PIVOT_MIDPOINT.md)과 [네 후보의 비교](experiments/cale/PIVOT_QUARTET.md)로 정답 우위의 변화와 어떤 글자가 유리해졌는지를 구분했다. [문항 비교](experiments/cale/pivot-split.html) · [재현 방법](REPRODUCE.md#layer-34-block-removal-and-natural-exchange)

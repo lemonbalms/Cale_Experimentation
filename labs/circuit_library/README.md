@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+**[Inside the expert block](experiments/cale/PIVOT_EXPERTS.md)**　On fresh five-item lists, making the shared vector responsive raised the mixed rival’s relative score by 0.105 and 0.107. Overall amplification fell short of the all-groups criterion. A weaker effect on ABCD replicated. One original error flipped back to the correct answer. [Interactive results](experiments/cale/pivot-experts.html) · [Protocol](REPRODUCE.md#which-part-of-the-expert-block)
+
 **[Where the rival signal travels](experiments/cale/PIVOT_CARRY.md)**　After mixing one rival into layer 34 heads 18 and 19, fixing all 11 downstream writes preserved 88.8% and 89.1% of the relative score effect. The original letter won all 768 trials per condition. [Explore the paired tests](experiments/cale/pivot-rival.html) · [Protocol](REPRODUCE.md#which-rival-and-which-path)
 
 **[Remove and exchange the two heads](experiments/cale/PIVOT_SPLIT.md)**　Exchanging the two outputs raised the rival’s score on fresh lists. The [two-input means](experiments/cale/PIVOT_MIDPOINT.md) and [four-way test](experiments/cale/PIVOT_QUARTET.md) separate a change in the correct answer’s lead from the identity of the rival. [Comparison](experiments/cale/pivot-split.html) · [Protocol](REPRODUCE.md#layer-34-block-removal-and-natural-exchange)

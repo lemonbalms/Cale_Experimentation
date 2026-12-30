@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>무엇이 글자 신호를 키우나 · Cale</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:920px;background:#f2f6f4;color:#142f2f;font:16px/1.6 -apple-system,BlinkMacSystemFont,sans-serif;word-break:keep-all;padding:32px 18px}header{font:600 13px ui-monospace,monospace;letter-spacing:.12em;color:#056558}h1,h2{line-height:1.3;letter-spacing:-.04em;margin:14px 0}h1{font-size:clamp(26px,4.3vw,38px)}h2{font-size:21px}p{margin:10px 0}
+nav,section{background:white;border:1px solid #cfddd9;border-radius:15px;padding:21px;margin:18px 0}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}label{font-size:13px;color:#325451;display:grid;gap:6px;min-width:0}select{min-width:0;max-width:100%;background:#fafdfb;border:1px solid #a6bfb6;border-radius:7px;padding:10px 4px;font-family:inherit;font-size:15px;color:#153733}
+#sample{color:#126b58;font:600 16px/1.6 ui-monospace,monospace;word-spacing:7px}
+.row{display:grid;grid-template-columns:162px minmax(0,1fr) 80px;align-items:center;gap:12px;margin:15px 0;font-size:15px}
+.track{height:18px;background:#eef3f2;border-radius:4px;position:relative}
+.track:after{content:"";position:absolute;background:#637774;width:1px;left:50%;height:100%}
+i{position:absolute;height:100%;background:#087866;border-radius:3px}.row b{font-variant-numeric:tabular-nums;text-align:right}
+#delta{background:#e8f4ed;border-radius:10px;padding:15px;margin:18px 0;color:#0b5345}
+small{display:block;font-size:14px;color:#4b615f}a{color:#0b604b;text-underline-offset:4px}summary{cursor:pointer;font-weight:600}
+@media(max-width:530px){body{padding:20px 11px}nav,section{padding:14px}nav{grid-template-columns:1fr 1fr}label:last-child{grid-column:1/-1}.row{grid-template-columns:107px minmax(0,1fr) 58px;font-size:13px;gap:5px}.track{height:16px}#sample{font-size:15px}h2{font-size:19px}}
+#example{font-variant-numeric:tabular-nums;font-size:15px;margin:12px 0}
+#example div{display:flex;justify-content:space-between;border-bottom:1px solid #dae4df;padding:6px 0}
+</style></head><body>
+<header>CALE　/　QWEN4　·　354–365</header>
+<h1>무엇이 글자 신호를 키우나</h1>
+<p>목록의 마지막 글자를 물은 뒤 34층 두 헤드에 다른 목록의 신호를 절반 섞었습니다. 어떤 계산을 열어야 섞은 글자가 다른 오답보다 유리해지는지 비교해 보세요.</p>
+<nav>
+<label>실험<select id="study"><option value="0">전문가 8개</option><option value="1" selected>공유 전문가</option></select></label>
+<label>독립 묶음<select id="panel"><option value="0">A</option><option value="1">B</option></select></label>
+<label>끝 글자<select id="family"><option value="-1">전체</option><option value="0">ABCD</option><option value="1">JKLM</option><option value="2">QRST</option><option value="3">WXYZ</option></select></label>
+<label>측정 대상<select id="heads"><option value="0">18·19번</option><option value="1">28·29번</option><option value="2" selected>대조 차감</option></select></label>
+<label>접두 조합<select id="item"></select></label>
+</nav>
+<section aria-live="polite"><h2 id="title"></h2><p id="sample"></p><small>점수가 오른 쪽은 오른쪽, 내린 쪽은 왼쪽입니다. 단위는 소프트맥스 적용 전 점수입니다.</small>
+<div id="bars"></div><div id="delta"></div><small id="axis"></small></section>
+<details open><summary>그래프 읽는 법</summary><p id="help"></p>
+<p>기준은 원래 입력에 대한 같은 배치의 결과입니다. 섞은 글자의 점수에서 다른 두 오답의 평균을 뺀 뒤 기준과 비교합니다. 대조 차감은 18·19번의 변화에서 28·29번의 변화를 뺀 값입니다.</p>
+<p>후속 어텐션은 모든 조건에서 고정합니다. A와 B, 두 실험의 문항은 각각 다릅니다. 개별 막대는 관찰값입니다. 통계적 판정과 정답 유지 여부는 <a id="report" href="PIVOT_EXPERTS.md">검증 보고서</a>에서 확인하세요.</p></details>
+<section><h2>실제 답이 달라진 한 문항</h2>
+<p>후속 시험 B의 <strong>I Z V Q A</strong>에서 원본은 E를 골랐습니다. 여기서는 정답 A와 오답 E를 직접 비교합니다. 양수이면 A, 음수이면 E가 이깁니다.</p>
+<label>18·19번 또는 대조 헤드에 섞은 마지막 글자<select id="donor"><option value="0">D</option><option value="1">B</option><option value="2">C</option></select></label>
+<div id="example" aria-live="polite"></div>
+<small>위 그래프와 별개의 사후 비교입니다. 한 입력에서 세 번 시험했으며 독립적인 오류 세 건으로 세지 않습니다.</small></section>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),data=JSON.parse(el("data").textContent);
+const names=[["모두 고정","선택과 비중만","내부 입력만","둘 다 반응","전체 반응"],["모두 고정","선택 전문가만","잔차 배율 추가","공유 경로 추가","전체 반응","공유 벡터만 추가"]];
+const fmt=x=>Math.abs(x)<.00005?"0.0000":x.toFixed(4);
+function show(){
+ const s=+el("study").value,f=+el("family").value,h=+el("heads").value,n=+el("item").value;
+ const group=data[s][+el("panel").value],list=f<0?group.flat():group[f],rows=n?[list[n-1]]:list;
+ const values=names[s].map((_,i)=>rows.reduce((sum,[w,a,b])=>sum+(h===0?a[i]:h===1?b[i]:a[i]-b[i]),0)/rows.length);
+ el("title").textContent=s?"공유 경로와 잔차 배율 분리":"전문가 선택과 내부 입력 분리";
+ el("sample").textContent=n?rows[0][0].join(" "):rows.length+"개 접두 조합 평균";
+ const span=Math.max(.5,Math.ceil(Math.max(...values.map(Math.abs))*10)/10);
+ el("bars").innerHTML=values.map((v,i)=>{
+  const width=50*Math.abs(v)/span;
+  return '<div class="row"><span>'+names[s][i]+'</span><div class="track"><i style="left:'+(50-(v<0?width:0))+'%;width:'+width+'%;background:'+(v<0?"#b14c24":"#087866")+'"></i></div><b>'+fmt(v)+'</b></div>';
+ }).join("");
+ el("delta").textContent="전체 반응 − 모두 고정　"+fmt(values[4]-values[0]);
+ el("axis").textContent="가운데는 0, 양쪽 끝은 ±"+span.toFixed(1)+"입니다.";
+ el("help").textContent=s?"‘선택 전문가만’은 매번 선택되는 8개의 전문가만 반응합니다. 여기에 네 갈래 잔차 배율만 열거나, 공유 전문가의 출력과 그 배율만 엽니다. 맨 아래는 공유 출력만 열고 공유 배율은 고정합니다.":"‘선택과 비중만’은 전문가 내부 입력을 원래 값으로 고정합니다. ‘내부 입력만’은 8개의 전문가와 각 비중을 고정합니다. ‘둘 다 반응’에도 공유 전문가와 잔차 배율은 고정합니다.";
+}
+function reset(){
+ const n=+el("family").value<0?96:24;
+ el("item").innerHTML='<option value="0">평균</option>'+Array.from({length:n},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'번</option>').join("");
+ el("item").value="0";show();
+}
+for(const id of ["study","panel","family"])el(id).onchange=reset;
+for(const id of ["heads","item"])el(id).onchange=show;
+reset();
+const examples=@@EXAMPLE@@;
+el("donor").onchange=()=>{
+ const [letter,scores]=examples[+el("donor").value];
+ el("example").innerHTML=["원래 입력","모두 고정","선택 전문가만","전체 반응","대조 헤드","교환 취소"].map((label,i)=>{
+   const v=scores[i];
+   return "<div><span>"+label+"</span><b>"+(v>0?"A　+":"E　")+v.toFixed(3)+"</b></div>";
+ }).join("");
+};
+el("donor").value="0";el("donor").onchange();
+</script></body></html>
