@@ -1,0 +1,79 @@
+{
+  "counts": {
+    "AC": {
+      "0000": 297,
+      "0001": 1,
+      "0010": 6,
+      "0011": 1,
+      "0110": 1,
+      "1000": 31,
+      "1010": 6,
+      "1100": 47,
+      "1110": 221,
+      "1111": 144,
+      "original_miss": 13
+    },
+    "BD": {
+      "0000": 31,
+      "0001": 23,
+      "0010": 1,
+      "0011": 16,
+      "1000": 6,
+      "1001": 9,
+      "1011": 27,
+      "1100": 22,
+      "1101": 16,
+      "1110": 49,
+      "1111": 567,
+      "original_miss": 1
+    },
+    "JE": {
+      "0000": 126,
+      "0001": 5,
+      "0010": 12,
+      "0011": 8,
+      "0100": 5,
+      "0111": 1,
+      "1000": 53,
+      "1010": 26,
+      "1011": 10,
+      "1100": 134,
+      "1101": 1,
+      "1110": 187,
+      "1111": 186,
+      "original_miss": 14
+    }
+  },
+  "energy": {
+    "AC": [
+      0.12684681791638883,
+      0.07161057121326524,
+      0.7972142239831674,
+      0.004328386887178552
+    ],
+    "BD": [
+      0.1521409338325585,
+      0.0602738071787408,
+      0.7826152045820147,
+      0.004970054406686005
+    ],
+    "JE": [
+      0.14102387592157292,
+      0.09658610328025716,
+      0.7571112683905095,
+      0.005278752407660525
+    ]
+  },
+  "hashes": {
+    "pivot-415/filament-0.json": "adc113a240c5fb17fa39aa57f7e004e8c24188ce647a7b095717f3d2fa38cb2d",
+    "pivot-415/filament-1.json": "176ee7c7572cfb4289c6d7d32de283c8a0f3d4f36c1634c73aa8df32ccf5f1d3",
+    "pivot-415/filament-2.json": "76f712758da26be016a0161ca7d7609358e6d730c7b98c35e3d67289345d6d85",
+    "pivot-416/spine-0.json": "5b2026ca876b305cee7597abb44430f923b71a009b72c160dbd13bf184b5e077",
+    "pivot-416/spine-1.json": "2fe44b6cc8adef9303d8d2d17a412b2324be240d4374d1d7dfbc5eac38b281fc",
+    "pivot-416/spine-2.json": "8bd885320ee34a9b7b75c3a0c6a2e90baa6334dbb5eaf6e6e23bbe293293e381",
+    "pivot-417/tandem-0.json": "df8119b29b4b151fbce45f01e2e226e9ce3de3175bfe8c617f8e3ff3ad6d2094",
+    "pivot-417/tandem-1.json": "edc8bd3be135020c3a68bd7115733f4f455f715beeb57b4910109a6ace635639",
+    "pivot-417/tandem-2.json": "2aed27e7f07c3b25d8b9353df5108c46401ae78e4e63969639517931bb7b7a7a"
+  },
+  "scope": "Exploratory intersections of last-letter transfers. Bits in order are full swap, streams 0+2, axis and axis with all three writes frozen. Original misses counted separately. No new statistical claims."
+}

@@ -2,6 +2,123 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Residual streams and downstream clamps
+
+[Studies 414–417](experiments/cale/PIVOT_STRAND.md) examine pairs of synthetic six-letter lists. Study 414 uses its own inputs. Studies 415–417 share a second independent sample. The joint pair hypothesis in 417 was selected after 414, before running the second sample. All counts refer to the first predicted token across the full vocabulary.
+
+### CPU replay from archived predictions
+
+From `labs/circuit_library` in the CPU environment with Node.js installed, run the following commands. The standalone audit reconstructs strict outcomes from the top two scores, verifies all paired sign tails and independently computes the discrete bootstrap using integer polynomials.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+python -m experiments.cale.pivot_filament_fit > "$OUT/calibration.json"
+cmp "$OUT/calibration.json" experiments/cale/pivot-filament-calibration.json
+for name in strand filament spine tandem; do
+  python -m "experiments.cale.pivot_${name}" > "$OUT/pivot-$name-inputs.json"
+  python -m "experiments.cale.pivot_${name}_report" > "$OUT/pivot-$name.json"
+  for suffix in -inputs.json .json; do
+    cmp "$OUT/pivot-$name$suffix" "experiments/cale/pivot-$name$suffix"
+  done
+done
+python -m experiments.cale.pivot_strand_overlap > "$OUT/pivot-strand-overlap.json"
+cmp "$OUT/pivot-strand-overlap.json" experiments/cale/pivot-strand-overlap.json
+python -m experiments.cale.pivot_strand_view > "$OUT/pivot-strand.html"
+cmp "$OUT/pivot-strand.html" experiments/cale/pivot-strand.html
+node tests/test_cale_pivot_strand_view.cjs
+python -m pytest -q tests/test_cale_pivot_strand*.py tests/test_cale_pivot_filament*.py tests/test_cale_pivot_spine*.py tests/test_cale_pivot_tandem*.py
+```
+
+### Recompute from the checkpoint
+
+Use the [checkpoint and packed trunk](#head-selection-and-fresh-six-item-lists) with absolute paths `SOURCE` and `PACKED`, a single visible GPU per worker, and the tokenizer, precision and PyTorch kernels used in 410–413. Run the tests above in the GPU environment to include tensor checks. The code below uses one GPU serially. The first three workers generate 414, including the three sets of calibration sums. The next three produce all of 415–417 using the resulting vectors. The public data contains synthetic predictions, diagnostics and aggregate activation contrasts. Weights are required to repeat the interventions.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+umask 077
+OUT=$(mktemp -d)
+cp -R experiments/cale/pivot-406 "$OUT/"
+cp experiments/cale/pivot-ledger.json experiments/cale/pivot-lattice.json "$OUT/"
+for name in strand filament spine tandem; do
+  cp "experiments/cale/pivot-$name-inputs.json" "$OUT/"
+done
+python - "$OUT" "$PACKED" "$SOURCE" <<'PY'
+from pathlib import Path
+import json, subprocess, sys
+from importlib import import_module
+from experiments.cale import pivot_filament_fit
+root,packed,source=map(Path,sys.argv[1:])
+for n in range(414,418):
+    (root/f"pivot-{n}").mkdir()
+code="""
+from pathlib import Path
+import sys,torch
+from importlib import import_module
+m=import_module("experiments.cale.pivot_"+sys.argv[1]+"_gpu")
+base=m if sys.argv[1]=="strand" else m.s
+base.g.port.p.ROOT=Path(sys.argv[2])
+m.p.ROOT=base.p.ROOT=Path(sys.argv[2])
+if sys.argv[1]=="tandem":
+    m.w.p.ROOT=m.w.f.p.ROOT=m.p.ROOT
+torch.set_num_threads(2)
+m.run(*map(Path,sys.argv[3:7]),int(sys.argv[7]))
+"""
+for n,worker in [(414,"strand"),(415,"tandem")]:
+    for j in range(3):
+        scratch=root/f"scratch-{n}-{j}"
+        scratch.mkdir()
+        subprocess.run([sys.executable,"-c",code,worker,root,root/f"pivot-{n}",packed,source,scratch,str(j)],check=True)
+    if n==414:
+        result=pivot_filament_fit.fit(root)
+        with (root/"pivot-filament-calibration.json").open("x") as h:
+            print(json.dumps(result,separators=(",",":"),allow_nan=False),file=h)
+for name in ("strand","filament","spine","tandem"):
+    r=import_module("experiments.cale.pivot_"+name+"_report").main(root)
+    out=root/f"pivot-{name}.json"
+    with out.open("x") as h:
+        print(json.dumps(r,indent=2,allow_nan=False),file=h)
+    if out.read_bytes()!=(Path("experiments/cale")/out.name).read_bytes():
+        raise RuntimeError(name+" changed")
+    print(name,"published match")
+PY
+```
+
+The GPU program rejects inconsistent native runs, changed prefixes outside the prefix intervention, mismatched treatment arms and failed restorations. A changed numerical environment may require an independent comparison of scores and verdicts.
+
+The following optional tokenizer audit in the GPU environment reconstructs both samples. The three 415 digests also apply to 416 and 417.
+
+```sh
+python - "$PACKED" <<'PY'
+from pathlib import Path
+from experiments.cale import lab_plan, pivot_strand, pivot_filament, pivot_ruler_gpu as g, preflight
+import json,sys
+tok=preflight.check_tokenizer(Path(sys.argv[1]))
+hashes={}
+seen=set()
+for name,plan in (("414",pivot_strand),("415",pivot_filament)):
+    stems,full=set(),set()
+    for a,b in plan.pairs():
+        stems.add(frozenset(a[:-1]))
+        full.update(map(frozenset,(a,b)))
+    assert (len(stems),len(full))==(288,576) and seen.isdisjoint(stems|full)
+    seen.update(stems|full)
+    for j in range(3):
+        seq=g.encode(tok,j,plan.pairs())
+        hashes[name+"-"+str(j)]=lab_plan.digest(seq)
+        for group,(words,frame) in zip(seq,g.p.layout(plan.pairs(),j),strict=True):
+            for v,word in zip(group,words,strict=True):
+                assert len(v)==64 and v[55]==ord(word[-1])-33 and v[58]==v[61]==198
+for n,name in [(414,"strand"),(415,"filament"),(416,"spine"),(417,"tandem")]:
+    for j in range(3):
+        worker=pivot_strand.ROOT/f"pivot-{n}/{name}-{j}.json"
+        assert json.loads(worker.read_text())["tokens"]==hashes[f"{min(n,415)}-{j}"]
+print("12 batch digests matched")
+PY
+```
+
 ## Convolution edges and recipient backgrounds
 
 [Studies 410–413](experiments/cale/PIVOT_STENCIL.md) use three disjoint samples. The context and joint transfer analyses (412–413) share their sample and unmodified computation through layer 37. Their native, peer, gate-only and core-only interventions have to match for every score. The 413 hypothesis follows the 410 observation. Its comparison is independent of 410 and shares inputs with 412.

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>두 갈래를 함께 옮기면 · Cale</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#1a303a;--dim:#465f6d;--teal:#006959;--warm:#9b4319;--pale:#d9efe9;--line:#d4dedb}
+body{margin:0;background:#f6f7f2;font:16px/1.6 system-ui,sans-serif;color:var(--ink);word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1000px;margin:auto;padding:32px 18px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(27px,4vw,41px);line-height:1.2;letter-spacing:-.045em}h2{font-size:22px;letter-spacing:-.03em}
+p,small,footer{color:var(--dim)}small,footer{font-size:14px}a{color:var(--teal)}header{border-top:3px solid var(--ink);padding:14px 0}header small{letter-spacing:.15em;color:var(--teal);font-weight:700;display:block;margin-bottom:14px}
+nav,.grid,.two{display:grid;gap:10px}nav{grid-template-columns:1fr 1fr 1fr}.two{grid-template-columns:1fr 1fr;gap:26px}.grid{grid-template-columns:repeat(4,1fr);margin:10px 0}
+button,select{border-radius:6px;border:1px solid #8fa8a5;padding:10px 5px;background:white;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;width:100%}
+label{font-size:14px;color:var(--dim)}select{margin-top:5px}button[aria-pressed=true]{background:var(--pale);color:var(--teal);box-shadow:inset 0 -3px var(--teal)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--warm)}button span{display:block;font-size:13px;font-weight:500}
+section{border-radius:12px;border:1px solid var(--line);background:white;padding:20px;margin:15px 0}
+.bar{display:flex;overflow:hidden;border-radius:5px;height:20px;background:#d6dfdf;margin:12px 0}.bar i:first-child{background:var(--teal)}.bar i:last-child{background:#c26129}
+.key{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}b{color:var(--teal)}.peer{color:var(--warm)}
+.note{background:#f0f8f6;color:#174f46;margin:12px 0 0;padding:12px 14px;border-left:3px solid var(--teal);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;padding:7px 3px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--dim)}td:first-child,th:first-child{text-align:left}td:nth-child(2){color:var(--warm);font-weight:650}
+#paths{grid-template-columns:repeat(3,1fr)}.large{font-size:26px;letter-spacing:-.04em}.metric{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+@media(max-width:800px){main{padding:16px 10px}.two{grid-template-columns:1fr;gap:16px}.grid,nav{gap:5px}section{padding:14px 11px}h2{font-size:19px}p,.note{font-size:15px}button,label{font-size:13px}button span,td,th{font-size:12px}td,th{padding:7px 2px}select{font-size:13px}nav{grid-template-columns:1.25fr 1fr 1fr}.large{font-size:23px}.note{padding:10px}.key{font-size:13px}}
+</style></head>
+<body><main>
+<header><small>CALE　/　QWEN4　/　414–417</small>
+<h1>두 갈래를 함께 옮기면 답이 바뀔까</h1>
+<p>같은 다섯 글자 뒤에 서로 다른 끝 글자를 붙였습니다. 38층의 마지막 위치에서 어텐션이 더해지기 전의 잔차를 네 갈래로 나눴습니다. 갈래마다 2,048개 값이 있습니다. 번호는 0부터 셉니다.</p>
+</header>
+<nav aria-label="문항 선택">
+<label>글자 쌍<select id="panel"><option value="BD">B · D</option><option value="JE">J · E</option><option value="AC">A · C</option></select></label>
+<label>동사<select id="verb"><option value="">전체</option><option>copy</option><option>report</option></select></label>
+<label>답변 안내<select id="word"><option value="">전체</option><option>Reply</option><option>Answer</option></select></label>
+</nav>
+<p id="scope"></p>
+<section><h2>01　어떤 갈래를 바꿀까</h2>
+<p>414번의 16가지 조합을 선택해 보세요. 색이 칠해진 갈래만 짝 문항에서 가져옵니다. 전환은 원래 맞힌 답이 짝 글자 단독 1위로 바뀐 횟수입니다.</p>
+<div class="two"><article><div class="grid" id="switches"></div>
+<div class="metric" aria-live="polite"><strong class="large peer" id="rate"></strong><span id="gap"></span></div>
+<div class="bar"><i id="correct"></i><i id="donor"></i></div><div class="key" id="key"></div>
+<div class="note" id="why"></div></article>
+<article><table><thead><tr><th>교환</th><th>전환</th><th>정답</th><th>첫 정답</th><th>점수 손실</th></tr></thead><tbody id="explore"></tbody></table></article></div>
+</section>
+<section><h2>02　새 목록에서 두 갈래를 다시 시험하면</h2>
+<p>414번 결과를 보고 고른 0·2번을 417번에서 검사했습니다. 1·3번만 바꾸면 전체 교환에서 0·2번을 복원한 상태가 됩니다.</p>
+<div class="two"><article><table><thead><tr><th>교환</th><th>전환</th><th>정답</th><th>첫 정답</th><th>점수 손실</th></tr></thead><tbody id="joint"></tbody></table></article>
+<article><h3>전환과 점수의 관계</h3><p id="jointtext"></p><p id="jointpass" class="note"></p></article></div></section>
+<section><h2>03　한 방향에 담긴 정보만 옮기면</h2>
+<p>415번은 글자 쌍마다 414번의 별도 문항으로 한 방향을 정했습니다. 새 목록에서 이 방향 성분만 교환하거나 전체 교환에서 이 성분을 되돌렸습니다. 고정 이동은 정답 후보에 따라 같은 크기와 방향의 벡터를 더합니다.</p>
+<table><thead><tr><th>교환</th><th>전환</th><th>정답</th><th>첫 정답</th><th>점수 손실</th></tr></thead><tbody id="axis"></tbody></table><p id="axispass" class="note"></p></section>
+<section><h2>04　어느 계산을 다시 열면 달라질까</h2>
+<p>416번에서 교환한 잔차는 계속 흐릅니다. 버튼으로 각 단계가 잔차에 더하는 값을 원래대로 고정하거나 다시 계산합니다.</p>
+<div class="two"><article><label>시작 상태<select id="edit"><option value="15">잔차 전체 교환</option><option value="axis">한 방향 교환</option></select></label>
+<div class="grid" id="paths"></div><div class="note" id="pathresult" aria-live="polite"></div></article>
+<article><table><thead><tr><th>다시 계산</th><th>전환</th><th>정답</th><th>첫 정답</th><th>점수 손실</th></tr></thead><tbody id="pathrows"></tbody></table></article></div>
+</section>
+<footer>첫 정답은 첫 글자 질문의 정답 수입니다. 나머지 열은 끝 글자 질문을 기준으로 합니다. 점수 손실은 원래 끝 글자와 짝 글자의 로짓 차이가 줄어든 양입니다. 415~417번은 한 표본을 공유합니다. 조건별 판정에는 양방향 대조와 문구별 검정이 포함됩니다.<br><a href="PIVOT_STRAND.md">검정 기준과 한계</a>　<a href="pivot-stencil.html">410~413번 결과</a></footer>
+</main><script id="data" type="application/json">@@DATA@@</script>
+<script>
+const el=k=>document.getElementById(k), all=JSON.parse(el("data").textContent);
+let mask=5,live=7;
+const button=(label,on,i,a,b)=>'<button type="button" data-i="'+i+'" aria-pressed="'+Boolean(on)+'">'+label+'<span>'+(on?a:b)+'</span></button>';
+const names=["0번","1번","2번","3번"],paths=["38층 MLP","39층 어텐션","39층 MLP"];
+function render(){
+ const [panel,verb,word,edit]=["panel","verb","word","edit"].map(k=>el(k).value);
+ const keys=Object.keys(all.strand).filter(k=>{const [p,v,w]=k.split(".");return panel===p&&(!verb||verb===v)&&(!word||word===w)});
+ const n=keys.length*96;
+ const stats=(study,key)=>keys.reduce((a,t)=>a.map((x,j)=>x+all[study][t].arms[key][j]/(j===4?keys.length:1)),[0,0,0,0,0]);
+ const pass=(study,fn)=>keys.filter(k=>fn(all[study][k])).length+" / "+keys.length;
+ const table=(id,study,labels)=>{el(id).innerHTML=labels.map(([k,title])=>{
+  const [switches,c,,f,m]=stats(study,k);
+  return "<tr>"+[title,switches,c,f,m.toFixed(2)].map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+ }).join("")};
+ el("scope").textContent="96쌍 × 양방향 × "+keys.length/2+"문구 = 질문별 "+n+"회입니다. 판정은 조건마다 96쌍으로 계산합니다.";
+ el("switches").innerHTML=names.map((v,i)=>button(v,mask&(1<<i),i,"교환","원래")).join("");
+ const active=mask?String(mask):"native.clean";
+ const [t,c,d,f,m]=stats("strand",active);
+ el("rate").textContent="전환 "+t+" / "+n;
+ el("gap").textContent="점수 손실 "+m.toFixed(2);
+ el("correct").style.width=100*c/n+"%";
+ el("donor").style.width=100*d/n+"%";
+ el("key").innerHTML="<b>정답 "+c+"</b><b class='peer'>짝 글자 "+d+"</b><span>기타·동점 "+(n-c-d)+"</span>";
+ el("why").textContent="첫 글자 정답은 "+f+"회입니다. 짝 글자를 선택한 "+d+"회 중 원래 정답이었던 "+t+"회만 전환으로 셉니다.";
+ const pair=[["native.clean","원래"],["1","0번"],["4","2번"],["5","0·2번"],["10","1·3번"],["15","전체"]];
+ table("explore","strand",[...pair,[active,"선택 조합"]]);
+ table("joint","tandem",[...pair,["5.plus","직각 +"],["5.minus","직각 −"]]);
+ const sub=i=>stats("tandem","5")[i]-stats("tandem","1")[i]-stats("tandem","4")[i];
+ el("jointtext").textContent="두 갈래를 함께 바꾼 결과에서 단독 결과의 합을 빼면 전환은 "+sub(0)+"회, 점수 손실은 "+sub(4).toFixed(2)+" 로짓입니다. 두 점수가 더해져 1위가 바뀌어도 전환 횟수는 급격히 늘 수 있습니다.";
+ el("jointpass").textContent="두 갈래 전환·복원과 단독 합 초과를 함께 통과한 조건은 "+pass("tandem",x=>x.pair)+"개입니다.";
+ table("axis","filament",[["native.clean","원래"],["15","전체"],["axis","한 방향"],["rest","방향 복원"],["constant","고정 이동"],["subtract","이동 취소"]]);
+ el("axispass").textContent="전환과 복원 통과　한 방향 "+pass("filament",x=>x.verdict.axis.pass)+"개　고정 이동 "+pass("filament",x=>x.verdict.constant.pass)+"개";
+ el("paths").innerHTML=paths.map((v,i)=>button(v,live&(1<<i),i,"다시 계산","원래 값 고정")).join("");
+ const k=live===7?edit:edit+".live"+live;
+ const result=stats("spine",k);
+ el("pathresult").textContent="선택한 경로에서 전환 "+result[0]+"회, 정답 "+result[1]+"회입니다. 세 단계를 고정해도 전환 검정을 통과한 조건은 "+pass("spine",x=>x.verdict[edit].closed)+"개입니다.";
+ table("pathrows","spine",[[edit+".live0","모두 고정"],[edit,"모두 열기"],[edit+".prefix","열기 + 앞쪽 교환"],[k,"선택 조합"]]);
+}
+for(const i of ["panel","word","verb","edit"])el(i).addEventListener("change",render);
+for(const id of ["switches","paths"])el(id).addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ const i=Number(b.dataset.i);
+ if(id==="switches")mask^=1<<i;else live^=1<<i;
+ render();el(id).querySelectorAll("button")[i].focus({preventScroll:true});
+});
+render();
+</script></body></html>

@@ -1,5 +1,9 @@
 # 회로 도서관 실험
 
+[414~417번 결과](experiments/cale/PIVOT_STRAND.md) · [전환·복원 화면](experiments/cale/pivot-strand.html) · [재현 절차](REPRODUCE.md#residual-streams-and-downstream-clamps)
+
+새 B·D 문항에서 38층 잔차 0번과 2번을 함께 교환하면 768회 중 654회가 정답에서 상대 글자로 바뀌었다. 단독 교환은 각각 1회와 0회였다. 앞선 목록으로 정한 방향 하나를 옮기면 660회가 전환됐다. 전체 교환에서 이 방향만 되돌리면 전환은 0회였다. J·E와 A·C에서 한 방향의 효과는 일부 조건에 한정됐다.
+
 [410~413번 결과](experiments/cale/PIVOT_STENCIL.md) · [조건별 결과 화면](experiments/cale/pivot-stencil.html) · [재현 절차](REPRODUCE.md#convolution-edges-and-recipient-backgrounds)
 
 38층 마지막 위치에서 어텐션 출력을 그대로 두고 잔차만 짝 문항과 바꿨다. B·D 끝 글자 정답은 764/768회에서 56/768회로 줄었다. 첫 글자 정답은 768/768회로 유지됐다. 사후 집계에서 짝 문항의 끝 글자를 고른 횟수는 잔차 교환 698회, 두 직각 대조 각각 0회였다. 합성곱 후 네 위치와 게이트는 5번 헤드의 점수 효과를 여덟 조건에서 상대 기준 안에 재현했다. 잔차의 어떤 성분이 답을 바꾸는지는 남은 질문이다.

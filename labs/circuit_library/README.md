@@ -1,5 +1,9 @@
 # Circuit library · Qwen4
 
+[Studies 414–417](experiments/cale/PIVOT_STRAND.md) · [Explore](experiments/cale/pivot-strand.html) · [Reproduce](REPRODUCE.md#residual-streams-and-downstream-clamps)
+
+On held-out B/D lists, exchanging streams 0 and 2 together at layer 38 shifted 654 of 768 last-letter predictions from a correct answer to the other ending. The individual swaps shifted one and zero. A single direction estimated on earlier lists shifted 660. Restoring that component during a full swap left zero transfers. These are activation effects on one task. The single-direction test failed in some J/E and A/C conditions.
+
 [Studies 410–413](experiments/cale/PIVOT_STENCIL.md) · [Explore](experiments/cale/pivot-stencil.html) · [Reproduce](REPRODUCE.md#convolution-edges-and-recipient-backgrounds)
 
 Swapping the final layer-38 residual input between paired B and D lists while holding the attention output fixed reduced correct last-letter predictions from 764 to 56 out of 768. First-letter accuracy stayed at 768/768. An exploratory recount found 698 predictions of the opposite ending and zero for either rotation control. Swapping four filtered values and the gate reproduced the head’s relative score effect in eight B/D conditions. The responsible residual components remain unknown.
