@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>38층 MLP의 네 요소 · Cale 433–435</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#152e32;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{width:min(1040px,94%);margin:38px auto}small,footer,.note{font-size:14px;color:#476265}
+header small{font-weight:700;letter-spacing:1.5px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(25px,4vw,39px);line-height:1.27;letter-spacing:-.05em;margin-top:5px}h2{font-size:20px;letter-spacing:-.03em}
+section,.filters{background:white;border:1px solid #d7e1de;border-radius:15px;padding:21px;margin:16px 0}
+.filters{color:#e7f4ed;background:#123b40;display:flex;flex-wrap:wrap;gap:16px;align-items:end}
+label,legend{font-size:14px;font-weight:600}select{font:inherit;display:block;min-height:38px;border:0;border-radius:7px;padding:0 8px;color:#14373a;background:#fff;margin-top:4px}
+fieldset{border:0;padding:0;margin:0;min-width:0}fieldset div{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}fieldset label{padding:7px 8px;background:#275055;border-radius:7px;cursor:pointer}fieldset label:has(input:checked){background:#bde9d7;color:#103a3e}input{accent-color:#0c6056;vertical-align:middle;margin:0 3px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.track{height:24px;background:linear-gradient(to right,#eff2f2 49.8%,#658287 49.8% 50.2%,#eff2f2 50.2%);position:relative;border-radius:4px;margin:6px 0 12px}.track i{height:14px;position:absolute;top:5px;border-radius:3px}.track em{height:100%;position:absolute;width:3px;background:#182c32;transform:translateX(-50%)}
+.a{background:#087b6b}.c{background:#bc5922}strong{color:#066358}.num{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.num b{font-size:18px}
+#lead{font-weight:650;background:#edf6f2;border-radius:9px;padding:11px 14px;margin-top:5px}table{border-collapse:collapse;font-size:15px;width:100%;margin-bottom:9px}th,td{padding:9px 5px;border-bottom:1px solid #e2ebe8;text-align:right}th{font-size:13px;color:#466365}th:first-child,td:first-child{text-align:left;font-weight:600}td:first-child{color:#133c40}
+a{color:#11665b}footer{padding-bottom:24px}aside{padding:15px 0 0}#axis{display:flex;justify-content:space-between;font-size:13px;color:#4e6666}p:last-child{margin-bottom:0}
+@media(max-width:780px){.cols{grid-template-columns:1fr;gap:14px}section,.filters{padding:14px}main{margin-top:20px}.filters{gap:12px}table{font-size:14px}td,th{padding:8px 3px}.num{font-size:14px}.num b{font-size:16px}fieldset label{font-size:13px;padding:8px 5px}.filters label{flex:auto}select{width:100%}}
+
+.filters{gap:18px}fieldset label{display:flex;align-items:center;min-height:42px;font-size:16px;padding:8px 12px;background:#ebece8}
+fieldset label:has(input:checked){background:#d7eee8}
+fieldset input{margin-right:7px;width:17px;height:17px}
+.options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+#stats{margin-top:18px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.metric{padding:14px 16px;border:1px solid #d7e1de;border-radius:12px}
+.metric strong{display:block;line-height:1.15;margin:6px 0;color:#113d3d;font-size:30px}
+.strip{height:10px;margin:10px 0;display:flex;border-radius:18px;overflow:hidden;background:#dfdfdb}
+.strip i{display:block;height:100%}.pass{font-size:13px;font-weight:500;background:#e4eee7;border-radius:8px;padding:2px 6px}
+legend{color:#234646;font-size:16px}h2{margin-top:3px}#caption{margin-top:14px;color:#315958}
+@media(max-width:720px){.options{grid-template-columns:1fr 1fr}.metric{padding:8px 10px}.metric strong{font-size:23px}.metric span{font-size:13px}fieldset label{font-size:14px;padding:5px 7px}fieldset{min-width:0}.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}.filters label{min-width:0}td,th{font-size:13px;padding:8px 3px}.columns{gap:7px}.note{font-size:13px}}
+</style>
+<main>
+<header><small>CALE　 /　 QWEN4-35B-A3B　 /　 433–435</small>
+<h1>38층의 어느 계산이 정답을 지킬까?</h1>
+<p>마지막 글자를 묻는 모델에 반대 글자의 신호를 넣었습니다. 입력 신호를 바꾼 상태에서 38층 MLP의 각 요소가 반응하도록 두거나 원래 값으로 고정해 보세요.</p></header>
+<div class="filters">
+<label>목록 조건<select id="group"><option value="AC">A·C　일반</option><option value="AC_BD">A·C　B·D 시작</option><option value="BD">B·D　일반</option></select></label>
+<label>신호 이동<select id="level"><option value="core">목록별 교환</option><option value="36">거리 36</option></select></label>
+<label>39층의 기여<select id="path"><option value="live">재계산</option><option value="held">원래 값 고정</option></select></label>
+<label>질문 문구<select id="phrase"><option value="all">네 문구 전체</option><option>copy.Reply</option><option>copy.Answer</option><option>report.Reply</option><option>report.Answer</option></select></label>
+</div>
+<section>
+<fieldset><legend>체크한 요소만 새 신호에 반응합니다</legend>
+<div class="options">
+<label><input id="m1" type="checkbox" checked>전문가 입력</label>
+<label><input id="m2" type="checkbox" checked>선택과 비율</label>
+<label><input id="m4" type="checkbox" checked>공유 전문가</label>
+<label><input id="m8" type="checkbox" checked>주입 계수</label></div>
+</fieldset>
+<p class="note">선택된 전문가 8개의 계산 결과를 각 비율로 합칩니다. 공유 전문가의 기여를 더한 다음, 네 개의 주입 계수를 곱해 네 갈래의 상태에 반영합니다.</p>
+<div class="columns" id="stats" aria-live="polite"></div>
+<p id="caption"></p>
+<p class="note">막대는 개입 전 정답 중 정답을 지킨 비율(청록), 상대 글자가 단독 1위가 된 비율(주황), 다른 글자 또는 동점 비율(회색)입니다. 아래 두 표는 위 체크 상태와 관계없이 모든 조합을 비교합니다.</p>
+</section>
+<section>
+<h2 id="question"></h2>
+<p class="note">다른 요소는 재계산하고 해당 부분만 고정했다가 다시 엽니다. ‘복원’은 상대가 1위였던 문항 중 원래 정답이 단독 1위로 돌아온 횟수입니다. 점수는 두 글자 간 우위의 변화량입니다.</p>
+<table><thead><tr><th>다시 연 부분</th><th>점수</th><th>복원</th><th>회전 대조<br>통과</th><th>첫 글자 대조<br>까지 통과</th></tr></thead><tbody id="drops"></tbody></table>
+<p class="note">회전 대조는 같은 길이의 다른 방향을 썼을 때보다 점수 회복이 큰지 두 지점에서 비교합니다. 첫 글자 대조는 질문의 대상 위치를 바꿔도 생기는 효과를 점검합니다. 통과 수의 분모는 선택한 질문 문구 수입니다.</p>
+</section>
+<section>
+<h2>여는 순서를 바꿔도 기여하는가?</h2>
+<p class="note">네 요소를 차례로 여는 24가지 순서에서 각 요소가 정답과 상대 사이의 점수 차이를 얼마나 늘렸는지 평균했습니다. 양수는 정답에 유리한 변화입니다.</p>
+<table><thead><tr id="labels"></tr></thead><tbody id="average"></tbody></table>
+<p class="note">질문마다 새 목록 96쌍을 사용하고, 같은 목록을 네 가지 문구에서 반복했습니다. 표의 평균은 설명용이며 검정은 문구별로 따로 했습니다. 일반 조건의 첫 글자는 E∼Z 중 하나입니다.</p>
+</section>
+<footer><a href="PIVOT_GROVE.md">해석과 한계</a> · <a href="pivot-grove.json">검정 결과</a> · <a href="pivot-elm.html">이전 실험</a></footer></main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const el=k=>document.getElementById(k),data=JSON.parse(el("data").textContent);
+const sum=(a,f)=>a.reduce((s,x)=>s+Number(f(x)),0);
+const fmt=x=>x.toFixed(2).replace("-0.00","0.00").replace("-","−");
+const row=a=>"<tr>"+a.map(v=>"<td>"+v+"</td>").join("")+"</tr>";
+function render(){
+ const group=el("group").value,path=el("path").value,level=el("level").value,phrase=el("phrase").value;
+ const frames=Object.entries(data).filter(([k])=>k.startsWith(group+".")&&(phrase==="all"||k===group+"."+phrase)).map(([k,v])=>v);
+ const series=frames.map(f=>f[level][path]),n=series.length;
+ const mask=[1,2,4,8].reduce((s,k)=>s+(el("m"+k).checked?k:0),0);
+ const tally=(m,k,j)=>sum(series,x=>x.masks[m][k][j]);
+ const letters=group.slice(0,2).split("");
+ el("stats").innerHTML=letters.map((ch,j)=>{
+    const clean=sum(frames,x=>sum(x.native,z=>z[j])),kept=tally(mask,"C",j),wrong=tally(mask,"T",j);
+    return '<div class="metric"><b>'+ch+' 정답 유지</b><strong>'+kept+' / '+clean+'</strong><div class="strip"><i class="a" style="width:'+100*kept/clean+'%"></i><i class="c" style="width:'+100*wrong/clean+'%"></i></div><span>'+letters[1-j]+'로 바뀜 '+wrong+'회<br>동점·다른 답 '+(clean-kept-wrong)+'회</span></div>';
+ }).join("");
+ const [a,b]=letters;
+ el("caption").textContent=b+" → "+a+" 전환은 모두 고정하면 "+tally(0,"T",1)+"회, 현재 선택은 "+tally(mask,"T",1)+"회, 모두 다시 계산하면 "+tally(15,"T",1)+"회입니다.";
+ el("question").textContent="어느 부분을 다시 열 때 "+b+"가 돌아올까?";
+ const factors=[["input","전문가 입력",1],["route","선택과 비율",2],["shared","공유 전문가",4],["gain","주입 계수",8]];
+ el("drops").innerHTML=[["whole","전체",15],["value","출력 벡터",7],...factors].map(([k,label,bit])=>{
+   const parts=series.map(z=>z.blocks[k]),votes=key=>sum(parts,z=>z.criteria.Y[key])+" / "+n;
+   return row([label,fmt(sum(parts,z=>z.increase[1])/n),sum(parts,z=>z.recover[1])+" / "+tally(15-bit,"T",1),votes("input"),votes("task")]);
+ }).join("");
+ el("labels").innerHTML=["요소",a+" 정답",b+" 정답",b+" − "+a].map(s=>"<th>"+s+"</th>").join("");
+ el("average").innerHTML=factors.map(([k,label])=>{
+    const [x,y]=[0,1].map(j=>sum(series,v=>v.order[k][j])/n);
+    return row([label,fmt(x),fmt(y),fmt(y-x)]);
+ }).join("");
+}
+for(const id of ["group","level","phrase","path","m1","m2","m4","m8"])el(id).addEventListener("change",render);
+render();
+</script></html>

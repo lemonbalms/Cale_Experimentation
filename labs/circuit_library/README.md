@@ -1,5 +1,9 @@
 # Circuit library · Qwen4
 
+[Studies 433–435](experiments/cale/PIVOT_GROVE.md) · [Explore all 16 combinations](experiments/cale/pivot-grove.html) · [Reproduce](REPRODUCE.md#crossed-mlp38-components)
+
+On fresh A/C lists starting outside A–D, freezing only the layer 38 shared expert after an axis swap left 102 C answers switched to A. Reopening it restored 87 of those answers with layer 39 live. Recovery of the C versus A score gap passed both sets of rotation controls and the first-letter control in all four wordings. Suppression of actual switches passed in three.
+
 [Studies 430–432](experiments/cale/PIVOT_ELM.md) · [Explore the eight paths](experiments/cale/pivot-elm.html) · [Reproduce](REPRODUCE.md#matched-contexts-and-directional-path-effects)
 
 With layer 39 live, holding the layer 38 MLP contribution at its original value let an axis swap switch 150 C answers to A on lists starting outside A–D. Recomputing that contribution returned 134 of the same prompts to C. Equal-distance edits also affected A/C scores on the first-letter control. The frozen B/D readout restored 576 of 581 live switches and all 602 clamped switches on new lists.

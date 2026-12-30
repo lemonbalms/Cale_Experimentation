@@ -1,5 +1,9 @@
 # 회로 도서관 실험
 
+[433~435번 결과](experiments/cale/PIVOT_GROVE.md) · [네 요소의 조합 비교](experiments/cale/pivot-grove.html) · [재현 절차](REPRODUCE.md#crossed-mlp38-components)
+
+일반 A·C 목록에서 한 방향을 교환하고 39층을 다시 계산할 때, 38층 공유 전문가만 고정하면 C가 A로 102회 바뀌었다. 고정을 풀자 87회가 C로 돌아왔다. C 점수의 상대적 회복은 네 문구 모두에서 대조를 통과했고, 실제 전환 억제는 세 문구에서 통과했다.
+
 [430~432번 결과](experiments/cale/PIVOT_ELM.md) · [세 연산 비교](experiments/cale/pivot-elm.html) · [재현 절차](REPRODUCE.md#matched-contexts-and-directional-path-effects)
 
 39층을 재계산하고 38층 MLP 기여를 고정했을 때, E∼Z로 시작하는 목록에서 C가 A로 150회 바뀌었다. 고정을 풀자 그중 134회가 C로 돌아왔다. 거리를 고정한 개입은 첫 글자 질문의 A·C 점수에도 영향을 줬다. 새 B·D 문항에서 이전 출력 편집은 뒤층 재계산에서 576/581회, 고정에서 602/602회 바뀐 답을 복원했다.
