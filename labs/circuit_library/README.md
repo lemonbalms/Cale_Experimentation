@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 585–588](experiments/cale/PIVOT_CHERVIL.md) · [Reproduction](REPRODUCE.md#shared-channel-responses). A frozen 8,360-byte reader of the layer 39 shared input distinguished B from non-B targets on 3,072/3,072 new prompts. Joint B-logit sign prediction missed the per-slice criterion. Exchanging both pre-product baselines reversed modulation at both D placements.
+
 [Studies 581–584](experiments/cale/PIVOT_CAPER.md) · [Reproduction](REPRODUCE.md#shared-context-paths). The layer 38 post-attention residual carried most of the projected change on D-requesting BD and DB prompts. Swapping both factors of two shared channels reversed the B-logit contrast. Strict accuracy gains remain unconfirmed.
 
 [Studies 577–580](experiments/cale/PIVOT_DILL.md) · [Reproduction](REPRODUCE.md#shared-direction-library). Orientation reversed B-logit modulation at both fixed lengths on D-requesting BD and DB prompts. Two frozen four-number codes transferred to new stems in the same checkpoint. Their effects depended on the receiving context. Adding either to the original input left strict correctness unchanged.

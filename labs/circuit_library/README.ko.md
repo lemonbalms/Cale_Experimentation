@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[585~588번 두 채널의 반응과 B 판독](experiments/cale/PIVOT_CHERVIL.md) · [재현 절차](REPRODUCE.md#shared-channel-responses). 39층 140번 채널에서 뽑은 8,360바이트 판독기가 새 입력 3,072개에서 정답이 B인지 구별했다. 두 채널이 함께 바꾸는 B 점수의 방향은 3,042개가 맞았고 사전 기준에 미달했다.
+
 [581~584번 경로와 두 채널 곱셈](experiments/cale/PIVOT_CAPER.md) · [재현 절차](REPRODUCE.md#shared-context-paths). D를 묻는 두 위치에서 38층 잔차가 네 좌표 변화를 주로 전달했다. 같은 두 신호가 B 점수를 바꾸는 방향은 39층 두 채널의 게이트와 입력값을 함께 바꿨을 때 뒤집혔다. 정답률 개선은 확인되지 않았다.
 
 [577~580번 신호의 방향과 재사용](experiments/cale/PIVOT_DILL.md) · [재현 절차](REPRODUCE.md#shared-direction-library). D를 물은 BD·DB에서 길이가 같아도 방향을 바꾸면 B 점수 변화가 반전됐다. 이전 문항에서 추출한 네 숫자씩 두 신호를 독립 어댑터로 재적용했다. 받는 문맥에 따라 부호가 달라지며 단독 정답 판정은 바뀌지 않았다.

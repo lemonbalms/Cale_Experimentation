@@ -2,6 +2,47 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Shared channel responses
+
+[Studies 585–588](experiments/cale/PIVOT_CHERVIL.md) separate two product changes with unedited host products fixed. Reproduce [581–584](#shared-context-paths) first. Keep OUT pointed at the preceding private run and SUMAC_PRIVATE at the directory containing the bounds from [569–572](#shared-channel-roles). Use the same Linux Bash working tree and environment. Do not publish the extracted rows or individual measurements.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_chervil*.py
+PREVIOUS=$OUT
+OUT=$(mktemp -d)
+dest=experiments/cale
+data=$dest/pivot-585
+mkdir "$OUT/private" "$data"
+PAIR_DIR="$PREVIOUS/private"
+cp "$PAIR_DIR"/path-[012].safetensors "$PAIR_DIR"/bank.safetensors "$PAIR_DIR"/library.json "$OUT/private/"
+run_stage() {
+  pids=""
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_chervil_$1" "$data" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+    pids="$pids $!"
+  done
+  rc=0
+  for pid in $pids; do wait "$pid" || rc=1; done
+  test "$rc" = 0
+}
+sha256sum "$OUT/private"/bank.safetensors "$OUT/private"/library.json > "$OUT/before.sha256"
+run_stage gpu
+sha256sum -c "$OUT/before.sha256"
+run_stage replay
+sha256sum -c "$OUT/before.sha256"
+python -m experiments.cale.pivot_chervil_check "$dest" "$OUT/private" "$SUMAC_PRIVATE" > "$data/reader-check.json"
+python -m experiments.cale.pivot_chervil_report > "$dest/pivot-chervil.json"
+python -m pytest -q tests/test_cale_pivot_chervil*.py
+python -m experiments.cale.pivot_chervil_errors > "$data/discrepancies.json"
+python -m experiments.cale.pivot_chervil_view > "$dest/pivot-chervil.html"
+node tests/test_cale_pivot_chervil_view.cjs
+```
+
+In the [protocol](experiments/cale/pivot_chervil.py) H means a product change from the current cue, O the opposite cue, Z a zero change. The first channel is 223, the second 140. Inspect single replacements and direct differences for necessity and sufficiency of a sign reversal, separately from single-channel deletion and recovery. Reconstruct the products at BF16 precision and all 70,656 one-sided tests. The [extracted reader](experiments/cale/pivot_chervil_reader.py) takes only the native shared input and a sealed pair of rows with four offsets. Check the three readout criteria separately across all 32 slices. The discrepancy analysis is exploratory. The retrospective check on NB and ND is outside the prospective sample.
+
 ## Shared context paths
 
 [Studies 581–584](experiments/cale/PIVOT_CAPER.md) use 192 new stems in 3,072 prompts. Complete [577–580](#shared-direction-library) first in a disposable checkout. Leave OUT set to the previous private run directory and retain the previous data, checkpoint, tokenizer and environment. Use Bash on Linux. The sealed library digest in the [protocol](experiments/cale/pivot_caper.py) must match exactly. Record any differences as a separate replication.
