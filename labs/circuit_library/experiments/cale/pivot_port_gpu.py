@@ -134,7 +134,7 @@ def step(layer, lm, head, i, trial, control=ferry.reflect):
 
 
 @torch.inference_mode()
-def compute(packed, source, job, callback):
+def compute(packed, source, job, callback, *, prompts=None):
     spec = p.spec()
     parent = p.ROOT / "pivot-ledger.json"
     prior = preflight.read(parent)
@@ -164,7 +164,7 @@ def compute(packed, source, job, callback):
         "38 source",
     )
     weights["source38"] = ferry.edit.digest(orig)
-    seq = p.p.encode(tok, p.layout(job))
+    seq = p.p.encode(tok, p.layout(job)) if prompts is None else prompts(tok)
     trials = []
     for row in seq:
         b, rb = [base.batch(lm, x) for x in (row, row[-17:] + row[:-17])]

@@ -2,6 +2,71 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Head selection and fresh six-item lists
+
+[Studies 388 and 389](experiments/cale/PIVOT_PRISM.md) separate a single layer 38 head, the complementary 31 heads, a full value exchange and a full attention write. Study 388 reuses the five-item lists from 386. Both rankings independently chose head 5. Study 389 uses two new sets of 96 pairs. From `labs/circuit_library`, use the CPU environment and Node.js described below. The report checks the original scores and regenerates both bootstrap tails. Use one BLAS thread.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+for name in prism splithead; do
+  python -m "experiments.cale.pivot_${name}" > "$OUT/pivot-$name-inputs.json"
+  python -m "experiments.cale.pivot_${name}_report" > "$OUT/pivot-$name.json"
+  for suffix in -inputs.json .json; do
+    cmp "$OUT/pivot-$name$suffix" "experiments/cale/pivot-$name$suffix"
+  done
+done
+for name in prism; do
+  python -m "experiments.cale.pivot_${name}_view" > "$OUT/pivot-$name.html"
+  cmp "$OUT/pivot-$name.html" "experiments/cale/pivot-$name.html"
+  node "tests/test_cale_pivot_${name}_view.cjs"
+done
+python -m pytest -q tests/test_cale_pivot_prism*.py tests/test_cale_pivot_splithead*.py
+```
+
+For a GPU rerun follow the model setup for [384–387](#from-attention-to-the-final-gate) and set `PACKED` and `SOURCE` to absolute paths. The script uses one visible CUDA device and copies the frozen reference scores into a new directory. The gate moments must agree exactly with the 386 FP32 calculation. Rerunning the model is required to test non-final expert reuse, permutation and state restoration. The full 32-head exchange must reproduce the 386 value-only scores. Stop if the head selection changes.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/unused"
+for n in 384 385 386; do
+  cp -R "experiments/cale/pivot-$n" "$OUT/"
+done
+cp experiments/cale/pivot-ledger.json "$OUT/"
+for name in ferry ledger port prism splithead; do
+  cp "experiments/cale/pivot-$name-inputs.json" "$OUT/"
+done
+python - "$OUT" "$PACKED" "$SOURCE" <<'PY'
+import json, subprocess, sys
+from pathlib import Path
+from importlib import import_module
+root, packed, source = map(Path, sys.argv[1:])
+for i, name in enumerate(("prism","splithead"),388):
+    ident = "experiments.cale.pivot_" + name
+    dest = root / f"pivot-{i}"
+    dest.mkdir()
+    for j in range(3):
+        code = """
+import importlib, sys, torch
+from pathlib import Path
+module = importlib.import_module(sys.argv[1])
+module.p.ROOT = Path(sys.argv[2])
+module.port.p.ROOT = module.p.ROOT
+torch.set_num_threads(2)
+module.run(*map(Path,sys.argv[3:7]),int(sys.argv[7]))
+"""
+        subprocess.run([sys.executable,"-c",code,ident+"_gpu",root,dest,packed,source,root/"unused",str(j)],check=True)
+    out = root / f"pivot-{name}.json"
+    report = import_module(ident+"_report").main(root)
+    with out.open("x") as fp:
+        print(json.dumps(report, indent=2, allow_nan=False), file=fp)
+    print(name, "published match", out.read_bytes()==(Path("experiments/cale")/out.name).read_bytes())
+PY
+```
+
 ## From attention to the final gate
 
 [Studies 384–387](experiments/cale/PIVOT_FERRY.md) follow the activated gate at input 241 of the last shared expert. Study 384 tests a specific head pair. The survey in 385 uses the same prompts. Study 386 tests the selected site on new stems. Its source control misses the angle criterion. Study 387 tests alternative controls on exactly the same items. Start in `labs/circuit_library` with the [CPU requirements](README.md) and Node.js. The first block reconstructs the results from the scores and scalar summaries. It does not check the hidden-state equalities that require the model.

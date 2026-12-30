@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>38층의 헤드와 39층의 두 입력 · Cale</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#183638;font:16px/1.57 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}main{width:min(1030px,94%);margin:2rem auto 4rem}h1,h2,p{margin:0 0 .7rem}h1{font-size:clamp(1.65rem,4.2vw,2.7rem);line-height:1.23;letter-spacing:-.04em}h2{font-size:1.25rem;letter-spacing:-.025em}small,.note,figcaption{color:#496261;font-size:.92rem}.mark{color:#116851;letter-spacing:.09em;font-weight:700}section{border:1px solid #cddbd5;background:white;padding:clamp(.9rem,2vw,1.7rem);border-radius:1rem;margin:1rem 0}header,.filters{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.filters{justify-content:flex-start}select{color:inherit;font:inherit;background:white;border:1px solid #afc6bd;padding:.45rem;border-radius:.4rem}label{display:inline-flex;gap:.4rem;align-items:center}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #2a5dab}#heads{display:grid;grid-template-columns:repeat(8,1fr);gap:.42rem;margin:1rem 0}#heads button{border:2px solid transparent;border-radius:.45rem;background:#f0f3ef;padding:.45rem .2rem;font:inherit;font-size:.9rem;color:inherit}#heads b{display:block;font-size:.8rem;color:#385956}#heads [aria-pressed=true]{border-color:#073936}#heads i{height:6px;display:block;background:linear-gradient(90deg,transparent 49%,#9caaa5 49% 51%,transparent 51%);margin:.4rem 0;position:relative}#heads em{height:100%;position:absolute;border-radius:2px}.flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;margin:.8rem 0}.flow>div{background:#eff4ef;border-radius:.5rem;padding:.7rem}.flow strong{display:block;font-size:1.22rem}#picked,#verdict{font-weight:600;color:#114e44;background:#edf7f2;padding:.7rem .9rem;border-left:3px solid #127d68;margin:.8rem 0}.scroll{overflow:auto}table{border-collapse:collapse;text-align:right;font-size:.93rem;white-space:nowrap;width:100%}th,td{padding:.57rem .5rem;border-bottom:1px solid #deebe3}th:first-child,td:first-child{text-align:left}thead{color:#465f60}tbody tr:nth-child(2n){background:#f9faf7}a{color:#0a615b}.pos{color:#0b6d58}.neg{color:#9e4322}footer{margin:1rem 0} @media(max-width:680px){#heads{grid-template-columns:repeat(4,1fr)}.flow{font-size:.86rem;gap:.3rem}.flow>div{padding:.42rem}.flow strong{font-size:.96rem}main{margin-top:1rem}section{padding:.85rem}}
+</style>
+<main>
+<p class="mark">CALE　/　QWEN4　·　388 — 389</p>
+<h1>38층의 어느 헤드가 39층 241번을 움직일까?</h1>
+<p>끝 글자만 J와 B 또는 J와 D로 다른 목록을 짝지었습니다. J 문항의 내부 신호를 상대 문항의 신호로 바꾼 뒤, 답변 직전의 상태와 정답 점수를 추적합니다.</p>
+<div class="filters">
+<label>비교 <select id="panel"><option value="JB">J ↔ B</option><option value="JD">J ↔ D</option></select></label>
+<label>지시 <select id="frame"><option value="last">마지막 항목 복사</option><option value="paraphrase">마지막 항목 · 다른 표현</option><option value="first">첫 항목 복사</option></select></label>
+</div>
+<section>
+<header><h2>01　헤드별 반응 · 기존 다섯 글자 72쌍</h2>
+<label>측정값 <select id="factor"><option value="gate">게이트 g</option><option value="up">상향 투영 u</option><option value="product">곱 g × u</option></select></label></header>
+<p class="note">숫자는 상대 문항과의 원래 차이를 기준으로 계산한 이동률입니다. <span class="pos">오른쪽은 상대 방향</span>, <span class="neg">왼쪽은 반대 방향</span>입니다. 100%면 원래 차이만큼 이동한 셈입니다. 각 헤드를 눌러 두 입력과 곱을 함께 보세요.</p>
+<div id="heads"></div>
+<div id="picked" aria-live="polite"></div>
+<small>두 종류의 마지막 항목 지시와 두 글자 조합에서 가장 낮은 이동률을 비교했습니다. 게이트와 상향 투영에서 모두 5번이 뽑혔습니다. 곱과 정답률은 선택 기준에서 제외했습니다.</small>
+</section>
+<section>
+<header><h2>02　새 여섯 글자 96쌍에서 다시 시험</h2>
+<label>교환 범위 <select id="site"><option value="h5">5번 헤드</option><option value="stream">38층 어텐션 전체 출력</option></select></label></header>
+<div class="flow" id="flow"></div>
+<p id="verdict" aria-live="polite"></p>
+<p class="note" id="baseline"></p>
+<p class="note">정답 여유는 지시한 글자와 가장 높은 다른 후보 간의 점수 차입니다. 동점은 정답에서 뺐습니다. 이식은 원래 상태에 교환 후의 값을 넣고, 복원은 교환 후 상태에 원래 값을 돌려놓습니다. 각 변화량은 해당 출발점과 비교합니다.</p>
+<div class="scroll"><table><thead><tr><th>개입</th><th>정답 여유</th><th>변화량</th><th>정답 / 96</th><th>잃음</th><th>얻음</th></tr></thead><tbody id="totals"></tbody></table></div>
+<p class="note" id="extra"></p>
+</section>
+<footer><a href="PIVOT_PRISM.md">판정과 한계</a>　·　<a href="pivot-prism.json">탐색 원자료 집계</a>　·　<a href="pivot-splithead.json">새 문항 검정 결과</a>　·　<a href="pivot-port.html">앞선 실험</a></footer>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), d=JSON.parse($("data").textContent);
+let picked=d.choice.gate;
+const tags={gate:"게이트",up:"상향 투영",product:"곱"}, signed=(n,digits=3)=>(n>0?"+":"")+n.toFixed(digits), pct=n=>signed(n*100,2)+"%";
+function render(){
+ const frame=$("frame").value,k=$("panel").value+"."+frame,field=$("factor").value,site=$("site").value;
+ const survey=d.survey[k],cell=d.cells[k],ref=cell.ratio[site],labels=Object.keys(tags);
+ const scale=Math.max(.0001,...survey.map(x=>Math.abs(x[field])));
+ $("heads").innerHTML=survey.map((x,i)=>{
+   const v=x[field],w=48*Math.abs(v)/scale;
+   return '<button data-head="'+i+'" aria-pressed="'+(i===picked)+'"><b>'+i+'번</b><i><em style="left:'+(v<0?50-w:50)+'%;width:'+w+'%;background:'+(v<0?"#b95531":"#0d816a")+'"></em></i>'+pct(v)+'</button>';
+ }).join("");
+ $("picked").textContent=picked+"번　"+labels.map(t=>tags[t]+" "+pct(survey[picked][t])).join("　·　");
+ $("flow").innerHTML=labels.map(t=>'<div>'+tags[t]+'<strong>'+pct(ref[t])+'</strong></div>').join("");
+ const path=v=>["gate","up"].map(t=>tags[t]+(v[t+"_path"]?" 통과":" 미통과")).join(" · ");
+ $("baseline").textContent=cell.eligible?"기본 성능 기준을 통과했습니다. 다른 표현에서는 원래 정답 수가 부족해 네 조건 전체의 재현 판정은 보류했습니다.":"교환 전부터 J 정답이 96개 중 "+cell.outcomes.clean.wins+"개로 기준인 80개보다 적었습니다. 아래는 참고용 관측값입니다.";
+ $("verdict").textContent=frame==="first"?"첫 글자가 정답인 대조 조건입니다. 마지막 글자의 영향이 지시에 따라 달라지는지 비교합니다.":"점수 경로 판정　이 조건에서 "+path(cell.decisions[site])+"　/　네 조건 종합 "+path(d.verdict[site]);
+ const rows=[["원래 상태","clean"],["선택한 교환",site],["직각 대조 +",site+".positive"],["직각 대조 −",site+".negative"],["게이트 이식",site+":insert.gate"],["게이트 복원",site+":repair.gate"],["상향 투영 이식",site+":insert.up"],["상향 투영 복원",site+":repair.up"],["둘 다 이식",site+":insert.both"],["둘 다 복원",site+":repair.both"],["32개 헤드 교환","all"],["5번 빼고 교환","rest5"]];
+ $("totals").innerHTML=rows.map(([name,id])=>{const v=cell.outcomes[id];return "<tr><td>"+name+"</td><td>"+v.lead.toFixed(3)+'</td><td class="'+(v.lead_shift<0?"neg":"pos")+'">'+signed(v.lead_shift)+"</td><td>"+v.wins+"</td><td>"+v.lost+"</td><td>"+v.gained+"</td></tr>"}).join("");
+ $("extra").textContent="32개 헤드 교환은 원래 문항의 주입 계수를 유지합니다. 전체 출력 교환은 상대 문항의 주입 계수도 가져옵니다. 두 직각 대조는 원래 교환과 같은 크기로 서로 반대 방향을 시험합니다. 정답 수에 대한 검정은 점수 판정과 별개입니다.";
+}
+$("heads").addEventListener("click",e=>{const b=e.target.closest("button");if(b){picked=Number(b.dataset.head);render();$("heads").children[picked].focus({preventScroll:true});}});
+for(const k of ["frame","factor","panel","site"])$(k).addEventListener("change",render);
+render();
+</script></html>

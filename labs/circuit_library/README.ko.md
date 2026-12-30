@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+**[5번 헤드와 두 입력의 반대 효과](experiments/cale/PIVOT_PRISM.md)**　32개 헤드를 비교해 241번의 두 입력 모두에서 5번을 골랐다. 새 192쌍의 기본 지시에서 게이트만 복원하면 J의 점수가 올랐고 두 입력을 함께 복원하면 내려갔다. 5번 교환만으로 단독 정답 여부는 바뀌지 않았다. 다른 표현의 기본 성능이 미달해 전체 재현은 보류했다. [헤드 비교](experiments/cale/pivot-prism.html) · [재현 절차](REPRODUCE.md#head-selection-and-fresh-six-item-lists)
+
 **[38층 어텐션에서 39층 게이트까지](experiments/cale/PIVOT_FERRY.md)**　잔차에 더한 80개 출력에서 38층 어텐션을 골랐다. 새 문항 144쌍에서 39층 241번 게이트만 복원하니 잃었던 J 정답 15개 중 5개가 돌아왔다. 최초 대조가 방향 기준에 실패했다. 같은 문항의 직각 대조 두 개로 점수 경로를 확인했고, 단독 정답의 복원 기준은 통과하지 못했다. [80개 출력 지도](experiments/cale/pivot-port.html) · [34층 비교](experiments/cale/pivot-ferry.html) · [재현](REPRODUCE.md#from-attention-to-the-final-gate)
 
 **[241번 입력과 J의 점수](experiments/cale/PIVOT_QUILL.md)**　새 J·K 목록 192쌍에서 39층의 한 열을 지웠다. 마지막 글자를 묻는 두 표현 모두 J의 정답 여유가 K보다 더 줄었다. 게이트와 상향 투영 값을 따로 교환하면 여유가 반대 방향으로 움직였다. 단독 정답 손실은 재현 기준을 충족하지 못했다. 복원 시 1,152회 모두 원래 상태와 점수가 일치했다. [문항 비교](experiments/cale/pivot-duet.html) · [512개 열](experiments/cale/pivot-quill.html) · [J와 K 검산](REPRODUCE.md#a-prospective-test-of-channel-241) · [가중치 검산](REPRODUCE.md#layer-39-columns-and-restored-coordinates)
