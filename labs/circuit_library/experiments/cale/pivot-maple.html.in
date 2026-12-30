@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404번의 부호와 실제 답 · Cale 445–448</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5ef;color:#193637;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{width:min(1040px,100%);margin:auto;padding:24px 18px 54px}
+header,section,.filters{border-radius:16px;padding:20px 26px;margin-bottom:15px;background:white;border:1px solid #dde5dd}
+header{background:#113c3b;color:white;border:0;padding:28px}
+header small{color:#c3eecc;letter-spacing:1px}h1,h2,p{margin:0}h1{font-size:clamp(23px,4vw,35px);letter-spacing:-.03em;margin:6px 0}
+h2{font-size:21px;letter-spacing:-.02em;margin-bottom:6px}h2 span{font-size:15px;color:#087764;margin-right:10px}
+p{max-width:59em}header p{color:#d6e9e1}.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:15px 22px}
+label{font-size:14px;font-weight:650;min-width:0}select{display:block;width:100%;margin-top:3px;font:inherit;font-weight:500;border:1px solid #bbcec4;border-radius:7px;color:#123e39;background:#f6faf7;padding:9px 7px}
+select:focus-visible{outline:3px solid #c59335}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}table{border-collapse:collapse;text-align:right;width:100%;margin:14px 0;font-size:15px}
+th,td{padding:7px 8px;border-bottom:1px solid #e0e9e2}th{font-size:14px;color:#465f5d;background:#f5f8f5}th:first-child,td:first-child{text-align:left}
+.em{background:#e8f3ef}#chart svg{display:block;width:100%;max-height:265px}#chart{text-align:center;color:#446665;font-size:14px}
+.key{display:flex;gap:15px;justify-content:center}.green{color:#006959}.rust{color:#a34419}
+.note,footer{color:#486261;font-size:14px;margin:10px 0 0}.box{padding:12px 15px;background:#edf5ee;border-radius:9px;margin:10px 0;font-weight:560}
+.bars{margin-top:12px}.bar{display:grid;grid-template-columns:115px 1fr 72px;align-items:center;gap:10px;font-size:15px;line-height:2}
+.track{height:14px;border-radius:3px;background:linear-gradient(to right,#edf1ef 49.7%,#9daea9 49.7% 50.3%,#edf1ef 50.3%);position:relative}
+.track i{position:absolute;height:100%;border-radius:2px}.bar b{text-align:right}
+.bar i.pos{background:#087866}.bar i.neg{background:#b4572a}
+h3{font-size:15px;margin:12px 0 4px}a{color:#006758}footer{padding:4px 6px}
+@media(max-width:730px){main{padding:10px}.filters{grid-template-columns:1fr 1fr;padding:12px}.layout{grid-template-columns:100%;gap:0}section,header{padding:15px}body{font-size:15px}h2{font-size:18px}.bar{grid-template-columns:94px 1fr 55px;gap:6px;font-size:13px}th,td{font-size:13px;padding:6px 3px}#chart svg{max-height:220px}.note{font-size:13px}}
+</style>
+<main>
+<header><small>CALE　 /　 QWEN4-35B-A3B　 /　 445–448</small>
+<h1>404번 채널을 바꾸면 답은 어디서 달라질까?</h1>
+<p>여섯 글자 목록의 끝을 묻습니다. 38층에서 두 목록의 신호를 옮긴 뒤, 공유 전문가의 404번 값과 39층의 계산을 한 부분씩 바꿉니다.</p></header>
+<div class="filters">
+<label>목록<select id="group"><option value="AC">A·C　일반</option><option value="AC_BD">A·C　B·D 시작</option><option value="BD">B·D　일반</option></select></label>
+<label>신호 이동<select id="level"><option value="core">목록별 교환</option><option value="36">거리 36</option></select></label>
+<label>질문 문구<select id="phrase"><option value="all">네 문구 전체</option><option>copy.Reply</option><option>copy.Answer</option><option>report.Reply</option><option>report.Answer</option></select></label>
+<label>마지막 비교의 목표 점수 차<select id="target"><option value="1.5">+1.5 로짓</option><option value="3.0">+3.0 로짓</option></select></label>
+</div>
+<div aria-live="polite">
+<section><h2><span>01</span>같은 크기에서 부호만 바꾸기</h2>
+<p id="caption"></p>
+<div class="layout"><div id="chart"></div>
+<table><thead><tr><th>404번 값</th><th>점수 차</th><th>정답</th><th>반대 답</th></tr></thead><tbody id="dose"></tbody></table></div>
+<p class="box" id="sign"></p>
+<p class="note" id="scope"></p></section>
+<section><h2><span>02</span>답을 바꾸는 경로 분리하기</h2>
+<p id="rescue"></p>
+<div class="layout">
+<div><h3>404번 반응에 따른 점수 차의 변화</h3><div class="bars" id="components"></div><p class="note">같은 문항의 교환 전후 값에서 부호와 크기를 교체하는 두 순서의 평균입니다.</p></div>
+<div><h3>변화를 전달한 경로</h3><div class="bars" id="messages"></div><p class="note">나머지 신호를 고정한 뒤 다섯 신호를 바꾸는 120가지 순서의 평균입니다.</p></div>
+</div>
+<h3>39층을 다시 계산할 때 달라지는 시작 점수</h3><div class="bars" id="split"></div>
+<p class="note">404번이 반응한 상태에서 39층의 기여를 모두 교환 전으로 고정하고 하나씩 다시 계산합니다. 어텐션 변화가 뒤쪽 계산에도 들어갑니다. 위 표의 전달 기여와 구분해서 읽어 주세요. 막대 눈금은 각 묶음 안에서 같습니다.</p></section>
+<section><h2><span>03</span>출발 점수를 맞춰도 전환 횟수가 다를까?</h2>
+<p id="setup"></p>
+<table><thead><tr><th>조건</th><th>시작</th><th>고정 후</th><th>정답 → 반대 답</th></tr></thead><tbody id="margins"></tbody></table>
+<p class="box" id="support"></p><p class="note" id="control"></p>
+<p class="note">최종 출력 직전의 벡터를 목표 글자 방향으로 옮기고, 같은 이동을 404번 고정 상태에 적용했습니다. 정답을 알고 설계한 진단 실험입니다. 모든 전환은 전체 어휘에서 단독 1위가 바뀐 경우만 셉니다.</p>
+</section></div>
+<footer>한 조건에 독립 배경 96개가 있습니다. 네 문구는 같은 배경을 공유합니다. 모든 점수 단위는 로짓입니다. <a href="PIVOT_MAPLE.md">방법과 한계</a> · <a href="pivot-maple.json">검정 원자료</a></footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const el=k=>document.getElementById(k),data=JSON.parse(el("data").textContent);
+const fmt=n=>n.toFixed(2).replace("-0.00","0.00").replace("-","−");
+const put=(id,s)=>{el(id).textContent=s};
+const names={carry:"잔차 직접 전달",attention:"어텐션",routed:"선택 전문가",shared:"공유 전문가",gain:"반영 비율",sign:"부호",size:"절댓값",total:"합계"};
+function bars(id,d){
+ const max=Math.max(.001,...Object.values(d).map(Math.abs));
+ el(id).innerHTML=Object.entries(d).map(([k,v])=>{
+ const w=50*Math.abs(v)/max;return '<div class="bar"><span>'+names[k]+'</span><div class="track"><i class="'+(v<0?"neg":"pos")+'" style="left:'+(v<0?50-w:50)+'%;width:'+w+'%"></i></div><b>'+fmt(v)+'</b></div>'}).join("");
+}
+function draw(){
+ const [group,level,phrase,target]=["group","level","phrase","target"].map(k=>el(k).value);
+ const [X,Y]=group,rows=Object.keys(data).filter(k=>k.split(".")[0]===group&&(phrase==="all"||k.endsWith("."+phrase))).map(k=>data[k]);
+ const n=rows.length,items=rows.map(q=>q[level]);
+ const sum=fn=>items.reduce((x,q)=>x+fn(q),0),avg=fn=>sum(fn)/n;
+ const eligible=rows.reduce((x,q)=>x+q.original,0);
+ put("caption","그래프는 두 종류의 목록에서 "+Y+" 점수와 "+X+" 점수의 차이를 보여 줍니다. 양수면 "+Y+"가 앞섭니다. 표는 끝 글자가 "+Y+"인 경우만 보여 줍니다.");
+ const levels=[-10,-3,0,3,10],key=v=>v===0?"zero":"real."+Math.abs(v)+(v<0?".neg":".pos");
+ const xy=levels.map(v=>[v,avg(q=>q.dose[key(v)][1]),avg(q=>q.dose[key(v)][0])]);
+ const high=Math.max(1,Math.ceil(Math.max(...xy.flatMap(a=>a.slice(1).map(Math.abs)))));
+ const x=v=>215+v*16,y=v=>104-v*83/high;
+ let svg='<svg viewBox="0 0 416 230" role="img" aria-label="404번 채널 값에 따른 두 끝 글자의 평균 점수 차">';
+ for(const v of [-high,0,high])svg+='<path d="M44 '+y(v)+'H392" stroke="'+(v===0?"#8aa39a":"#dde8e0")+'"/><text x="37" y="'+(y(v)+5)+'" text-anchor="end" fill="#42605f">'+v+'</text>';
+ for(const v of levels)svg+='<text text-anchor="middle" x="'+x(v)+'" y="214" fill="#42605f">'+v+'</text>';
+ for(const j of [1,2]){const c=j===1?"#006959":"#a34419";
+ svg+='<polyline fill="none" stroke="'+c+'" stroke-width="3" '+(j===2?'stroke-dasharray="6 4"':'')+' points="'+xy.map(a=>x(a[0])+","+y(a[j])).join(" ")+'"/>';
+ for(const a of xy)svg+='<circle r="4" fill="'+c+'" cx="'+x(a[0])+'" cy="'+y(a[j])+'"><title>'+a[0]+' → '+fmt(a[j])+'</title></circle>';}
+ el("chart").innerHTML=svg+'</svg><div class="key"><b class="green">실선　끝 '+Y+'</b><b class="rust">점선　끝 '+X+'</b></div>';
+ const tr=(a,b,c,d,e=false)=>'<tr'+(e?' class="em"':'')+'><td>'+a+'</td><td>'+b+'</td><td>'+c+'</td><td>'+d+'</td></tr>';
+ el("dose").innerHTML=[...levels,"base","invert"].map(v=>{const k=typeof v==="number"?key(v):v;const s=i=>sum(q=>q.dose[k][i]);return tr(k==="base"?"자연 반응":k==="invert"?"부호 반전":v,fmt(s(1)/n),s(2),s(3),k==="base")}).join("");
+ const passes=k=>sum(q=>Number(q.sign[k]))+"/"+n;
+ put("sign","부호 대조를 통과한 문구 수는 크기 3에서 "+passes("three")+", 크기 10에서 "+passes("ten")+"입니다. 같은 부호에서 크기 효과는 음수 "+passes("negative")+", 양수 "+passes("positive")+"입니다.");
+ put("scope","표의 정답과 반대 답은 원래 "+Y+"를 맞힌 "+eligible+"회만 셌습니다. 점수 차는 "+(96*n)+"회 전체 평균입니다. 대조 판정에는 같은 길이의 직교 방향과 처음 글자 정답 유지 검사가 포함됩니다.");
+ put("rescue","404번 값을 교환 전으로 고정해 "+X+"가 된 "+sum(q=>q.dose.drop[3])+"회 중 고정을 풀자 "+sum(q=>q.restored)+"회가 "+Y+"로 돌아왔습니다.");
+ const vals=(k,ids)=>Object.fromEntries(ids.map(id=>[id,avg(q=>q[k][id])]));
+ bars("components",vals("effects",["sign","size","total"]));
+ bars("messages",vals("messages",["carry","attention","routed","shared","gain"]));
+ bars("split",vals("split",["attention","routed","shared","gain"]));
+ put("setup","404번을 고정하기 전 "+Y+"의 점수 우위를 두 경로 모두 +"+target+"로 맞췄습니다. 39층의 두 기여를 고정한 경우와 모두 다시 계산한 경우를 비교합니다.");
+ let table="";
+ for(const k of ["raw",target])for(const i of [0,1]){
+ const v=(q,t)=>(k==="raw"?q.raw:q[k].all)[t][i];const a=t=>sum(q=>v(q,t)*q.raw.n)/eligible;
+ table+=tr((k==="raw"?"원래":"조정")+" · "+(i?"재계산":"고정"),fmt(a("before")),fmt(a("after")),sum(q=>v(q,"lost")),k!=="raw")}
+ el("margins").innerHTML=table;
+ put("support","두 경로 모두 목표와 서로의 점수 차가 0.25 이내인 경우가 "+sum(q=>q[target].count)+" / "+eligible+"회입니다. 거리와 표본 조건을 통과한 문구는 "+sum(q=>Number(q[target].valid))+" / "+n+"개입니다.");
+ const pair=k=>[0,1].map(i=>sum(q=>q[target][k][i])).join("회, ")+"회";
+ put("control","직교 방향으로 같은 거리를 옮긴 대조군의 전환 횟수는 고정·재계산 순서로 정방향 "+pair("plus")+", 역방향 "+pair("minus")+"입니다.");
+}
+for(const k of ["group","level","phrase","target"])el(k).addEventListener("change",draw);
+draw();
+</script></html>

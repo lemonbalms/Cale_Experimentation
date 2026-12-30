@@ -2,6 +2,95 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Signed values and paths to the final decision
+
+[Studies 445–448](experiments/cale/PIVOT_MAPLE.md) share a fresh 96-background panel. Study 445 intervenes on the product at shared MLP38 channel 404 with either the genuine output column or a matched perpendicular column. Study 446 separates a conditional 16-mask recomputation (attention, routed, gated shared, gain) from 32 exchanges of already evaluated messages (residual, attention, routed, gated shared, gain). Bit 0 is the first listed term. The reference for conditional masks is clean, whereas the 32 masks start from the swapped state with channel 404 held at its original value. Study 447 shifts the final mixed vector before the vocabulary head, applying the same offset to both members of a pair of interventions. This is an answer-aware diagnostic. Scores follow the layout in study 433. The independent audit in 448 enumerates the orders of replacement and rebuilds 6,768 exact paired tests from the three raw files. The same-prompt overlap analysis in `test_cale_pivot_maple_join.py` is descriptive and post hoc.
+
+### Replay on CPU
+
+Run in `labs/circuit_library` with NumPy, Pytest and Node.js. Two tensor checks use PyTorch.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+python - "$OUT" <<'PY'
+import json,sys,pytest
+from pathlib import Path
+from experiments.cale import pivot_maple as p, pivot_maple_report as r, pivot_maple_view as v
+for name,data in (("pivot-maple-inputs.json",p.spec()),("pivot-maple.json",r.main()),("pivot-maple.html",v.build())):
+    f=Path(sys.argv[1])/name
+    f.write_text(data if name.endswith(".html") else json.dumps(data,indent=2,allow_nan=False)+"\n")
+    if f.read_bytes()!=(p.ROOT/name).read_bytes():
+        raise RuntimeError(name)
+    print(name,"matched",flush=True)
+raise SystemExit(pytest.main(["-q",*sorted(map(str,Path("tests").glob("test_cale_pivot_maple*.py")))]))
+PY
+node tests/test_cale_pivot_maple_view.cjs
+```
+
+### Recompute on Qwen4
+
+Use the verified PACKED and SOURCE directories from 433 and the archived preceding diagnostics. Three jobs can run in sequence on one GPU. Compare the full report, including its raw file digests, on identical hardware and software.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/scratch" "$OUT/pivot-445"
+cp -R experiments/cale/pivot-406 "$OUT/"
+for name in ledger lattice filament-calibration spruce birch maple-inputs; do
+  cp "experiments/cale/pivot-$name.json" "$OUT/"
+done
+for j in 0 1 2; do
+  python - "$OUT" "$PACKED" "$SOURCE" "$j" <<'PY'
+from pathlib import Path
+import sys,torch
+from experiments.cale import pivot_maple_gpu as m
+root,packed,source=map(Path,sys.argv[1:4])
+m.p.ROOT=m.g.iris.r.p.ROOT=m.g.base.g.port.p.ROOT=root
+torch.set_num_threads(2)
+m.run(root/"pivot-445",packed,source,root/"scratch",int(sys.argv[4]))
+PY
+done
+python - "$OUT" <<'PY'
+from pathlib import Path
+from experiments.cale import pivot_maple_report as r
+import json,sys
+root=Path(sys.argv[1])
+with (root/"pivot-maple.json").open("x") as stream:
+    print(json.dumps(r.main(root),indent=2,allow_nan=False),file=stream)
+PY
+cmp "$OUT/pivot-maple.json" experiments/cale/pivot-maple.json
+```
+
+Verify the held-out inputs separately using full prompts with exactly 64 tokens and six list positions.
+
+```sh
+python - "$PACKED" <<'PY'
+import json,sys
+from pathlib import Path
+from experiments.cale import preflight,lab_plan,pivot_maple as p
+t=preflight.check_tokenizer(Path(sys.argv[1]))
+rows=p.pairs()
+encode=p.fit.r.arrow.ruler.phrase.anchor.prev.prev.prev.p.task.encode
+tasks=tuple((p.fit.r.arrow.ruler.phrase.anchor.TASKS[0][0].replace("copy",v).replace("Reply",r),("first","last")) for v,r,c in p.FRAMES[::2])
+digests=[]
+for j in range(3):
+    sets=[]
+    for group in range(3):
+        batch=[encode(t,w,tasks) for pair in rows[96*group+j:96*(group+1):3] for w in pair]
+        assert len(batch)==64 and all(len(item)==8 for item in batch)
+        for a,word in zip(batch,(w for pair in rows[96*group+j:96*(group+1):3] for w in pair),strict=True):
+            assert all(len(q)==64 and q[40:56:3]==[ord(x)-33 for x in word] for q in a)
+        sets.extend([list(x)for x in zip(*batch,strict=True)])
+    digests.append(lab_plan.digest(sets))
+assert digests==json.loads((p.ROOT/"pivot-maple.json").read_bytes())["tokens"]
+print("Matched all worker digests")
+PY
+```
+
 ## Gate and up projections, the seven other channels and layer 39
 
 [Studies 440–444](experiments/cale/PIVOT_WILLOW.md) use the archived 437 backgrounds to estimate two fixed input-row increments for the shared MLP38. The estimate uses the 768 last-item prompts with A and C endings. One direction is projected off the span of the original inputs before calibration. An additional control uses both signs of a perpendicular vector. All weight changes apply at the final token in memory only. The new panel of 96 distinct backgrounds is common to studies 441–444. Four score records per intervention give both layer-39 writes held, attention alone live, MLP alone live and both live, in this order. Scores follow the seven-field layout of 433.
