@@ -2,6 +2,50 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Shared expert crossings
+
+[Studies 561–564](experiments/cale/PIVOT_CUMIN.md) separate the two letter scores and cross the shared expert output with its outer gate at layer 39. Use the private study 541 environment and the prerequisites for 557 including the input manifests through 557 and frozen 403 and 414 directions. Run from `labs/circuit_library` with PACKED and SOURCE as in 553. Choose three free GPUs, adjusting CUDA_VISIBLE_DEVICES below for your host. Keep the six original head blocks and two late columns per worker, intermediate states and individual measurements private.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_cumin.py tests/test_cale_pivot_cumin_report.py
+```
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-561" "$OUT/private"
+python -m pytest -q tests/test_cale_pivot_cumin_gpu.py
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_cumin_gpu "$OUT/pivot-561" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-cumin.json"
+test ! -e "$dest/pivot-cumin.html"
+mkdir -p "$dest/pivot-561"
+for j in 0 1 2; do
+  file="pivot-561/cumin-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+python -m experiments.cale.pivot_cumin_archive "$SOURCE" "$OUT/private"
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_cumin_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-cumin.json"
+python -m experiments.cale.pivot_cumin_view > "$dest/pivot-cumin.html"
+python -m pytest -q tests/test_cale_pivot_cumin*.py
+node tests/test_cale_pivot_cumin_view.cjs
+```
+
+[The design](experiments/cale/pivot_cumin.py) fixes the lists, hypotheses, tests and controls. For each edge, the three digits select the recipient context, ungated shared output and outer gate respectively. A zero selects the starting state and a one selects the destination. Compare `value11` with `without116` and `without129` before interpreting single-channel swaps. Inspect individual `frames` for eligibility, rotation matching and correction error. Use `words` to check signs replicated across two panels and both instructions. Only `last` has the ending as ground truth. A larger gap need not change a strict win. The archive check reads original checkpoint tensors and compares 24 saved blocks or columns. The local report audit recomputes the directional tests and paired intervals. The Node test exercises 12,800 offline explorer settings.
+
 ## Conditional head paths
 
 [Studies 557–560](experiments/cale/PIVOT_CLOVE.md) test the interaction of layer 36 head 22 and two components of layer 38 head 5. Use the private study 541 environment and all study 553 prerequisites, including the verified 406 reference, the fixed 403 and 414 directions and the 553 input manifest. Run at the root of `labs/circuit_library` with PACKED and SOURCE as in 553. Use a new output directory with enough CPU memory to hold edited batches until the next layer. Keep the six original head blocks and request-level measurements private.

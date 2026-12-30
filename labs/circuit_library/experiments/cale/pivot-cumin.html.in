@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>39층 공유 전문가의 경로 · Cale 561–564</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#1a3037;font:16px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1050px;margin:auto;padding:32px 26px 68px}
+header{border-top:4px solid #15353b;padding-top:14px}
+small,.note{color:#506268;font-size:14px}header small{letter-spacing:.05em;font-weight:650}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4.7vw,40px);letter-spacing:-.05em;line-height:1.25;margin:15px 0 10px}h2{font-size:21px;margin-bottom:8px;letter-spacing:-.03em}
+section{margin-top:25px;padding:20px 22px;border-radius:14px;background:#fff;border:1px solid #d9dfdb}
+form{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+label{font-size:14px;font-weight:680;min-width:0}select{display:block;background:white;border:1px solid #95a5a6;border-radius:8px;padding:10px 8px;color:inherit;font:inherit;width:100%;margin-top:4px;min-height:44px}
+select:focus-visible,summary:focus-visible{outline:3px solid #176884;outline-offset:3px}
+.wide{grid-column:1/-1}#status{margin:13px 0 0;padding-left:11px;border-left:3px solid #127065}
+.chart{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin:15px 0 6px}.card{background:#f0f4f2;padding:13px;border-radius:9px}.card strong{display:block;font-size:26px;font-weight:650}
+.neg{color:#9e4619}.pos{color:#006758}.neg .bar{background:#bd5624}.pos .bar{background:#168375}
+.line{display:grid;grid-template-columns:155px minmax(40px,1fr) 87px 100px;align-items:center;gap:10px;margin-top:10px}
+.track{position:relative;background:#f0f4f3;height:16px;border-radius:3px}.track:after{content:"";position:absolute;left:50%;height:100%;width:1px;background:#536469}
+.bar{position:absolute;top:2px;bottom:2px;border-radius:2px}b{text-align:right}em{font-style:normal;text-align:right;font-size:13px}
+p.note{margin:10px 0 2px}summary{cursor:pointer;font-weight:bold;padding:10px 0}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}th,td{text-align:right;padding:9px 4px;border-bottom:1px solid #e0e5e3}th:first-child,td:first-child{text-align:left}thead{background:#eff4f3}footer{margin-top:28px;color:#415359;font-size:14px}strong{font-weight:660}.scroll{overflow:auto}
+@media(max-width:680px){main{padding:16px 13px 42px}body{font-size:15px}form{grid-template-columns:1fr 1fr}section{padding:15px 12px;margin-top:16px}.chart{gap:5px}.card{padding:8px}.card strong{font-size:18px}.card small{font-size:12px}.line{grid-template-columns:100px 1fr 61px;gap:5px;font-size:13px;margin-top:11px}.line em{grid-column:1/-1;font-size:12px;line-height:1.1}td,th{font-size:12px;padding:9px 2px}h2{font-size:19px}}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.bin{padding:13px;background:#f5f6f4;border-radius:10px}
+.current{background:#e5f0ef;box-shadow:inset 0 0 0 1px #8cb7b0}
+.arrow{color:#47646b;font-size:17px;padding:0 3px}
+legend{font-size:14px}h3{font-size:16px;margin:0}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.arrow{font-size:13px}.bin{padding:10px}.line{grid-template-columns:109px 1fr 60px}.card strong{font-size:16px}}
+</style>
+</head>
+<body><main>
+<header><small>CALE　/　QWEN4-35B-A3B　　561–564</small>
+<h1>정답과 경쟁자 중 어느 점수가 움직일까</h1>
+<p>38층 5번 헤드의 가중치를 바꾸고, 39층에서 공유 전문가의 출력과 그 출력을 통과시키는 게이트를 따로 되돌립니다. 선택한 끝 글자와 짝 글자의 점수 차이가 어떻게 달라지는지 살펴보세요.</p></header>
+<form>
+<label>끝 글자<select id="letter"><option>D</option><option>B</option><option>C</option><option>A</option></select></label>
+<label>질문<select id="cue"><option value="last">마지막 글자</option><option value="first">첫 글자</option></select></label>
+<label>지시 문구<select id="word"><option value="copy">copy Reply</option><option value="report">report Answer</option></select></label>
+<label>독립 문항<select id="panel"><option value="1">묶음 1</option><option value="2">묶음 2</option></select></label>
+<label class="wide">38층 5번 헤드의 변경 전 → 변경 후<select id="edge">
+<option value="R1">B·D 방향만 → 원본 전체</option><option value="R0">빈 헤드 → 나머지 성분만</option>
+<option value="U0">빈 헤드 → B·D 방향만</option><option value="U1">나머지 성분만 → 원본 전체</option></select></label>
+<label class="wide">39층에서 비교할 경로<select id="view">
+<option value="total">전체 효과</option>
+<option value="shared0">출력과 게이트 함께 · 변경 전 문맥</option><option value="shared1">출력과 게이트 함께 · 변경 후 문맥</option>
+<option value="value11">출력만 · 변경 후 문맥과 게이트</option><option value="gate11">게이트만 · 변경 후 문맥과 출력</option>
+<option value="value00">출력만 · 변경 전 문맥과 게이트</option><option value="gate00">게이트만 · 변경 전 문맥과 출력</option>
+<option value="need116">116번 가중치 제거로 달라진 출력 효과</option>
+<option value="need129">129번 가중치 제거로 달라진 출력 효과</option>
+<option value="specific">116번과 129번의 차이</option>
+</select></label>
+</form>
+<div id="status" role="status"></div>
+<section><h2 id="question"></h2><div class="chart" id="cards"></div>
+<p class="note" id="meaning"></p>
+<p class="note" id="limits"></p></section>
+<section><h2>출력과 게이트를 교차한 여덟 상태</h2>
+<p class="note">문맥은 공유 전문가 외의 나머지 입력입니다. 각 칸은 선택한 글자와 짝 글자의 원래 점수, 그 차이와 전체 어휘에서 단독 정답이 된 횟수입니다.</p>
+<div class="grid" id="cells"></div>
+<p class="note">첫 글자 질문은 첫 글자를 맞혔는지 채점합니다. 그래프의 점수 축은 그대로 두 끝 글자를 비교합니다.</p></section>
+<section><h2>경로별 변화량</h2>
+<label>비교할 값<select id="metric">
+<option value="gap">두 글자의 점수 차이</option><option value="target">목록 끝 글자 점수</option><option value="partner">짝 글자 점수</option>
+<option value="dominance">짝 글자와 끝 글자의 변동 폭 차이</option><option value="strict">단독 정답 수</option>
+</select></label>
+<p id="scale" class="note"></p>
+<div id="paths"></div>
+<details><summary>열을 지우거나 채널 값 하나만 교체</summary>
+<p class="note">변경 후 문맥과 게이트를 유지하고 512개 채널의 출력 가중치 중 한 열을 지웁니다. ‘제거로 달라진 양’은 원래 출력 효과에서 그 열을 제거한 효과를 뺍니다. ‘값만 교체’는 변경 전 채널값 중 하나만 변경 후 값으로 바꿉니다.</p>
+<div id="channels"></div></details>
+<details><summary>대조군과 조건별 재표집 구간</summary>
+<p class="note">원래 효과와 두 회전 대조군의 평균입니다. 마지막 열은 선택한 조건에서 목록 쌍을 함께 10,000번 재표집한 95% 구간입니다.</p>
+<div class="scroll"><table><thead><tr><th>경로</th><th>효과</th><th>대조 1</th><th>대조 2</th><th>95% 구간</th></tr></thead><tbody id="effects"></tbody></table></div></details>
+</section>
+<section><h2>36층 22번을 지운 뒤 P 복구</h2>
+<p class="note">별도 실험입니다. 38층 가중치는 원본입니다. 39층 마지막 위치의 P 좌표에서 두 목록에 공통인 변화와 서로 반대인 변화를 나눕니다. 각 복구의 기준은 22번을 제거한 상태입니다.</p>
+<label>36층 대조군<select id="control"><option value="h22">출력 변화량을 양쪽으로 90도 회전</option><option value="near">21번과 23번 헤드 제거</option></select></label>
+<div id="early"></div><p class="note" id="precision"></p></section>
+<footer>재현 판정에는 두 방향의 부호 검정과 24쌍씩 네 구간의 결과를 함께 사용했습니다. ‘두 문구’는 두 독립 묶음에서 두 문구 모두 같은 부호로 통과한 경우입니다. ‘두 묶음’은 한 문구에서만 재현됐다는 뜻입니다. 미확인만으로 효과가 없다고 판단할 수 없습니다.</footer></main>
+<script>
+"use strict";
+const bank=__DATA__;
+const $=id=>document.getElementById(id);
+const ids=["letter","cue","word","panel","edge","view","metric","control"];
+const color=x=>x<0?"neg":x>0?"pos":"";
+const signed=x=>(x>0?"+":"")+x.toFixed(3);
+const table=(a,vs)=>'<tr><th scope="row">'+a+'</th>'+vs.map(v=>'<td>'+v+'</td>').join("")+'</tr>';
+const paths=[["total","전체"],["native","원본 출력 고정 대비"],["shared0","함께 · 전 문맥"],["shared1","함께 · 후 문맥"],["value00","출력 · 전 문맥, 전 게이트"],["value01","출력 · 전 문맥, 후 게이트"],["value10","출력 · 후 문맥, 전 게이트"],["value11","출력 · 후 문맥, 후 게이트"],["gate00","게이트 · 전 문맥, 전 출력"],["gate01","게이트 · 전 문맥, 후 출력"],["gate10","게이트 · 후 문맥, 전 출력"],["gate11","게이트 · 후 문맥, 후 출력"],["favor0","출력 효과 − 게이트 효과 · 전"],["favor1","출력 효과 − 게이트 효과 · 후"]];
+const channels=[["without116","116번 제거 후"],["without129","129번 제거 후"],["need116","116번 제거로 달라진 양"],["need129","129번 제거로 달라진 양"],["specific","116번 − 129번"],["only116","116번 값만 교체"],["only129","129번 값만 교체"]];
+const earlier=[["total","22번 제거"],["common","공통 변화 복구"],["split","반대 변화 복구"],["both","둘 다 복구"],["givenCommon","공통 복구 후 반대 변화"],["givenSplit","반대 복구 후 공통 변화"],["interaction","두 복구의 상호작용"]];
+function show(){
+ const [letter,cue,word,index,edge,view,metric,control]=ids.map(k=>$(k).value);
+ const pair="AC".includes(letter)?"AC":"BD",peer=pair.replace(letter,"");
+ const row=bank[pair+index+"."+cue+"."+word];
+ const get=(name,field=metric,early=false)=>row.stats[(early?control+"_"+name:edge+"."+name)+"."+letter+"."+field];
+ const verdict=(x,arm)=>!row.gates[arm]?"조건 미달":x[5]?"두 문구":x[4]?"두 묶음":x[3]?"이 조건":"미확인";
+ const hit=get(view,"strict"),gap=get(view,"gap"),spread=get(view,"dominance");
+ const fmt=n=>metric==="strict"?(n>0?"+":"")+Math.round(96*n):signed(n);
+ const frame=row.cube[edge];
+ $("status").textContent="96개 문항 · "+(row.eligible?"원본 기준 충족":"원본 기준 미달")+" · 점수 차이 재현　"+verdict(gap,edge);
+ $("question").textContent="선택한 경로에서 "+letter+"와 "+peer+"의 변화";
+ $("cards").innerHTML=[["target",letter+" 점수"],["partner",peer+" 점수"],["gap",letter+" − "+peer]].map(([k,label])=>{
+    const z=get(view,k);
+    return '<div class="card"><small>'+label+'</small><strong class="'+color(z[0][0])+'">'+signed(z[0][0])+'</strong><small>'+verdict(z,edge)+'</small></div>';
+ }).join("");
+ $("meaning").textContent="단독 정답 수 변화 "+Math.round(96*hit[0][0])+"건 · 점수 차이 변화의 95% 구간 "+signed(gap[1])+" ~ "+signed(gap[2]);
+ $("limits").textContent="각 문항의 "+peer+" 점수 변동 폭에서 "+letter+" 점수 변동 폭을 뺀 평균은 "+signed(spread[0][0])+"입니다. 변동 폭 차이의 재현 범위　"+verdict(spread,edge);
+ $("cells").innerHTML=["0","1"].map(h=>'<div class="bin"><h3>변경 '+(h==="0"?"전":"후")+' 문맥</h3><table><thead><tr><th>출력 / 게이트</th><th>'+letter+'</th><th>'+peer+'</th><th>차이</th><th>정답</th></tr></thead><tbody>'+["00","01","10","11"].map(k=>{
+    const v=frame[h+k][letter];
+    return table(k.split("").map(x=>x==="0"?"전":"후").join(" / "),v.map((x,i)=>i===3?String(x):x.toFixed(2)));
+ }).join("")+'</tbody></table></div>').join("");
+ const explanation={gap:letter+"가 "+peer+"보다 유리해짐",target:letter+"의 점수 상승",partner:peer+"의 점수 상승",dominance:peer+" 점수의 변동 폭이 더 큼",strict:"단독 정답 수 증가"};
+ $("scale").textContent="중앙선은 0입니다. 양수의 의미는 ‘"+explanation[metric]+"’입니다. 아래 36층 비교까지 같은 축을 씁니다.";
+ const scale=Math.max(.001,...paths.concat(channels).map(([k])=>Math.abs(get(k)[0][0])),...earlier.map(([k])=>Math.abs(get(k,metric,true)[0][0])));
+ const line=early=>([k,label])=>{
+    const s=get(k,metric,early),v=s[0][0];
+    return '<div class="line '+color(v)+(k===view&&!early?" current":"")+'"><span>'+label+'</span><div class="track"><div class="bar" style="width:'+49*Math.abs(v)/scale+'%;'+(v<0?"right":"left")+':50%"></div></div><b>'+fmt(v)+'</b><em>'+verdict(s,early?control+"_"+k:edge)+'</em></div>';
+ };
+ $("paths").innerHTML=paths.map(line(false)).join("");
+ $("channels").innerHTML=channels.map(line(false)).join("");
+ $("early").innerHTML=earlier.map(line(true)).join("");
+ $("effects").innerHTML=paths.concat(channels).map(([k,label])=>{
+    const s=get(k);
+    return table(label,[...s[0].map(fmt),fmt(s[1])+" ~ "+fmt(s[2])]);
+ }).join("");
+ const checks=(control==="near"?["h22","h21","h23"]:["h22","h22.plus","h22.minus"]).flatMap(k=>Object.values(row.accuracy[k]));
+ const peak=Math.max(...checks.map(x=>x.max)),old=Math.max(...checks.map(x=>x.cast));
+ $("precision").textContent="P 방향 투영량의 최대 상대 오차는 기본 반올림 시 "+(old*100).toFixed(2)+"%, 보정 후 "+(peak*100).toFixed(2)+"%입니다. 2%를 넘는 복구가 필요한 비교는 보류합니다. 22번 삭제 후 신호의 투영량 변화는 "+(100*row.signal.h22.projection).toFixed(2)+"%입니다.";
+}
+ids.forEach(k=>$(k).addEventListener("change",show));show();
+</script></body></html>

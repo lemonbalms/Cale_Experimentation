@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 561–564](experiments/cale/PIVOT_CUMIN.md) · [Reproduction](REPRODUCE.md#shared-expert-crossings). When D was correct, restoring the B/D direction in layer 38 head 5 changed the shared expert output at layer 39. Switching this output alone increased the D over B logit gap by 0.264–0.324, largely by lowering B. The winning token stayed the same in these B/D crossings. Neither individual channel was established as necessary.
+
 [Studies 557–560](experiments/cale/PIVOT_CLOVE.md) · [Reproduction](REPRODUCE.md#conditional-head-paths). On mixed-case B/D endings a direction within layer 38 head 5 improved the logit gap while its complement partially offset the gain. The offset persisted with the final MLP frozen. Deleting layer 36 head 22 attenuated the paired P projection by 7.67–8.99% with no loss of strict winners.
 
 [Studies 553–556](experiments/cale/PIVOT_MINT.md) · [Reproduction](REPRODUCE.md#head-weight-interventions). Removing a prespecified direction in layer 38 head 5 lowered the B/D last-letter logit gap by 0.99–1.61. Adding just that component to the deleted block raised the gap by 1.01–1.64. The same 765 of 768 prompts had a strict correct winner before and after directional removal.

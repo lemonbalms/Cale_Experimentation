@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[561~564번 공유 전문가 출력과 게이트](experiments/cale/PIVOT_CUMIN.md) · [재현 절차](REPRODUCE.md#shared-expert-crossings). D가 답일 때 38층 5번 헤드의 B·D 방향을 복구하면 39층 공유 전문가의 출력 변화만으로 D의 점수 우위가 0.264~0.324 커졌다. B의 점수가 더 크게 내려갔다. 단일 채널의 필요성은 미확인이다.
+
 [557~560번 두 헤드의 점수 효과](experiments/cale/PIVOT_CLOVE.md) · [재현 절차](REPRODUCE.md#conditional-head-paths). B·D 마지막 글자에서 38층 5번 헤드의 한 방향은 이득을 주고 나머지는 일부 상쇄했다. 39층 MLP를 고정해도 상쇄가 남았다. 36층 22번 제거 후 0·2번 신호의 투영량은 7.67~8.99% 줄었으나 정답은 유지됐다.
 
 [553~556번 가중치 개입](experiments/cale/PIVOT_MINT.md) · [재현 절차](REPRODUCE.md#head-weight-interventions). 38층 5번 헤드에서 B·D 방향을 제거하자 마지막 글자의 점수 차이가 0.99~1.61 줄었다. 전체를 지운 뒤 그 방향만 되살리면 1.01~1.64 늘었다. 방향을 제거해도 같은 765/768개에서 정답이 단독 1위였다.
