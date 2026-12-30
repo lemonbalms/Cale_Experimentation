@@ -2,6 +2,71 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Attention write and two product clamps
+
+[Studies 393–394](experiments/cale/PIVOT_BYPASS.md) first replay all four terminal writes on the 391 prompts and then test the fixed winner on disjoint stems. The discovery script checks four endpoints against the frozen 391 scores. The test script recomputes discovery before using the fixed site. Work in `labs/circuit_library` with the CPU setup and Node.js. The bootstrap uses two seeds and 1.2 million draws per seed.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+for name in bypass detour; do
+  python -m "experiments.cale.pivot_${name}" > "$OUT/pivot-$name-inputs.json"
+  python -m "experiments.cale.pivot_${name}_report" > "$OUT/pivot-$name.json"
+  for suffix in -inputs.json .json; do
+    cmp "$OUT/pivot-$name$suffix" "experiments/cale/pivot-$name$suffix"
+  done
+done
+for name in bypass; do
+  python -m "experiments.cale.pivot_${name}_view" > "$OUT/pivot-$name.html"
+  cmp "$OUT/pivot-$name.html" "experiments/cale/pivot-$name.html"
+  node "tests/test_cale_pivot_${name}_view.cjs"
+done
+python -m pytest -q tests/test_cale_pivot_bypass*.py tests/test_cale_pivot_detour*.py
+```
+
+For a full rerun use the [same model and environment](#head-selection-and-fresh-six-item-lists) with absolute paths for `PACKED` and `SOURCE` and one visible CUDA device. Keep the 391 files intact. Run the three jobs of each study before advancing. Stop if a hash, an original prediction, the winner or a replay check changes. This rerun does not select a new site.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/unused"
+cp -R experiments/cale/pivot-391 "$OUT/"
+cp experiments/cale/pivot-ledger.json experiments/cale/pivot-bilinear.json "$OUT/"
+for name in bypass detour; do
+  cp "experiments/cale/pivot-$name-inputs.json" "$OUT/"
+done
+python - "$OUT" "$PACKED" "$SOURCE" <<'PY'
+import json, subprocess, sys
+from pathlib import Path
+from importlib import import_module
+root, packed, source = map(Path, sys.argv[1:])
+for i, name in enumerate(("bypass","detour"),393):
+    ident = "experiments.cale.pivot_" + name
+    dest = root / f"pivot-{i}"
+    dest.mkdir()
+    for j in range(3):
+        code = """
+import importlib, sys, torch
+from pathlib import Path
+module = importlib.import_module(sys.argv[1])
+module.p.ROOT = Path(sys.argv[2])
+module.g.port.p.ROOT = module.p.ROOT
+torch.set_num_threads(2)
+module.run(*map(Path,sys.argv[3:7]),int(sys.argv[7]))
+"""
+        subprocess.run([sys.executable,"-c",code,ident+"_gpu",root,dest,packed,source,root/"unused",str(j)],check=True)
+    out = root / f"pivot-{name}.json"
+    report = import_module(ident+"_report").main(root)
+    with out.open("x") as fp:
+        print(json.dumps(report, indent=2, allow_nan=False), file=fp)
+    if out.read_bytes() != (Path("experiments/cale")/out.name).read_bytes():
+        raise RuntimeError(name + " report changed")
+    print(name, "published match")
+PY
+```
+
 ## Product arithmetic and independent prompts
 
 [Studies 390–392](experiments/cale/PIVOT_BILINEAR.md) decompose the product at 241 and track the signed changes after the output projection. Study 392 reruns 391 on the same items with alternate controls. Preserve the original 391 verdict. Its published report digest is pinned in the sensitivity script. The CPU replay uses the score files and scalar diagnostics, including all pilot rows. The GPU rerun additionally tests whether the original hidden states, expert packing and 389 scores still agree. Work from `labs/circuit_library` with the CPU setup and Node.js.

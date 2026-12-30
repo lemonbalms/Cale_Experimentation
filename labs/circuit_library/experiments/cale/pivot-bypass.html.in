@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>네 출력과 정답 점수 · Cale 393–394</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f0;color:#152e30;font:16px/1.62 -apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:980px;margin:auto;padding:44px 25px}
+h1,h2,p{margin:0 0 12px}h1{font-size:clamp(28px,4vw,42px);line-height:1.24;letter-spacing:-.05em}
+h2{font-size:21px;letter-spacing:-.04em}p{color:#425757}
+header p{max-width:780px}
+small,label{font-weight:600;color:#516767;font-size:13px}
+header small{display:block;color:#006a62;letter-spacing:.11em;margin-bottom:15px}
+form{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
+select{display:block;background:white;border:1px solid #ccdad7;border-radius:6px;width:100%;margin-top:4px;padding:10px 6px;font:inherit;font-size:15px;color:#133e3f}
+select:focus-visible{outline:3px solid #0b8077}
+section{border-top:1px solid #b5c6bf;padding:24px 0 12px}
+.sums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.sums b{display:block;font-size:28px;line-height:1.3;color:#026960}
+.sums div{border-left:3px solid #86b4aa;padding-left:12px}
+#title{color:#006a62;font-size:14px}
+.legend{font-size:13px;color:#526661}
+.legend i{display:inline-block;height:10px;width:15px;background:#007367;margin-right:5px}
+.legend i:last-child{background:#526ca9;margin-left:16px}
+.row{display:grid;grid-template-columns:125px 1fr;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #dfe5dc}
+.row strong{font-size:15px}
+.barpair{display:grid;grid-template-columns:1fr 62px;align-items:center;gap:4px;text-align:right;font-size:14px}
+.track{height:16px;position:relative;background:#e8ece5;border-radius:3px}
+.track:before{content:"";position:absolute;left:18%;height:100%;width:1px;background:#708280}
+.fill{display:block;height:100%;position:absolute;background:#007367}
+.track:nth-child(3) .fill{background:#526ca9}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{border-bottom:1px solid #d8e1d9;text-align:right;padding:9px 5px}
+th:first-child{text-align:left}th{font-weight:600}
+thead{color:#526661;font-size:14px}
+.note{font-size:14px;color:#445c58;margin:10px 0}
+#verdict{background:#e0ece5;padding:13px 16px;border-radius:6px;font-size:15px}
+a{color:#006a62}
+@media(max-width:620px){main{padding:27px 16px}form{grid-template-columns:1fr 1fr}.row{grid-template-columns:98px 1fr;gap:5px}.row strong,table,thead{font-size:13px}.sums{gap:6px}.sums b{font-size:21px}.sums div{padding-left:6px}.sums small{font-size:12px}th,td{padding:8px 2px}}
+</style></head>
+<body><main>
+<header>
+<small>CALE　/　QWEN4　 ·　 393–394</small>
+<h1>어떤 출력이 정답 점수를 낮췄나?</h1>
+<p>여섯 글자의 마지막이 J인 목록과 끝만 B 또는 D인 목록을 짝지었습니다. 38층 5번 헤드를 교환하고, 39층 공유 전문가의 241번 곱을 고정했습니다. 네 출력 중 하나만 바꿔서 정답과 가장 강한 경쟁 답의 점수 차를 비교합니다.</p>
+</header>
+<form>
+<label>마지막 글자<select id="panel"><option value="JB">J ↔ B</option><option value="JD">J ↔ D</option></select></label>
+<label>지시 표현<select id="style"><option value="copy">copy · 복사</option><option value="report">report · 답하기</option></select></label>
+<label>질문 위치<select id="cue"><option value="last">마지막 글자</option><option value="first">첫 글자</option></select></label>
+<label>241번 곱 고정값<select id="pin"><option value="0">교환 전 값</option><option value="1">교환 후 값</option></select></label>
+</form>
+<section aria-live="polite">
+<p id="title"></p>
+<h2>새 문항에서 한 출력씩 교체</h2>
+<div class="sums">
+<div><small>네 출력의 손실</small><b id="joint"></b></div>
+<div><small>38층 이식 손실</small><b id="single"></b></div>
+<div><small>38층 복원 이득</small><b id="repair"></b></div>
+</div>
+<p class="legend"><i></i>원래 상태에서 이식한 손실<i></i>교환한 상태에서 복원한 이득</p>
+<div id="bars"></div>
+<p class="note">오른쪽은 예상 방향의 효과입니다. 왼쪽은 반대 방향입니다. 다른 세 출력은 각각의 기준 상태에 고정했습니다. 여러 출력을 함께 바꾸면 효과가 서로 달라질 수 있습니다.</p>
+<p id="verdict"></p>
+</section>
+<section><h2>정답이 실제로 바뀌었나?</h2>
+<p class="note">동점은 단독 정답에서 제외했습니다. 모든 행에서 241번의 곱은 위에서 선택한 값으로 고정됩니다.</p>
+<table><thead><tr><th>개입</th><th>평균 점수 차</th><th>단독 정답</th><th>동점</th></tr></thead><tbody id="scores"></tbody></table>
+<p class="note" id="wins"></p>
+</section>
+<section><h2>기존 문항에서 후보를 고른 근거</h2>
+<p class="note">393번 탐색에서 네 출력을 바꾸는 순서 24가지를 평균했습니다. 아래 표와 위 그래프의 문항은 서로 다릅니다.</p>
+<table><thead><tr><th>출력</th><th>이식 손실</th><th>복원 이득</th><th>순서 평균</th></tr></thead><tbody id="survey"></tbody></table>
+<p class="note" id="interaction"></p>
+</section>
+<footer><a href="PIVOT_BYPASS.md">연구 기록</a>　<a href="pivot-bypass.json">393번 집계</a>　<a href="pivot-detour.json">394번 검증</a></footer>
+</main>
+<script id="data" type="application/json">@@RESULTS@@</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el("data").textContent);
+const names=["38층 어텐션","38층 전문가","39층 어텐션","39층 전문가"];
+const num=n=>n.toFixed(3);
+function bar(n){
+  const length=Math.abs(n)*50;
+  const start=18-Math.max(0,-n*50);
+  return '<div class="track" aria-hidden="true"><span class="fill" style="left:'+start+'%;width:'+length+'%"></span></div><span>'+num(n)+'</span>';
+}
+function draw(){
+  const [panel,style,cue,pin]=["panel","style","cue","pin"].map(k=>el(k).value);
+  const cell=data.cells[panel+"."+style+"_"+cue];
+  const src=key=>cell.outcomes[pin+".head."+key];
+  const a=src("clean"),b=src("changed");
+  const survey=cell.survey[pin];
+  el("title").textContent="394번 독립 검증 · J와 "+panel[1]+" · "+style+" "+cue+" · 96쌍";
+  el("joint").textContent=num(a.lead-b.lead);
+  el("single").textContent=num(a.lead-src("insert.0").lead);
+  el("repair").textContent=num(src("restore.0").lead-b.lead);
+  el("bars").innerHTML=names.map((name,i)=>'<div class="row"><strong>'+name+'</strong><div class="barpair">'+bar(a.lead-src("insert."+i).lead)+bar(src("restore."+i).lead-b.lead)+'</div></div>').join("");
+  const rows=[["기준","clean"],["38층 어텐션만 이식","insert.0"],["네 출력 교환","changed"],["38층 어텐션만 복원","restore.0"]];
+  el("scores").innerHTML=rows.map(([label,k])=>{
+    const o=src(k);
+    return "<tr><th>"+label+"</th><td>"+num(o.lead)+"</td><td>"+o.wins+"/96</td><td>"+o.ties+"</td></tr>";
+  }).join("");
+  if(cue==="last"){
+    const pass=["insert","restore"].every(k=>{
+      const v=cell.tests[pin+".site."+k];
+      return v.scores&&v.rank&&v.cue;
+    });
+    const r=cell.strict[pin+".site.restore"];
+    el("verdict").textContent=pass?"38층 어텐션의 효과가 나머지 세 출력과 네 방향 대조보다 컸습니다. 첫 글자를 물었을 때보다 J와 상대 글자의 점수 차도 더 크게 움직였습니다.":"선택한 조건에서 대조 또는 순위 기준을 통과하지 못했습니다.";
+    const returned=r.original_lost ? "네 출력을 교환해 잃은 단독 정답 "+r.original_lost+"개 중 "+r.returned+"개를 복원했습니다. " : "네 출력을 교환해 잃은 단독 정답이 없어 복원 여부를 판단할 수 없습니다. ";
+    el("wins").textContent=returned+(r.pass?"복원 검정을 통과했습니다.":"단독 정답 복원 검정은 통과하지 못했습니다.");
+  }else{
+    el("verdict").textContent="첫 글자는 두 목록이 같습니다. 마지막 글자의 교환이 질문 위치와 무관하게 답을 흔드는지 확인하는 대조입니다.";
+    el("wins").textContent="첫 글자 조건에서는 단독 정답 복원 검정을 별도로 하지 않았습니다.";
+  }
+  el("survey").innerHTML=data.writes.map((name,i)=>{
+    const t=survey.terms[name];
+    return "<tr><th>"+names[i]+"</th><td>"+num(t.insert)+"</td><td>"+num(t.repair)+"</td><td>"+num(t.average)+"</td></tr>";
+  }).join("");
+  el("interaction").textContent="기존 문항에서 네 출력의 전체 손실은 "+num(survey.loss)+"점이며, 여기에 포함된 상호작용은 "+num(survey.interaction)+"점입니다. 상호작용은 전체 손실에서 단독 이식 손실의 합을 뺀 값입니다.";
+}
+for(const id of ["panel","style","cue","pin"]) el(id).addEventListener("change",draw);
+draw();
+</script></body></html>

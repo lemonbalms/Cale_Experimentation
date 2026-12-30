@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[393~394번](experiments/cale/PIVOT_BYPASS.md)에서 241번 곱을 고정하고 네 출력을 따로 교환했다. 새 192쌍에서 38층 어텐션만 이식했을 때 마지막 J의 정답 여유가 0.664~1.117 줄었고 복원하면 0.673~1.273 늘었다. 단독 정답 검정은 통과하지 못했다. [네 출력 비교](experiments/cale/pivot-bypass.html) · [재현 절차](REPRODUCE.md#attention-write-and-two-product-clamps)
+
 **[두 값이 가까워져도 곱은 멀어진 이유](experiments/cale/PIVOT_BILINEAR.md)**　새 192쌍에서 두 표현으로 마지막을 요청하면 두 값이 상대 쪽으로 가면서도 실제 곱은 363/384회 반대로 갔다. 첫 글자 요청에서는 0/384회였다. 원래 게이트가 상향 투영의 변화를 키웠다. 241번 곱만 이식하면 J 점수가 오르고 5번 헤드 전체를 바꾸면 내려갔다. 첫 대조가 각도 기준을 넘었고 안정적인 정답 복원은 확인되지 않았다. [문항별 그림](experiments/cale/pivot-bilinear.html) · [재현 절차](REPRODUCE.md#product-arithmetic-and-independent-prompts)
 
 **[5번 헤드와 두 입력의 반대 효과](experiments/cale/PIVOT_PRISM.md)**　32개 헤드를 비교해 241번의 두 입력 모두에서 5번을 골랐다. 새 192쌍의 기본 지시에서 게이트만 복원하면 J의 점수가 올랐고 두 입력을 함께 복원하면 내려갔다. 5번 교환만으로 단독 정답 여부는 바뀌지 않았다. 다른 표현의 기본 성능이 미달해 전체 재현은 보류했다. [헤드 비교](experiments/cale/pivot-prism.html) · [재현 절차](REPRODUCE.md#head-selection-and-fresh-six-item-lists)
