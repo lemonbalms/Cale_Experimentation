@@ -2,6 +2,74 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Matched stems and native errors
+
+[Studies 366–372](experiments/cale/PIVOT_RESCUE.md) compare four ending families on identical four-letter stems. The separate error screen selects one order per stem before intervention. The [offline view](experiments/cale/pivot-rescue.html) shows the original baselines, all rotations and the matched controls. The [batch replay](experiments/cale/pivot-company.json) is a follow-up on all 62 strict errors. It does not supply additional independent stems.
+
+Run from this directory with the CPU dependencies and Node.js. These commands recompute the selection, statistics, batch audit and offline view from the recorded data.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+python -m experiments.cale.pivot_screen_report > "$OUT/pivot-screen.json"
+for key in paired challenge; do
+  python -m experiments.cale.pivot_rescue_report "$key" > "$OUT/pivot-rescue-$key.json"
+done
+python -m experiments.cale.pivot_company_report > "$OUT/pivot-company.json"
+python -m experiments.cale.pivot_rescue_view > "$OUT/pivot-rescue.html"
+for f in "$OUT"/*; do cmp "$f" "experiments/cale/$(basename "$f")"; done
+node tests/test_cale_pivot_rescue_view.cjs
+python -m pytest -q tests/test_cale_pivot_screen*.py tests/test_cale_pivot_rescue*.py tests/test_cale_pivot_company*.py
+```
+
+For a fresh GPU run use the same local `PACKED` scaffold, full `SOURCE` checkpoint and one visible CUDA device per worker as in the previous study. Run on an idle device with enough memory for the layer stream. Keep the original 64-row batches and BF16 arithmetic. Each worker reads the published selection from the package, so first compare the newly measured screen byte for byte. If it differs, retain the discrepancy and stop before running the dependent arms.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/unused"
+python -m experiments.cale.pivot_screen "$PACKED" > "$OUT/inputs.json"
+cmp "$OUT/inputs.json" experiments/cale/pivot-screen-inputs.json
+for n in 366 368 370 372; do
+  case "$n" in
+    366) key=screen ;;
+    368|370) key=rescue ;;
+    372) key=company ;;
+  esac
+  mkdir "$OUT/pivot-$n"
+  for j in 0 1 2; do
+    python -m "experiments.cale.pivot_${key}_gpu" "$OUT/pivot-$n" "$PACKED" "$SOURCE" "$OUT/unused" "$j"
+  done
+  if test "$n" = 366; then
+    python - "$OUT" <<'PY'
+from experiments.cale import pivot_screen_report as screen
+from pathlib import Path
+import json, sys
+root = Path(sys.argv[1])
+with (root / "pivot-screen.json").open("x") as f:
+    print(json.dumps(screen.main(root), indent=2, allow_nan=False), file=f)
+PY
+    cmp "$OUT/pivot-screen.json" experiments/cale/pivot-screen.json
+  fi
+done
+python - "$OUT" <<'PY'
+from experiments.cale import pivot_rescue_report as rescue, pivot_company_report as company
+from pathlib import Path
+import json, sys
+root = Path(sys.argv[1])
+for key in ("paired", "challenge", "company"):
+    report = company.main(root) if key == "company" else rescue.main(key, root)
+    name = "pivot-company.json" if key == "company" else "pivot-rescue-" + key + ".json"
+    with (root / name).open("x") as f:
+        print(json.dumps(report, indent=2, allow_nan=False), file=f)
+    print(key, "published match", (root / name).read_bytes() == (Path("experiments/cale") / name).read_bytes())
+PY
+```
+
+The strict error criterion requires the same unique wrong choice on the initial screen, a separate native call and all three in-batch baselines. Keep ties, changed winners and damage to other recipients visible. In the replay, a target is eligible for replacement only if all its expert inputs, selected indices and routing weights match exactly. The replacement copies one row of the original routed output for that layer. Recorded score equality covers the top two vocabulary entries and all 26 capital letters. A CPU replay checks the stored differences and scores. New activation comparisons require the GPU workers.
+
 ## Which part of the expert block
 
 [Studies 354–365](experiments/cale/PIVOT_EXPERTS.md) hold the later attention writes fixed and test five-item lists on the same Qwen4 checkpoint. The [offline comparison](experiments/cale/pivot-experts.html) includes the individual stems, controls, four ending groups and the two cohorts. The first study varies the input to routed experts separately from the indices and their weights. The second uses disjoint lists to separate the shared output, its scalar gate and the four injection gains. A separate prediction compares ending families on the second study. Keep this analysis separate from the primary decisions.

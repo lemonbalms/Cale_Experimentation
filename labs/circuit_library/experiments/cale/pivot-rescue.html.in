@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오답이 어디서 바뀌었나 · Cale</title>
+<style>
+*{box-sizing:border-box}body{max-width:910px;margin:auto;padding:28px 16px;background:#f1f5f2;color:#172f2b;font:16px/1.56 -apple-system,BlinkMacSystemFont,sans-serif;word-break:keep-all}
+header{font:600 12px ui-monospace,monospace;color:#146554;letter-spacing:.1em}
+section{margin:18px 0;background:white;border-radius:14px;border:1px solid #d4e1dc;padding:22px}
+h1,h2{margin:10px 0;letter-spacing:-.05em}h1{font-size:clamp(27px,4vw,38px)}h2{font-size:21px}
+nav{display:flex;flex-wrap:wrap;gap:10px}label{color:#36574f;font-size:14px;flex:1;min-width:122px;display:grid;gap:6px}
+select,button{border:1px solid #abc3b7;padding:9px 6px;font-size:15px;color:#123c35;border-radius:7px;background:#fbfdfc;max-width:100%;min-width:0}
+button{cursor:pointer}small{display:block;color:#4a625c;font-size:14px;margin:12px 0}summary{cursor:pointer}a{color:#085e51}
+#source{padding:13px;background:#ebf4ef;border-radius:8px;margin:15px 0;font-weight:600}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #dce5e0;text-align:right;padding:7px 4px}
+th:first-child,td:first-child{text-align:left}th{font-size:13px;color:#45655d}td{font-size:15px}
+p{margin:9px 0 14px}.pos{color:#006751}.neg{color:#a43f1f}#cards{display:flex;gap:8px;margin:14px 0}#cards div{flex:1;background:#eaf4ef;border-radius:8px;padding:12px;font-size:14px}
+#cards b{display:block;font-size:24px}
+.bar{display:grid;align-items:center;grid-template-columns:116px minmax(0,1fr) 76px;gap:10px;font-size:15px;margin:12px 0}
+.bar span{height:16px;background:#f0f4f0;position:relative;border-radius:3px}
+.bar span:after{position:absolute;content:"";width:1px;height:100%;left:50%;background:#677672}
+i{height:100%;position:absolute;border-radius:3px}.bar b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:510px){body{padding:18px 11px}section{padding:14px}td{font-size:13px}th{font-size:12px}#cards div{font-size:12px;padding:8px}#cards b{font-size:18px}.bar{grid-template-columns:85px minmax(0,1fr) 55px;gap:6px;font-size:13px}label:last-child{flex-basis:100%}}
+</style></head><body>
+<header>CALE / QWEN4　·　366–371</header>
+<h1>오답이 어디서 바뀌었나</h1>
+<p>다섯 글자 중 마지막 글자를 묻고, 34층 헤드 두 개에 다른 목록의 신호를 절반 섞었습니다. 두 표본을 바꿔 보며 같은 결과가 나오는지 살펴보세요.</p>
+<label>독립 표본<select id="cohort"><option value="0">A</option><option value="1">B</option></select></label>
+<section>
+<h2>1　실제로 답이 바뀐 문항</h2>
+<p>아래 요약은 원본 평가와 모든 개입 직전 점검에서 같은 오답이 나온 문항만 셉니다. 세 번 모두 정답 A가 1위이면 복원으로 집계합니다.</p>
+<div id="cards"></div>
+<nav><label>원본 상태<select id="subset"><option value="error">반복 오답</option><option value="positive">반복 정답</option><option value="unstable">동점·불일치</option><option value="all">전체</option></select></label>
+<label>섞은 끝 글자<select id="donor"><option value="0">D</option><option value="1">B</option><option value="2">C</option></select></label>
+<label>선정 문항<select id="case"></select></label></nav>
+<div id="source" aria-live="polite"></div>
+<table><thead><tr><th>반응 조건</th><th>1위</th><th>A 우위</th><th>기준과 차이</th></tr></thead><tbody id="outcomes"></tbody></table>
+<small>‘A 우위’는 A의 점수에서 가장 강한 오답의 점수를 뺀 값입니다. 양수일 때만 정답입니다. 기준은 개입과 같은 배치에 놓인 원래 입력입니다.</small>
+<details><summary>조건 읽는 법</summary><p>기본 개입은 18·19번에 신호를 섞고 35층 이후 어텐션의 추가 출력을 원래 값에 고정합니다. 대조는 28·29번에 크기를 맞춘 신호를 넣습니다. 층별 고정은 그 층의 공유 전문가 출력 벡터만 원래 값으로 되돌립니다. ‘어텐션 허용’은 이후의 모든 연산이 반응합니다.</p></details>
+</section>
+<section>
+<h2>2　같은 접두 조합에서의 층별 효과</h2>
+<p>위에서 선별한 문항과 별개로, 같은 96개 접두 조합에 네 종류의 끝 글자를 붙였습니다. 한 층만 고정했을 때 섞은 글자의 우위가 얼마나 줄어드는지 표시합니다.</p>
+<label>끝 글자<select id="letters"><option value="-1">네 그룹 평균</option><option value="0">ABCD</option><option value="1">JKLM</option><option value="2">QRST</option><option value="3">WXYZ</option></select></label>
+<div id="bars"></div><small id="scale"></small>
+<small>양수이면 그 층의 공유 벡터가 섞은 글자의 상대 점수를 높였습니다. 후속 계산이 달라질 수 있어 각 막대를 합산할 수 없습니다.</small>
+</section><a href="PIVOT_RESCUE.md">설계와 통계 판정</a>　·　<a href="pivot-experts.html">앞선 실험</a>
+<script type="application/json" id="data">@@ROWS@@</script>
+<script>
+"use strict";
+const el=k=>document.getElementById(k),data=JSON.parse(el("data").textContent);
+const current=()=>data[+el("cohort").value],fmt=n=>Math.abs(n)<.00005?"0.0000":(n>0?"+":"")+n.toFixed(4);
+const layers=Array.from({length:6},(_,i)=>["drop"+(34+i),(34+i)+"층 고정"]);
+const arms=[["native","별도 원본"],["clean","기준"],["edit","기본 개입"],["control","대조"],["fixed","후속 출력 고정"],["control.fixed","고정 대조"],["no_shared","공유 모두 고정"],...layers,["free","어텐션 허용"],["control.free","허용 대조"],["repair","재삽입"],["undo","개입 취소"]];
+const label=id=>id===null?"동점":id>=32&&id<58?String.fromCharCode(id+33):"#"+id;
+function render(){
+ const n=el("case").value,j=+el("donor").value;
+ if(n===""){el("source").textContent="해당 문항 없음";el("outcomes").innerHTML="";return}
+ const [word,kind,top,gap,values]=current().items[+n];
+ el("source").textContent=word.split("").join(" ")+"　사전 평가 "+(gap===0?"동점":label(top))+"　"+fmt(gap);
+ el("outcomes").innerHTML=arms.map(([key,name])=>{
+ const a=values[key],score=a.lead[j],diff=score-values.clean.lead[j];
+ return '<tr><td>'+name+'</td><td>'+label(a.winner[j])+'</td><td class="'+(score>0?'pos':'neg')+'">'+fmt(score)+'</td><td>'+fmt(diff)+'</td></tr>';
+ }).join("");
+}
+function bars(){
+ const k=+el("letters").value;
+ const mean=a=>k<0?a.reduce((x,y)=>x+y,0)/4:a[k],m=current().mean;
+ const d=layers.map(([key])=>mean(m.edit)-mean(m[key]));
+ const b=Math.max(.05,Math.ceil(Math.max(...d.map(Math.abs))*100)/100);
+ el("scale").textContent="가운데는 0, 양 끝은 ±"+b.toFixed(2)+"입니다.";
+ el("bars").innerHTML=d.map((v,i)=>{
+ const w=50*Math.abs(v)/b;
+ return '<div class="bar">'+layers[i][1]+'<span><i style="left:'+(50-(v<0?w:0))+'%;width:'+w+'%;background:'+(v<0?"#b94c2c":"#087a68")+'"></i></span><b>'+fmt(v)+'</b></div>';
+ }).join("");
+}
+function reset(){
+ const list=current().items,wrong=list.filter(x=>x[1]==="error");
+ el("cards").innerHTML=[["edit","기본 개입"],["control","대조"],["free","어텐션 허용"]].map(([k,name])=>'<div>'+name+'<b>'+wrong.filter(x=>x[4][k].lead.every(n=>n>0)).length+' / '+wrong.length+'</b></div>').join("");
+ const ids=list.map((_,i)=>i).filter(i=>el("subset").value==="all"||list[i][1]===el("subset").value);
+ el("case").innerHTML=ids.map(i=>'<option value="'+i+'">'+(i+1)+'　'+list[i][0]+'</option>').join("");
+ el("case").value=ids.length?String(ids[0]):"";
+ render();bars();
+}
+el("cohort").onchange=el("subset").onchange=reset;
+el("case").onchange=el("donor").onchange=render;
+el("letters").onchange=bars; reset();
+</script></body></html>

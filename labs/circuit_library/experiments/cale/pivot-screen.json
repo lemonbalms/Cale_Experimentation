@@ -1,0 +1,1841 @@
+{
+  "input": {
+    "plan": "366664fcc967f61ae96dcc028ae5b3a8b6b92961a594313adead1de32197cf3e",
+    "words": "17b63ca2670e3a107b62b5a4ea4c7ae6426ef46fd773e9987e613851d7246e66",
+    "tokens": "c1ee317a236897e130428374adc7987eb57b759bdedce0b57e25ee6a4063a49e"
+  },
+  "hashes": {
+    "pivot-366/screen-0.json": "78261d487c9f2dc4586db8c16cf539768ba4dd165eadc37cd14e6a6cf5cb8871",
+    "pivot-366/screen-1.json": "bcf5fc8dece410df8a3b6fdc968c2192abd0db5355c341e966a368d1f4c49ef8",
+    "pivot-366/screen-2.json": "3cda32eced48b9974a373d3905248fbf1d7d5f04d23f5bf8fe6260c8de1207ed"
+  },
+  "index": "0e83dee470bca51ebfd44394ac57cd7136e3ce497660af7c47c171348242e947",
+  "cohorts": {
+    "A": {
+      "matched": {
+        "ABCD": {
+          "n": 384,
+          "correct": 384,
+          "ties": 0,
+          "strict_errors": 0,
+          "lead": 10.697916666666666
+        },
+        "JKLM": {
+          "n": 384,
+          "correct": 384,
+          "ties": 0,
+          "strict_errors": 0,
+          "lead": 11.361979166666666
+        },
+        "QRST": {
+          "n": 384,
+          "correct": 384,
+          "ties": 0,
+          "strict_errors": 0,
+          "lead": 11.496744791666666
+        },
+        "WXYZ": {
+          "n": 384,
+          "correct": 384,
+          "ties": 0,
+          "strict_errors": 0,
+          "lead": 10.9072265625
+        }
+      },
+      "screen": {
+        "n": 6144,
+        "correct": 6107,
+        "ties": 3,
+        "strict_errors": 34,
+        "lead": 9.291097005208334
+      },
+      "error_stems": 34,
+      "selected": {
+        "n": 96,
+        "correct": 59,
+        "ties": 3,
+        "strict_errors": 34,
+        "lead": 0.5833333333333334
+      },
+      "cases": [
+        {
+          "word": "PILVA",
+          "lead": -8.125,
+          "top": [
+            53,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "QSZRA",
+          "lead": -4.5,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "SXZTA",
+          "lead": -4.25,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "PLUMA",
+          "lead": -3.125,
+          "top": [
+            44,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "IZKPA",
+          "lead": -2.75,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "ZHJKA",
+          "lead": -2.625,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "QOJKA",
+          "lead": -2.5,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "SWZTA",
+          "lead": -2.25,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "HJZSA",
+          "lead": -2.0,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "LINVA",
+          "lead": -2.0,
+          "top": [
+            53,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "ZTXWA",
+          "lead": -1.875,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "TFZYA",
+          "lead": -1.625,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "HOFZA",
+          "lead": -1.375,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "FGTMA",
+          "lead": -1.25,
+          "top": [
+            44,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "GOZLA",
+          "lead": -1.25,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "RVXPA",
+          "lead": -1.25,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "ZYKMA",
+          "lead": -1.25,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "IZWYA",
+          "lead": -1.0,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "RKFXA",
+          "lead": -1.0,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "TZHGA",
+          "lead": -1.0,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "HJLFA",
+          "lead": -0.875,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "JSZXA",
+          "lead": -0.875,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "RHXWA",
+          "lead": -0.875,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "HZRTA",
+          "lead": -0.75,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "JUNWA",
+          "lead": -0.75,
+          "top": [
+            54,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "IRFLA",
+          "lead": -0.625,
+          "top": [
+            43,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "MNXGA",
+          "lead": -0.5,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "ZGXRA",
+          "lead": -0.5,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "IOYHA",
+          "lead": -0.375,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "IXYWA",
+          "lead": -0.25,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "IZJNA",
+          "lead": -0.25,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "SGRFA",
+          "lead": -0.25,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "QVYNA",
+          "lead": -0.125,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "QXMKA",
+          "lead": -0.125,
+          "top": [
+            42,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "KISYA",
+          "lead": 0.0,
+          "top": [
+            56,
+            32
+          ],
+          "tie": true
+        },
+        {
+          "word": "QHGKA",
+          "lead": 0.0,
+          "top": [
+            36,
+            32
+          ],
+          "tie": true
+        },
+        {
+          "word": "RVSLA",
+          "lead": 0.0,
+          "top": [
+            36,
+            32
+          ],
+          "tie": true
+        },
+        {
+          "word": "IKTSA",
+          "lead": 0.125,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "LIMGA",
+          "lead": 0.25,
+          "top": [
+            32,
+            38
+          ],
+          "tie": false
+        },
+        {
+          "word": "QLHTA",
+          "lead": 0.25,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "HZPGA",
+          "lead": 0.375,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "WYJIA",
+          "lead": 0.375,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "HYKNA",
+          "lead": 0.5,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "HZSVA",
+          "lead": 0.5,
+          "top": [
+            32,
+            53
+          ],
+          "tie": false
+        },
+        {
+          "word": "QHNFA",
+          "lead": 0.5,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "WYXJA",
+          "lead": 0.5,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "HJYTA",
+          "lead": 0.625,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "HRYXA",
+          "lead": 0.625,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "WYJGA",
+          "lead": 0.75,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "QZTNA",
+          "lead": 1.0,
+          "top": [
+            32,
+            45
+          ],
+          "tie": false
+        },
+        {
+          "word": "SYZRA",
+          "lead": 1.125,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "URNGA",
+          "lead": 1.125,
+          "top": [
+            32,
+            38
+          ],
+          "tie": false
+        },
+        {
+          "word": "IVLGA",
+          "lead": 1.25,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "PZYXA",
+          "lead": 1.375,
+          "top": [
+            32,
+            55
+          ],
+          "tie": false
+        },
+        {
+          "word": "SFQZA",
+          "lead": 1.375,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "IZWPA",
+          "lead": 1.5,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "NQRJA",
+          "lead": 1.625,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "WQZRA",
+          "lead": 1.625,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "GVRSA",
+          "lead": 1.75,
+          "top": [
+            32,
+            50
+          ],
+          "tie": false
+        },
+        {
+          "word": "JWXKA",
+          "lead": 1.75,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "ORGJA",
+          "lead": 1.875,
+          "top": [
+            32,
+            41
+          ],
+          "tie": false
+        },
+        {
+          "word": "ORNVA",
+          "lead": 1.875,
+          "top": [
+            32,
+            53
+          ],
+          "tie": false
+        },
+        {
+          "word": "USZQA",
+          "lead": 2.0,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "HNLUA",
+          "lead": 2.125,
+          "top": [
+            32,
+            52
+          ],
+          "tie": false
+        },
+        {
+          "word": "NMXJA",
+          "lead": 2.125,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "SZMTA",
+          "lead": 2.125,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "SZWGA",
+          "lead": 2.125,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "FZWJA",
+          "lead": 2.25,
+          "top": [
+            32,
+            41
+          ],
+          "tie": false
+        },
+        {
+          "word": "GZPMA",
+          "lead": 2.25,
+          "top": [
+            32,
+            44
+          ],
+          "tie": false
+        },
+        {
+          "word": "JHZXA",
+          "lead": 2.25,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "MVUWA",
+          "lead": 2.25,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "QYUVA",
+          "lead": 2.25,
+          "top": [
+            32,
+            53
+          ],
+          "tie": false
+        },
+        {
+          "word": "ZKQRA",
+          "lead": 2.25,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "QFSPA",
+          "lead": 2.375,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "QIXFA",
+          "lead": 2.375,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "RNJGA",
+          "lead": 2.375,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "XYMOA",
+          "lead": 2.375,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "YRZPA",
+          "lead": 2.375,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "RVZGA",
+          "lead": 2.5,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "SQJLA",
+          "lead": 2.5,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "ZKLMA",
+          "lead": 2.5,
+          "top": [
+            32,
+            44
+          ],
+          "tie": false
+        },
+        {
+          "word": "HJUFA",
+          "lead": 2.625,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "NXZPA",
+          "lead": 2.625,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "PYFHA",
+          "lead": 2.625,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "ZMXQA",
+          "lead": 2.625,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "HKJUA",
+          "lead": 2.75,
+          "top": [
+            32,
+            52
+          ],
+          "tie": false
+        },
+        {
+          "word": "JVZYA",
+          "lead": 2.75,
+          "top": [
+            32,
+            57
+          ],
+          "tie": false
+        },
+        {
+          "word": "LURXA",
+          "lead": 2.75,
+          "top": [
+            32,
+            55
+          ],
+          "tie": false
+        },
+        {
+          "word": "HJXGA",
+          "lead": 2.875,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "HUSMA",
+          "lead": 2.875,
+          "top": [
+            32,
+            44
+          ],
+          "tie": false
+        },
+        {
+          "word": "IJYQA",
+          "lead": 2.875,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "SFJZA",
+          "lead": 2.875,
+          "top": [
+            32,
+            57
+          ],
+          "tie": false
+        },
+        {
+          "word": "TUZMA",
+          "lead": 2.875,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "GJTUA",
+          "lead": 3.0,
+          "top": [
+            32,
+            52
+          ],
+          "tie": false
+        },
+        {
+          "word": "HQYKA",
+          "lead": 3.0,
+          "top": [
+            32,
+            42
+          ],
+          "tie": false
+        },
+        {
+          "word": "HTXGA",
+          "lead": 3.0,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        }
+      ]
+    },
+    "B": {
+      "matched": {
+        "ABCD": {
+          "n": 384,
+          "correct": 384,
+          "ties": 0,
+          "strict_errors": 0,
+          "lead": 10.71484375
+        },
+        "JKLM": {
+          "n": 384,
+          "correct": 384,
+          "ties": 0,
+          "strict_errors": 0,
+          "lead": 11.366861979166666
+        },
+        "QRST": {
+          "n": 384,
+          "correct": 382,
+          "ties": 0,
+          "strict_errors": 2,
+          "lead": 11.487467447916666
+        },
+        "WXYZ": {
+          "n": 384,
+          "correct": 384,
+          "ties": 0,
+          "strict_errors": 0,
+          "lead": 10.995442708333334
+        }
+      },
+      "screen": {
+        "n": 6144,
+        "correct": 6116,
+        "ties": 0,
+        "strict_errors": 28,
+        "lead": 9.246449788411459
+      },
+      "error_stems": 28,
+      "selected": {
+        "n": 96,
+        "correct": 68,
+        "ties": 0,
+        "strict_errors": 28,
+        "lead": 0.8684895833333334
+      },
+      "cases": [
+        {
+          "word": "WKZOA",
+          "lead": -4.25,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "WZKGA",
+          "lead": -3.875,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "IPLGA",
+          "lead": -3.75,
+          "top": [
+            38,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "RJFXA",
+          "lead": -3.375,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "IOUQA",
+          "lead": -3.0,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "MZIKA",
+          "lead": -2.75,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "WFZSA",
+          "lead": -2.125,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "FHKIA",
+          "lead": -1.875,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "ZSUOA",
+          "lead": -1.875,
+          "top": [
+            46,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "JRZMA",
+          "lead": -1.625,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "NSWZA",
+          "lead": -1.625,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "QFZWA",
+          "lead": -1.625,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "UNTWA",
+          "lead": -1.625,
+          "top": [
+            54,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "HYKIA",
+          "lead": -1.5,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "HZJIA",
+          "lead": -1.375,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "RZMKA",
+          "lead": -1.125,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "RQVJA",
+          "lead": -1.0,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "QVZOA",
+          "lead": -0.875,
+          "top": [
+            46,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "YWUJA",
+          "lead": -0.875,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "FYKOA",
+          "lead": -0.625,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "HJMKA",
+          "lead": -0.625,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "SKLXA",
+          "lead": -0.625,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "SVZQA",
+          "lead": -0.625,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "HJSGA",
+          "lead": -0.5,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "GXMKA",
+          "lead": -0.375,
+          "top": [
+            42,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "HZGJA",
+          "lead": -0.375,
+          "top": [
+            41,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "SJXGA",
+          "lead": -0.375,
+          "top": [
+            36,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "IFPSA",
+          "lead": -0.25,
+          "top": [
+            50,
+            32
+          ],
+          "tie": false
+        },
+        {
+          "word": "JKVOA",
+          "lead": 0.125,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "QFZGA",
+          "lead": 0.125,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "IUZWA",
+          "lead": 0.5,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "RVZFA",
+          "lead": 0.625,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "HRSUA",
+          "lead": 0.75,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "SWXKA",
+          "lead": 0.75,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "FIZWA",
+          "lead": 0.875,
+          "top": [
+            32,
+            54
+          ],
+          "tie": false
+        },
+        {
+          "word": "IZKYA",
+          "lead": 0.875,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "XVZPA",
+          "lead": 0.875,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "SZRKA",
+          "lead": 1.0,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "FYZWA",
+          "lead": 1.125,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "HURYA",
+          "lead": 1.125,
+          "top": [
+            32,
+            56
+          ],
+          "tie": false
+        },
+        {
+          "word": "SHIVA",
+          "lead": 1.125,
+          "top": [
+            32,
+            53
+          ],
+          "tie": false
+        },
+        {
+          "word": "HJYWA",
+          "lead": 1.25,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "HZWGA",
+          "lead": 1.25,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "ORLGA",
+          "lead": 1.25,
+          "top": [
+            32,
+            38
+          ],
+          "tie": false
+        },
+        {
+          "word": "GFZJA",
+          "lead": 1.375,
+          "top": [
+            32,
+            41
+          ],
+          "tie": false
+        },
+        {
+          "word": "IVXGA",
+          "lead": 1.375,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "JOUXA",
+          "lead": 1.375,
+          "top": [
+            32,
+            55
+          ],
+          "tie": false
+        },
+        {
+          "word": "QOSFA",
+          "lead": 1.375,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "WSPLA",
+          "lead": 1.375,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "GQZNA",
+          "lead": 1.5,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "GWFJA",
+          "lead": 1.5,
+          "top": [
+            32,
+            41
+          ],
+          "tie": false
+        },
+        {
+          "word": "GWYHA",
+          "lead": 1.5,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "QNPZA",
+          "lead": 1.5,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "SQWPA",
+          "lead": 1.625,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "ZPVRA",
+          "lead": 1.625,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "ZQSPA",
+          "lead": 1.625,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "IJOSA",
+          "lead": 1.875,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "RQMKA",
+          "lead": 1.875,
+          "top": [
+            32,
+            42
+          ],
+          "tie": false
+        },
+        {
+          "word": "RSJWA",
+          "lead": 1.875,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "TXZRA",
+          "lead": 1.875,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "MTPLA",
+          "lead": 2.0,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "TSFXA",
+          "lead": 2.0,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "WRNZA",
+          "lead": 2.0,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "ZPXFA",
+          "lead": 2.0,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "FQSGA",
+          "lead": 2.125,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "HLTPA",
+          "lead": 2.125,
+          "top": [
+            32,
+            47
+          ],
+          "tie": false
+        },
+        {
+          "word": "MFJGA",
+          "lead": 2.125,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "OHYGA",
+          "lead": 2.125,
+          "top": [
+            32,
+            38
+          ],
+          "tie": false
+        },
+        {
+          "word": "QSZIA",
+          "lead": 2.125,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "SZQMA",
+          "lead": 2.25,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "SZVIA",
+          "lead": 2.25,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "TVYXA",
+          "lead": 2.25,
+          "top": [
+            32,
+            55
+          ],
+          "tie": false
+        },
+        {
+          "word": "UVYIA",
+          "lead": 2.25,
+          "top": [
+            32,
+            40
+          ],
+          "tie": false
+        },
+        {
+          "word": "GOZRA",
+          "lead": 2.5,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "HFQIA",
+          "lead": 2.5,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "HNPQA",
+          "lead": 2.5,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "HXZOA",
+          "lead": 2.5,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "JRZKA",
+          "lead": 2.5,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "VXZRA",
+          "lead": 2.5,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "ZUWFA",
+          "lead": 2.5,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "HPRXA",
+          "lead": 2.625,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "ILUJA",
+          "lead": 2.625,
+          "top": [
+            32,
+            41
+          ],
+          "tie": false
+        },
+        {
+          "word": "IUJMA",
+          "lead": 2.625,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "NWMOA",
+          "lead": 2.625,
+          "top": [
+            32,
+            46
+          ],
+          "tie": false
+        },
+        {
+          "word": "QJWRA",
+          "lead": 2.625,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "WHRZA",
+          "lead": 2.625,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "HZLSA",
+          "lead": 2.75,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "MYZVA",
+          "lead": 2.75,
+          "top": [
+            32,
+            53
+          ],
+          "tie": false
+        },
+        {
+          "word": "OYZUA",
+          "lead": 2.75,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "PRWZA",
+          "lead": 2.75,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "RFPQA",
+          "lead": 2.75,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "FJSMA",
+          "lead": 2.875,
+          "top": [
+            32,
+            44
+          ],
+          "tie": false
+        },
+        {
+          "word": "FZRSA",
+          "lead": 2.875,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "HFXZA",
+          "lead": 2.875,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        },
+        {
+          "word": "OZHNA",
+          "lead": 2.875,
+          "top": [
+            32,
+            45
+          ],
+          "tie": false
+        },
+        {
+          "word": "SRLIA",
+          "lead": 2.875,
+          "top": [
+            32,
+            36
+          ],
+          "tie": false
+        }
+      ]
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+**[Same question, different batch](experiments/cale/PIVOT_RESCUE.md)**　Changing the other prompts turned 48 of 62 screened errors into correct answers. Matching the routed expert outputs restored every recorded score. On separate matched lists the shared vector in layer 39 raised the donor score in both cohorts. Reliable answer recovery remains unconfirmed. [Item view](experiments/cale/pivot-rescue.html) · [Reproduction](REPRODUCE.md#matched-stems-and-native-errors)
+
 **[Inside the expert block](experiments/cale/PIVOT_EXPERTS.md)**　On fresh five-item lists, making the shared vector responsive raised the mixed rival’s relative score by 0.105 and 0.107. Overall amplification fell short of the all-groups criterion. A weaker effect on ABCD replicated. One original error flipped back to the correct answer. [Interactive results](experiments/cale/pivot-experts.html) · [Protocol](REPRODUCE.md#which-part-of-the-expert-block)
 
 **[Where the rival signal travels](experiments/cale/PIVOT_CARRY.md)**　After mixing one rival into layer 34 heads 18 and 19, fixing all 11 downstream writes preserved 88.8% and 89.1% of the relative score effect. The original letter won all 768 trials per condition. [Explore the paired tests](experiments/cale/pivot-rival.html) · [Protocol](REPRODUCE.md#which-rival-and-which-path)

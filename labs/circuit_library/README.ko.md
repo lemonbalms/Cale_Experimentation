@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+**[같은 문항과 배치 효과](experiments/cale/PIVOT_RESCUE.md)**　함께 계산하는 문항만 바꿔도 오답 62개 중 48개가 정답이 됐다. 선택 전문가 출력을 복원하자 기록된 점수도 모두 돌아왔다. 별도의 두 묶음에서는 39층 공유 벡터가 섞은 글자의 점수를 높였다. 실제 오답 복원은 독립 표본에서 재현되지 않았다. [문항 비교](experiments/cale/pivot-rescue.html) · [재현 방법](REPRODUCE.md#matched-stems-and-native-errors)
+
 **[전문가 층 안의 경로](experiments/cale/PIVOT_EXPERTS.md)**　다섯 글자 목록에서 공유 전문가의 벡터가 반응하면 섞은 글자의 상대 점수가 0.105와 0.107 올랐다. 전체 증폭은 모든 구간에서 나타나야 한다는 기준을 넘지 못했다. ABCD 구간의 약세는 재현됐고 원래 오답 한 건이 정답으로 바뀌었다. [문항 비교](experiments/cale/pivot-experts.html) · [재현 방법](REPRODUCE.md#which-part-of-the-expert-block)
 
 **[경쟁 글자의 신호가 전달되는 경로](experiments/cale/PIVOT_CARRY.md)**　34층 18·19번 헤드에 경쟁 글자 신호를 섞었다. 후속 출력 11개를 고정해도 상대 점수 변화가 88.8%와 89.1% 남았다. 모든 조건에서 원래 글자가 768/768회 1위였다. [문항 비교](experiments/cale/pivot-rival.html) · [재현 방법](REPRODUCE.md#which-rival-and-which-path)
