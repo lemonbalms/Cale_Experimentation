@@ -107,9 +107,11 @@ def check_values(row, first, truth):
             )
 
 
-def load(root=p.ROOT):
+def load(
+    root=p.ROOT, *, plan=p, key="plum", number=497, validator=validate, tokens=TOKENS
+):
     jobs, hashes, fold = prev.ruler.load(
-        root, p, "plum", 497, "lattice", validate, source_id=406, groups=4
+        root, plan, key, number, "lattice", validator, source_id=406, groups=4
     )
     ref = root / "pivot-larch.json"
     hashes[ref.name] = hashlib.sha256(ref.read_bytes()).hexdigest()
@@ -118,12 +120,14 @@ def load(root=p.ROOT):
     )
     weights = json.loads(ref.read_bytes())["weights"]
     for j, job in enumerate(jobs):
-        source = root / f"pivot-497/plum-{j}.json"
-        check(json.loads(source.read_bytes())["tokens"] == TOKENS[j], "tokens")
+        source = root / f"pivot-{number}/{key}-{j}.json"
+        check(json.loads(source.read_bytes())["tokens"] == tokens[j], "tokens")
         for i, row in enumerate(job):
             check(row["restored"] == weights, "38 restore")
             start = 96 * (i // 8)
-            words = [w for pair in p.pairs()[start + j : start + 96 : 3] for w in pair]
+            words = [
+                w for pair in plan.pairs()[start + j : start + 96 : 3] for w in pair
+            ]
             first = np.array([ord(w[0]) - 33 for w in words])
             truth = np.array([ord(w[-1 if i % 2 else 0]) - 33 for w in words])
             prev.prior.prev.verify_endpoint(
@@ -133,15 +137,15 @@ def load(root=p.ROOT):
     return jobs, {
         "hashes": hashes,
         "fold": fold,
-        "spec": p.spec(),
-        "tokens": TOKENS,
-        "columns": {"AC": p.columns(0), "BD": p.columns(16)},
+        "spec": plan.spec(),
+        "tokens": tokens,
+        "columns": {"AC": plan.columns(0), "BD": plan.columns(16)},
         **prev.prior.FROZEN,
         "down": prev.ORIGINAL["down"],
     }
 
 
-def read(jobs, i, *path):
+def read(jobs, i, *path, plan=p):
     pieces = []
     for job in jobs:
         val = job[i]
@@ -151,32 +155,34 @@ def read(jobs, i, *path):
     raw = np.stack(pieces, axis=1).reshape(32, 2, 3, -1).transpose(0, 2, 1, 3)
     values = raw.reshape(96, 2, *pieces[0].shape[1:])
     start = i // 8 * 96
-    flip = [a[-1] > b[-1] for a, b in p.pairs()[start : start + 96]]
+    flip = [a[-1] > b[-1] for a, b in plan.pairs()[start : start + 96]]
     values[flip] = values[flip, ::-1]
     return values
 
 
-def context(jobs, i, group):
+def context(jobs, i, group, *, plan=p, edges=EDGES):
     # This study has no initial screen. Read both target IDs from the
     # actual aligned words instead of inheriting an older panel offset.
     start = 96 * (i // 8)
     truth = np.array(
         [
             [ord(w[-1 if i % 2 else 0]) - 33 for w in sorted(pair)]
-            for pair in p.pairs()[start : start + 96]
+            for pair in plan.pairs()[start : start + 96]
         ]
     )
-    expected = [ord(c) - 33 for c in p.PANELS[i // 8][:2]]
+    expected = [ord(c) - 33 for c in plan.PANELS[i // 8][:2]]
     check(
         (truth == expected).all() if i % 2 else (truth[:, 0] == truth[:, 1]).all(),
         "target layout",
     )
     baseline = prev.prior.prev.eligibility(
-        {"lead": prev.margin(read(jobs, i, "native"), truth)}
+        {"lead": prev.margin(read(jobs, i, "native", plan=plan), truth)}
     )
     controls = {
-        k: turns.turns(read(jobs, i, "routes", group, "controls", k, "gram"))["group"]
-        for k in EDGES
+        k: turns.turns(
+            read(jobs, i, "routes", group, "controls", k, "gram", plan=plan)
+        )["group"]
+        for k in edges
     }
     return truth, {"baseline": baseline, "controls": controls}
 

@@ -44,6 +44,17 @@ def compare(route, refs, pack, logits, raw):
 
 
 class Experiment(palm.Experiment):
+    masks = tuple(range(16))
+
+    def measure(self, layer, mixer, i, refs, pack, logits, raw, initial):
+        routes = {}
+        for name, columns in p.columns(i).items():
+            route = path.Route(layer, mixer, refs[0], columns)
+            data = compare(route, refs, pack, logits, raw)
+            check(data["scores"]["host"] == pack(initial), "original readout")
+            routes[name] = data
+        return {"routes": routes}
+
     def late(self, layer, lm, head, t):
         i = t["frame"]
         check(i == self.next, "frame order")
@@ -118,19 +129,15 @@ class Experiment(palm.Experiment):
 
             donor = pine.interchange(base)
             refs = [base]
-            for mask in range(1, 16):
+            check(self.masks[0] == 0, "host first")
+            for mask in self.masks[1:]:
                 tail = path.swap(x, mask)
                 check(path.swap(tail, mask).equal(x), "subset undo")
                 changed = apply(tail)
                 check(changed["attention"].equal(base["attention"]), "attention fixed")
                 refs.append(changed)
             check(path.swap(x, 15).equal(other), "joint donor")
-            rec["routes"] = {}
-            for name, columns in p.columns(i).items():
-                route = path.Route(layer, mixer, base, columns)
-                data = compare(route, refs, pack, logits, raw)
-                check(data["scores"]["host"] == pack(initial), "original readout")
-                rec["routes"][name] = data
+            rec.update(self.measure(layer, mixer, i, refs, pack, logits, raw, initial))
 
             borrowed = apply(other, donor)
             check(
@@ -161,18 +168,18 @@ class Experiment(palm.Experiment):
 
 
 @torch.inference_mode()
-def run(dest, packed, source, folder, job):
-    study = Experiment(source, g.iris.r.data()["AC"], dest, job)
+def run(dest, packed, source, folder, job, *, trial=Experiment, plan=p, key="plum"):
+    study = trial(source, g.iris.r.data()["AC"], dest, job)
     hashes, _, _ = pine.fir.oak.p.old.old.old.selection(p.ROOT)
 
     def operate(layer, slots):
         check(pine.old.alder.s.verify(layer, source) == hashes, "original 38")
 
         def build(x, ids, index):
-            return {p.NATIVE: x, p.FULL: peer(x)}, {"restored": hashes}
+            return {plan.NATIVE: x, plan.FULL: peer(x)}, {"restored": hashes}
 
         for i, t in enumerate(slots):
-            g.s.early(layer, t, i, p, build)
+            g.s.early(layer, t, i, plan, build)
             t["frame"] = i
         check(pine.old.alder.s.verify(layer, source) == hashes, "38 undo")
 
@@ -181,16 +188,16 @@ def run(dest, packed, source, folder, job):
         patch.object(w.prior, "late", study.late),
     ):
         g.base.execute(
-            p,
+            plan,
             dest,
             packed,
             source,
             job,
-            "plum",
-            497,
+            key,
+            plan.PLAN["index"],
             "lattice",
             operate,
-            groups=len(p.PANELS),
+            groups=len(plan.PANELS),
         )
 
 

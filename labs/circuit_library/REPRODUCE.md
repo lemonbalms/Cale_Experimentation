@@ -2,6 +2,63 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Two-origin deletions
+
+[Studies 501–504](experiments/cale/PIVOT_LIME.md) isolate the gate nonlinearity and the product of different streams on two fresh panels per answer pair. Use Python 3.12 with NumPy and pytest. From `labs/circuit_library` run the plan checks and the synthetic end-to-end example.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_lime.py tests/test_cale_pivot_lime_report.py tests/test_cale_pivot_lime_pipeline.py
+```
+
+Use a disposable local checkout with the Qwen4 environment, original source, tokenizer, reference tables and packed checkpoint described for 497. SOURCE and PACKED must be set to the same locations as for that replay. The input manifest binds both the previous specification and the independent split. The private vertices contain actual projection values. Keep them and the raw runs local.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-501" "$OUT/private"
+python -m pytest -q tests/test_cale_pivot_lime_gpu.py
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_lime_gpu "$OUT/pivot-501" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-lime.json"
+test ! -e "$dest/pivot-lime.html"
+mkdir -p "$dest/pivot-501"
+for j in 0 1 2; do
+  file="pivot-501/lime-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_lime_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-lime.json"
+python -m experiments.cale.pivot_lime_view > "$dest/pivot-lime.html"
+python -m pytest -q tests/test_cale_pivot_lime*.py
+node tests/test_cale_pivot_lime_view.cjs
+python -m experiments.cale.pivot_lime_range > "$OUT/range.json"
+```
+
+Keep the original final-token attention and stream 1 unchanged. Replay the eight submasks of 13 on the other streams. Use all eight previously frozen channels individually and channels 2 through 8 together. Take both the original and the exchanged state as the endpoint of an intervention. Derive singleton increments from the opposite vertex in each case. Audit the actual BF16 inputs and outputs. Evaluate the nonlinear split in FP64. Write the edited product at original precision. Reverse the realized change and check all vocabulary logits against the endpoint.
+
+For f = SiLU, let A and B be the base gate and up projections plus their respective sums of singleton changes. Let S be the analogous additive prediction for the activated gate. With subscript J for the endpoint, delete one of the following at a time.
+
+- Upstream interaction is f(a_J)b_J − f(A)B.
+- Gate curvature is (f(A) − S)B.
+- Cross-product interaction sums Δf_i Δb_j over the six ordered pairs with i different from j.
+- Total interaction subtracts the additive prediction from the observed rounded product. Check closure against all three contributions plus the finite difference of rounding errors. The difference between the totals at the two origins equals the third-order inclusion-exclusion coefficient. This identity does not localize a cause by itself.
+
+Use removed minus switched at the exchanged endpoint and original minus removed at the native endpoint. Restore the native product for the ordinary reference contrast. Apply both absolute rotation comparisons and the same geometry and eligibility rules as in 497. For curvature minus cross-product subtract the corresponding signed rotation effects before taking magnitudes. Require p < 0.025 / 262144 with positive sign balance in each of four blocks, on four wordings and two separate panels. Use both frozen and moving margins for a robust margin claim and both intervention directions for origin invariance. The independent audit rebuilds 152,064 tails and each control gate. The offline viewer tests 288 selections.
+
+The optional range diagnostic was designed after the primary test. Separately for each single column, estimate the edited BF16 scalar from the saved gate, up and product values and compare its position to both original endpoints. Count when the actual frozen margin exceeds both measured baselines too. Re-express the pair margin with C or D always positive to check whether the intervention favors a letter on the opposite answer. Do not treat these diagnostics as another independent sample.
+
 ## Four-stream factorial
 
 [Studies 497–500](experiments/cale/PIVOT_PLUM.md) trace the nonlinear interaction of layer 39 input streams in two frozen channel groups per letter pair. Use Python 3.12 from `labs/circuit_library`, NumPy and pytest. The synthetic test includes a counterexample in a single wording. GPU tests require the model environment.

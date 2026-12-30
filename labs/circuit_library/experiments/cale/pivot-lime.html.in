@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39층의 두 연산 분리 · Cale 501–504</title>
+<style>
+:root{color-scheme:light;--ink:#112e36;--sub:#465d64;--rule:#cedbd8;--pos:#006f5f;--neg:#a0452b;--paper:#f5f6f1}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1100px;padding:32px clamp(14px,4vw,46px) 60px;margin:auto}
+header{border-top:4px solid;padding-top:12px}
+small,label,th{color:var(--sub);font-size:14px;font-weight:600}
+.top{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.045em;line-height:1.2;margin:24px 0 10px}
+h2{font-size:22px;letter-spacing:-.03em;margin:24px 0 8px}
+p{margin:7px 0 13px;color:var(--sub);max-width:850px}
+section{margin:26px 0;padding-top:1px;border-top:1px solid var(--rule)}
+.controls,.stats{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+select{display:block;width:100%;margin-top:4px;padding:10px;color:var(--ink);border-radius:6px;border:1px solid #9daead;font:inherit;background:white}
+:focus-visible{outline:3px solid #ce7026;outline-offset:3px}
+.stats{grid-template-columns:repeat(3,1fr);margin:12px 0}
+article{background:white;padding:13px 17px;border-top:3px solid #718789}
+article.exact{border-color:var(--pos)}
+article strong{display:block;font-size:clamp(20px,3vw,30px);letter-spacing:-.03em}
+article span{display:block;color:var(--sub);font-size:14px}
+#ids{color:var(--pos);font-weight:650;overflow-wrap:anywhere}
+table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:left;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}
+th:first-child{width:23%}
+th:last-child{width:17%}
+tbody th{color:var(--ink)}
+td span{display:block;font-size:12px;color:var(--sub)}
+b{color:var(--pos)}
+b.neg{color:var(--neg)}
+.track{position:relative;height:13px;background:linear-gradient(to right,#e1e8e5 49.7%,#849792 49.7%,#849792 50.3%,#e1e8e5 50.3%);margin:4px 0}
+.track i{position:absolute;top:2px;height:9px;background:var(--pos)}
+.track i.neg{background:var(--neg)}
+#note{border-left:3px solid var(--pos);padding-left:14px}
+details{margin-top:16px;color:var(--sub)}
+summary{cursor:pointer;color:var(--ink);font-weight:650}
+footer{font-size:14px;border-top:1px solid var(--rule);padding-top:14px;color:var(--sub)}
+@media(max-width:650px){
+ main{padding-top:16px}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats{grid-template-columns:1fr;gap:6px}article{padding:9px 12px}article strong{float:right;font-size:18px}article span{clear:both}
+ table,th,td,td span{font-size:12px}td,th{padding:7px 3px;overflow-wrap:anywhere}
+ th:first-child{width:19%}th:last-child{width:19%}h2{font-size:19px}p{font-size:14px}
+}
+
+
+.flow{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;align-items:center;margin:22px 0;gap:4px}
+.flow div{background:#e2ede8;border:1px solid #abcac2;padding:10px 14px;border-radius:5px;text-align:center}
+.flow div:last-child{background:#fff}
+.flow span{font-size:13px;display:block;color:var(--sub)}
+.flow i{text-align:center}
+.selected{background:#fff}
+#channels td{text-align:right;font-variant-numeric:tabular-nums}
+#channels th:first-child{width:14%}
+#channels th:last-child{width:22%}
+#channels thead th{text-align:right}
+#channels thead th:first-child{text-align:left}
+td small{display:block;font-size:12px;font-weight:450}
+@media(max-width:650px){.flow{grid-template-columns:1fr 14px 1fr 14px 1fr;gap:1px}.flow div{font-size:13px;padding:8px 3px}.flow span{font-size:11px}td small{font-size:10px}}
+</style>
+<main>
+<header>
+<div class="top"><small>CALE　/　501–504</small><small>Qwen4-35B-A3B　·　39층 공유 전문가</small></div>
+<h1>어떤 계산이 답을 바꾸는가</h1>
+<p>끝 글자만 다른 두 목록을 짝지어 잔차 경로 0·2·3을 교환했습니다. 한 번에 한 채널 또는 일곱 채널에서 특정 항만 빼고, 그 값을 복원한 뒤 전체 어휘 점수를 확인했습니다.</p>
+<div class="flow" aria-label="실험에서 비교하는 연산">
+<div>두 입력 a, b<span>앞단의 혼합 효과</span></div><i>→</i>
+<div>SiLU(a)<span>휘어진 구간의 효과</span></div><i>→</i>
+<div>SiLU(a) × b<span>서로 다른 경로의 곱</span></div></div>
+</header>
+<div class="controls">
+<label>목록 끝 글자<select id="letter"><option value="C">C</option><option value="A">A</option><option value="D">D</option><option value="B">B</option></select></label>
+<label>질문 위치<select id="cue"><option value="last">끝 글자</option><option value="first">첫 글자</option></select></label>
+<label>비교 기준<select id="metric"><option value="fixed">원래 오답 고정</option><option value="margin">전체 어휘 대비</option><option value="pair">끝 글자 쌍</option><option value="win">단독 정답률</option></select></label>
+<label>채널 선택<select id="group"><option value="rest">일곱 개 함께</option><option value="c0">1번째</option><option value="c1">2번째</option><option value="c2">3번째</option><option value="c3">4번째</option><option value="c4">5번째</option><option value="c5">6번째</option><option value="c6">7번째</option><option value="c7">8번째</option></select></label>
+</div>
+<p id="ids"></p>
+<p id="note" aria-live="polite"></p>
+<div class="stats" id="totals"></div>
+<p id="unit"></p>
+<section>
+<h2>01　같은 연산을 두 방향에서 시험하기</h2>
+<p>왼쪽에서는 다른 목록의 경로를 넣은 뒤 해당 항을 빼서 회복한 점수를 봅니다. 오른쪽에서는 원래 답을 내는 상태에서 그 항을 빼서 잃은 점수를 봅니다. 두 경우 모두 양수이면 원래 답에 유리한 방향입니다.</p>
+<table><thead><tr><th>제거한 항</th><th>교환 후 회복</th><th>원본에서 손실</th><th>양쪽 재현</th></tr></thead><tbody id="terms"></tbody></table>
+<p>각 셀의 위아래는 독립 집단 1과 2입니다. 선은 두 집단의 평균을 나타냅니다. 초록은 양수, 갈색은 음수입니다. 각 행을 따로 시험했으므로 점수를 더하지 않습니다.</p>
+<details><summary>수치와 검정 읽기</summary>
+<p>원래 오답 고정은 원본에서 가장 높았던 오답과 정답 간 점수 차를 봅니다. 전체 어휘 대비에서는 가장 높은 오답을 매번 고릅니다. 끝 글자 쌍은 첫 글자를 물을 때도 목록의 끝 글자와 상대 글자의 점수 차입니다. 단독 정답률은 정답이 모든 오답보다 높은 비율입니다.</p>
+<p>집단별 96개 목록에 네 질문 표현을 적용했습니다. 괄호는 같은 목록의 네 표현을 묶어 1만 번 재표집한 95% 구간입니다. 한 방향에서 재현되려면 두 집단의 네 표현이 모두 0과 두 회전 대조에 대한 단측 부호 검정을 통과해야 합니다. 기준은 0.025 ÷ 262,144입니다. 회전이 맞지 않거나 기저 성능이 낮으면 보류합니다.</p>
+<p>앞단은 두 입력이 개별 변화의 합에서 벗어난 효과입니다. 곡률은 SiLU에 합을 넣었을 때와 개별 결과를 합했을 때 생기는 차이입니다. 교차곱은 각 경로의 SiLU 변화와 다른 경로의 b 변화를 곱한 여섯 항의 합입니다. 전체 결합은 실제 곱에서 단독 변화의 합을 빼며 반올림 차이도 포함합니다. 곡률 − 교차곱은 두 개입의 직접 비교입니다.</p>
+</details>
+</section>
+<section>
+<h2>02　개별 채널의 역할</h2>
+<p>각 칸에서 집단 1 / 2의 평균을 비교하세요. 굵은 숫자는 선택한 지표에서 여덟 조건 모두 재현됐습니다. 마지막 행은 둘째부터 여덟째 채널까지 함께 바꾼 결과입니다.</p>
+<table id="channels"><thead><tr><th>채널</th><th>곡률<br>회복</th><th>곡률<br>손실</th><th>교차곱<br>회복</th><th>교차곱<br>손실</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="wins"></p>
+</section>
+<footer>세 경로를 한꺼번에 바꾼 상호작용에는 두 경로의 효과도 들어 있습니다. 특정 채널만으로 글자의 위치를 찾는지 또는 다른 과제에서도 같은 계산이 필요한지는 이 화면에서 판정할 수 없습니다.</footer>
+</main>
+<script>
+const data=__DATA__;
+const el=k=>document.getElementById(k);
+const inputs=["letter","cue","metric","group"];
+const types=[["upstream","앞단"],["curve","곡률"],["cross","교차곱"],["total","전체 결합"],["contrast","곡률 − 교차곱"]];
+function render(){
+ const [letter,cue,m,g]=inputs.map(k=>el(k).value), pair="AC".includes(letter)?"AC":"BD", ids=data.columns[pair];
+ const key=h=>[letter,cue,h].join("."), row=h=>["1","2"].map(n=>pair+n+"."+key(h));
+ const scale=m==="win"?100:1, fmt=x=>Math.abs(x)<.005?"0.00":(x>0?"+":"")+x.toFixed(2);
+ const intervals=(h,k)=>row(h).map(a=>data.intervals[a][k+"."+m].map(x=>x*scale));
+ const means=(h,k)=>intervals(h,k).map(v=>fmt(v[0])).join(" / ");
+ const verdict=(h,k)=>["pos","neg"].find(s=>data.repeated[key(h)][m][s].includes(k));
+ const label=h=>h==="rest"?"7개":ids[Number(h.slice(1))];
+ const sign=s=>s==="pos"?"증가":s==="neg"?"감소":"미재현";
+ const text=(id,v)=>el(id).textContent=v;
+ text("ids","선택한 채널　"+(g==="rest"?ids.slice(1):[label(g)]).join(" · "));
+ const r=data.robust[key(g)];
+ const names=s=>types.filter(([k])=>r[s].both.includes(k)).map(t=>t[1]).join(", ")||"없음";
+ text("note","두 오답 기준과 양쪽 개입 모두에서 재현된 항　｜　증가 "+names("pos")+"　·　감소 "+names("neg"));
+ text("unit","집단 1 / 집단 2　·　"+(m==="win"?"원본과 교환은 %, 복원과 개입 변화는 %p":"로짓 단위")+"　·　복원은 원본에서 교환 후 값을 뺀 차이입니다.");
+ el("totals").innerHTML=[["host","원본"],["switch","경로 교환"],["restore","복원"]].map(([k,t])=>'<article><small>'+t+'</small><strong>'+means(g,k)+'</strong></article>').join("");
+ const ends=["switch","native"];
+ const peak=Math.max(.001,...types.flatMap(([k])=>ends.flatMap(o=>intervals(g,o+"_"+k).map(a=>Math.abs(a[0])))));
+ const cell=k=>{
+   const a=intervals(g,k), v=(a[0][0]+a[1][0])/2, w=Math.abs(v)*50/peak;
+   const body=a.map(([x,l,u])=>fmt(x)+'<small>('+fmt(l)+' ~ '+fmt(u)+')</small>').join("");
+   const s=verdict(g,k),info=data.valid[key(g)][k]<8?"보류":sign(s);
+   return '<td>'+body+'<div class="track"><i class="'+(v<0?"neg":"")+'" style="left:'+(v<0?50-w:50)+'%;width:'+w+'%"></i></div><span>'+info+'</span></td>';
+ };
+ el("terms").innerHTML=types.map(([k,t])=>{
+   const keys=ends.map(o=>o+"_"+k), [a,b]=keys.map(z=>verdict(g,z));
+   const result=keys.some(z=>data.valid[key(g)][z]<8)?"보류":a&&a===b?sign(a):"미재현";
+   return '<tr><th>'+t+'</th>'+keys.map(cell).join("")+'<td>'+result+'</td></tr>';
+ }).join("");
+ el("rows").innerHTML=[...ids.map((_,i)=>"c"+i),"rest"].map(h=>{
+   const cells=["switch_curve","native_curve","switch_cross","native_cross"].map(k=>{
+     const v=means(h,k),s=verdict(h,k);
+     return '<td>'+(s?'<b class="'+s+'">'+v+'</b>':v)+(data.valid[key(h)][k]<8?"<small>보류</small>":"")+'</td>';
+   });
+   return '<tr class="'+(h===g?"selected":"")+'"><th>'+label(h)+'</th>'+cells.join("")+'</tr>';
+ }).join("");
+ const counts=row(g).map(a=>data.behavior[a].restore);
+ text("wins","선택 채널 복원 후 단독 정답 수　"+counts.map((x,i)=>"집단 "+(i+1)+"　"+x.before+" → "+x.after+" / 384").join("　·　"));
+}
+for(const k of inputs) el(k).addEventListener("change",render);
+render();
+</script>
