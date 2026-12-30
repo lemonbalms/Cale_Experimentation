@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 521–524](experiments/cale/PIVOT_GUAVA.md) · [Local replay](REPRODUCE.md#four-inverse-rms-paths). At fixed channel 129 inputs on lists ending in C, introducing and withholding stream 3 normalization reproduced a cue-context effect across all eight cells. A separate intervention implicated the pooled dot term. With a cached FP64 source projection, the full pair-score forecast met both panel criteria in 64 conditions and 96 paired differences.
+
 [Studies 517–520](experiments/cale/PIVOT_PEACH.md) · [Local replay](REPRODUCE.md#mixer-paths). With the same two channel 129 values from a last-letter cue, the direct inverse RMS path attenuated the C−A response more in the last-letter context than in the first-letter context on lists ending in C. This held across both panels and four wordings with the original and edited columns. The context contrast for the total response fell short of the replication rule.
 
 [Studies 513–516](experiments/cale/PIVOT_MANGO.md) · [Local replay](REPRODUCE.md#readout-precision). On held-out last-letter prompts after removal of channel 116’s raw vocabulary component, upgrading only the vocabulary read reduced relative error under a fixed final mixer from 22.55–31.31% to 2.49–3.55%. Rounding separate predicted scores reduced error on the unchanged BF16 path to 11.52–19.92%. That forecast missed the threshold for channel 129.

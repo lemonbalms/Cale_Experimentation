@@ -2,6 +2,58 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Four inverse RMS paths
+
+[Studies 521–524](experiments/cale/PIVOT_GUAVA.md) test which of four normalization factors mediate a single shared product and whether its downstream effect is predictable before restoration. Use the Python 3.12, NumPy, pytest, Node, PyTorch and model environment of study 517. Run from `labs/circuit_library`. The worker audit requires the private measurements produced below. Run the small tensor tests in the PyTorch environment.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_guava.py tests/test_cale_pivot_guava_report.py tests/test_cale_pivot_guava_pipeline.py
+```
+
+Start with the same original SOURCE, packed experts PACKED, tokenizer and 406 reference used for 517. Rerun in a private disposable checkout. Keep individual measurements local. The offline viewer has no external assets.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-521" "$OUT/private"
+python -m pytest -q tests/test_cale_pivot_guava_gpu.py
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_guava_gpu "$OUT/pivot-521" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-guava.json"
+test ! -e "$dest/pivot-guava.html"
+mkdir -p "$dest/pivot-521"
+for j in 0 1 2; do
+  file="pivot-521/guava-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_guava_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-guava.json"
+python -m experiments.cale.pivot_guava_view > "$dest/pivot-guava.html"
+python -m pytest -q tests/test_cale_pivot_guava*.py
+node tests/test_cale_pivot_guava_view.cjs
+python -m experiments.cale.pivot_guava_summary > "$OUT/summary.json"
+```
+
+The [frozen plan](experiments/cale/pivot_guava.py) draws 384 new stems with the exclusions used in 517. The split test records overlaps in the final five letters. Preserve all three worker partitions and token order. Interchange incoming residual streams 0, 2, 3 at the final token of layer 39 with unchanged attention. Cross switched and host scalar pairs from both cues with the two recipient contexts. At 129 read C−A and at 116 read D−B. Compare the original projection and removal of its raw letter-pair component. Block the full column and check exact recipient restoration.
+
+With the restored value and source gate, the mask order is 0, 1, 2, 4, 8, 14, 13, 11, 7, 15. A set bit takes the restored inverse RMS. Then come four more scores for dot alone, energy alone, the fully updated mixer and the source. Read only the two vocabulary rows in FP64. Per stream let q = mean(x²) + 1e−6 at the switched source, c = 2 mean(x·d), e = mean(d²) for displacement d. The norm denominator before taking the inverse square root is q+c+e. Compare one versus no terms and both versus the complementary term. Test both introducing and removing each path. This grid tests branch and term effects separately.
+
+The [source predictions](experiments/cale/pivot_guava_path.py) know both scalar inputs, model weights, upstream state and gains. Geometry uses the source residual and ideal displacement given by the shared sigmoid, projection column, stream gain and scalar step. For a live score it recomputes the gate from the predicted state. Two numerical replays retain an additional 2048-component projection vector computed on the switched input in native BF16 or FP64. They add one scalar times one column before converting back to BF16 and recomputing the downstream write and mixer. Subtract each method’s own source score. No measured target residual or observed mixer change enters a forecast. Accuracy here does not imply an independent model for selecting the scalar.
+
+In each panel of 96 stems × 4 wordings require relative L2 error ≤ 20% and sign agreement ≥ 85% separately. A zero target norm fails the test. For effect replication apply the 517 baseline and rotation rules to both directions. Subtract matched controls before magnitude. For prediction error compare paired absolute errors against zero, with a positive difference favoring the second method. Use p < 0.025 / 262144 and positive net votes in all four blocks of 24. Require all eight wording and panel cells with the same sign. Count 230,400 one-sided tests. The 10,000 bootstrap draws resample stems with all wordings together.
+
 ## Mixer paths
 
 [Studies 517–520](experiments/cale/PIVOT_PEACH.md) ask how a single shared channel changes a letter score when the final mixer responds to its input. Work from `labs/circuit_library` with the same Python 3.12, NumPy, pytest, Node and GPU dependencies as study 513. The CPU tests include synthetic cue exchanges and a deliberately failed control. Raw worker measurements are required for the independent audit.

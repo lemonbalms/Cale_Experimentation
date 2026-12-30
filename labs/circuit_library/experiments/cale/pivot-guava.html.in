@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>정규화의 네 갈래 · Cale 521–524</title>
+<style>
+:root{color-scheme:light;--ink:#112e36;--sub:#465d64;--rule:#cedbd8;--pos:#006f5f;--neg:#a0452b;--paper:#f5f6f1}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1100px;padding:32px clamp(14px,4vw,46px) 60px;margin:auto}
+header{border-top:4px solid;padding-top:12px}
+small,label,th{color:var(--sub);font-size:14px;font-weight:600}
+.top{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.045em;line-height:1.2;margin:24px 0 10px}
+h2{font-size:22px;letter-spacing:-.03em;margin:24px 0 8px}
+p{margin:7px 0 13px;color:var(--sub);max-width:850px}
+section{margin:26px 0;padding-top:1px;border-top:1px solid var(--rule)}
+.controls,.stats{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+select{display:block;width:100%;margin-top:4px;padding:10px;color:var(--ink);border-radius:6px;border:1px solid #9daead;font:inherit;background:white}
+:focus-visible{outline:3px solid #ce7026;outline-offset:3px}
+.stats{grid-template-columns:repeat(3,1fr);margin:12px 0}
+article{background:white;padding:13px 17px;border-top:3px solid #718789}
+article.exact{border-color:var(--pos)}
+article strong{display:block;font-size:clamp(20px,3vw,30px);letter-spacing:-.03em}
+article span{display:block;color:var(--sub);font-size:14px}
+#ids{color:var(--pos);font-weight:650;overflow-wrap:anywhere}
+table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:left;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}
+th:first-child{width:23%}
+th:last-child{width:17%}
+tbody th{color:var(--ink)}
+td span{display:block;font-size:12px;color:var(--sub)}
+b{color:var(--pos)}
+b.neg{color:var(--neg)}
+.track{position:relative;height:13px;background:linear-gradient(to right,#e1e8e5 49.7%,#849792 49.7%,#849792 50.3%,#e1e8e5 50.3%);margin:4px 0}
+.track i{position:absolute;top:2px;height:9px;background:var(--pos)}
+.track i.neg{background:var(--neg)}
+#note{border-left:3px solid var(--pos);padding-left:14px}
+details{margin-top:16px;color:var(--sub)}
+summary{cursor:pointer;color:var(--ink);font-weight:650}
+footer{font-size:14px;border-top:1px solid var(--rule);padding-top:14px;color:var(--sub)}
+@media(max-width:650px){
+ main{padding-top:16px}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats{grid-template-columns:1fr;gap:6px}article{padding:9px 12px}article strong{float:right;font-size:18px}article span{clear:both}
+ table,th,td,td span{font-size:12px}td,th{padding:7px 3px;overflow-wrap:anywhere}
+ th:first-child{width:19%}th:last-child{width:19%}h2{font-size:19px}p{font-size:14px}
+}
+
+
+#compare{max-width:510px}
+#rows td{padding-top:12px}
+#rows strong{font-size:16px}
+.big{font-size:19px;color:var(--ink)}
+.info{background:#e5eee9;padding:12px 16px;margin-top:12px;border-radius:6px}
+@media(max-width:650px){#rows strong,.big{font-size:13px}}
+</style>
+<main>
+<header><div class="top"><small>CALE　/　QWEN4 · 39층</small><small>521–524　·　6,144개 입력</small></div>
+<h1>네 갈래 중 어디서 신호가 달라질까?</h1>
+<p>첫 글자와 마지막 글자를 묻는 두 질문 사이에서 한 채널의 값을 옮겼습니다. 최종 혼합기는 네 벡터의 크기를 따로 조절합니다. 이 배율을 하나씩 바꿔 두 글자의 점수 차이가 얼마나 움직이는지 봅니다.</p></header>
+<div class="controls">
+<label>끝 글자<select id="letter"><option value="C">C</option><option value="A">A</option><option value="D">D</option><option value="B">B</option></select></label>
+<label>공유 채널과 점수<select id="group"><option value="c129">129 · C−A</option><option value="c116">116 · D−B</option></select></label>
+<label>출력 열<select id="arm"><option value="raw">어휘 방향 제거</option><option value="original">원본</option></select></label>
+<label>예측할 효과<select id="target"><option value="live">전체 변화</option><option value="direct">직접 정규화</option><option value="frozen">배율 고정</option></select></label>
+</div>
+<label>값의 출처와 받는 문맥<select id="compare"><option value="context_last">마지막 지시의 값을 고정하고 문맥 변경</option><option value="interaction">값의 출처에 따른 문맥 효과의 차이</option><option value="last_own">마지막 지시의 값 → 마지막 문맥</option><option value="first_cross">마지막 지시의 값 → 첫 문맥</option><option value="first_own">첫 지시의 값 → 첫 문맥</option><option value="last_cross">첫 지시의 값 → 마지막 문맥</option><option value="context_first">첫 지시의 값을 고정하고 문맥 변경</option><option value="scalar_last">마지막 문맥에서 값의 출처 변경</option><option value="scalar_first">첫 문맥에서 값의 출처 변경</option><option value="natural">값과 문맥 모두 변경</option></select></label>
+<p id="ids" aria-live="polite"></p>
+<section>
+<h2>1　갈래별 직접 정규화 효과</h2>
+<p>게이트를 고정하고 역 RMS만 바꿨습니다. 각 칸은 두 집단의 평균 로짓 변화입니다. 가로 막대는 왼쪽이 음수, 오른쪽이 양수입니다. 부호는 정답 여부와 무관합니다.</p>
+<table><thead><tr><th>갈래</th><th>하나만 켬</th><th>하나만 뺀 손실</th><th>함께 통과</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="info" id="note"></p>
+<details><summary>통과 기준과 해석</summary><p>한 갈래만 켰을 때의 효과와 네 갈래 전체에서 그 갈래를 뺐을 때 사라진 효과가 모두 같은 방향으로 재현돼야 합니다. 독립 집단 2개 × 문구 4개에서 매번 0과 두 회전 대조의 절댓값을 넘어야 합니다. 평균이 커도 통과하지 못할 수 있습니다.</p></details>
+</section>
+<section>
+<h2>2　배율을 바꾼 원인</h2>
+<p>이전 벡터를 x, 새로 더한 양을 d라고 하면 평균 제곱의 변화는 2×평균(x·d)와 평균(d²)의 합입니다. 한 항만 남기거나 전체에서 한 항을 뺀 효과를 비교합니다.</p>
+<table><thead><tr><th>조건</th><th>집단 1</th><th>집단 2</th><th>통과<br>양 / 음</th></tr></thead><tbody id="terms"></tbody></table>
+</section>
+<section>
+<h2>3　쓰기를 실행하기 전 예측</h2>
+<p id="kind"></p>
+<table><thead><tr><th>사용한 정보</th><th>집단 1</th><th>집단 2</th><th>두 집단 통과</th></tr></thead><tbody id="models"></tbody></table>
+<p id="cache"></p>
+<details><summary>세 방법이 쓰는 정보</summary><p>세 방법 모두 두 채널 값의 차이와 출력 열, 문맥에 따른 배율, 최종 혼합기와 어휘 가중치를 압니다. 기하식은 기존 잔차에 연속적인 변위를 더합니다. 나머지 두 방법은 변경 직전 공유 전문가의 출력 벡터를 BF16 또는 FP64로 별도 보관한 뒤 변위를 더하고 모델의 반올림 단계를 다시 계산합니다.</p></details>
+<h2>4　갈래별 역 RMS 변화의 상대 오차</h2>
+<p>위의 예측할 효과 선택은 3번 표에만 적용됩니다. 이 표는 각 방법이 배율 자체의 변화를 얼마나 정확히 예측했는지 두 집단 순서대로 보여줍니다.</p>
+<table><thead><tr><th>갈래</th><th>기하식</th><th>BF16 보관</th><th>FP64 보관</th></tr></thead><tbody id="scale"></tbody></table>
+</section>
+<footer>한 집단은 목록 96쌍에 네 문구를 적용했습니다. 차이는 마지막 지시에서 첫 지시를 뺀 값입니다. 점수는 지정한 두 어휘 행을 FP64로 읽었습니다. 문맥 효과가 최종 정답률에 미치는 영향은 이 비교에서 판단할 수 없습니다.</footer>
+</main>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id);
+const ids=["letter","group","arm","compare","target"];
+const pct=x=>x===null?"보류":(100*x).toFixed(2)+"%";
+const dec=x=>(x>0?"+":"")+x.toFixed(5);
+function draw(){
+ const [c,g,m,q,target]=ids.map(id=>el(id).value);
+ const tag=[c,g,m,/^(first|last)_/.test(q)?q.replace("_","."):"cue."+q].join(".");
+ const pair="AC".includes(c)?"AC":"BD";
+ const rec=[1,2].map(i=>data.panels[pair+i+"."+tag]);
+ const votes=data.counts[tag],get=k=>rec.map(x=>x.means[k]);
+ const branches=[0,1,2,3],max=Math.max(1e-12,...branches.flatMap(j=>[...get("solo"+j),...get("omit"+j)]).map(Math.abs));
+ el("ids").textContent=pair+"1 / "+pair+"2　·　끝 글자 "+c+"　·　"+(g==="c129"?"C−A":"D−B")+" 변화";
+ function bar(key){
+    const [a,b]=get(key),v=(a+b)/2;
+    const w=Math.abs(v)*50/max;
+    return '<td><strong>'+dec(a)+'</strong><span>'+dec(b)+'</span><div class="track"><i class="'+(v<0?"neg":"")+'" style="width:'+w+'%;left:'+(v<0?50-w:50)+'%"></i></div><span>양 '+votes.pos[key]+' · 음 '+votes.neg[key]+'</span></td>';
+ }
+ el("rows").innerHTML=branches.map(j=>{
+    const ok=["pos","neg"].find(s=>votes[s]["solo"+j]===8&&votes[s]["omit"+j]===8);
+    return "<tr><th>갈래 "+j+"</th>"+bar("solo"+j)+bar("omit"+j)+"<td>"+(ok?(ok==="pos"?"양수":"음수")+" 8/8":"미달")+"</td></tr>";
+ }).join("");
+ el("note").textContent="직접 정규화 전체는 "+get("direct").map(dec).join(" / ")+", 게이트까지 다시 계산한 전체 변화는 "+get("live").map(dec).join(" / ")+"입니다. 막대는 두 집단의 평균입니다.";
+ el("terms").innerHTML=[["전체","direct"],["내적만","dot"],["내적 제거 손실","drop_dot"],["제곱만","energy"],["제곱 제거 손실","drop_energy"],["내적만 − 제곱만","dot_vs_energy"]].map(([t,k])=>"<tr><th>"+t+"</th>"+get(k).map(v=>"<td>"+dec(v)+"</td>").join("")+"<td>"+votes.pos[k]+" / "+votes.neg[k]+"</td></tr>").join("");
+ el("kind").textContent=({live:"전체 변화",direct:"직접 정규화",frozen:"배율 고정"})[target]+"의 상대 오차가 20% 이하이며 부호 일치율이 85% 이상이면 통과합니다. 384회 중 수치가 정확히 일치한 횟수도 표시합니다.";
+ const methods=[["기하식","geometry"],["BF16 보관","rounded"],["FP64 보관","cache"]];
+ el("models").innerHTML=methods.map(([t,k])=>{
+    const z=rec.map(v=>v.signals[target][k]);
+    const ok=z.every(([e,s])=>e!==null&&e<=.2&&s>=.85);
+    return "<tr><th>"+t+"</th>"+z.map(([e,s,n])=>'<td><strong class="big">'+pct(e)+'</strong><span>부호 '+pct(s)+'</span><span>일치 '+n+'/384</span></td>').join("")+"<td>"+(ok?"통과":"미달")+"</td></tr>";
+ }).join("");
+ el("cache").textContent=rec[0].matched?"FP64 보관으로 전후 잔차 벡터가 모두 정확히 같았던 횟수는 "+rec.map(v=>v.matched[1]+"/384").join(", ")+"입니다.":"문맥과 값의 차이는 각 조건을 따로 예측한 뒤 같은 문항끼리 뺐습니다.";
+ el("scale").innerHTML=branches.map(j=>"<tr><th>갈래 "+j+"</th>"+methods.map(([,k])=>"<td>"+rec.map(v=>pct(v.inverse[j][k][0])).join("<br>")+"</td>").join("")+"</tr>").join("");
+}
+for(const id of ids)el(id).addEventListener("change",draw);
+draw();
+</script>
+</html>
