@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공유 채널과 끝 글자 경쟁 · Cale 465–468</title>
+<style>
+:root{--ink:#172f35;--soft:#546b70;--bg:#f5f5f0;--line:#d2ddd8;--teal:#006857;--blue:#2168a9;--rust:#ad4322}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1010px;margin:auto;padding:34px 24px 80px}
+h1{font-size:clamp(27px,4vw,42px);letter-spacing:-.045em;margin:15px 0 8px;line-height:1.25}
+h2{font-size:21px;line-height:1.3;letter-spacing:-.025em;margin:0 0 10px}
+p{margin:6px 0;color:var(--soft)}
+header>div,small{font-size:12px;color:var(--teal);letter-spacing:.09em;font-weight:800}
+section{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:17px;padding:24px}
+.catch{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:22px 0 4px}
+label,.muted,footer,.hint{font-size:14px;color:var(--soft)}
+select{display:block;background:white;padding:10px 9px;margin:4px 0 0;border:1px solid #a6b9b4;color:var(--ink);border-radius:8px;font-size:15px;width:100%;font-family:inherit}
+.flex{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+label{min-width:0}
+#pos{min-width:126px}
+#bars{margin:19px 0 12px}
+.bar{display:grid;grid-template-columns:156px minmax(60px,1fr) 78px 95px;align-items:center;gap:13px;padding:4px 0;font-size:14px}
+.track{position:relative;height:23px;background:#f3f6f5;border-radius:3px}
+.track:after{content:"";position:absolute;left:50%;background:#587172;top:-1px;bottom:-1px;width:1px}
+.track i{position:absolute;height:100%;border-radius:3px}
+.bar b,.bar span:last-child{text-align:right}
+.bar span:last-child{font-size:13px}
+.seal{color:var(--teal);font-weight:750}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:15px 0}
+.cards div{background:#f6faf9;padding:12px 14px;font-size:14px}
+.cards b{font-weight:650;font-size:25px;display:block;letter-spacing:-.02em}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+button{padding:8px 13px;border:1px solid #a2b7af;border-radius:8px;background:white;font-family:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:white}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid #e59934}
+table{margin:16px 0;width:100%;border-collapse:collapse;font-size:15px}
+th,td{font-weight:450;text-align:right;padding:9px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;background:#f4f7f6;color:var(--soft)}
+th:first-child,td:first-child{text-align:left}
+hr{border:none;border-top:1px solid var(--line);margin:24px 0}
+.note{color:var(--ink);background:#f1f6f4;padding:13px 15px;border-radius:8px;font-size:15px}
+footer{margin:20px 5px}
+a{color:var(--teal)}
+@media(max-width:650px){main{padding:22px 12px 40px}section{padding:16px}body{font-size:15px}.catch{grid-template-columns:1fr 1fr;gap:9px}.catch label:first-child{grid-column:1/-1}.bar{grid-template-columns:98px 1fr 53px;gap:8px;font-size:13px;padding-top:7px}.bar span:last-child{grid-column:1/4;text-align:left;font-size:12px;margin-top:-6px}.cards div{padding:10px 6px;font-size:12px}.cards b{font-size:18px}.hint{font-size:13px}td,th{padding:8px 3px;font-size:13px}button{padding:7px 9px}h2{font-size:19px}}
+
+#channel{font-size:clamp(20px,3vw,28px);margin-top:16px;overflow-wrap:anywhere}
+#verdict{font-weight:700;color:var(--ink)}
+.flow{display:flex;gap:9px;align-items:center;margin:16px 0;flex-wrap:wrap}
+.flow span{background:#f1f4f7;padding:8px 13px;border-radius:6px;font-size:14px}
+.flow span:nth-child(2){background:#dfefe9;color:#005845;font-weight:750}
+.side{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.side label{flex:1 1 135px}
+.details{font-variant-numeric:tabular-nums}
+td b{color:var(--teal)}
+#events{line-height:1.65;overflow-wrap:anywhere}
+#group{width:100%}
+@media(max-width:650px){.flow{gap:6px}.flow span{padding:6px;font-size:13px}.bar{grid-template-columns:106px minmax(45px,1fr) 58px}.cards div{padding:10px}.side label{flex-basis:120px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div>CALE　 /　 QWEN4　 /　 465–468</div>
+<h1>같은 채널이 두 질문에 다르게 작용할까?</h1>
+<p>여섯 글자 중 처음 또는 끝을 묻습니다. C로 끝나는 목록 96개로 후보를 고른 뒤 새 목록 96개에서 같은 후보를 바꿔 봤습니다.</p>
+</header>
+<div class="catch">
+<label>질문 표현<select id="phrase"><option value="copy.Reply">copy · Reply</option><option value="copy.Answer">copy · Answer</option><option value="report.Reply">report · Reply</option><option value="report.Answer">report · Answer</option></select></label>
+<label>입력 교란<select id="mode"><option value="pulse">고정 +36</option><option value="core">A·C 쌍 교환</option></select></label>
+<label>39층 입력<select id="path"><option value="both">잔차와 어텐션</option><option value="direct">직접 잔차만</option></select></label>
+</div>
+<section>
+<div class="flex"><h2>39층 공유 전문가</h2><label>선별 기준<select id="group">
+<option value="joint">최소 효과 기준 1위</option><option value="first">처음 1위</option><option value="last">끝 1위</option><option value="first8">처음 상위 8개</option><option value="last8">끝 상위 8개</option><option value="joint8">공통 상위 8개</option><option value="overlap" selected>두 상위 8개의 교집합</option><option value="first_only">처음 상위 8개에만 포함</option><option value="last_only">끝 상위 8개에만 포함</option></select></label></div>
+<div class="flow" aria-label="공유 전문가 계산 경로"><span>38층 잔차</span>→<span>SiLU × 상향 투영</span>→<span>공유 출력 × 게이트</span>→<span>C 점수</span></div>
+<h2 id="channel"></h2>
+<p id="verdict" aria-live="polite"></p>
+<p class="note" id="jointCount"></p>
+<p class="hint">공통 판정은 네 가지 표현 모두에서 삽입과 제거가 처음 질문은 양수, 끝 질문은 음수이고 대조군 검사를 통과해야 합니다. 묶음의 통과는 각 채널의 통과를 보장하지 않습니다.</p>
+<div class="cards details"><div>처음 · 삽입<b id="first"></b></div><div>끝 · 삽입<b id="last"></b></div><div>끝 · 제거<b id="removal"></b></div></div>
+<hr>
+<div class="flex"><h2>무엇을 바꾸면 효과가 생길까?</h2>
+<label>질문 위치<select id="pos"><option value="first">처음 글자</option><option value="last">끝 글자</option></select></label></div>
+<p>수치는 C 출력 행을 편집했을 때 점수 하락량이 얼마나 더 커졌는지 나타냅니다. 단위는 로짓입니다. <b style="color:var(--teal)">오른쪽은 하락 확대</b>, <b style="color:var(--rust)">왼쪽은 하락 축소</b>입니다.</p>
+<div class="details" id="bars"></div>
+<p class="hint">수치는 선택한 표현의 96개 평균입니다. 옆의 판정은 네 표현 전체에 대한 방향별 검정입니다. 삽입에는 출력 방향 대조도 포함합니다.</p>
+<p class="note">삽입은 원래 상태에서 선택한 곱만 교란한 차이입니다. 제거는 모든 곱을 교란한 상태에서 그 곱을 되돌리면 사라지는 차이입니다. 두 값의 기준이 다릅니다.</p>
+</section>
+<section>
+<small>별도 순서 실험　 /　 같은 앞 네 글자</small>
+<h2>…XC를 …CX로 바꾸면?</h2>
+<p>X는 원래 C 직전의 글자입니다. 위에서 선택한 표현과 질문 위치를 그대로 사용합니다. 이 실험은 위 채널 조작과 독립입니다.</p>
+<div class="side">
+<label>모델 상태<select id="state"><option value="native.clean">원래 입력</option><option value="pulse">전체 +36</option></select></label>
+<label>C 출력 행<select id="edit"><option value="protected">전체 편집</option><option value="half">절반 편집</option><option value="original">편집 전</option><option value="plus">방향 대조 +</option><option value="minus">방향 대조 −</option></select></label>
+</div>
+<table class="details"><thead><tr><th>끝 두 글자</th><th>C − X</th><th>정답</th><th>손실</th><th>복구</th></tr></thead><tbody id="order"></tbody></table>
+<p id="events" class="note"></p>
+<p class="hint">정답은 전체 어휘에서 단독 1위인 경우입니다. 편집 전 정답이 동점으로 바뀌어도 손실입니다. 경쟁자가 여럿일 때는 직전 글자가 공동 최고인 경우도 셉니다.</p>
+</section>
+<footer>각 표현은 같은 목록을 사용합니다. 표본 크기는 조건당 96개입니다. <a href="PIVOT_JUNIPER.md">연구 판정</a> · <a href="pivot-juniper.json">검정 원자료</a></footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const at=id=>document.getElementById(id), report=JSON.parse(at("data").textContent);
+const fmt=v=>v.toFixed(3).replace("-0.000","0.000").replace("-","−");
+const set=(id,v)=>{at(id).textContent=v};
+function render(){
+ const [phrase,mode,path,key,pos,state,edit]=["phrase","mode","path","group","pos","state","edit"].map(id=>at(id).value);
+ const arm=mode+"."+path, pick=key+".";
+ const data=cue=>report.frames[phrase+"."+cue][arm].estimates;
+ const mean=(cue,name)=>data(cue)[name].mean;
+ const group=report.sets[key],joint=report.joint[arm][key];
+ set("channel",group.length?"채널 "+group.join(" · "):"조건을 만족하는 채널 없음");
+ set("verdict","처음 "+(joint.first?"통과":"미통과")+"　/　끝 "+(joint.last?"통과":"미통과")+"　/　두 방향 "+(joint.both?"통과":"미통과"));
+ set("jointCount","같은 목록 96개 중 "+report.posthoc[arm].signed[key].all_16+"개에서 두 질문의 예상 방향이 모두 맞았습니다. 네 표현에서 삽입과 제거까지 16번 모두 일치한 수입니다. 이 사후 집계에는 대조군을 적용하지 않았습니다.");
+ for(const cue of ["first","last"]) set(cue,fmt(mean(cue,pick+"open")));
+ set("removal",fmt(mean("last",pick+"remove")));
+ const rows=[["선택한 곱 삽입",pick+"open"],["선택한 곱 제거",pick+"remove"],["SiLU만",pick+"act"],["상향 투영만",pick+"up"],["둘의 상호작용",pick+"interaction"],["모든 곱","product"],["게이트만","gate"],["모든 곱과 게이트","both"]];
+ const extent=Math.max(.01,...rows.map(([,k])=>Math.abs(mean(pos,k))));
+ at("bars").innerHTML=rows.map(([title,k])=>{
+  const v=mean(pos,k),width=50*Math.abs(v)/extent, pass=report.passed[arm+"."+pos][k],dir=k.endsWith(".open")?"specific.":"";
+  const judgement=pass[dir+"positive"]?"양수 통과":pass[dir+"negative"]?"음수 통과":"미통과";
+  return '<div class="bar"><span>'+title+'</span><div class="track"><i style="left:'+(v<0?50-width:50)+'%;width:'+width+'%;background:var(--'+(v<0?"rust":"teal")+')"></i></div><b>'+fmt(v)+'</b><span>'+judgement+'</span></div>';
+ }).join("");
+ const result=report.order[phrase+"."+pos+"."+state];
+ const tags=["XC","CX"];
+ at("order").innerHTML=tags.map(tag=>{
+  const r=result[tag][edit];
+  return "<tr><td>"+tag+"</td><td>"+fmt(r.gap)+"</td><td>"+r.wins+" / 96</td><td>"+r.losses+"</td><td>"+r.rescues+"</td></tr>";
+ }).join("");
+ set("events",tags.map(tag=>{
+   const r=result[tag][edit];
+   const examples=r.events.filter(e=>e.before>0).slice(0,3).map(e=>e.word);
+   return tag+" 손실 "+r.losses+"건 중 직전 글자가 최강 경쟁자인 경우 "+r.lost_with_penultimate+"건"+(examples.length?" ("+examples.join(", ")+")":"");
+ }).join("　·　"));
+}
+for(const k of ["phrase","mode","path","group","pos","state","edit"])at(k).addEventListener("change",render);
+render();
+</script>
+</body>
+</html>

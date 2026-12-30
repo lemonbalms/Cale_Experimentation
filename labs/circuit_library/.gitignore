@@ -8,3 +8,8 @@
 *.bits
 *.zip
 !evidence/qwen4-cross-masks.zip
+
+# Local-only per-example measurements and derived reports
+/experiments/cale/pivot-465/
+/experiments/cale/pivot-juniper.json
+/experiments/cale/pivot-juniper.html

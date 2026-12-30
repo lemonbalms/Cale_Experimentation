@@ -2,6 +2,84 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Product channels and paired transpositions
+
+[Studies 465–468](experiments/cale/PIVOT_JUNIPER.md) use independent selection and confirmation groups with 96 stems each. The third panel exchanges the last two letters of the same 96 confirmation C lists. The discovery step takes only the first eight frames of each worker. The nine candidate sets must match the selection digest in every confirmation frame.
+
+### What the public copy includes
+
+This extension publishes the method, aggregate findings, synthetic input manifest and tests. The three worker files and their derived JSON and browser output stay local. An independent full replay requires the verified model and the frozen calibration from 453. With only Python 3.12, NumPy and pytest, run the manifest, pair and synthetic comparison tests from `labs/circuit_library`.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_juniper.py tests/test_cale_pivot_juniper_effects.py
+```
+
+### Full Qwen4 rerun
+
+Prepare the private calibration as in study 453. Point PRIVATE to the folder holding the three files and PACKED and SOURCE to the verified checkpoints. Use a fresh shared synchronization directory and three concurrent workers, one per GPU. Do not reuse old screen files. After the eight discovery frames each worker waits up to 900 seconds for the others. The example assumes the three intended GPUs are visible at indices 0 through 2.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-465" "$OUT/private"
+for f in component.safetensors intervention.safetensors calibration.json; do
+  cp "$PRIVATE/$f" "$OUT/private/"
+done
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_juniper_gpu "$OUT/pivot-465" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-juniper.json"
+test ! -e "$dest/pivot-juniper.html"
+mkdir -p "$dest/pivot-465"
+for j in 0 1 2; do
+  file="pivot-465/juniper-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_juniper_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-juniper.json"
+python -m experiments.cale.pivot_juniper_view > "$dest/pivot-juniper.html"
+python -m pytest -q tests/test_cale_pivot_juniper*.py
+node tests/test_cale_pivot_juniper_view.cjs
+python - "$PACKED" <<'PY'
+import json,sys
+from pathlib import Path
+from experiments.cale import preflight,lab_plan,pivot_juniper as p
+t=preflight.check_tokenizer(Path(sys.argv[1]))
+encode=p.old.old.fit.r.arrow.ruler.phrase.anchor.prev.prev.prev.p.task.encode
+tasks=tuple((p.old.old.fit.r.arrow.ruler.phrase.anchor.TASKS[0][0].replace("copy",v).replace("Reply",r),("first","last")) for v,r,c in p.FRAMES[::2])
+all_hashes=[]
+for b in range(1):
+    rows=p.pairs()
+    digests=[]
+    for j in range(3):
+        sets=[]
+        for group in range(3):
+            batch=[encode(t,w,tasks) for pair in rows[96*group+j:96*(group+1):3] for w in pair]
+            assert len(batch)==64 and all(len(item)==8 for item in batch)
+            for a,word in zip(batch,(w for pair in rows[96*group+j:96*(group+1):3] for w in pair),strict=True):
+                assert all(len(q)==64 and q[40:56:3]==[ord(x)-33 for x in word] for q in a)
+            sets.extend([list(x)for x in zip(*batch,strict=True)])
+        digests.append(lab_plan.digest(sets))
+    all_hashes.append(digests)
+    print("block",b,digests)
+assert len(set(h for z in all_hashes for h in z))==3
+assert all_hashes[0]==json.loads((p.ROOT/"pivot-juniper.json").read_bytes())["tokens"]
+PY
+```
+
+The channel score columns are the C logit with original, protected, positive rotation and negative rotation decoder rows. Each screen record has two sums per channel over 32 C examples. The order test records A to Z logits and the two leading vocabulary IDs and scores at the original row. Only C can change under the decoder edits. The rotated write tests are required for isolated insertions. The removal background contains all transferred products and the native outer gate.
+
 ## Direct and attention inputs to the last MLP
 
 [Studies 461–464](experiments/cale/PIVOT_LARCH.md) use 96 new middles for the paired AC panels and a separate 96 for BD. Keep samples distinct and count one observation per stem for each wording. Only C or D endings enter the signed tests. The three workers interleave rows by stem index modulo three.
