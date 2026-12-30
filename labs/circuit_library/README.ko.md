@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[533~536번 잔차의 한 방향과 출력 가중치](experiments/cale/PIVOT_PECAN.md) · [재현 절차](REPRODUCE.md#residual-transfer-and-output-rows). 0·2·3번을 교체하면 마지막 글자 질문 3,072개 중 2,812개에서 네 조합 모두 잔차 출처를 따랐다. 미리 정한 한 방향을 빼면 0개였다. 그 방향만 옮겨 양방향으로 재현된 쌍은 B/D였다. 출력 행에서 대응하는 성분을 제거하면 원본 831개의 1위도 바뀌었다.
+
 [529~532번 잔차 경로와 실제 글자 선택](experiments/cale/PIVOT_QUINCE.md) · [재현 절차](REPRODUCE.md#native-decision-paths). 끝이 다른 두 목록 사이에서 39층 잔차와 MLP 출력을 함께 옮기면 마지막 글자 3,072개를 모두 틀렸다. 잔차만 복원하면 3,000개, MLP만 복원하면 41개가 정답이었다. 경계 입력 44개는 별도 판정을 보류했다.
 
 [525~528번 갈래별 내적과 실제 선택](experiments/cale/PIVOT_COCOA.md) · [재현 절차](REPRODUCE.md#within-stream-alignment). 39층 129번의 문맥 효과 일부를 3번 갈래의 내적 항까지 추적했다. 해당 항을 제외해도 마지막 질문의 1위 토큰은 같았다. 6KiB 투영 벡터로 전체 점수 변화의 예측 기준을 통과했다. 모든 중간 계산까지 통과한 형식은 없었다.

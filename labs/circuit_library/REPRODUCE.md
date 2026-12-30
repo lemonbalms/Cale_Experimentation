@@ -2,6 +2,51 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Residual transfer and output rows
+
+[Studies 533–536](experiments/cale/PIVOT_PECAN.md) test the four residual and write combinations on new stems, then intervene on a calibrated input direction, three mixer inputs and two native vocabulary rows. Start from the environment of study 529 in a disposable private checkout of `labs/circuit_library`. Set SOURCE and PACKED to the same original and packed checkpoints. Keep OUT private. It will hold a local copy of the original output rows for each pair and worker. Do not publish weights. Run each worker once per fresh directory.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_pecan.py tests/test_cale_pivot_pecan_report.py
+```
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-533" "$OUT/private"
+python -m pytest -q tests/test_cale_pivot_pecan_gpu.py
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_pecan_gpu "$OUT/pivot-533" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-pecan.json"
+test ! -e "$dest/pivot-pecan.html"
+mkdir -p "$dest/pivot-533"
+for j in 0 1 2; do
+  file="pivot-533/pecan-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_pecan_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-pecan.json"
+python -m experiments.cale.pivot_pecan_view > "$dest/pivot-pecan.html"
+python -m pytest -q tests/test_cale_pivot_pecan*.py
+node tests/test_cale_pivot_pecan_view.cjs
+```
+
+The [plan](experiments/cale/pivot_pecan.py) excludes prior unordered sets of the first five letters, middle four and full six through 532. The suffix may overlap. Each frame has 96 stems and both endings. Use the 414 calibration unchanged. At layer 39 hold attention fixed. Compare the 023 swap with the 02 projection of its difference, individual parts of this projection, stream 3, the projection with stream 3 and the complement. Test the complement twice. Start at the host for insertion and at the 023 swap for removal. Form two signed quarter turns within each stream at that origin. Cross the last residual value, inverse RMS and gate independently for the 02 projection and 023. Project the paired output-row difference onto the normalized sum of individually normalized calibration streams 0 and 2. Remove this component or apply each rotated row edit. Score both the host and the shifted state, then restore the rows and check all logits.
+
+Use strict whole-vocabulary wins for the four-way conjunction on each input. For the last cue, the residual determines the expected winner even if the write has the other origin. For the first cue, all four configurations must keep the first letter. Record paired signs for each ending and wording against zero and both absolute control changes. The comparison family reserves 115,200 slots, including tied placeholders for unused metrics. Require a positive net vote per block of 24, exact one-sided p < 0.025 / 524288, eligible native performance, matched geometry and replication across four wordings and two panels. Repeat for both endings before making a pair-wide claim. Require unchanged host decisions before interpreting an output-row effect as selective. Resample all eight observations of each stem together in 10,000 paired bootstrap draws. Separately count stems meeting the conjunction on all eight observations as a descriptive check.
+
 ## Native decision paths
 
 [Studies 529–532](experiments/cale/PIVOT_QUINCE.md) compare a single shared channel with wider changes in a final-token write and bypass, and test whether two uses of the inverse RMS transmit the same changes. Use the environment of study 525 from `labs/circuit_library`, with the same original SOURCE, packed experts PACKED, tokenizer and reference measurements. Work in a private disposable checkout. Keep the three study 525 measurement files locally for the separate numerical audit. The fresh comparison does not use those measurements.

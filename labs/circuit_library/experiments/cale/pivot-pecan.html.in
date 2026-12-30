@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cale 533–536 · 짝 글자는 어디서 선택될까?</title>
+<style>
+:root{color-scheme:light;--ink:#122f37;--muted:#526267;--ok:#00614f;--neg:#9a3a25;--rule:#d5dcd9}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:var(--ink);font:16px/1.55 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:30px clamp(12px,4vw,42px) 48px}
+header{border-top:4px solid;padding:10px 0}small,th,label{font-size:14px;font-weight:600;color:var(--muted)}
+h1{font-size:clamp(29px,4vw,46px);letter-spacing:-.044em;line-height:1.23;margin:24px 0 8px}h2{font-size:21px;letter-spacing:-.03em;margin:25px 0 8px}
+p{margin:6px 0 12px;color:var(--muted)}.tools,.summary{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0}
+select{display:block;width:100%;padding:9px;margin-top:4px;background:white;border-radius:6px;border:1px solid #94a6a5;color:var(--ink);font:inherit}
+article{padding:14px;background:white;border-top:3px solid var(--ok)}
+article strong{display:block;font-size:23px}span{display:block;font-size:13px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+th:first-child{text-align:left}thead th{background:#e7eeea}tr.active{background:#fff}td b{font-size:17px}td .zero{color:var(--muted)}td .pos{color:var(--ok)}td .neg{color:var(--neg)}
+
+small{letter-spacing:.06em}
+tbody tr.focus{background:#e0efea}
+td{vertical-align:top}td b{display:block;line-height:1.3}
+i{display:flex;height:6px;background:#d9e1e0;margin:7px 0;border-radius:2px;overflow:hidden}
+i em{height:100%;background:#147d68}i em+em{background:#b95c36}
+.legend{font-size:13px;color:var(--muted)}.partner{color:var(--neg)}.answer{color:var(--ok)}
+h3{font-size:17px;margin:16px 0 6px}
+caption{text-align:left;font-size:14px;color:var(--muted);margin:.4em auto}
+@media(max-width:640px){.tools,.summary{grid-template-columns:1fr 1fr}.tools label:last-child,.summary article:first-child{grid-column:1/-1}td,th{padding:8px 3px;font-size:13px}span{font-size:12px}td b{font-size:14px}h2{font-size:19px}article strong{font-size:19px}body{font-size:15px}}
+</style>
+<main>
+<header><small>CALE　/　533–536　·　QWEN4　/　39층</small>
+<h1>어떤 신호를 옮기면 답도 따라갈까?</h1>
+<p>같은 목록에서 끝 글자만 바꿉니다. 원래 질문은 그대로 둔 채 짝 목록에서 신호를 가져와 어느 글자가 단독 1위가 되는지 확인합니다.</p></header>
+<div class="tools">
+<label>두 끝 글자<select id="pair"><option value="AC">A ↔ C</option><option value="BD">B ↔ D</option></select></label>
+<label>질문<select id="cue"><option value="last">마지막 글자</option><option value="first">첫 글자</option></select></label>
+<label>가져올 신호<select id="path"><option value="core">0·2번의 한 방향</option><option value="full">0·2·3번 전체</option></select></label>
+</div>
+<section class="summary" id="summary" aria-live="polite"></section>
+<p>두 독립 집단에서 각 96쌍을 네 가지 문구로 물었습니다. 집단별 횟수는 768회입니다. 동점은 단독 1위에서 제외합니다.</p>
+<h2>1　잔차와 MLP를 따로 교체하면</h2>
+<p id="expected"></p>
+<p class="legend"><b class="answer">■ 원래 정답</b>　<b class="partner">■ 짝의 끝 글자</b>　□ 기타 또는 동점</p>
+<table><thead><tr><th>옮긴 경로</th><th>집단 1</th><th>집단 2</th><th>두 집단 합계</th></tr></thead><tbody id="corners"></tbody></table>
+<h2>2　네 조합이 모두 맞아떨어진 횟수</h2>
+<p>같은 입력의 결과 네 개가 모두 예상대로 나온 경우입니다. ‘목록’은 양쪽 끝 글자와 네 문구에서 매번 성공한 쌍을 따로 셉니다. ‘대조’는 이동량을 양방향으로 90°씩 회전한 결과입니다.</p>
+<table><thead><tr><th>옮긴 신호</th><th>집단 1</th><th>집단 2</th><th>글자별 재현</th></tr></thead><tbody id="routes"></tbody></table>
+<p>각 글자에서 네 문구와 두 집단의 8개 조건을 검사합니다. ↑는 증가, ↓는 감소가 영가설과 양쪽 대조를 모두 넘은 조건 수입니다. ‘방향 제거’만 전체 교체에서 시작합니다. 그래서 도착 상태가 ‘나머지’와 같습니다.</p>
+<h2>3　잔차에서 읽어 내는 부분</h2>
+<p>MLP 출력을 원래 값으로 고정하고, 마지막 혼합기의 입력을 하나씩 옮깁니다. 배율은 각 갈래의 제곱평균제곱근의 역수입니다.</p>
+<table><thead><tr><th>혼합기 입력</th><th>집단 1</th><th>집단 2</th><th>두 집단 합계</th></tr></thead><tbody id="terms"></tbody></table>
+<h2>4　출력 가중치를 바꾸면</h2>
+<p>두 글자의 출력 행에서 예측한 방향 성분만 제거합니다. 마지막 열은 제거 전후 실제 1위가 바뀐 횟수와 회전 대조입니다. 두 집단을 합쳤습니다.</p>
+<table><thead><tr><th>조건</th><th>제거 전</th><th>제거 후</th><th>1위 변경</th></tr></thead><tbody id="reader"></tbody></table>
+<p>원래 입력의 1위까지 바뀌면 전달 효과만 선택적으로 막았다고 해석할 수 없습니다. 각 개입 후 원래 두 행을 다시 읽어 전체 어휘 점수의 일치를 확인했습니다.</p>
+</main>
+<script>
+const d=__RESULTS__;
+const el=id=>document.getElementById(id);
+const labels={core:"0·2 한 방향",zero:"그중 0만",two:"그중 2만",three:"3 전체",plus3:"한 방향 + 3",rest:"나머지",full:"0·2·3 전체",cut:"방향 제거"};
+const corners={host:"원래 입력",skip:"잔차만",write:"MLP만",joint:"잔차 + MLP"};
+const terms={host:"원래 입력",m1:"값",m2:"배율",m4:"게이트",m3:"값 + 배율",m5:"값 + 게이트",m6:"배율 + 게이트",skip:"세 가지 모두"};
+const name=k=>k==="host"?k:"actual."+k;
+function total(z,k){
+ return z.reduce((v,r)=>v+r[k],0);
+}
+function graph(z){
+ const a=total(z,"strict"),b=total(z,"peer"),n=z.length*768;
+ return '<td><b><span style="display:inline" class="answer">'+a+'</span> / <span style="display:inline" class="partner">'+b+'</span></b><i><em style="width:'+a*100/n+'%"></em><em style="width:'+b*100/n+'%"></em></i></td>';
+}
+function refresh(){
+ const [p,c,t]=["pair","cue","path"].map(id=>el(id).value);
+ const read=k=>[1,2].map(h=>d.panels[[p+h,c,k].join(".")]);
+ const z=read(t);
+ const get=k=>z.map(r=>r.scores[name(k)]);
+ const follow=total(z.map(r=>r.follow),"actual");
+ el("summary").innerHTML=[["네 조합 모두 일치",follow],["잔차만 옮겨 짝 선택",total(get("skip"),"peer")],["MLP만 옮겨 짝 선택",total(get("write"),"peer")]].map(([s,n])=>'<article>'+s+'<strong>'+n+' / 1536</strong><span>'+(100*n/1536).toFixed(1)+'%</span></article>').join("");
+ el("expected").textContent=c==="first"?"첫 글자는 같습니다. 네 조합 모두 원래 정답을 유지하는지 봅니다.":"잔차를 옮긴 두 경우에만 짝의 끝 글자를 고르고 나머지는 원래 정답을 고르는지 봅니다.";
+ function chart(keys){
+   return Object.entries(keys).map(([k,title])=>{
+     const a=get(k);
+     return '<tr><th>'+title+'</th>'+graph([a[0]])+graph([a[1]])+graph(a)+'</tr>';
+   }).join("");
+ }
+ el("corners").innerHTML=chart(corners);
+ el("terms").innerHTML=chart(terms);
+ el("routes").innerHTML=Object.entries(labels).map(([k,title])=>{
+   const cells=read(k).map(({follow:f,complete_stems:stems})=>'<td><b>'+f.actual+'</b><span>목록 '+stems.actual+' / 96</span><span>대조 '+f.plus+' / '+f.minus+'</span></td>').join("");
+   const tests=[...p].map(letter=>{
+     const v=d.votes[[letter,c,k].join(".")];
+     return '<span>'+letter+' ↑'+v[0][3][4]+' ↓'+v[1][3][4]+'</span>';
+   }).join("");
+   return '<tr class="'+(k===t?"focus":"")+'"><th>'+title+'</th>'+cells+'<td>'+tests+'</td></tr>';
+ }).join("");
+ el("reader").innerHTML=Object.entries({host:"원래 입력",skip:"잔차",joint:"잔차 + MLP",m1:"값"}).map(([k,title])=>{
+   const [n,a,b]=[0,1,2].map(j=>z[0].reader_flips[k][j]+z[1].reader_flips[k][j]);
+   return '<tr><th>'+title+'</th>'+graph(get(k))+graph(z.map(r=>r.scores["reader.actual."+k]))+'<td><b>'+n+'</b><span>대조 '+a+' / '+b+'</span></td></tr>';
+ }).join("");
+}
+for(const k of ["pair","cue","path"])el(k).addEventListener("change",refresh);
+refresh();
+</script>
