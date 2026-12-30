@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[593~596번 실제 질문 교환과 140번의 역할](experiments/cale/PIVOT_CASSIA.md) · [재현 절차](REPRODUCE.md#native-up-transfer). 첫째와 마지막을 묻는 조건에서 38층 잔차를 39층 140번 up으로 전달하거나 차단하자 두 후보의 점수 차이가 바뀌었다. up만 교환해 86개가 새로 맞았지만 64개는 원본 기준에 미달한 조건이었다. 정답률 향상은 검정에서 확인되지 않았다.
+
 [589~592번 한 행 판독기의 전이](experiments/cale/PIVOT_CARAWAY.md) · [재현 절차](REPRODUCE.md#shared-reader-transfer). 39층 140번 up 한 행과 이전 자료에서 정한 기준값으로 새 입력 4,608개 중 4,587개의 정답이 B인지 구별했다. B를 물은 세 위치의 점수 효과는 두 지시문에서 모두 재현되지 않았다. 정답률 개선은 확인되지 않았다.
 
 [585~588번 두 채널의 반응과 B 판독](experiments/cale/PIVOT_CHERVIL.md) · [재현 절차](REPRODUCE.md#shared-channel-responses). 39층 140번 채널에서 뽑은 8,360바이트 판독기가 새 입력 3,072개에서 정답이 B인지 구별했다. 두 채널이 함께 바꾸는 B 점수의 방향은 3,042개가 맞았고 사전 기준에 미달했다.

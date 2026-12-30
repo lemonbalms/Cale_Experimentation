@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 593–596](experiments/cale/PIVOT_CASSIA.md) · [Reproduce](REPRODUCE.md#native-up-transfer). In first-versus-last queries, the layer 38 residual affected the paired candidate gap through shared up row 140 at layer 39. Isolating that write and holding it back both passed. The effect did not replicate across the middle-position tasks. No accuracy gain passed the registered tests.
+
 [Studies 589–592](experiments/cale/PIVOT_CARAWAY.md) · [Reproduce](REPRODUCE.md#shared-reader-transfer). A single up row of shared channel 140 at layer 39 with a previously calibrated threshold classified 4,587 of 4,608 B versus other targets. A standalone 4,240-byte readout reproduced every classification from host states. Positive B score effects did not replicate across both instructions. No accuracy gain was established.
 
 [Studies 585–588](experiments/cale/PIVOT_CHERVIL.md) · [Reproduction](REPRODUCE.md#shared-channel-responses). A frozen 8,360-byte reader of the layer 39 shared input distinguished B from non-B targets on 3,072/3,072 new prompts. Joint B-logit sign prediction missed the per-slice criterion. Exchanging both pre-product baselines reversed modulation at both D placements.

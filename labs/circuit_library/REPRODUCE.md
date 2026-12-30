@@ -2,6 +2,52 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Native up transfer
+
+[Studies 593–596](experiments/cale/PIVOT_CASSIA.md) test native one-factor swaps and three terminal writes. Reproduce [589–592](#shared-reader-transfer) first, including extraction of the single-row reader. Keep OUT set to the preceding run. Use Linux Bash and the same model environment on three GPUs. Keep the weights, hidden states, scores and generated files private.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_cassia*.py
+PREVIOUS=$OUT
+OUT=$(mktemp -d)
+dest=experiments/cale
+data=$dest/pivot-593
+mkdir "$OUT/private" "$data"
+PAIR_DIR="$PREVIOUS/private"
+cp "$PAIR_DIR"/path-[012].safetensors "$PAIR_DIR"/bank.safetensors "$PAIR_DIR"/library.json "$PAIR_DIR"/up140.safetensors "$OUT/private/"
+OO="$OUT/private"
+run_stage() {
+  pids=""
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_cassia_$1" "$data" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+    pids="$pids $!"
+  done
+  rc=0
+  for pid in $pids; do wait "$pid" || rc=1; done
+  test "$rc" = 0
+}
+sha256sum "$OO"/{bank.safetensors,library.json,up140.safetensors} > "$OUT/before.sha256"
+run_stage gpu
+sha256sum -c "$OUT/before.sha256"
+run_stage replay
+sha256sum -c "$OUT/before.sha256"
+python -m experiments.cale.pivot_cassia_report > "$dest/pivot-cassia.json"
+python -m pytest -q tests/test_cale_pivot_cassia*.py
+python -m experiments.cale.pivot_cassia_errors > "$data/errors.json"
+python -m experiments.cale.pivot_cassia_product > "$data/product.json"
+python -m experiments.cale.pivot_cassia_view > "$dest/pivot-cassia.html"
+node tests/test_cale_pivot_cassia_view.cjs
+```
+
+[Freeze the design](experiments/cale/pivot_cassia.py) before scoring. The 576 fresh letter sets form three scenarios with two independent panels apiece. Within each panel, keep the two placements, both cues and both instructions paired by stem. Transfer the up value, activated gate or both only at the last token. Validate physical removal of up row 140 against setting just its product to zero. Recheck all logits after restoration.
+
+To isolate a write, change just that part of the host to the donor value. For the holdback test, subtract the result with that write restored from the full donor result, using the host gate and downstream context throughout. Inspect the sign of the up change separately from B and the B-versus-alternate gap. Positive up means toward the donor class. A positive oriented B score or gap favors the original target relative to the other cue. Read the gate failures and the paired controls before interpreting a direction. The [independent audit](tests/test_cale_pivot_cassia_audit.py) reconstructs all 29,952 tests and paired intervals from the worker files.
+
+The [case breakdown](experiments/cale/pivot_cassia_errors.py) is descriptive. It separates genuine gains from breaking ties, and checks the totals against all interventions and controls. The exploratory [factor analysis](experiments/cale/pivot_cassia_product.py) reconstructs the interaction term from native operands and reports the corresponding nonadditivity in measured B logits. It is separate from the registered tests.
+
 ## Shared reader transfer
 
 [Studies 589–592](experiments/cale/PIVOT_CARAWAY.md) test the previously extracted B reader with no changes on new instructions, positions and sets of letters. Complete [585–588](#shared-channel-responses) first. Keep OUT set to that run. Run these commands in the same Linux Bash environment with three GPUs. Keep previous and current state files, measurements, extracted weights and generated views private.
