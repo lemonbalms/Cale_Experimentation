@@ -2,6 +2,44 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Four residual writes
+
+[Studies 605–608](experiments/cale/PIVOT_CLARY.md) trace a previously observed negative change in the difference between two endpoint scores. Run [601–604](#live-residual-test) first. Keep its report and worker files and the earlier frozen axes in place. Use Bash in the same model environment, with the same source checkpoint and packed skeleton. The private folder needs at least 4.5 GiB free for 72 activation files. Use a fresh folder for a new run. The examples use GPU indices 0, 1 and 2. Map these to three idle GPUs on your system.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_clary*.py
+dest=experiments/cale
+data=$dest/pivot-605
+mkdir "$data"
+OO="$OUT/private"
+echo "e1301b7d43186155fe758b549f7bc09b034e12aeb45fcb81c11620aaad828d6a  $OO/axes.safetensors" | sha256sum -c -
+run_clary_stage() {
+  local stage=$1 pids="" j pid rc=0
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_clary_$stage" "$data" "$PACKED" "$SOURCE" "$OO" "$j" &
+    pids="$pids $!"
+  done
+  for pid in $pids; do wait "$pid" || rc=1; done
+  return "$rc"
+}
+run_clary_stage prefix
+run_clary_stage gpu
+python -m experiments.cale.pivot_clary_report > "$dest/pivot-clary.json"
+python -m pytest -q tests/test_cale_pivot_clary*.py
+python -m experiments.cale.pivot_clary_recovery > "$data/recovery.json"
+python -m experiments.cale.pivot_clary_view > "$dest/pivot-clary.html"
+node tests/test_cale_pivot_clary_view.cjs
+```
+
+The [locked design](experiments/cale/pivot_clary.py) uses two new 96-stem panels. The [prefix pass](experiments/cale/pivot_clary_prefix.py) verifies a batch permutation and hashes each layer 37 output. The [suffix pass](experiments/cale/pivot_clary_gpu.py) rechecks the input IDs and weights. At the final answer position, move the layer 38 pre-MLP residual along the frozen direction and four matched controls. Restore the shared channel 140 intermediate product at layer 39 on every branch. Verify that the actual down-projection input intervention reproduces the axis endpoint and that undoing the original residual edit restores all logits.
+
+Each four-bit mask chooses native (0) or changed (1) values for the pre-MLP residual A, layer 38 MLP write M, layer 39 attention write T and layer 39 MLP write L, in order. Preserve the precision and order of the three additions. Compare inserting a single changed value and restoring only that value. For propagated effects, rerun layer 39 for A or M with its sibling fixed. Recompute the last MLP under a crossed attention output and gain for T. The [routing replay](experiments/cale/pivot_clary_routes.py) holds original expert membership first, then original ordered weights, then the routed output. Recompute downstream after each layer 38 change. Attribution to individual steps depends on this order.
+
+The [report](experiments/cale/pivot_clary_report.py) checks 29 contrasts on seven measures. Rebuild all 116,928 one-sided tests, paired bootstrap intervals and 16 factorial terms from the worker files with the [independent audit](tests/test_cale_pivot_clary_audit.py). Keep both panels, prompts, endpoint placements, questions and control families separate for decisions. Ties are excluded from strict wins. The [paired recovery analysis](experiments/cale/pivot_clary_recovery.py) is exploratory. It tracks which original strict wins return under each intervention, any new losses and whether the winning token was previously ranked second. Do not treat repeated prompts as independent stems. Keep inputs, activation files, model material and individual scores private.
+
 ## Live residual test
 
 [Studies 601–604](experiments/cale/PIVOT_MACE.md) ask whether the effect of one fixed direction survives when the rest of the model can respond. First run [597–600](#residual-direction). Keep OUT pointing at that run and reuse its private direction file unchanged. Use Bash and the same model environment on three GPUs. Keep all traces, logits and model material private.

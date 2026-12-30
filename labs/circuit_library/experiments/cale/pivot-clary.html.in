@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>정답을 밀어낸 신호 찾기 · Cale 605–608</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#1a3037;font:16px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1050px;margin:auto;padding:32px 26px 68px}
+header{border-top:4px solid #15353b;padding-top:14px}
+small,.note{color:#506268;font-size:14px}header small{letter-spacing:.05em;font-weight:650}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4.7vw,40px);letter-spacing:-.05em;line-height:1.25;margin:15px 0 10px}h2{font-size:21px;margin-bottom:8px;letter-spacing:-.03em}
+section{margin-top:25px;padding:20px 22px;border-radius:14px;background:#fff;border:1px solid #d9dfdb}
+form{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+label{font-size:14px;font-weight:680;min-width:0}select{display:block;background:white;border:1px solid #95a5a6;border-radius:8px;padding:10px 8px;color:inherit;font:inherit;width:100%;margin-top:4px;min-height:44px}
+select:focus-visible,summary:focus-visible{outline:3px solid #176884;outline-offset:3px}
+.wide{grid-column:1/-1}#status{margin:13px 0 0;padding-left:11px;border-left:3px solid #127065}
+.chart{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin:15px 0 6px}.card{background:#f0f4f2;padding:13px;border-radius:9px}.card strong{display:block;font-size:26px;font-weight:650}
+.neg{color:#9e4619}.pos{color:#006758}.neg .bar{background:#bd5624}.pos .bar{background:#168375}
+.line{display:grid;grid-template-columns:155px minmax(40px,1fr) 87px 100px;align-items:center;gap:10px;margin-top:10px}
+.track{position:relative;background:#f0f4f3;height:16px;border-radius:3px}.track:after{content:"";position:absolute;left:50%;height:100%;width:1px;background:#536469}
+.bar{position:absolute;top:2px;bottom:2px;border-radius:2px}b{text-align:right}em{font-style:normal;text-align:right;font-size:13px}
+p.note{margin:10px 0 2px}summary{cursor:pointer;font-weight:bold;padding:10px 0}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}th,td{text-align:right;padding:9px 4px;border-bottom:1px solid #e0e5e3}th:first-child,td:first-child{text-align:left}thead{background:#eff4f3}footer{margin-top:28px;color:#415359;font-size:14px}strong{font-weight:660}.scroll{overflow:auto}
+@media(max-width:680px){main{padding:16px 13px 42px}body{font-size:15px}form{grid-template-columns:1fr 1fr}section{padding:15px 12px;margin-top:16px}.chart{gap:5px}.card{padding:8px}.card strong{font-size:18px}.card small{font-size:12px}.line{grid-template-columns:100px 1fr 61px;gap:5px;font-size:13px;margin-top:11px}.line em{grid-column:1/-1;font-size:12px;line-height:1.1}td,th{font-size:12px;padding:9px 2px}h2{font-size:19px}}
+
+
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+select.hot{background:#e1f3eb;color:#16463e;border-color:#4b9684}
+.flows{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}
+.flows div{padding:14px;border-radius:10px;background:#e8efed}
+.flows div+div{background:#163b43;color:#fff}.flows div+div small{color:#c2dcde}
+.flows strong{font-size:26px;display:block}
+.hint{border-top:1px solid #c7d4cf;margin-top:15px;padding-top:11px}
+.pick{background:#e4f4ee}
+@media(max-width:680px){.choices{grid-template-columns:1fr 1fr;gap:8px}.choices label,.choices select{font-size:12px}.choices select{padding:6px 1px}.flows{gap:6px}.flows div{padding:10px}.flows strong{font-size:22px}.flows small{font-size:12px}.line{grid-template-columns:105px 1fr 65px}}
+</style></head><body><main>
+<header><small>CALE　/　605–608　　QWEN4 · 38층 → 39층</small>
+<h1>정답을 밀어낸 신호는 어디서 왔을까?</h1>
+<p>같은 글자 목록의 첫째를 묻거나 마지막을 묻습니다. 두 질문의 차이 중 한 방향만 38층에 옮겼습니다. 39층 공유 전문가 140번의 곱은 원래 값으로 유지했습니다.</p></header>
+<section><h2>한쪽 끝에만 B가 있는 1,536개 입력</h2>
+<p>정답과 반대쪽 글자의 점수 차이가 어떻게 변했는지 봅니다. 음수면 정답에 불리해졌다는 뜻입니다.</p>
+<div class="flows" id="summary"></div>
+<p class="note" id="overall"></p>
+<details><summary>두 독립 묶음에서 각 항만 바꾼 효과</summary><table><thead><tr><th>묶음</th><th>A 잔차</th><th>M 38층</th><th>T 어텐션</th><th>L 39층</th></tr></thead><tbody id="replicate"></tbody></table>
+<p class="note">모델의 마지막 상태는 ((A + M) + T) + L입니다. A는 38층 MLP 직전의 값입니다. M, T, L은 각각 38층 MLP, 39층 어텐션, 39층 MLP가 더한 값입니다.</p></details></section>
+<section><h2>정답을 잃은 입력에서 같은 답을 되찾았나?</h2>
+<p id="source"></p>
+<div class="scroll"><table><thead><tr><th>복원한 값</th><th>묶음 1</th><th>묶음 2</th><th>전체 회복</th><th>새 손실</th></tr></thead><tbody id="recovered"></tbody></table></div>
+<p class="note">단독 정답을 잃은 입력을 골라 같은 문항에서 회복을 셌습니다. 새 손실은 원본과 네 항 변경에서 모두 맞혔지만 복원 뒤 단독 정답을 잃은 입력입니다. 이 구분은 결과를 보고 추가한 분석입니다.</p></section>
+<section><h2>조건 선택</h2>
+<p>B는 관찰할 글자입니다. X와 Y는 B가 아닌 서로 다른 글자입니다. 목록의 양끝만 표시했습니다.</p>
+<form>
+<label>첫째 · 마지막<select id="code"><option>BX</option><option>XB</option><option>BB</option><option>XX</option><option>XY</option><option>YX</option></select></label>
+<label>질문<select id="side"><option value="0">첫째</option><option value="1">마지막</option></select></label>
+<label>문구<select id="word"><option value="state">목록 · state</option><option value="print">순서 · print</option></select></label>
+<label>묶음<select id="panel"><option value="1">1 · 96개</option><option value="2">2 · 96개</option></select></label>
+<label>측정값<select id="metric"><option value="gap">후보 격차</option><option value="target">정답 점수</option><option value="inside">가운데와 격차</option><option value="outside">목록 밖과 격차</option><option value="B">B 점수</option><option value="margin">정답 여유</option><option value="strict">단독 정답률</option></select></label>
+<label>잔차 대조<select id="family"><option value="rotate">방향 회전</option><option value="peer">다른 채널</option></select></label>
+</form>
+<p id="status" role="status"></p>
+<div class="chart" id="shares"></div></section>
+<section><h2>네 항을 직접 바꿔 보기</h2>
+<p>원본과 개입 후에 기록한 값을 조합합니다. 합산 순서를 유지한 채 최종 점수를 계산했습니다. 선택한 조건의 입력은 96개입니다.</p><div class="choices">
+<label>A 잔차<select id="A"><option value="1">변경</option><option value="0">원래</option></select></label>
+<label>M 38층 MLP<select id="M"><option value="1">변경</option><option value="0">원래</option></select></label>
+<label>T 어텐션<select id="T"><option value="1">변경</option><option value="0">원래</option></select></label>
+<label>L 39층 MLP<select id="L"><option value="1">변경</option><option value="0">원래</option></select></label></div>
+<p class="note" id="explain"></p>
+<div class="flows" aria-live="polite" id="picked"></div>
+<p class="note" id="losses"></p><details><summary>16가지 조합 비교</summary><table><thead><tr><th>반영한 값</th><th>변화량</th><th>정답 획득</th><th>상실</th></tr></thead><tbody id="moves"></tbody></table>
+<p class="note">단독 정답만 셉니다. 1위 동점은 제외합니다. 오답 후보끼리 동점인 경우에도 동점으로 셉니다.</p></details></section>
+<section><h2>무엇이 영향을 주었나</h2>
+<p>단독 효과는 해당 요소만 변경했을 때 나타난 변화입니다. 제외 효과는 모두 바꾼 뒤 그 요소만 복구했을 때 사라지는 양입니다.</p>
+<p class="note">전파 효과는 뒤의 층을 다시 계산합니다. A를 시험할 때 M을, M을 시험할 때 A를 그대로 둡니다. 간접 효과는 전파 효과와 단독 또는 제외 효과의 차이입니다.</p><p class="note">전문가 복원은 구성, 가중치와 순서, 출력 순으로 누적합니다. 세 차이가 합쳐지면 해당 층의 전문가 출력 전체를 복원한 효과가 됩니다.</p>
+<div id="bars"></div>
+<p class="note">판정은 같은 유형에서 양끝 순서, 문구, 위치, 독립 묶음과 두 대조군을 모두 통과했는지 보여 줍니다. 미확인은 효과가 0이라는 뜻을 포함하지 않습니다.</p>
+<details><summary>95% 구간과 대조군 평균</summary>
+<div class="scroll"><table><thead><tr><th>효과</th><th>하한</th><th>상한</th><th>대조 1</th><th>대조 2</th></tr></thead><tbody id="effects"></tbody></table></div>
+<p class="note">목록 96개를 10,000번 짝지어 재표집했습니다. 회전 대조는 양방향 90도, 다른 채널 대조는 386번과 119번입니다.</p></details>
+<p class="hint" id="routes"></p></section>
+<footer>독립 목록 192개 · 입력 4,608개 · 단측 검정 116,928개</footer></main>
+<script>
+"use strict";
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const ids=["code","side","word","panel","metric","family","A","M","T","L"];
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const fmt=x=>(x>0?"+":"")+x.toFixed(3);
+const tr=(a,on=false)=>'<tr'+(on?' class="pick"':'')+'>'+a.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+const card=(a,b)=>"<div><small>"+a+"</small><strong>"+b+"</strong></div>";
+const ops={total:"모두 변경"};
+for(const k of "AMTL"){
+ for(const [op,label] of Object.entries({put:"단독",need:"제외",flow:"전파 단독",stop:"전파 제외",extra:"간접 단독",missing:"간접 제외"})){
+ if(k!=="L"||["put","need"].includes(op))ops[op+k]=k+" · "+label;
+ }
+}
+for(const layer of ["38","39"])for(const [k,title] of Object.entries({set:"구성",weight:"가중치",output:"출력",routed:"전체"}))ops[layer+k]=layer+"층 · "+title;
+const choices={};
+for(let i=0;i<16;i++){
+ const bits=i.toString(2).padStart(4,"0");
+ choices[bits]=Array.from("AMTL").filter((k,j)=>bits[j]==="1").join(" + ")||"원본";
+}
+const pairs=[["BX","XB"],["BB","XX"],["XY","YX"]];
+const avg=(panel,k)=>{
+ const rows=Object.entries(data.frames).filter(([key])=>key.includes(".change.")&&key.startsWith(panel)).flatMap(([,r])=>Object.values(r));
+ return sum(rows.map(r=>r.means[k][0]))/rows.length;
+};
+$("summary").innerHTML=card("네 항을 모두 변경",fmt(avg("","total")))+card("A만 원래대로 복원",fmt(avg("","total")-avg("","needA")));
+const mark=v=>v===1?"양의 방향 통과":v===-1?"음의 방향 통과":"미확인";
+$("overall").textContent="격차 변화는 로짓 단위이며 양수는 원래 정답에 유리합니다. 네 항을 모두 바꾼 경우의 판정은 ‘"+mark(data.passing.change.votes["total.gap"])+"’입니다.";
+$("replicate").innerHTML=["1","2"].map(panel=>tr([panel,...["putA","putM","putT","putL"].map(k=>fmt(avg(panel,k)))])).join("");
+const same=data.recovery;
+const loss=same.all.counts;
+$("source").textContent="네 항을 바꿔 단독 정답을 잃은 "+loss.lost+"개 중 B를 묻는 입력은 "+same.B.counts.lost+"개입니다. 반대쪽 끝이 1위인 경우는 "+(loss.opposite||0)+"개, 가운데 글자는 "+(loss.interior||0)+"개, 목록 밖 토큰은 "+(loss.outside||0)+"개, 동점은 "+(loss.tie||0)+"개입니다.";
+$("recovered").innerHTML=[["0111","A만"],["PM","A 복원 뒤 39층 재계산"],["1011","M만"],["1101","T만"],["1110","L만"]].map(([k,title])=>tr([title,...["panel1","panel2","all"].map(p=>same[p].by_key[k].regained+"/"+same[p].counts.lost),same.all.by_key[k].new_loss])).join("");
+function show(){
+ const [code,h,w,p,m,f,a,b,t,l]=ids.map(k=>$(k).value);
+ const g=pairs.findIndex(v=>v.includes(code)),z=pairs[g].indexOf(code),c=["change","same","absent"][g];
+ const key=[p,c,w,h].join("."),row=data.frames[key][z];
+ const idx=["gap","target","inside","outside","margin","strict","B"].indexOf(m);
+ const vals=Object.keys(ops);
+ const bits=a+b+t+l;
+ for(const k of ["A","M","T","L"])$(k).className=$(k).value==="1"?"hot":"";
+ $("status").textContent="원래 정답 "+code[h]+"　·　반대 질문의 답 "+code[1-h]+"　·　비교 글자 "+(g===1?(z?"B":"X"):code[1-h]);
+ const total=sum(row.wins);
+ $("shares").innerHTML=[["원본 정답",total],["원본 동점",row.ties],["개입 후 정답",sum(row.matrix["1111"].map(r=>r[0]))]].map(([k,x])=>'<div class="card"><small>'+k+'</small><strong>'+x+' / 96</strong></div>').join("");
+ $("explain").textContent=({target:"정답 토큰 자체의 점수 변화입니다.",inside:"정답과 가운데 네 글자 중 최고점의 격차 변화입니다.",outside:"정답과 목록 밖 최고점의 격차 변화입니다.",B:"원래 정답이 B이면 B 점수 상승을, 그 외에는 하락을 양수로 봅니다.",gap:"정답과 비교 글자의 점수 차이가 커지면 양수입니다.",margin:"정답과 가장 높은 오답의 격차가 커지면 양수입니다.",strict:"정답률 차이입니다. 1은 100%p입니다."})[m];
+ const value=k=>row.delta[k][idx];
+ const outcomes=k=>{const r=row.matrix[k];return [r[1][0]+r[2][0],r[0][1]+r[0][2]]};
+ const [gain,lost]=outcomes(bits);
+ $("picked").innerHTML=card("선택 지표 변화량",fmt(value(bits)))+card("조합의 정답 수",(total+gain-lost)+" / 96");
+ const lostBy=row.losses[bits];
+ $("losses").textContent="원래 맞혔던 입력 중 반대쪽 끝에 "+lostBy[0]+"개, 가운데 글자에 "+lostBy[1]+"개, 목록 밖 토큰에 "+lostBy[2]+"개를 빼앗겼고 "+lostBy[3]+"개는 동점이 됐습니다.";
+ $("moves").innerHTML=Object.keys(choices).sort().map(k=>tr([choices[k],fmt(value(k)),...outcomes(k)],bits===k)).join("");
+ const max=Math.max(1e-8,...vals.map(k=>Math.abs(row.means[k][idx])));
+ $("bars").innerHTML=vals.map(k=>{
+ const v=row.means[k][idx],pct=50*v/max;
+ return '<div class="line '+(v<0?'neg':'pos')+'"><span>'+ops[k]+'</span><div class="track"><span class="bar" style="left:'+(50+Math.min(pct,0))+'%;width:'+Math.abs(pct)+'%"></span></div><b>'+fmt(v)+'</b><em>'+mark(data.passing[c].votes[k+"."+m])+'</em></div>';
+ }).join("");
+ $("effects").innerHTML=vals.map(k=>tr([ops[k],...data.cells[key][z+"_"+f+"."+k+"."+m].map(fmt)])).join("");
+ $("routes").textContent="선택된 전문가 구성이 달라진 입력은 38층 "+row.routes.r38.swap[0]+"개, 39층 "+row.routes.r39.swap[0]+"개입니다. 이 수치만으로 점수 변화의 원인을 특정할 수 없습니다.";
+}
+for(const k of ids)$(k).addEventListener("change",show);
+show();
+</script></body></html>

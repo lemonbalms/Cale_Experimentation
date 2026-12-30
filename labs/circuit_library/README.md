@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 605–608](experiments/cale/PIVOT_CLARY.md) · [Reproduce](REPRODUCE.md#four-residual-writes). With B at just one endpoint and the channel 140 product held fixed, a residual edit reduced the mean answer gap by 2.392 logits. Restoring only the direct layer 38 residual recovered 1.797 logits. Both contrasts passed matched controls in all 16 cells.
+
 [Studies 601–604](experiments/cale/PIVOT_MACE.md) tested one residual direction through a fully recomputed model tail. On lists with B at just one end, changing only up 140 widened the target gap by 1.091 logits on average. Holding channel 140 fixed while changing other paths narrowed it by 2.405 logits. Both contrasts passed in all 16 cells. The total effect passed in 12. [Reproduction](REPRODUCE.md#live-residual-test).
 
 [Studies 597–600](experiments/cale/PIVOT_CRESS.md) isolated a single residual direction on lists with B at just one end. It reproduced 99.2% of the mean score gap shift through shared up row 140. Holding it back removed 97.0%. Blind swaps failed the accuracy test across 4,608 prompts. [Reproduction](REPRODUCE.md#residual-direction).
