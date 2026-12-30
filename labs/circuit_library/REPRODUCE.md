@@ -2,6 +2,82 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Held-out additive readout
+
+[Studies 481–484](experiments/cale/PIVOT_YEW.md) take the first 288 unused pairs from the 476 capacity draw. Only pair order is randomized. The input manifest commits to all three disjoint panels, the fixed 36-unit alternative and the registered comparisons. Run the CPU checks from `labs/circuit_library` with Python 3.12, NumPy and pytest.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_yew.py tests/test_cale_pivot_yew_effects.py tests/test_cale_pivot_yew_misses.py
+```
+
+Intervene at the last position entering layer 39, leaving attention at its host value. Measure each path alone and both together. Compute the additive counterfactual over the entire vocabulary before top-k in float32, using both single-path logit vectors minus the initial logits. With host RMS and gate held fixed, evaluate the same states, then release one or both components. Use the unmodified readout for the paired sign tests. The reverse experiment uses the other endpoint's insertion and the original target. The two orientations are dependent. Test each group and wording separately. The matched rates in the report are descriptive and exclude unmatched bins.
+
+### Rerun the 481 measurements
+
+Use the same packed checkpoint in PACKED and verified source in SOURCE as study 473. Use a disposable checkout and the model environment for tokenizer checks. The shared CLI requires a folder argument but needs no new calibration files. Use three visible GPUs as below or run the workers in sequence on the same device. The worker verifies native and restored outputs, including the peer's entire logit vector.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-481" "$OUT/private"
+python -m pytest -q tests/test_cale_pivot_yew_gpu.py
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_yew_gpu "$OUT/pivot-481" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-yew.json"
+test ! -e "$dest/pivot-yew.html"
+mkdir -p "$dest/pivot-481"
+for j in 0 1 2; do
+  file="pivot-481/yew-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_yew_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-yew.json"
+python -m experiments.cale.pivot_yew_view > "$dest/pivot-yew.html"
+python -m pytest -q tests/test_cale_pivot_yew*.py
+python -m experiments.cale.pivot_yew_misses
+node tests/test_cale_pivot_yew_view.cjs
+python - "$PACKED" <<'PY'
+import json,sys
+from experiments.cale import pivot_alder as al
+from pathlib import Path
+from experiments.cale import preflight,lab_plan,pivot_yew as p
+t=preflight.check_tokenizer(Path(sys.argv[1]))
+encode=al.fit.r.arrow.ruler.phrase.anchor.prev.prev.prev.p.task.encode
+tasks=tuple((al.fit.r.arrow.ruler.phrase.anchor.TASKS[0][0].replace("copy",v).replace("Reply",r),("first","last")) for v,r,c in p.FRAMES[::2])
+all_hashes=[]
+for b in range(1):
+    rows=p.pairs()
+    digests=[]
+    for j in range(3):
+        sets=[]
+        for group in range(3):
+            batch=[encode(t,w,tasks) for pair in rows[96*group+j:96*(group+1):3] for w in pair]
+            assert len(batch)==64 and all(len(item)==8 for item in batch)
+            for a,word in zip(batch,(w for pair in rows[96*group+j:96*(group+1):3] for w in pair),strict=True):
+                assert all(len(q)==64 and q[40:56:3]==[ord(x)-33 for x in word] for q in a)
+            sets.extend([list(x)for x in zip(*batch,strict=True)])
+        digests.append(lab_plan.digest(sets))
+    all_hashes.append(digests)
+    print("block",b,digests)
+assert len(set(all_hashes[0]))==3
+assert all_hashes[0]==json.loads((p.ROOT/"pivot-yew.json").read_bytes())["tokens"]
+PY
+```
+
+The misses module is a post hoc diagnostic. It checks the disagreement partitions against the original aggregate counts and resamples by list, without further sign tests. The public CPU tests use synthetic examples. Regrading the 13,824 signed comparisons and checking all 192 settings of the offline viewer requires running the measurements locally. The three GPU helper tests require PyTorch. Keep the generated worker records, report JSON and HTML local.
+
 ## Reciprocal residual interventions
 
 [Studies 477–480](experiments/cale/PIVOT_PINE.md) reuse all three 96-stem panels of 473. These are paired interventions on the same prompts. Do not count mirror endpoints as independent runs. Run from `labs/circuit_library` with Python 3.12, NumPy and pytest.

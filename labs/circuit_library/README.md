@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 481–484](experiments/cale/PIVOT_YEW.md) · [Local replay](REPRODUCE.md#held-out-additive-readout). In three fresh panels of 96 lists, one projection transferred through both the layer 39 direct sum and MLP passed the bidirectional strict-win and margin controls for A and C. Of 1,125 recoveries missed by each path alone, 1,109 were also predicted by adding their per-token logit changes. A fixed signed displacement passed the strict-win criterion for C only.
+
 [Studies 477–480](experiments/cale/PIVOT_PINE.md) · [Local replay](REPRODUCE.md#reciprocal-residual-interventions). On two reused panels, restoring one projection to both the layer 39 residual sum and MLP after an actual final-letter change recovered 348/379 and 360/381 C wins, versus 216/366 and 212/377 A wins. Insertion and removal cleared the controls for strict wins and margins in all four wordings. The coefficient requires both states. Fresh replication remains open.
 
 [Studies 473–476](experiments/cale/PIVOT_FIR.md) · [Local replay](REPRODUCE.md#pre-product-crossings-and-live-repairs). Channel 82’s response switched sign with its starting operands. Restoring the complete direct input to the layer 39 residual sum and MLP recovered 83/83 and 87/87 lost last-letter wins across four wordings of two new 96-stem panels. Correct margins cleared the controls. Win counts did not clear them in every wording. One previous-panel error persisted. The minimal sufficient signal is still unknown.

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>두 경로의 합과 실제 출력 · Cale 481–484</title>
+<style>
+:root{--ink:#142d39;--dim:#456170;--line:#d6dfdf;--neg:#9c3e22;--pos:#006658;--tint:#e1f2ee}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:var(--ink);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:32px 24px 70px}
+header{display:flex;justify-content:space-between;gap:18px;align-items:center;padding-bottom:15px;border-bottom:2px solid var(--ink)}
+header span,.k{font:600 12px/1.3 ui-monospace,monospace;letter-spacing:1.5px;color:var(--pos)}
+header span:last-child{color:var(--dim)}
+h1,h2,h3{margin:0;letter-spacing:-.04em;line-height:1.28}
+h1{font-size:clamp(30px,4vw,50px);margin:30px 0 14px}
+h2{font-size:25px;margin:7px 0 12px}h3{font-size:17px;margin:16px 0 6px}
+p{margin:6px 0 15px;max-width:880px;color:var(--dim)}
+label{display:flex;flex-direction:column;gap:4px;flex:1;min-width:120px;color:var(--dim);font-size:13px}
+select,button{font:inherit;color:var(--ink);border:1px solid #bacbcb;border-radius:7px;background:white;padding:10px;cursor:pointer}
+select{width:100%;font-size:15px;font-weight:600}select:focus-visible,button:focus-visible{outline:3px solid #3d85c6;outline-offset:1px}
+.tools,.cards,.split{display:flex;flex-wrap:wrap;gap:12px;margin:15px 0}
+.cards{background:var(--ink);color:white;gap:0;padding:18px 0;border-radius:12px}
+.cards div{flex:1;min-width:120px;padding:0 18px;border-left:1px solid #426070}
+.cards div:first-child{border:0}
+.cards b{display:block;font-size:31px;font-weight:600;line-height:1.25}
+.cards span{font-size:13px;color:#d7eded}
+section{margin-top:22px;border:1px solid var(--line);border-radius:15px;background:white;padding:24px}
+.split>div{flex:1;min-width:280px}
+small,.hint{font-size:13px;color:var(--dim)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:right;padding:8px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:500;font-size:13px}
+td:first-child,th:first-child{text-align:left}
+td strong{font-size:16px}.pos{color:var(--pos)}.neg{color:var(--neg)}
+.mark{font-weight:600;font-size:12px;color:var(--pos)}
+
+
+
+
+
+.bar{display:grid;grid-template-columns:105px 1fr 62px;align-items:center;gap:7px;font-size:14px;margin:9px 0}
+.track{background:#eef2f3;position:relative;height:16px;border-radius:4px}
+.track:after{content:"";position:absolute;left:50%;width:1px;height:100%;background:#748b8f}
+.track i{position:absolute;height:100%;background:var(--pos);border-radius:3px}
+.track i.minus{background:var(--neg)}.bar b{text-align:right}
+.note{padding:12px 15px;background:#edf3f5;border-radius:8px;font-size:14px;color:var(--ink)}
+a{color:var(--pos);text-underline-offset:4px}
+footer{margin:18px 0;color:var(--dim);font-size:14px}
+@media(max-width:650px){
+main{padding:18px 12px 40px}section{padding:16px 12px}h2{font-size:21px}.cards div{flex-basis:50%;padding:6px 14px}.cards div:nth-child(3){border:0}
+.cards b{font-size:26px}td,th{padding:7px 2px;font-size:12px}td strong{font-size:14px}
+.tools{gap:10px}.tools label{flex-basis:43%}.split>div{min-width:0;flex-basis:100%}
+
+}
+
+.bar{grid-template-columns:115px 1fr 68px}
+.bar button{font-size:13px;padding:5px 0}
+.bar button[aria-pressed=true]{border-color:var(--pos);background:var(--tint);font-weight:600}
+.bar b{font-weight:600}
+strong{font-variant-numeric:tabular-nums}
+@media(max-width:650px){.bar{grid-template-columns:100px 1fr 56px;font-size:13px}.bar button{font-size:12px}}
+
+.bar {grid-template-columns:93px 1fr 45px}
+.track:after{display:none}
+.ref{display:flex;gap:8px;align-items:center}
+.ref label{max-width:200px}
+.trace[hidden]{display:none}.trace{display:flex;gap:2px;overflow:hidden;height:22px;background:var(--line);border-radius:4px;margin-bottom:12px}
+#legend {margin:12px 0}
+#legend b {font-size:20px}
+#rows tr.active {background:var(--tint);font-weight:600}
+#matchBox[hidden]{display:none}
+@media(max-width:650px){.ref{display:block}.ref label{max-width:none}.bar{grid-template-columns:85px 1fr 36px}td:first-child{white-space:nowrap}}
+</style></head>
+<body><main>
+<header><span>CALE &nbsp; / &nbsp; 481–484</span><span>QWEN4 &nbsp; · &nbsp; L39</span></header>
+<h1>두 경로의 점수만 더해도 될까?</h1>
+<p>한 방향의 신호를 39층의 최종 합과 MLP에 각각 옮겼습니다. 두 결과로 예측한 1위와, 동시에 옮겼을 때 실제 모델이 고른 1위를 원래 정답 기준으로 비교합니다.</p>
+<div class="tools">
+<label>새 목록 96개<select id="panel"><option value="first96">첫 집단</option><option value="next96">둘째 집단</option><option value="last96">셋째 집단</option></select></label>
+<label>원래 끝 글자<select id="letter"><option>A</option><option>C</option></select></label>
+<label>질문<select id="cue"><option value="last">끝 글자</option><option value="first">처음 글자</option></select></label>
+<label>변화량<select id="dose"><option value="axis">짝에서 측정</option><option value="fixed">고정 ±36</option></select></label>
+<label>개입<select id="mode"><option value="restore">원래 방향으로</option><option value="insert">상대 방향으로</option></select></label>
+</div>
+<div class="cards" id="cards" aria-live="polite"></div>
+<p id="base"></p>
+<section>
+<div class="k">01 &nbsp; / &nbsp; 단독 1위</div>
+<h2>정답으로 바뀐 사례가 같은가?</h2>
+<div class="split"><div><div id="bars"></div>
+<p class="hint">각 막대의 최대치는 384회입니다. 새 목록 96개에 질문을 네 가지로 바꿨습니다. 원래 정답이 전체 어휘에서 단독 1위여야 정답입니다.</p></div>
+<div><div class="note" id="summary"></div>
+<p id="legend"></p><div class="trace" id="trace" aria-hidden="true"></div><small id="caption"></small></div></div>
+</section>
+<section>
+<div class="k">02 &nbsp; / &nbsp; 읽기 단계</div>
+<h2>정규화와 게이트가 결과에 미치는 영향</h2>
+<div class="ref"><label>활성화할 요소<select id="mixer"><option value="native">둘 다 작동</option><option value="frozen">둘 다 고정</option><option value="rms">정규화만</option><option value="gate">게이트만</option></select></label>
+<p>원래 모델에서는 두 요소가 모두 작동합니다. 요소를 고정하면 개입 직전 값을 사용합니다. 선택한 설정은 위 숫자와 막대에도 반영됩니다.</p></div>
+<table><thead><tr><th>작동 요소</th><th>합산 정답</th><th>동시 정답</th><th>정오 불일치</th><th>평균 절대차</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="hint">합산은 어휘별로 두 단독 점수를 더하고 개입 직전 점수를 한 번 뺍니다. 평균 절대차는 동시 개입과 합산에서 얻은 A와 C의 점수 차이가 얼마나 다른지 로짓 단위로 나타냅니다. 동점은 오답입니다.</p>
+<p class="note" id="gap"></p>
+</section>
+<section>
+<div class="k">03 &nbsp; / &nbsp; 사전 판정</div>
+<h2>세 집단과 네 표현에서 반복됐을까?</h2>
+<p>두 요소가 모두 작동하는 원래 모델 기준입니다. 선택한 글자·질문·변화량에서 삽입 시 하락과 복원 시 상승이 모두 회전 대조를 넘은 경로를 표시합니다.</p>
+<table><thead><tr><th>개입 경로</th><th>정답 여유</th><th>정답 수</th></tr></thead><tbody id="tests"></tbody></table>
+<p id="controls"></p>
+<p class="hint">정답 여유는 목표 점수에서 가장 강한 오답 점수를 뺀 값입니다. 미통과에는 오차 기준 미달과 표본 부족도 포함됩니다. 반대 방향의 개입이 같은 상태를 공유하므로 독립 표본으로 더하지 않습니다.</p>
+</section>
+<section id="matchBox">
+<div class="k">04 &nbsp; / &nbsp; 출발 조건 맞추기</div>
+<h2>A와 C가 비슷한 열세에서 출발했다면?</h2>
+<p>끝 글자를 되찾는 경우만 살폈습니다. 각 글자에 대해 원래 맞혔고 바꾼 뒤 상대 글자가 단독 1위인 사례를 글자별로 골랐습니다. 시작 열세와 변화량이 겹치는 범위에서 각 집단에 같은 가중치를 줬습니다.</p>
+<table><thead><tr><th>표현</th><th>공통 가중치</th><th>A 복구율</th><th>C 복구율</th><th>C − A</th></tr></thead><tbody id="matching"></tbody></table>
+<p class="hint">선택한 집단과 변화량 기준입니다. * 표시는 공통 가중치가 16 미만입니다. 네 행을 더해 표본 수를 늘리지 않습니다.</p>
+</section>
+<footer>독립 목록 288개 · 13,824개 단측 비교 · 오프라인 집계</footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const by=id=>document.getElementById(id),data=JSON.parse(by("data").textContent);
+const roles={sum:"최종 합만",mlp:"MLP만",add:"점수 합산",both:"동시 개입"};
+const factors={frozen:"둘 다 고정",rms:"정규화",gate:"게이트",native:"둘 다 작동"};
+const pct=x=>(100*x).toFixed(1)+"%",fmt=x=>x.toFixed(3).replace("-0.000","0.000").replace("-","−");
+const fields=["panel","letter","cue","dose","mode","mixer"];
+const pass=b=>b?'<strong class="pos">통과</strong>':"미통과";
+function draw(){
+ const [panel,letter,cue,dose,mode,mixer]=fields.map(x=>by(x).value);
+ const short=[dose,letter,cue].join("."),tag=panel+"."+short,key=mode+"."+mixer;
+ const B=data.behavior[tag],I=data.intervals[tag],r=B[key],a=r.arms;
+ const restore=mode==="restore";
+ by("cards").innerHTML=[["개입 직전",a.both.live],["합산 정답",a.add.after],["동시 정답",a.both.after],["정오 불일치",r.changed]].map(([s,n])=>"<div><span>"+s+"</span><b>"+n+"</b></div>").join("");
+ by("base").textContent="원래 정답은 "+a.both.clean+"회입니다. "+(restore?"끝 글자만 다른 짝에서 출발해 원래 글자 방향으로 옮깁니다.":"원래 상태에서 상대 글자 방향으로 옮깁니다.")+" 현재 읽기 설정은 ‘"+factors[mixer]+"’입니다.";
+ by("bars").innerHTML=Object.keys(roles).map(k=>'<div class="bar"><span>'+roles[k]+'</span><div class="track"><i style="left:0;width:'+(a[k].after/384*100)+'%;background:'+(k==="both"?"#006658":k==="add"?"#9c5424":"#517384")+'"></i></div><b>'+a[k].after+'</b></div>').join("");
+ by("summary").textContent="두 방식 중 동시 개입만 맞힌 경우는 "+r.joint_extra+"회, 합산만 맞힌 경우는 "+r.add_extra+"회입니다.";
+ const counts=restore?[r.also_add,r.joint_not_add]:[a.both.new_losses,a.both.after];
+ by("legend").innerHTML=restore?"각 경로만으로는 복구하지 못했지만 함께 바꿔 되찾은 <b>"+r.joint_only+"회</b> 중 합산으로도 맞힌 경우는 <b>"+r.also_add+"회</b>입니다.":"동시 개입 후 기존 정답 중 <b>"+a.both.new_losses+"회</b>를 잃고 기존 오답 중 <b>"+a.both.new_wins+"회</b>를 되찾았습니다.";
+ by("trace").hidden=!restore||!r.joint_only;
+ by("trace").innerHTML=restore&&r.joint_only?counts.map((c,j)=>'<span style="flex:'+c+';background:'+(j?"#9c5424":"#006658")+'"></span>').join(""):"";
+ by("caption").textContent=restore&&r.joint_only?"초록은 합산으로도 복구한 경우, 갈색은 합산으로는 놓친 "+r.joint_not_add+"회입니다.":"";
+ by("rows").innerHTML=Object.keys(factors).map(q=>{
+   const k=mode+"."+q,b=B[k];
+   return '<tr class="'+(q===mixer?"active":"")+'"><td>'+factors[q]+'</td><td>'+b.arms.add.after+'</td><td>'+b.arms.both.after+'</td><td>'+b.changed+'</td><td>'+fmt(I[k+".interaction_abs"][0])+'</td></tr>';
+ }).join("");
+ const [avg,low,high]=I[key+".competition"];
+ by("gap").textContent="동시 개입의 정답 여유에서 합산의 정답 여유를 뺀 평균은 "+fmt(avg)+"로짓입니다. 목록별로 네 표현을 묶어 구한 95% 구간은 "+fmt(low)+" ~ "+fmt(high)+"입니다.";
+ const v=data.recurrent[short];
+ by("tests").innerHTML=["sum","mlp","both"].map(k=>"<tr><td>"+roles[k]+"</td><td>"+pass(v.margin.includes(k))+"</td><td>"+pass(v.win.includes(k))+"</td></tr>").join("");
+ const q=data.quality[[panel,dose,cue].join(".")];
+ const sign=data.repeated[short].win[mode+".over_add"];
+ by("controls").textContent="선택한 집단에서 세 경로의 품질 기준을 모두 넘은 표현은 "+q.filter(x=>x[1]).length+"/4개입니다. "+(sign.pos?"세 집단 모두 동시 개입의 정답 수가 합산보다 많았습니다.":sign.neg?"세 집단 모두 합산의 정답 수가 동시 개입보다 많았습니다.":"동시 개입과 합산의 정답 수 차이는 모든 집단·표현에서 한 방향으로 검증되지 않았습니다.");
+ by("matchBox").hidden=cue!=="last"||!restore;
+ by("matching").innerHTML=data.matched[panel+"."+dose].map((z,j)=>{
+   const cells=z.n?[pct(z.means.A[0]),pct(z.means.C[0]),(100*z.gap[0]).toFixed(1)+"%p"]:["—","—","—"];
+   return "<tr><td>"+(j+1)+"</td><td>"+z.n+(z.sparse?"*":"")+"</td>"+cells.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+ }).join("");
+}
+for(const f of fields)by(f).addEventListener("change",draw);
+draw();
+</script></body></html>
