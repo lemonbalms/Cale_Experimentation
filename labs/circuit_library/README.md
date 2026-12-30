@@ -1,5 +1,9 @@
 # Circuit library · Qwen4
 
+[Studies 423–425](experiments/cale/PIVOT_LYRA.md) · [Explore matched movements](experiments/cale/pivot-lyra.html) · [Reproduce](REPRODUCE.md#protected-readout-and-matched-positions)
+
+In the single-endpoint comparison, changing a layer 38 signal switched 557 last-letter answers and 116 first-letter answers. Using the last-letter movement size for both produced 557 and 550 switches. On the last-letter task, one fixed edit to the B and D output rows reversed all 557 switches while keeping all 759 originally correct choices. Only 280 of 768 original score gaps stayed within one logit.
+
 [Studies 421–422](experiments/cale/PIVOT_PARALLAX.md) · [Inspect individual items](experiments/cale/pivot-parallax.html) · [Reproduce](REPRODUCE.md#position-crossover-and-anchored-readout)
 
 The same layer 38 direction switched 574 of 768 last-letter predictions and 138 of 768 first-letter predictions on matched lists. On the last-letter task, removing the predicted output component restored only 20 of 183 D answers that had switched under both downstream settings. Subtracting the edit’s effect on the original two scores restored all 183. This decomposition uses an unedited reference for every prompt.

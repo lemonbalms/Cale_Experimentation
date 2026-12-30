@@ -19,24 +19,29 @@ def validate(row, i):
         and row["restored"] == p.prior.HEAD,
         "record",
     )
-    s.coverage(row, p)
+    validate_scores(row, p, HELD, HELD[:2])
+
+
+def validate_scores(row, plan, held, baselines):
+    s.coverage(row, plan)
     s.r.base.r.numbers(row["coefficient"], (64,))
     check(
-        tuple(row["held"]) == HELD and row["held"][p.NATIVE] == row["scores"][p.NATIVE],
+        tuple(row["held"]) == held and row["held"][p.NATIVE] == row["scores"][p.NATIVE],
         "native",
     )
     for v in row["held"].values():
         s.r.base.r.screen.validate(v)
-    check(tuple(row["reader"]) == p.STATES, "both contexts")
-    for state, arm in zip(p.STATES, HELD[:2], strict=True):
+    check(tuple(row["reader"]) == plan.STATES, "both contexts")
+    for state, arm in zip(plan.STATES, baselines, strict=True):
         rec = row["reader"][state]
         check(
-            tuple(rec) == ("other", *p.READERS) and rec["restore"] == rec["original"],
+            tuple(rec) == ("other", *plan.READERS)
+            and rec["restore"] == rec["original"],
             "reader restoration",
         )
-        for mode in p.READERS:
+        for mode in plan.READERS:
             s.r.base.r.numbers(rec[mode], (64, 2))
-        q = row["held"][arm]
+        q = row["held" if arm in held else "scores"][arm]
         letters = np.array(q["letters"])
         check(np.array_equal(rec["original"], letters[:, [1, 3]]), "B/D alignment")
         tokens, score = rec["other"]
@@ -62,11 +67,11 @@ def validate(row, i):
                 check(letters[k, tokens[k] - 32] == values[k], "other letter")
 
 
-def align(jobs, i):
+def align(jobs, i, plan=p, held=HELD, *, displacements=False):
     """Column 0 is B and column 1 D at the varied position, including unasked controls."""
     panel = i // 8
     first = i % 2 == 0
-    words = p.pairs()[panel * 96 : (panel + 1) * 96]
+    words = plan.pairs()[panel * 96 : (panel + 1) * 96]
     requested = panel == 2 or first == (panel == 1)
     pos = 0 if first else -1
     varied = pos if requested else -1 if first else 0
@@ -95,7 +100,7 @@ def align(jobs, i):
         "requested endpoint",
     )
     stats = {}
-    for group, arms in (("scores", p.ARMS), ("held", HELD[1:])):
+    for group, arms in (("scores", plan.ARMS), ("held", held[1:])):
         for arm in arms:
             top = fetch(group, arm, "top")
             v = fetch(group, arm, "values")
@@ -115,7 +120,7 @@ def align(jobs, i):
                 "lead": lead,
                 "goal": goal,
             }
-    geometry = {k: s.r.turns(fetch("turns", k)) for k in p.CONTROLS}
+    geometry = {k: s.r.turns(fetch("turns", k)) for k in plan.CONTROLS}
     check(
         np.array_equal(
             fetch("turns", "core")[:, :, 0, 0], fetch("turns", "back")[:, ::-1, 0, 0]
@@ -123,10 +128,22 @@ def align(jobs, i):
         "peer rescue distance",
     )
     logits = {
-        state: {k: fetch("reader", state, k) for k in p.READERS} for state in p.STATES
+        state: {k: fetch("reader", state, k) for k in plan.READERS}
+        for state in plan.STATES
     }
-    other = {state: fetch("reader", state, "other", 1) for state in p.STATES}
+    other = {state: fetch("reader", state, "other", 1) for state in plan.STATES}
     return {
+        **(
+            {
+                "step": fetch("step"),
+                "match": fetch("match"),
+                "norms": {
+                    k: np.sqrt(fetch("turns", k)[:, :, 0, 0]) for k in ("core", "match")
+                },
+            }
+            if displacements
+            else {}
+        ),
         "arms": stats,
         "eligible": s.r.base.cube.prev.prev.eligibility(stats[p.NATIVE]),
         "geometry": geometry,
@@ -149,12 +166,12 @@ def offset(clean, edited, mode):
     return clean + shift
 
 
-def read(frame, key, method):
+def read(frame, key, method, states=p.STATES, baselines=HELD[:2]):
     def get(mode):
-        return np.stack([frame["logits"][s][mode] for s in p.STATES])
+        return np.stack([frame["logits"][s][mode] for s in states])
 
     chosen = offset(get("original"), get(key), method)
-    other = np.stack([frame["other"][s] for s in p.STATES])
+    other = np.stack([frame["other"][s] for s in states])
     b, d = chosen[..., 0], chosen[..., 1]
     hi, lo = np.maximum(b, d), np.minimum(b, d)
     goal = np.stack((b[:, :, 0], d[:, :, 1]), axis=-1)
@@ -182,7 +199,7 @@ def read(frame, key, method):
             "partition",
         )
         if key == "original":
-            for j, k in enumerate(HELD[:2]):
+            for j, k in enumerate(baselines):
                 for metric in ("gap", "C", "T", "lead"):
                     check(
                         np.array_equal(output[metric][j], frame["arms"][k][metric]),

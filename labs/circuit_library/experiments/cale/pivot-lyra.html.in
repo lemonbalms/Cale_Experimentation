@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>이동량과 가중치 · Cale</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#1a303a;--dim:#465f6d;--teal:#006959;--warm:#9b4319;--pale:#d9efe9;--line:#d4dedb}
+body{margin:0;background:#f6f7f2;font:16px/1.6 system-ui,sans-serif;color:var(--ink);word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1000px;margin:auto;padding:32px 18px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(27px,4vw,41px);line-height:1.2;letter-spacing:-.045em}h2{font-size:22px;letter-spacing:-.03em}
+p,small,footer{color:var(--dim)}small,footer{font-size:14px}a{color:var(--teal)}header{border-top:3px solid var(--ink);padding:14px 0}header small{letter-spacing:.15em;color:var(--teal);font-weight:700;display:block;margin-bottom:14px}
+nav,.grid,.two{display:grid;gap:10px}nav{grid-template-columns:1fr 1fr 1fr}.two{grid-template-columns:1fr 1fr;gap:26px}.grid{grid-template-columns:repeat(4,1fr);margin:10px 0}
+button,select{border-radius:6px;border:1px solid #8fa8a5;padding:10px 5px;background:white;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;width:100%}
+label{font-size:14px;color:var(--dim)}select{margin-top:5px}button[aria-pressed=true]{background:var(--pale);color:var(--teal);box-shadow:inset 0 -3px var(--teal)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--warm)}button span{display:block;font-size:13px;font-weight:500}
+section{border-radius:12px;border:1px solid var(--line);background:white;padding:20px;margin:15px 0}
+.bar{display:flex;overflow:hidden;border-radius:5px;height:20px;background:#d6dfdf;margin:12px 0}.bar i:first-child{background:var(--teal)}.bar i:last-child{background:#c26129}
+.key{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}b{color:var(--teal)}.peer{color:var(--warm)}
+.note{background:#f0f8f6;color:#174f46;margin:12px 0 0;padding:12px 14px;border-left:3px solid var(--teal);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;padding:7px 3px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--dim)}td:first-child,th:first-child{text-align:left}td:nth-child(2){color:var(--warm);font-weight:650}
+#paths{grid-template-columns:repeat(3,1fr)}.large{font-size:26px;letter-spacing:-.04em}.metric{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+@media(max-width:800px){main{padding:16px 10px}.two{grid-template-columns:1fr;gap:16px}.grid,nav{gap:5px}section{padding:14px 11px}h2{font-size:19px}p,.note{font-size:15px}button,label{font-size:13px}button span,td,th{font-size:12px}td,th{padding:7px 2px}select{font-size:13px}nav{grid-template-columns:1.25fr 1fr 1fr}.large{font-size:23px}.note{padding:10px}.key{font-size:13px}}
+
+#chart{margin:14px 0 6px;display:grid;gap:10px}.line{display:grid;grid-template-columns:6em 1fr 3.1em 1fr 3.1em;align-items:center;gap:5px;font-size:15px}.line span{background:#e9efef;border-radius:2px;height:19px;display:block}.line i{display:block;height:100%;background:var(--teal)}.line span:nth-of-type(2) i{background:#bc5923}.line b{text-align:right}.line b:last-child{color:var(--warm)}.line strong{font-size:14px}
+nav{grid-template-columns:repeat(2,1fr)}.tight{margin-bottom:0}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.summary div{background:#19323a;border-radius:6px;padding:12px;display:grid;gap:6px;color:#e6efed;font-size:13px}.summary b{font-size:22px;color:#8ce0cb}
+@media(max-width:665px){.grid{grid-template-columns:1fr 1fr}.line,.line strong{font-size:12px}.summary{gap:5px}.summary b{font-size:16px}.summary div{padding:9px 5px;font-size:12px;text-align:center}}
+</style></head>
+<body><main>
+<header><small>CALE　/　QWEN4　/　423–425</small><h1>이동량이 같아도 답이 다르게 바뀔까</h1>
+<p>먼저 38층에서 같은 방향의 신호를 얼마나 옮기는지 바꿉니다. 다음으로 모든 문항에 같은 출력 가중치 편집을 적용해 원래 답을 지키면서 전환을 되돌릴 수 있는지 봅니다.</p></header>
+<div class="grid">
+<label>목록 비교<select id="group"><option value="one">한쪽만 변경</option><option value="cross">양끝 교환</option></select></label>
+<label>뒤쪽 세 연산<select id="path"><option value="live">다시 계산</option><option value="held">원래 값으로 고정</option></select></label>
+<label>정답 글자<select id="letter"><option value="BD">B와 D</option><option>B</option><option>D</option></select></label>
+<label>질문 문구<select id="phrase"><option value="all">전체</option><option>copy.Reply</option><option>copy.Answer</option><option>report.Reply</option><option>report.Answer</option></select></label>
+</div>
+<section><h2>① 이동량과 위치를 분리하면</h2>
+<p id="scope"></p>
+<div class="key"><b>■ 끝을 질문</b><b class="peer">■ 처음을 질문</b></div>
+<div id="chart"></div>
+<small>숫자는 원래 단독 정답이 반대 글자로 바뀐 횟수입니다. ‘각자 원래’는 두 위치에서 측정한 이동량을 각각 사용합니다. 아래 두 줄은 양쪽에 같은 이동량을 적용합니다.</small>
+<p class="note" id="contrast"></p>
+</section>
+<section>
+<h2>② 고정된 출력 가중치로 전환을 되돌리면</h2>
+<div class="two">
+<div><small>질문 위치</small><nav><button id="last" type="button">끝 글자</button><button id="first" type="button">첫 글자</button></nav></div>
+<label>편집 크기<select id="dose"><option value="1">기준 크기</option><option value="2">두 배</option></select></label>
+</div>
+<div id="baseline" class="summary"></div>
+<table><thead><tr><th>바꾼 방향</th><th>원정답<br>유지</th><th>남은<br>전환</th><th>기존 전환<br>중 회복</th><th>판정<br>통과</th></tr></thead><tbody id="weights"></tbody></table>
+<p class="note" id="verdict"></p>
+<p style="margin-top:18px">‘기존’은 420번의 방향입니다. 나머지 세 방향은 이전 문항 32개 조건의 평균 상태에 직교합니다. ‘기존 보호’는 기존 방향을 조정했고, ‘고정용’과 ‘재계산용’은 각 경로에서 측정한 신호를 사용했습니다.</p>
+<table><thead><tr><th>바꾼 방향</th><th>원점수 차이<br>평균 변동</th><th>직각 대조<br>전환 + / −</th><th>강한 기준<br>통과</th></tr></thead><tbody id="controls"></tbody></table>
+<small>평균 변동은 교환 전 B−D 점수 차이가 편집으로 바뀐 절댓값의 평균입니다. 판정은 조건별 96개 목록 묶음에서 합니다. 원정답 유지와 기존 전환 중 회복은 분모가 다릅니다.</small>
+</section>
+<footer>뒤쪽 세 연산은 38층 MLP, 39층 어텐션과 MLP입니다. 전환이 사라져도 다른 답이 이기거나 동점이 될 수 있습니다.<br><a href="PIVOT_LYRA.md">실험 설계와 한계</a>　<a href="pivot-parallax.html">421~422번 비교</a></footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const el=k=>document.getElementById(k), data=JSON.parse(el("data").textContent);
+const row=v=>"<tr>"+v.map(s=>"<td>"+s+"</td>").join("")+"</tr>";
+let position="last";
+function render(){
+ const [group,path,letter,phrase,dose]=["group","path","letter","phrase","dose"].map(k=>el(k).value);
+ const ids=Object.keys(data.tests).filter(k=>{const [p,v,w,q,ch]=k.split(".");return p===(group==="one"?"last":"cross")&&letter.includes(ch)&&(phrase==="all"||v+"."+w===phrase)});
+ const tests=ids.map(k=>data.tests[k][path]),n=tests.length,limit=n*96;
+ const sum=(arr,fn)=>arr.reduce((x,y)=>x+Number(fn(y)),0),rate=x=>x+"/"+n;
+ function cells(where){return ids.map(k=>{let id=k.split(".");id[3]=where;if(group==="one")id[0]=where;return data.cells[id.join(".")][path]})}
+ const both=cells("last"),front=cells("first");
+ const counts=[0,1,2,3].map(j=>sum(tests,t=>t.counts[j]));
+ const bar=v=>'<span><i style="width:'+100*v/limit+'%"></i></span><b>'+v+'</b>';
+ el("scope").textContent="질문 위치별 "+limit+"회입니다. "+
+ (group==="one"?"같은 네 글자를 가운데 두고 B·D를 첫 위치 또는 끝 위치에 넣었습니다.":"양끝에 B와 D가 있는 같은 목록에 두 위치를 묻습니다.");
+ el("chart").innerHTML=[["각자 원래",0,3],["끝의 이동량",0,2],["처음의 이동량",1,3]].map(([label,a,b])=>'<div class="line"><strong>'+label+'</strong>'+bar(counts[a])+bar(counts[b])+'</div>').join("");
+ el("contrast").textContent="이동량을 같게 해도 끝에서 더 많이 전환된 조건 "+rate(sum(tests,t=>t.position))+"개 · 두 위치 모두에서 끝의 이동량을 쓸 때 전환이 늘어난 조건 "+rate(sum(tests,t=>t.magnitude))+"개";
+ for(const key of ["first","last"])el(key).setAttribute("aria-pressed",String(key===position));
+ const a=position==="first"?front:both;
+ const win=sum(a,c=>c.win),moved=sum(a,c=>c.T);
+ el("baseline").innerHTML=[["교환 전 정답",win],["교환 후 전환",moved],["교환 후 정답",sum(a,c=>c.C)]].map(([k,v])=>"<div>"+k+"<b>"+v+" / "+limit+"</b></div>").join("");
+ let weights="",controls="",miss=0;
+ for(const [k,name] of [["original_axis","기존"],["protected","기존 보호"],["held","고정용"],["live","재계산용"]]){
+   const v=a.map(x=>x.reader[k+"."+dose]);
+   const total=i=>sum(v,x=>x[i]);
+   weights+=row([name,total(0),total(2),total(3),rate(total(4))]);
+   controls+=row([name,(total(6)/n).toFixed(2),total(7)+" / "+total(8),rate(total(5))]);
+   if(!v[0][9])miss++;
+ }
+ el("weights").innerHTML=weights;
+ el("controls").innerHTML=controls;
+ el("verdict").textContent="원정답 "+win+"회 중 유지, 기존 전환 "+moved+"회 중 회복을 셉니다. 신호 교환 검정을 통과한 조건은 "+rate(sum(a,c=>c.moved))+"개입니다. "+(miss?"편집 검증에서 "+miss+"개 방향이 제외됐습니다.":"네 방향 모두 편집 크기와 대조 검증을 통과했습니다.");
+}
+for(const k of ["group","path","letter","phrase","dose"])el(k).addEventListener("change",render);
+for(const k of ["last","first"])el(k).addEventListener("click",()=>{position=k;render()});
+render();
+</script></body></html>

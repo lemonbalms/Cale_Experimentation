@@ -1,5 +1,9 @@
 # 회로 도서관 실험
 
+[423~425번 결과](experiments/cale/PIVOT_LYRA.md) · [위치와 이동 거리 비교](experiments/cale/pivot-lyra.html) · [재현 절차](REPRODUCE.md#protected-readout-and-matched-positions)
+
+한쪽만 바꾼 목록에서 38층의 신호를 교환할 때 끝 질문은 557회, 처음 질문은 116회 답이 바뀌었다. 끝 질문의 이동 거리를 두 위치에 적용하면 557회와 550회였다. 끝 질문에서 고정된 B·D 출력 행 편집으로 원래 정답 759회를 지키면서 557회 전환을 전부 되돌렸다. 원래 점수 차이까지 1로짓 이내로 지킨 문항은 768회 중 280회였다.
+
 [421~422번 결과](experiments/cale/PIVOT_PARALLAX.md) · [문항별 신호와 점수](experiments/cale/pivot-parallax.html) · [재현 절차](REPRODUCE.md#position-crossover-and-anchored-readout)
 
 짝지은 목록에서 38층의 같은 방향을 바꾸자 끝 글자 질문은 768회 중 574회, 첫 글자 질문은 138회가 정답에서 상대 글자로 바뀌었다. 끝 글자 D가 두 경로에서 모두 바뀐 183회 중 출력 성분 제거로 20회만 회복됐다. 편집이 원래 두 점수에 준 변화를 문항별로 빼자 183회가 모두 회복됐다. 이 분석에는 문항별 원점수가 필요하다.

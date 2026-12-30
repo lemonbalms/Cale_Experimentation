@@ -2,6 +2,109 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Protected readout and matched positions
+
+[Studies 423–425](experiments/cale/PIVOT_LYRA.md) use the 421 prompts to construct fixed directions and one disjoint sample for both test studies. The original scoring code also works with the shared reader validator. All counts refer to the first answer token and exact wins against the full vocabulary.
+
+### Reconstruct the results on CPU
+
+From `labs/circuit_library` in the CPU environment with Node.js installed, run the commands below. They verify calibration, the held-out analysis, the viewer and the 421 regression. The independent tests recompute the protected directions with a reduced QR factorization and rebuild each paired test from scalar predictions. Install the same PyTorch dependencies as for sampling to run the tensor checks.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+python - "$OUT" <<'PY'
+from pathlib import Path
+from importlib import import_module
+import json,sys
+out=Path(sys.argv[1])
+for name in ("agate","lyra","parallax"):
+    plan=import_module("experiments.cale.pivot_"+name)
+    report=import_module("experiments.cale.pivot_"+name+"_report")
+    for suffix,value in (("-inputs.json",plan.spec()),(".json",report.main())):
+        dest=out/("pivot-"+name+suffix)
+        dest.write_text(json.dumps(value,indent=2,allow_nan=False)+"\n")
+        if dest.read_bytes()!=(plan.ROOT/dest.name).read_bytes():
+            raise RuntimeError(dest)
+    print(name,"matched",flush=True)
+PY
+python -m experiments.cale.pivot_lyra_view > "$OUT/pivot-lyra.html"
+cmp "$OUT/pivot-lyra.html" experiments/cale/pivot-lyra.html
+node tests/test_cale_pivot_lyra_view.cjs
+python -m pytest -q tests/test_cale_pivot_agate*.py tests/test_cale_pivot_lyra*.py tests/test_cale_pivot_parallax*.py
+```
+
+### Rerun the checkpoint and the weight edits
+
+Use the same [model and packed trunk](#head-selection-and-fresh-six-item-lists) as in 421. Use absolute paths for `SOURCE` and `PACKED`. Expose a single GPU with the CUDA device selector. The following commands launch one process per job and run jobs in order. Keep `scratch` private. It contains two vocabulary rows for restoration. Only calibration sums from synthetic prompts, score records and diagnostic statistics are shared. The 423 replay must match the full archived 421 predictions on all four required arms. Study 425 uses the same hidden states and output files as 424. Hardware and kernel differences can affect exact comparisons.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-423" "$OUT/pivot-424" "$OUT/scratch"
+cp -R experiments/cale/pivot-406 experiments/cale/pivot-421 "$OUT/"
+for name in ledger lattice filament-calibration parallax agate-inputs lyra-inputs; do
+  cp "experiments/cale/pivot-$name.json" "$OUT/"
+done
+for stage in agate lyra; do
+  for j in 0 1 2; do
+    python - "$OUT" "$PACKED" "$SOURCE" "$j" "$stage" <<'PY'
+from pathlib import Path
+from importlib import import_module
+import sys,torch
+root,packed,source=map(Path,sys.argv[1:4])
+m=import_module("experiments.cale.pivot_"+sys.argv[5]+"_gpu")
+m.p.ROOT=m.g.iris.r.p.ROOT=m.g.base.g.port.p.ROOT=root
+torch.set_num_threads(2)
+m.run(root/("pivot-423" if sys.argv[5]=="agate" else "pivot-424"),packed,source,root/"scratch",int(sys.argv[4]))
+PY
+  done
+  python - "$OUT" "$stage" <<'PY'
+from pathlib import Path
+from importlib import import_module
+import sys,json
+root=Path(sys.argv[1])
+report=import_module("experiments.cale.pivot_"+sys.argv[2]+"_report")
+f=root/("pivot-"+sys.argv[2]+".json")
+with f.open("x") as stream:
+    print(json.dumps(report.main(root),indent=2,allow_nan=False),file=stream)
+PY
+  cmp "$OUT/pivot-$stage.json" "experiments/cale/pivot-$stage.json"
+done
+```
+
+The following optional check reconstructs the held-out worker digests using complete prompts. It also verifies exclusion of the older item sets.
+
+```sh
+python - "$PACKED" <<'PY'
+import json,sys
+from pathlib import Path
+from experiments.cale import preflight,lab_plan,pivot_lyra as p
+t=preflight.check_tokenizer(Path(sys.argv[1]))
+rows=p.pairs()
+old,f,middle=p.history()
+assert all(frozenset(w[1:5]) not in middle for pair in rows for w in pair)
+assert all(frozenset(w) not in f and frozenset(w[:-1]) not in old and frozenset(w[1:]) not in old for pair in rows for w in pair)
+encode=p.ref.ref.arrow.ruler.phrase.anchor.prev.prev.prev.p.task.encode
+tasks=tuple((p.ref.ref.arrow.ruler.phrase.anchor.TASKS[0][0].replace("copy",v).replace("Reply",r),("first","last")) for v,r,c in p.FRAMES[::2])
+digests=[]
+for j in range(3):
+    sets=[]
+    for group in range(3):
+        batch=[encode(t,w,tasks) for pair in rows[96*group+j:96*(group+1):3] for w in pair]
+        assert len(batch)==64 and all(len(item)==8 for item in batch)
+        for a,word in zip(batch,(w for pair in rows[96*group+j:96*(group+1):3] for w in pair),strict=True):
+            assert all(len(q)==64 and q[40:56:3]==[ord(x)-33 for x in word] for q in a)
+        sets.extend([list(x)for x in zip(*batch,strict=True)])
+    digests.append(lab_plan.digest(sets))
+assert digests==json.loads((p.ROOT/"pivot-lyra.json").read_bytes())["tokens"]
+print("Independent templates matched")
+PY
+```
+
 ## Position crossover and anchored readout
 
 [Studies 421–422](experiments/cale/PIVOT_PARALLAX.md) test the held-out B/D contrast on 96 groups of six letters. Both studies use the same three worker files. Each group contributes six lists with eight prompts per list. The crossed panel exchanges B and D between the endpoints and changes the question by one token on the same list. The original row edits and two perpendicular controls are measured on the GPU. The anchor and offset-only comparisons operate on their archived logits. They depend on the original output for each prompt.
