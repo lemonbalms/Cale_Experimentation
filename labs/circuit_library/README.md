@@ -1,5 +1,9 @@
 # Circuit library · Qwen4
 
+[Studies 426–429](experiments/cale/PIVOT_FLINT.md) · [Explore stability and interference](experiments/cale/pivot-flint.html) · [Reproduce](REPRODUCE.md#per-item-protection-and-joint-readout)
+
+On new B/D lists, a fixed two-row edit retained all 764 initially correct last-letter choices and kept 744 of 768 original score gaps within one logit. It reversed 572 of 576 switches with later computations active and 576 of 576 with their contributions held fixed. Neither J/E nor A/C met the same criteria in all eight conditions. Applying all three edits together changed some winners on both of those tasks.
+
 [Studies 423–425](experiments/cale/PIVOT_LYRA.md) · [Explore matched movements](experiments/cale/pivot-lyra.html) · [Reproduce](REPRODUCE.md#protected-readout-and-matched-positions)
 
 In the single-endpoint comparison, changing a layer 38 signal switched 557 last-letter answers and 116 first-letter answers. Using the last-letter movement size for both produced 557 and 550 switches. On the last-letter task, one fixed edit to the B and D output rows reversed all 557 switches while keeping all 759 originally correct choices. Only 280 of 768 original score gaps stayed within one logit.

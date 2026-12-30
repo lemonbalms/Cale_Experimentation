@@ -1,5 +1,9 @@
 # 회로 도서관 실험
 
+[426~429번 결과](experiments/cale/PIVOT_FLINT.md) · [정답·점수·간섭 비교](experiments/cale/pivot-flint.html) · [재현 절차](REPRODUCE.md#per-item-protection-and-joint-readout)
+
+새 B·D 목록에서 출력 두 행을 고정된 방향으로 편집해 원래 정답 764회를 모두 지키고 768회 중 744회는 원래 점수 차이도 1로짓 이내로 유지했다. 38층 신호 교환으로 바뀐 답을 뒤층 재계산에서 572/576회, 뒤층 기여 고정에서 576/576회 되돌렸다. J·E와 A·C는 모든 조건을 통과하지 못했고 세 쌍을 함께 편집했을 때 일부 답도 달라졌다.
+
 [423~425번 결과](experiments/cale/PIVOT_LYRA.md) · [위치와 이동 거리 비교](experiments/cale/pivot-lyra.html) · [재현 절차](REPRODUCE.md#protected-readout-and-matched-positions)
 
 한쪽만 바꾼 목록에서 38층의 신호를 교환할 때 끝 질문은 557회, 처음 질문은 116회 답이 바뀌었다. 끝 질문의 이동 거리를 두 위치에 적용하면 557회와 550회였다. 끝 질문에서 고정된 B·D 출력 행 편집으로 원래 정답 759회를 지키면서 557회 전환을 전부 되돌렸다. 원래 점수 차이까지 1로짓 이내로 지킨 문항은 768회 중 280회였다.

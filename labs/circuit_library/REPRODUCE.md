@@ -2,6 +2,106 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Per-item protection and joint readout
+
+[Studies 426–429](experiments/cale/PIVOT_FLINT.md) test whether a readout that is stable on individual inputs can also reverse switches induced at layer 38. Study 426 uses the archived 418/419 sample for calibration. Studies 427–429 share a new sample of 96 list pairs for each of three letter pairs. Both cues and four wordings use those same lists.
+
+### Reproduce the CPU results and viewer
+
+Run in `labs/circuit_library` with the CPU environment and Node.js. The audits check the constrained solution directly against the synthetic BF16 states and recompute 7,272 paired tests from the held-out scores. Tensor checks also need the PyTorch environment.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+python - "$OUT" <<'PY'
+from pathlib import Path
+from importlib import import_module
+import json,sys
+out=Path(sys.argv[1])
+for name in ("cedar","flint"):
+    plan=import_module("experiments.cale.pivot_"+name)
+    report=import_module("experiments.cale.pivot_"+name+"_report")
+    for suffix,value in (("-inputs.json",plan.spec()),(".json",report.main())):
+        dest=out/("pivot-"+name+suffix)
+        dest.write_text(json.dumps(value,indent=2,allow_nan=False)+"\n")
+        if dest.read_bytes()!=(plan.ROOT/dest.name).read_bytes():
+            raise RuntimeError(dest)
+    print(name,"matched",flush=True)
+PY
+python -m experiments.cale.pivot_flint_view > "$OUT/pivot-flint.html"
+cmp "$OUT/pivot-flint.html" experiments/cale/pivot-flint.html
+node tests/test_cale_pivot_flint_view.cjs
+python -m pytest -q tests/test_cale_pivot_cedar*.py tests/test_cale_pivot_flint*.py
+```
+
+### Recompute with the checkpoint
+
+Follow the [packed model instructions](#head-selection-and-fresh-six-item-lists). Set absolute paths for `SOURCE` and `PACKED` and expose a single GPU with the CUDA device selector. This version runs workers in sequence. Keep the six saved vocabulary rows in the private scratch directory. The shared records contain synthetic activations, aggregate differences, diagnostics and scores. The calibration file fixes the input for the second run. Different hardware or numerical libraries can affect exact replay. For the CPU fit on another platform, compare the normalized vectors within numerical tolerance and retain the published calibration file when running the second stage.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-426" "$OUT/pivot-427" "$OUT/scratch"
+cp -R experiments/cale/pivot-406 experiments/cale/pivot-418 experiments/cale/pivot-419 "$OUT/"
+for name in ledger lattice filament-calibration cedar-inputs flint-inputs; do
+  cp "experiments/cale/pivot-$name.json" "$OUT/"
+done
+for stage in cedar flint; do
+  for j in 0 1 2; do
+    python - "$OUT" "$PACKED" "$SOURCE" "$j" "$stage" <<'PY'
+from pathlib import Path
+from importlib import import_module
+import sys,torch
+root,packed,source=map(Path,sys.argv[1:4])
+m=import_module("experiments.cale.pivot_"+sys.argv[5]+"_gpu")
+m.p.ROOT=m.g.iris.r.p.ROOT=m.g.base.g.port.p.ROOT=root
+torch.set_num_threads(2)
+m.run(root/("pivot-426" if sys.argv[5]=="cedar" else "pivot-427"),packed,source,root/"scratch",int(sys.argv[4]))
+PY
+  done
+  python - "$OUT" "$stage" <<'PY'
+from pathlib import Path
+from importlib import import_module
+import sys,json
+root=Path(sys.argv[1])
+report=import_module("experiments.cale.pivot_"+sys.argv[2]+"_report")
+f=root/("pivot-"+sys.argv[2]+".json")
+with f.open("x") as stream:
+    print(json.dumps(report.main(root),indent=2,allow_nan=False),file=stream)
+PY
+  cmp "$OUT/pivot-$stage.json" "experiments/cale/pivot-$stage.json"
+done
+```
+
+Verify the held-out inputs separately using full prompts with exactly 64 tokens and six list positions.
+
+```sh
+python - "$PACKED" <<'PY'
+import json,sys
+from pathlib import Path
+from experiments.cale import preflight,lab_plan,pivot_flint as p
+t=preflight.check_tokenizer(Path(sys.argv[1]))
+rows=p.pairs()
+encode=p.fit.r.arrow.ruler.phrase.anchor.prev.prev.prev.p.task.encode
+tasks=tuple((p.fit.r.arrow.ruler.phrase.anchor.TASKS[0][0].replace("copy",v).replace("Reply",r),("first","last")) for v,r,c in p.FRAMES[::2])
+digests=[]
+for j in range(3):
+    sets=[]
+    for group in range(3):
+        batch=[encode(t,w,tasks) for pair in rows[96*group+j:96*(group+1):3] for w in pair]
+        assert len(batch)==64 and all(len(item)==8 for item in batch)
+        for a,word in zip(batch,(w for pair in rows[96*group+j:96*(group+1):3] for w in pair),strict=True):
+            assert all(len(q)==64 and q[40:56:3]==[ord(x)-33 for x in word] for q in a)
+        sets.extend([list(x)for x in zip(*batch,strict=True)])
+    digests.append(lab_plan.digest(sets))
+assert digests==json.loads((p.ROOT/"pivot-flint.json").read_bytes())["tokens"]
+print("Matched all worker digests")
+PY
+```
+
 ## Protected readout and matched positions
 
 [Studies 423–425](experiments/cale/PIVOT_LYRA.md) use the 421 prompts to construct fixed directions and one disjoint sample for both test studies. The original scoring code also works with the shared reader validator. All counts refer to the first answer token and exact wins against the full vocabulary.
