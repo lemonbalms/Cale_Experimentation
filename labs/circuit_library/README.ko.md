@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[440~444번 실험](experiments/cale/PIVOT_WILLOW.md) · [부호와 네 경로 비교](experiments/cale/pivot-willow.html). 새 96개 배경에서 38층 공유 전문가 404번의 상향 투영 부호로 끝 글자 A·C를 765/768회 읽었다. 사후 추적에서 원래 C를 맞힌 뒤 신호 교환으로 부호가 바뀐 376회 중 329회는 여전히 C였다. 공유 벡터 고정으로 A가 된 100회 중 404번의 반응만 되돌리면 74회가 C로 돌아왔다. 두 입력 행과 39층의 두 기여를 나눴다. 부호만의 인과 효과는 미확인이다.
+
 [공유 전문가 404번과 출력 열 (436~439번)](experiments/cale/PIVOT_HAZEL.md) · [조작별 비교](experiments/cale/pivot-hazel.html). 이전 문항에서 512개 채널을 각각 검사한 뒤 새 배경 96개로 확인했다. 목록별 교환 후 39층을 재계산할 때 공유 벡터를 고정해 C가 A로 바뀐 119건 중 404번의 새 값만 넣어 82건을 복원했다. B/D 시작에서는 67/91건, B·D 목록의 D 복원은 0/361건이었다. 점수와 1위 답의 변화는 구분했다.
 
 [433~435번 결과](experiments/cale/PIVOT_GROVE.md) · [네 요소의 조합 비교](experiments/cale/pivot-grove.html) · [재현 절차](REPRODUCE.md#crossed-mlp38-components)

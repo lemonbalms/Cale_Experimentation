@@ -2,6 +2,107 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Gate and up projections, the seven other channels and layer 39
+
+[Studies 440–444](experiments/cale/PIVOT_WILLOW.md) use the archived 437 backgrounds to estimate two fixed input-row increments for the shared MLP38. The estimate uses the 768 last-item prompts with A and C endings. One direction is projected off the span of the original inputs before calibration. An additional control uses both signs of a perpendicular vector. All weight changes apply at the final token in memory only. The new panel of 96 distinct backgrounds is common to studies 441–444. Four score records per intervention give both layer-39 writes held, attention alone live, MLP alone live and both live, in this order. Scores follow the seven-field layout of 433.
+
+### Rebuild on CPU
+
+Run in `labs/circuit_library` with NumPy, Pytest and Node.js. Three more tests use PyTorch. The audit independently reconstructs 12,448 paired sign tests. The within-prompt cross-tabulation in `test_cale_pivot_willow_join.py` is a post hoc analysis of initially correct C answers whose up projection turned negative. The archived inputs are synthetic. The calibration report contains row increments and diagnostics, with no model weights. Use the same CPU, BLAS and NumPy environment for strict byte comparisons. The SVD result is rounded to eight decimal places before transfer.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+python - "$OUT" <<'PY'
+from pathlib import Path
+from importlib import import_module
+import json,sys
+out=Path(sys.argv[1])
+for name in ("birch","willow"):
+    plan=import_module("experiments.cale.pivot_"+name)
+    report=import_module("experiments.cale.pivot_"+name+"_report")
+    for suffix,value in (("-inputs.json",plan.spec()),(".json",report.main())):
+        dest=out/("pivot-"+name+suffix)
+        dest.write_text(json.dumps(value,indent=2,allow_nan=False)+"\n")
+        if dest.read_bytes()!=(plan.ROOT/dest.name).read_bytes():
+            raise RuntimeError(dest)
+    print(name,"matched",flush=True)
+PY
+python -m experiments.cale.pivot_willow_view > "$OUT/pivot-willow.html"
+cmp "$OUT/pivot-willow.html" experiments/cale/pivot-willow.html
+node tests/test_cale_pivot_willow_view.cjs
+python -m pytest -q tests/test_cale_pivot_birch*.py tests/test_cale_pivot_willow*.py
+```
+
+### Recompute with Qwen4
+
+Use the same verified `PACKED` and `SOURCE` as in 433. Work on a temporary copy and keep the archived calibration inputs and previous scores. Stop if calibration cannot be reproduced byte-for-byte. For one GPU run the jobs sequentially. Keep the checkout and temporary directory on a filesystem with room for the JSON results.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/scratch"
+cp -R experiments/cale/pivot-406 experiments/cale/pivot-437 "$OUT/"
+for name in ledger lattice filament-calibration spruce hazel birch-inputs willow-inputs; do
+  cp "experiments/cale/pivot-$name.json" "$OUT/"
+done
+for stage in 440 441; do
+  if test "$stage" = 440; then name=birch; else name=willow; fi
+  mkdir "$OUT/pivot-$stage"
+  for j in 0 1 2; do
+    python - "$OUT" "$PACKED" "$SOURCE" "$j" "$name" "$stage" <<'PY'
+from pathlib import Path
+from importlib import import_module
+import sys,torch
+root,packed,source=map(Path,sys.argv[1:4])
+m=import_module("experiments.cale.pivot_"+sys.argv[5]+"_gpu")
+m.p.ROOT=m.g.iris.r.p.ROOT=m.g.base.g.port.p.ROOT=root
+torch.set_num_threads(2)
+m.run(root/("pivot-"+sys.argv[6]),packed,source,root/"scratch",int(sys.argv[4]))
+PY
+  done
+  python - "$OUT" "$name" <<'PY'
+from pathlib import Path
+from importlib import import_module
+import json,sys
+root,name=Path(sys.argv[1]),sys.argv[2]
+r=import_module("experiments.cale.pivot_"+name+"_report")
+with (root/("pivot-"+name+".json")).open("x") as stream:
+    print(json.dumps(r.main(root),indent=2,allow_nan=False),file=stream)
+PY
+  cmp "$OUT/pivot-$name.json" "experiments/cale/pivot-$name.json"
+done
+```
+
+Verify the held-out inputs separately using full prompts with exactly 64 tokens and six list positions.
+
+```sh
+python - "$PACKED" <<'PY'
+import json,sys
+from pathlib import Path
+from experiments.cale import preflight,lab_plan,pivot_willow as p
+t=preflight.check_tokenizer(Path(sys.argv[1]))
+rows=p.pairs()
+encode=p.fit.r.arrow.ruler.phrase.anchor.prev.prev.prev.p.task.encode
+tasks=tuple((p.fit.r.arrow.ruler.phrase.anchor.TASKS[0][0].replace("copy",v).replace("Reply",r),("first","last")) for v,r,c in p.FRAMES[::2])
+digests=[]
+for j in range(3):
+    sets=[]
+    for group in range(3):
+        batch=[encode(t,w,tasks) for pair in rows[96*group+j:96*(group+1):3] for w in pair]
+        assert len(batch)==64 and all(len(item)==8 for item in batch)
+        for a,word in zip(batch,(w for pair in rows[96*group+j:96*(group+1):3] for w in pair),strict=True):
+            assert all(len(q)==64 and q[40:56:3]==[ord(x)-33 for x in word] for q in a)
+        sets.extend([list(x)for x in zip(*batch,strict=True)])
+    digests.append(lab_plan.digest(sets))
+assert digests==json.loads((p.ROOT/"pivot-willow.json").read_bytes())["tokens"]
+print("Matched all worker digests")
+PY
+```
+
 ## Shared MLP38 channels and projection weights
 
 [Studies 436–439](experiments/cale/PIVOT_HAZEL.md) use two panels. Study 436 replays 433, ranking each channel by the loss in C relative to A on 384 C endings when that one product reverts to its original value. The later studies share one new panel with 96 distinct backgrounds. Provenance includes both manifests and the hash of the frozen assignment. The down matrix is changed only in memory for a single projection at the last token. The original weights are checked after each restoration. No weights are shipped.

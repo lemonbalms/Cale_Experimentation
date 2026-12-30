@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 440–444](experiments/cale/PIVOT_WILLOW.md) · [Interactive comparison](experiments/cale/pivot-willow.html). On 96 new backgrounds the sign of shared MLP38 channel 404’s up projection identified the final A or C in 765 of 768 prompts. A post hoc check found 329 of 376 initially correct C answers survived a sign reversal under a residual swap. Restoring just this channel’s response to a held shared vector recovered C on 74 of 100 A reversals. The study separates two input rows and two layer 39 contributions. The causal role of sign alone remains open.
+
 [Shared channel 404 and its output column (436–439)](experiments/cale/PIVOT_HAZEL.md) · [Explore the interventions](experiments/cale/pivot-hazel.html). Screening all 512 shared MLP38 channels on 433 selected channel 404. On 96 fresh backgrounds, with the natural swap and layer 39 live, restoring only its response rescued 82 of 119 C-to-A flips under a shared-vector clamp. The same intervention rescued 67 of 91 with B/D leading and 0 of 361 D-to-B flips. Score effects replicated more consistently than changes of winner. The result concerns a conditional response at the final token.
 
 [Studies 433–435](experiments/cale/PIVOT_GROVE.md) · [Explore all 16 combinations](experiments/cale/pivot-grove.html) · [Reproduce](REPRODUCE.md#crossed-mlp38-components)

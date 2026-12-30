@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404번 채널과 39층 · Cale 440–444</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#152e32;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{width:min(1040px,94%);margin:38px auto}small,footer,.note{font-size:14px;color:#476265}
+header small{font-weight:700;letter-spacing:1.5px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(25px,4vw,39px);line-height:1.27;letter-spacing:-.05em;margin-top:5px}h2{font-size:20px;letter-spacing:-.03em}
+section,.filters{background:white;border:1px solid #d7e1de;border-radius:15px;padding:21px;margin:16px 0}
+.filters{color:#e7f4ed;background:#123b40;display:flex;flex-wrap:wrap;gap:16px;align-items:end}
+label,legend{font-size:14px;font-weight:600}select{font:inherit;display:block;min-height:38px;border:0;border-radius:7px;padding:0 8px;color:#14373a;background:#fff;margin-top:4px}
+fieldset{border:0;padding:0;margin:0;min-width:0}fieldset div{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}fieldset label{padding:7px 8px;background:#275055;border-radius:7px;cursor:pointer}fieldset label:has(input:checked){background:#bde9d7;color:#103a3e}input{accent-color:#0c6056;vertical-align:middle;margin:0 3px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.track{height:24px;background:linear-gradient(to right,#eff2f2 49.8%,#658287 49.8% 50.2%,#eff2f2 50.2%);position:relative;border-radius:4px;margin:6px 0 12px}.track i{height:14px;position:absolute;top:5px;border-radius:3px}.track em{height:100%;position:absolute;width:3px;background:#182c32;transform:translateX(-50%)}
+.a{background:#087b6b}.c{background:#bc5922}strong{color:#066358}.num{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.num b{font-size:18px}
+#lead{font-weight:650;background:#edf6f2;border-radius:9px;padding:11px 14px;margin-top:5px}table{border-collapse:collapse;font-size:15px;width:100%;margin-bottom:9px}th,td{padding:9px 5px;border-bottom:1px solid #e2ebe8;text-align:right}th{font-size:13px;color:#466365}th:first-child,td:first-child{text-align:left;font-weight:600}td:first-child{color:#133c40}
+a{color:#11665b}footer{padding-bottom:24px}aside{padding:15px 0 0}#axis{display:flex;justify-content:space-between;font-size:13px;color:#4e6666}p:last-child{margin-bottom:0}
+@media(max-width:780px){.cols{grid-template-columns:1fr;gap:14px}section,.filters{padding:14px}main{margin-top:20px}.filters{gap:12px}table{font-size:14px}td,th{padding:8px 3px}.num{font-size:14px}.num b{font-size:16px}fieldset label{font-size:13px;padding:8px 5px}.filters label{flex:auto}select{width:100%}}
+
+.filters{gap:18px}fieldset label{display:flex;align-items:center;min-height:42px;font-size:16px;padding:8px 12px;background:#ebece8}
+fieldset label:has(input:checked){background:#d7eee8}
+fieldset input{margin-right:7px;width:17px;height:17px}
+.options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+#stats{margin-top:18px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.metric{padding:14px 16px;border:1px solid #d7e1de;border-radius:12px}
+.metric strong{display:block;line-height:1.15;margin:6px 0;color:#113d3d;font-size:30px}
+.strip{height:10px;margin:10px 0;display:flex;border-radius:18px;overflow:hidden;background:#dfdfdb}
+.strip i{display:block;height:100%}.pass{font-size:13px;font-weight:500;background:#e4eee7;border-radius:8px;padding:2px 6px}
+legend{color:#234646;font-size:16px}h2{margin-top:3px}#caption{margin-top:14px;color:#315958}
+@media(max-width:720px){.options{grid-template-columns:1fr 1fr}.metric{padding:8px 10px}.metric strong{font-size:23px}.metric span{font-size:13px}fieldset label{font-size:14px;padding:5px 7px}fieldset{min-width:0}.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}.filters label{min-width:0}td,th{font-size:13px;padding:8px 3px}.columns{gap:7px}.note{font-size:13px}}
+#ids{overflow-wrap:anywhere}#stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric strong{font-size:clamp(16px,3.2vw,28px)}.metric span{font-size:14px}table{table-layout:fixed}.rule{background:#e6f0ec;border-radius:10px;padding:12px 14px;margin:12px 0}select:focus-visible{outline:3px solid #e4c960}details{padding-top:12px}summary{cursor:pointer}
+@media(max-width:720px){#stats{gap:6px}.metric span,.metric small{font-size:12px}.metric{padding:10px 6px}td,th{font-size:12px}#stats strong{font-size:15px}.metric .strip{margin:7px 0}.metric small{display:block}}
+.band{background:#e7f1ed;color:#0b5146}#stats{grid-template-columns:repeat(2,minmax(0,1fr))}#stats .metric strong{font-size:clamp(19px,3vw,28px)}tr td:first-child,tr th:first-child{width:25%}#path{min-width:130px}.filters label{flex:1}select{width:100%}.filters select{min-width:125px}.rule{margin-bottom:0}#scope{margin-top:1em}
+</style>
+<main>
+<header><small>CALE　 /　 QWEN4-35B-A3B　 /　 440–444</small>
+<h1>404번의 신호는 어디서 답을 바꿀까?</h1>
+<p>마지막 글자가 다른 두 목록에서 38층 신호를 맞바꿨습니다. 공유 전문가의 404번이 새로 반응했을 때와 그 값만 교환 전으로 고정했을 때를 비교합니다.</p></header>
+<div class="filters">
+<label>목록 조건<select id="group"><option value="AC">A·C　일반</option><option value="AC_BD">A·C　B·D 시작</option><option value="BD">B·D　일반</option></select></label>
+<label>신호 이동<select id="level"><option value="core">목록별 교환</option><option value="36">거리 36</option></select></label>
+<label>39층의 기여<select id="path"><option value="live">둘 다 재계산</option><option value="attention">어텐션만</option><option value="mlp">MLP만</option><option value="held">원래 값 고정</option></select></label>
+<label>질문 문구<select id="phrase"><option value="all">네 문구 전체</option><option>copy.Reply</option><option>copy.Answer</option><option>report.Reply</option><option>report.Answer</option></select></label>
+</div>
+<section aria-live="polite">
+<h2 id="title"></h2>
+<div id="stats"></div>
+<p id="caption" class="rule"></p>
+<aside class="note">원래 맞힌 문항 중 초록은 정답, 주황은 반대 글자로 바뀐 경우입니다. 회색은 그 외 답과 동점입니다. 네 문구가 같은 96개 배경을 공유합니다.</aside>
+</section>
+<section><h2>부호 하나로 끝 글자를 읽을 수 있을까?</h2>
+<p id="rule" class="note"></p>
+<div id="signs"></div>
+<aside class="note">여기서는 두 끝 글자를 모두 셉니다. 부호는 38층 내부에서 읽으므로 39층을 바꿔도 그대로입니다. 이 숫자는 모델이 최종 답을 맞힌 횟수와 다를 수 있습니다.</aside></section>
+<section>
+<h2>39층에서 무엇을 다시 계산했나</h2>
+<p id="lead" class="note"></p>
+<table><thead><tr><th>재계산</th><th>반응 허용</th><th>404 고정</th><th>차이</th><th>전환 수</th></tr></thead><tbody id="paths"></tbody></table>
+<aside class="note">재계산하지 않은 부분은 원래 문항의 기여로 고정했습니다. 전환 수는 404번을 고정했을 때 반대 글자가 단독 1위가 된 횟수입니다.</aside>
+<p id="scope"></p>
+</section>
+<section><h2>한 채널과 나머지 일곱 개</h2>
+<p class="note">고정 효과는 선택한 채널이 반응하지 못하게 했을 때의 점수 하락입니다. 재삽입 효과는 전체 벡터를 고정한 뒤 선택한 채널의 반응만 넣었을 때의 상승입니다.</p>
+<table><thead><tr><th>채널</th><th>고정 효과</th><th>재삽입</th><th>1위 복원</th></tr></thead><tbody id="groups"></tbody></table>
+<p class="rule" id="interaction"></p></section>
+<section><h2>입력 가중치까지 바꾸면</h2>
+<p class="note">이전 768개 질문의 입력을 보호하도록 편집한 뒤 점수가 얼마나 떨어졌는지 봅니다. 보정값은 신호를 맞바꾸지 않은 원래 문항에서의 하락폭을 뺀 값입니다.</p>
+<table><thead><tr><th>수정한 행</th><th>하락</th><th>보정값</th><th>미보호¹</th><th>통과</th></tr></thead><tbody id="weights"></tbody></table>
+<aside class="note">¹ 기존 입력을 보호하지 않은 편집의 보정값입니다. 통과는 보호 편집에서 신호 감소, 대조군 초과, 정답 보존 등 사전 조건을 모두 만족한 문구 수입니다. 반대 방향으로 작동하는 경우도 통과하지 않습니다.</aside>
+</section>
+<footer><a href="PIVOT_WILLOW.md">해석과 한계</a>　·　<a href="pivot-willow.json">검정 원자료</a>　·　<a href="pivot-hazel.html">앞선 실험</a></footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const $=k=>document.getElementById(k),data=JSON.parse($("data").textContent);
+const fmt=v=>v.toFixed(2).replace("-0.00","0.00").replace("-","−");
+function draw(){
+ const [g,k,p,f]=["group","level","path","phrase"].map(v=>$(v).value);
+ const [x,y]=g==="BD"?["B","D"]:["A","C"];
+ const rows=Object.entries(data).filter(([key])=>key.split(".")[0]===g&&(f==="all"||key.endsWith("."+f))).map(r=>r[1]);
+ const sum=fn=>rows.reduce((a,v)=>a+Number(fn(v)),0),avg=fn=>fmt(sum(fn)/rows.length);
+ const arm=r=>r[k][p],total=sum(r=>r.original);
+ $("title").textContent="처음에 "+y+"를 맞힌 "+total+"건을 추적하면";
+ $("stats").innerHTML=["15","drop.one"].map((a,i)=>{
+  const c=sum(r=>arm(r).states[a][1]),t=sum(r=>arm(r).states[a][2]);
+  return '<div class="metric"><span>'+["반응 허용","404번 고정"][i]+'</span><strong>'+c+' / '+total+'</strong><div class="strip"><i class="a" style="width:'+100*c/total+'%"></i><i class="c" style="width:'+100*t/total+'%"></i></div><small>'+x+' 전환 '+t+'회</small></div>';
+ }).join("");
+ const count=sum(r=>arm(r).states["drop.one"][2]),back=sum(r=>arm(r).groups.one[3]);
+ $("caption").textContent=count?"고정했을 때 "+x+"로 바뀐 "+count+"건 중 고정을 풀자 "+back+"건이 "+y+"로 돌아왔습니다.":"고정으로 "+x+"가 단독 1위가 된 문항이 없습니다.";
+ $("rule").textContent="404번의 상향 투영값이 음수이면 "+x+", 양수이면 "+y+"로 읽고 0이면 기권합니다. 첫 글자를 묻는 조건에서도 실제 끝 글자와 비교합니다.";
+ $("signs").innerHTML=["끝 글자 질문","첫 글자 질문","끝 질문에서 신호 교환 후"].map((name,j)=>{
+  const hits=sum(r=>r[k].reader[j]),n=rows.length*192;
+  return '<div class="num"><span>'+name+'</span><b>'+hits+' / '+n+'</b></div><div class="strip"><i class="a" style="width:'+100*hits/n+'%"></i></div>';
+ }).join("");
+ $("lead").textContent="값은 마지막이 "+y+"인 전체 문항의 평균 "+y+"−"+x+" 로짓입니다. 양수일수록 "+y+"에 유리합니다.";
+ $("paths").innerHTML=Object.entries({held:"없음",attention:"어텐션만",mlp:"MLP만",live:"둘 다"}).map(([name,label])=>{
+  const states=r=>r[k][name].states;
+  return '<tr class="'+(p===name?"band":"")+'"><td>'+label+'</td><td>'+avg(r=>states(r)["15"][0])+'</td><td>'+avg(r=>states(r)["drop.one"][0])+'</td><td>'+avg(r=>r[k][name].groups.one[0])+'</td><td>'+sum(r=>states(r)["drop.one"][2])+'</td></tr>';
+ }).join("");
+ $("scope").textContent="두 부분을 모두 고정하거나 모두 재계산했을 때, 404번 고정 전 점수 차이가 0.25 이내로 비슷한 문항은 "+sum(r=>r[k].matched)+"건입니다. 문구별로 24건 이상인 경우는 "+sum(r=>r[k].matched>=24)+" / "+rows.length+"개입니다.";
+ $("groups").innerHTML=["one","seven"].map((name,i)=>'<tr><td>'+["404번","나머지 7"][i]+'</td>'+[0,1].map(j=>'<td>'+avg(r=>arm(r).groups[name][j])+'</td>').join("")+'<td>'+sum(r=>arm(r).groups[name][3])+' / '+sum(r=>arm(r).states["drop."+name][2])+'</td></tr>').join("");
+ $("interaction").textContent="나머지 7개가 새로 반응할 때 404번의 추가 효과는 이들을 고정했을 때보다 "+avg(r=>arm(r).joint)+"로짓 변합니다.";
+ $("weights").innerHTML=["gate","up","both"].map((name,i)=>'<tr><td>'+["게이트","상향 투영","두 행"][i]+'</td>'+[0,1,2].map(j=>'<td>'+avg(r=>arm(r).weights[name][j])+'</td>').join("")+'<td>'+sum(r=>arm(r).weights[name][3])+' / '+rows.length+'</td></tr>').join("");
+}
+for(const k of ["group","level","path","phrase"])$(k).addEventListener("change",draw);
+draw();
+</script>
+</html>
