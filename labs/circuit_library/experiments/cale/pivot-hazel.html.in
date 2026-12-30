@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>38층 공유 전문가의 채널 · Cale 436–439</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#152e32;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{width:min(1040px,94%);margin:38px auto}small,footer,.note{font-size:14px;color:#476265}
+header small{font-weight:700;letter-spacing:1.5px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(25px,4vw,39px);line-height:1.27;letter-spacing:-.05em;margin-top:5px}h2{font-size:20px;letter-spacing:-.03em}
+section,.filters{background:white;border:1px solid #d7e1de;border-radius:15px;padding:21px;margin:16px 0}
+.filters{color:#e7f4ed;background:#123b40;display:flex;flex-wrap:wrap;gap:16px;align-items:end}
+label,legend{font-size:14px;font-weight:600}select{font:inherit;display:block;min-height:38px;border:0;border-radius:7px;padding:0 8px;color:#14373a;background:#fff;margin-top:4px}
+fieldset{border:0;padding:0;margin:0;min-width:0}fieldset div{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}fieldset label{padding:7px 8px;background:#275055;border-radius:7px;cursor:pointer}fieldset label:has(input:checked){background:#bde9d7;color:#103a3e}input{accent-color:#0c6056;vertical-align:middle;margin:0 3px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.track{height:24px;background:linear-gradient(to right,#eff2f2 49.8%,#658287 49.8% 50.2%,#eff2f2 50.2%);position:relative;border-radius:4px;margin:6px 0 12px}.track i{height:14px;position:absolute;top:5px;border-radius:3px}.track em{height:100%;position:absolute;width:3px;background:#182c32;transform:translateX(-50%)}
+.a{background:#087b6b}.c{background:#bc5922}strong{color:#066358}.num{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.num b{font-size:18px}
+#lead{font-weight:650;background:#edf6f2;border-radius:9px;padding:11px 14px;margin-top:5px}table{border-collapse:collapse;font-size:15px;width:100%;margin-bottom:9px}th,td{padding:9px 5px;border-bottom:1px solid #e2ebe8;text-align:right}th{font-size:13px;color:#466365}th:first-child,td:first-child{text-align:left;font-weight:600}td:first-child{color:#133c40}
+a{color:#11665b}footer{padding-bottom:24px}aside{padding:15px 0 0}#axis{display:flex;justify-content:space-between;font-size:13px;color:#4e6666}p:last-child{margin-bottom:0}
+@media(max-width:780px){.cols{grid-template-columns:1fr;gap:14px}section,.filters{padding:14px}main{margin-top:20px}.filters{gap:12px}table{font-size:14px}td,th{padding:8px 3px}.num{font-size:14px}.num b{font-size:16px}fieldset label{font-size:13px;padding:8px 5px}.filters label{flex:auto}select{width:100%}}
+
+.filters{gap:18px}fieldset label{display:flex;align-items:center;min-height:42px;font-size:16px;padding:8px 12px;background:#ebece8}
+fieldset label:has(input:checked){background:#d7eee8}
+fieldset input{margin-right:7px;width:17px;height:17px}
+.options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+#stats{margin-top:18px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.metric{padding:14px 16px;border:1px solid #d7e1de;border-radius:12px}
+.metric strong{display:block;line-height:1.15;margin:6px 0;color:#113d3d;font-size:30px}
+.strip{height:10px;margin:10px 0;display:flex;border-radius:18px;overflow:hidden;background:#dfdfdb}
+.strip i{display:block;height:100%}.pass{font-size:13px;font-weight:500;background:#e4eee7;border-radius:8px;padding:2px 6px}
+legend{color:#234646;font-size:16px}h2{margin-top:3px}#caption{margin-top:14px;color:#315958}
+@media(max-width:720px){.options{grid-template-columns:1fr 1fr}.metric{padding:8px 10px}.metric strong{font-size:23px}.metric span{font-size:13px}fieldset label{font-size:14px;padding:5px 7px}fieldset{min-width:0}.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}.filters label{min-width:0}td,th{font-size:13px;padding:8px 3px}.columns{gap:7px}.note{font-size:13px}}
+#ids{overflow-wrap:anywhere}#stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric strong{font-size:clamp(16px,3.2vw,28px)}.metric span{font-size:14px}table{table-layout:fixed}.rule{background:#e6f0ec;border-radius:10px;padding:12px 14px;margin:12px 0}select:focus-visible{outline:3px solid #e4c960}details{padding-top:12px}summary{cursor:pointer}
+@media(max-width:720px){#stats{gap:6px}.metric span,.metric small{font-size:12px}.metric{padding:10px 6px}td,th{font-size:12px}#stats strong{font-size:15px}.metric .strip{margin:7px 0}.metric small{display:block}}
+</style>
+<main>
+<header><small>CALE　 /　 QWEN4-35B-A3B　 /　 436–439</small>
+<h1>어떤 채널이 마지막 글자의 점수를 지킬까?</h1>
+<p>여섯 글자 중 마지막을 묻고, 38층에서 반대 글자 쪽으로 신호를 옮겼습니다. 여기서 공유 전문가의 반응을 일부 바꾸면 답은 얼마나 달라질까요?</p></header>
+<div class="filters">
+<label>목록 조건<select id="group"><option value="AC">A·C　일반</option><option value="AC_BD">A·C　B·D 시작</option><option value="BD">B·D　일반</option></select></label>
+<label>신호 이동<select id="level"><option value="core">목록별 교환</option><option value="36">거리 36</option></select></label>
+<label>39층의 기여<select id="path"><option value="live">재계산</option><option value="held">원래 값 고정</option></select></label>
+<label>질문 문구<select id="phrase"><option value="all">네 문구 전체</option><option>copy.Reply</option><option>copy.Answer</option><option>report.Reply</option><option>report.Answer</option></select></label>
+<label>조작 종류<select id="op"><option value="drop">원래 값으로 복원</option><option value="keep" selected>일부만 재삽입</option><option value="zero">출력 열 차단</option></select></label>
+<label>채널 수<select id="n"><option selected>1</option><option>8</option><option>32</option></select></label>
+</div>
+<section aria-live="polite">
+<h2 id="heading"></h2>
+<p class="note" id="explain"></p>
+<div id="stats"></div>
+<p id="caption"></p>
+<p id="recovery" class="rule"></p>
+<p class="note">원래 정답이었던 문항만 집계했습니다. 초록은 정답 유지, 주황은 반대 글자로 전환, 회색은 그 외 답과 동점입니다. 네 문구를 합치면 같은 배경이 네 번씩 들어갑니다.</p>
+</section>
+<section>
+<h2>후보가 대조군보다 얼마나 더 기여했을까?</h2>
+<p id="formula" class="rule"></p>
+<table><thead><tr><th>채널 수</th><th>후보</th><th>대조군</th><th>첫 질문</th><th>통과 문구</th></tr></thead><tbody id="drops"></tbody></table>
+<aside class="note">표의 앞 세 값은 전체 문항에 대한 평균 로짓 차이입니다. 첫 질문은 첫 글자를 물었을 때 마지막 글자 후보의 점수 차이가 변한 양입니다. 통과 문구는 해당 조작에 설정한 대조와 보존 조건을 모두 만족한 수입니다. 조작별 판정 요건은 다릅니다.</aside>
+<details><summary>채널 번호 확인</summary><p id="ids"></p></details>
+</section>
+<section>
+<h2>공유 전문가 전체를 분리하면</h2>
+<p class="note">채널 선택과 별개로, 신호 교환 후 공유 전문가의 전체 출력 벡터나 외부 게이트를 교환 전 값으로 되돌렸을 때의 점수 하락폭입니다. 양수면 해당 반응이 정답에 유리했습니다.</p>
+<div id="bars"></div>
+</section>
+<footer><a href="PIVOT_HAZEL.md">검증 방법과 한계</a>　·　<a href="pivot-hazel.json">통계 원자료</a>　·　<a href="pivot-grove.html">앞선 실험</a></footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const by=id=>document.getElementById(id),data=JSON.parse(by("data").textContent);
+const num=x=>x.toFixed(2).replace("-0.00","0.00").replace("-","−");
+function draw(){
+ const [g,l,p,f,o,n]=["group","level","path","phrase","op","n"].map(k=>by(k).value);
+ const [x,y]=g==="BD"?["B","D"]:["A","C"];
+ const group=Object.entries(data.frames).filter(([k])=>k.split(".")[0]===g&&(f==="all"||k.endsWith("."+f))).map(i=>i[1]);
+ const rows=group.map(r=>r[l][p]),base=group.reduce((s,r)=>s+r.base,0);
+ const sum=fn=>rows.reduce((s,r)=>s+Number(fn(r)),0),mean=fn=>sum(fn)/rows.length;
+ const comp=o==="keep"?"value":"15";
+ const labels=[o==="keep"?"벡터 고정":"전체 반응","후보 "+n+"개","대조 "+n+"개"];
+ by("heading").textContent="원래 "+y+"를 맞힌 "+base+"회 중 얼마나 유지했을까?";
+ by("explain").textContent={drop:"선택한 채널만 신호를 옮기기 전의 값으로 되돌렸습니다.",keep:"공유 전문가의 벡터를 고정한 뒤 선택한 채널에만 새 반응을 넣었습니다.",zero:"마지막 위치에서 선택한 출력 가중치 열을 0으로 바꿨습니다."}[o];
+ const totals=[comp,o+"T"+n,o+"M"+n].map(k=>[0,1].map(j=>sum(r=>r.counts[k][j])));
+ by("stats").innerHTML=totals.map(([c,t],i)=>'<div class="metric"><span>'+labels[i]+'</span><strong>'+c+' / '+base+'</strong><div class="strip"><i class="a" style="width:'+100*c/base+'%"></i><i class="c" style="width:'+100*t/base+'%"></i></div><small>'+x+' 전환 '+t+'회</small></div>').join("");
+ by("caption").textContent=y+" → "+x+" 전환은 기준 "+totals[0][1]+"회, 후보 "+totals[1][1]+"회, 대조군 "+totals[2][1]+"회입니다.";
+ const changes=o==="keep"?totals[0][1]:totals[1][1],returns=sum(r=>r.effects[o+n][4]);
+ const which=n==="1"?data.sets.T1[0]+"번 채널":"상위 "+n+"개 채널";
+ const action=o==="keep"?which+"만 새 값으로 바꾸자":o==="zero"?which+"의 가중치 열을 복구하자":which+"의 고정을 풀자";
+ by("recovery").textContent=changes?x+"로 전환된 "+changes+"건을 추적했습니다. "+action+" "+returns+"건이 "+y+"로 돌아왔습니다.":x+"로 전환된 문항이 없어 복원 여부를 판단할 수 없습니다.";
+ by("formula").textContent=y+"−"+x+" 점수 차이에 대해 "+{drop:"전체 반응에서 채널을 되돌린 결과를 뺐습니다.",keep:"후보를 다시 넣은 결과에서 전체 벡터를 고정한 결과를 뺐습니다.",zero:"열 차단에 의한 점수 하락에서 신호를 옮기지 않고 차단했을 때의 하락을 뺐습니다."}[o];
+ by("drops").innerHTML=[1,8,32].map(k=>'<tr'+(k==n?' style="background:#e6f0ec"':'')+'><td>'+k+'</td>'+[0,1,2].map(j=>'<td>'+num(mean(r=>r.effects[o+k][j]))+'</td>').join("")+'<td>'+sum(r=>r.effects[o+k][3])+' / '+rows.length+'</td></tr>').join("");
+ by("ids").textContent="후보 "+data.sets["T"+n].join(", ")+"　/　대조군 "+data.sets["M"+n].join(", ");
+ const vals=[0,1,2].map(j=>mean(r=>r.vector[j])),scale=50/Math.max(.01,...vals.map(Math.abs));
+ by("bars").innerHTML=vals.map((v,i)=>'<div class="num"><span>'+["출력 벡터","외부 게이트","두 요소 함께"][i]+'</span><b>'+num(v)+'</b></div><div class="track"><i class="'+(v>=0?"a":"c")+'" style="left:'+(50+Math.min(0,v*scale))+'%;width:'+Math.abs(v*scale)+'%"></i></div>').join("");
+}
+for(const id of ["group","level","path","phrase","op","n"])by(id).addEventListener("change",draw);
+draw();
+</script>
+</html>

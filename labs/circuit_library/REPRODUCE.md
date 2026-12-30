@@ -2,6 +2,107 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Shared MLP38 channels and projection weights
+
+[Studies 436–439](experiments/cale/PIVOT_HAZEL.md) use two panels. Study 436 replays 433, ranking each channel by the loss in C relative to A on 384 C endings when that one product reverts to its original value. The later studies share one new panel with 96 distinct backgrounds. Provenance includes both manifests and the hash of the frozen assignment. The down matrix is changed only in memory for a single projection at the last token. The original weights are checked after each restoration. No weights are shipped.
+
+### Rebuild on CPU
+
+Run in `labs/circuit_library`. The script checks both manifests, both reports, the offline HTML and 540 views. The separate sign audit reads the compact scores directly and checks 6,912 tests. Four tensor tests require the GPU environment's PyTorch dependencies. The suite can also run with CPU PyTorch.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+python - "$OUT" <<'PY'
+from pathlib import Path
+from importlib import import_module
+import json,sys
+out=Path(sys.argv[1])
+for name in ("spruce","hazel"):
+    plan=import_module("experiments.cale.pivot_"+name)
+    report=import_module("experiments.cale.pivot_"+name+"_report")
+    for suffix,value in (("-inputs.json",plan.spec()),(".json",report.main())):
+        dest=out/("pivot-"+name+suffix)
+        dest.write_text(json.dumps(value,indent=2,allow_nan=False)+"\n")
+        if dest.read_bytes()!=(plan.ROOT/dest.name).read_bytes():
+            raise RuntimeError(dest)
+    print(name,"matched",flush=True)
+PY
+python -m experiments.cale.pivot_hazel_view > "$OUT/pivot-hazel.html"
+cmp "$OUT/pivot-hazel.html" experiments/cale/pivot-hazel.html
+node tests/test_cale_pivot_hazel_view.cjs
+python -m pytest -q tests/test_cale_pivot_spruce*.py tests/test_cale_pivot_hazel*.py
+```
+
+### Recompute with Qwen4
+
+Use the same verified `PACKED` and `SOURCE` as in 433. Work on a temporary copy and keep the archived calibration inputs and previous scores. Stop if calibration cannot be reproduced byte-for-byte. For one GPU run the jobs sequentially. Keep the checkout and temporary directory on a filesystem with room for the JSON results.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/scratch"
+cp -R experiments/cale/pivot-406 experiments/cale/pivot-433 "$OUT/"
+for name in ledger lattice filament-calibration grove spruce-inputs hazel-inputs; do
+  cp "experiments/cale/pivot-$name.json" "$OUT/"
+done
+for stage in 436 437; do
+  if test "$stage" = 436; then name=spruce; else name=hazel; fi
+  mkdir "$OUT/pivot-$stage"
+  for j in 0 1 2; do
+    python - "$OUT" "$PACKED" "$SOURCE" "$j" "$name" "$stage" <<'PY'
+from pathlib import Path
+from importlib import import_module
+import sys,torch
+root,packed,source=map(Path,sys.argv[1:4])
+m=import_module("experiments.cale.pivot_"+sys.argv[5]+"_gpu")
+m.p.ROOT=m.g.iris.r.p.ROOT=m.g.base.g.port.p.ROOT=root
+torch.set_num_threads(2)
+m.run(root/("pivot-"+sys.argv[6]),packed,source,root/"scratch",int(sys.argv[4]))
+PY
+  done
+  python - "$OUT" "$name" <<'PY'
+from pathlib import Path
+from importlib import import_module
+import json,sys
+root,name=Path(sys.argv[1]),sys.argv[2]
+r=import_module("experiments.cale.pivot_"+name+"_report")
+with (root/("pivot-"+name+".json")).open("x") as stream:
+    print(json.dumps(r.main(root),indent=2,allow_nan=False),file=stream)
+PY
+  cmp "$OUT/pivot-$name.json" "experiments/cale/pivot-$name.json"
+done
+```
+
+Verify the held-out inputs separately using full prompts with exactly 64 tokens and six list positions.
+
+```sh
+python - "$PACKED" <<'PY'
+import json,sys
+from pathlib import Path
+from experiments.cale import preflight,lab_plan,pivot_hazel as p
+t=preflight.check_tokenizer(Path(sys.argv[1]))
+rows=p.pairs()
+encode=p.fit.r.arrow.ruler.phrase.anchor.prev.prev.prev.p.task.encode
+tasks=tuple((p.fit.r.arrow.ruler.phrase.anchor.TASKS[0][0].replace("copy",v).replace("Reply",r),("first","last")) for v,r,c in p.FRAMES[::2])
+digests=[]
+for j in range(3):
+    sets=[]
+    for group in range(3):
+        batch=[encode(t,w,tasks) for pair in rows[96*group+j:96*(group+1):3] for w in pair]
+        assert len(batch)==64 and all(len(item)==8 for item in batch)
+        for a,word in zip(batch,(w for pair in rows[96*group+j:96*(group+1):3] for w in pair),strict=True):
+            assert all(len(q)==64 and q[40:56:3]==[ord(x)-33 for x in word] for q in a)
+        sets.extend([list(x)for x in zip(*batch,strict=True)])
+    digests.append(lab_plan.digest(sets))
+assert digests==json.loads((p.ROOT/"pivot-hazel.json").read_bytes())["tokens"]
+print("Matched all worker digests")
+PY
+```
+
 ## Crossed MLP38 components
 
 [Studies 433–435](experiments/cale/PIVOT_GROVE.md) share 96 new matched backgrounds. Recompute the contribution of the last position at layer 38 using all 16 combinations of routed inputs, routing decisions, the shared branch and injection gains. Hold the two layer 39 contributions at their original values or recompute both. The score fields in each compact row are the left, right and first-item logits, the top two token IDs and their logits. Scores in a pair of arrays are ordered as held then live. Original correct selection requires a unique vocabulary winner.

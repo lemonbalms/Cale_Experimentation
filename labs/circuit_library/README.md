@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Shared channel 404 and its output column (436–439)](experiments/cale/PIVOT_HAZEL.md) · [Explore the interventions](experiments/cale/pivot-hazel.html). Screening all 512 shared MLP38 channels on 433 selected channel 404. On 96 fresh backgrounds, with the natural swap and layer 39 live, restoring only its response rescued 82 of 119 C-to-A flips under a shared-vector clamp. The same intervention rescued 67 of 91 with B/D leading and 0 of 361 D-to-B flips. Score effects replicated more consistently than changes of winner. The result concerns a conditional response at the final token.
+
 [Studies 433–435](experiments/cale/PIVOT_GROVE.md) · [Explore all 16 combinations](experiments/cale/pivot-grove.html) · [Reproduce](REPRODUCE.md#crossed-mlp38-components)
 
 On fresh A/C lists starting outside A–D, freezing only the layer 38 shared expert after an axis swap left 102 C answers switched to A. Reopening it restored 87 of those answers with layer 39 live. Recovery of the C versus A score gap passed both sets of rotation controls and the first-letter control in all four wordings. Suppression of actual switches passed in three.

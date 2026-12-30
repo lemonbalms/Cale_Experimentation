@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[공유 전문가 404번과 출력 열 (436~439번)](experiments/cale/PIVOT_HAZEL.md) · [조작별 비교](experiments/cale/pivot-hazel.html). 이전 문항에서 512개 채널을 각각 검사한 뒤 새 배경 96개로 확인했다. 목록별 교환 후 39층을 재계산할 때 공유 벡터를 고정해 C가 A로 바뀐 119건 중 404번의 새 값만 넣어 82건을 복원했다. B/D 시작에서는 67/91건, B·D 목록의 D 복원은 0/361건이었다. 점수와 1위 답의 변화는 구분했다.
+
 [433~435번 결과](experiments/cale/PIVOT_GROVE.md) · [네 요소의 조합 비교](experiments/cale/pivot-grove.html) · [재현 절차](REPRODUCE.md#crossed-mlp38-components)
 
 일반 A·C 목록에서 한 방향을 교환하고 39층을 다시 계산할 때, 38층 공유 전문가만 고정하면 C가 A로 102회 바뀌었다. 고정을 풀자 87회가 C로 돌아왔다. C 점수의 상대적 회복은 네 문구 모두에서 대조를 통과했고, 실제 전환 억제는 세 문구에서 통과했다.
