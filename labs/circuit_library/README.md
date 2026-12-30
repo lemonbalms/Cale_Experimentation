@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 601–604](experiments/cale/PIVOT_MACE.md) tested one residual direction through a fully recomputed model tail. On lists with B at just one end, changing only up 140 widened the target gap by 1.091 logits on average. Holding channel 140 fixed while changing other paths narrowed it by 2.405 logits. Both contrasts passed in all 16 cells. The total effect passed in 12. [Reproduction](REPRODUCE.md#live-residual-test).
+
 [Studies 597–600](experiments/cale/PIVOT_CRESS.md) isolated a single residual direction on lists with B at just one end. It reproduced 99.2% of the mean score gap shift through shared up row 140. Holding it back removed 97.0%. Blind swaps failed the accuracy test across 4,608 prompts. [Reproduction](REPRODUCE.md#residual-direction).
 
 [Studies 593–596](experiments/cale/PIVOT_CASSIA.md) · [Reproduce](REPRODUCE.md#native-up-transfer). In first-versus-last queries, the layer 38 residual affected the paired candidate gap through shared up row 140 at layer 39. Isolating that write and holding it back both passed. The effect did not replicate across the middle-position tasks. No accuracy gain passed the registered tests.

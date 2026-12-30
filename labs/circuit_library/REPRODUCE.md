@@ -2,6 +2,42 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Live residual test
+
+[Studies 601–604](experiments/cale/PIVOT_MACE.md) ask whether the effect of one fixed direction survives when the rest of the model can respond. First run [597–600](#residual-direction). Keep OUT pointing at that run and reuse its private direction file unchanged. Use Bash and the same model environment on three GPUs. Keep all traces, logits and model material private.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_mace*.py
+dest=experiments/cale
+data=$dest/pivot-601
+mkdir "$data"
+OO="$OUT/private"
+echo "e1301b7d43186155fe758b549f7bc09b034e12aeb45fcb81c11620aaad828d6a  $OO/axes.safetensors" | sha256sum -c -
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_mace_gpu "$data" "$PACKED" "$SOURCE" "$OO" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+python -m experiments.cale.pivot_mace_report > "$dest/pivot-mace.json"
+python -m pytest -q tests/test_cale_pivot_mace*.py
+python -m experiments.cale.pivot_mace_summary > "$data/summary.json"
+python -m experiments.cale.pivot_mace_losses > "$data/losses.json"
+python -m experiments.cale.pivot_mace_view > "$dest/pivot-mace.html"
+node tests/test_cale_pivot_mace_view.cjs
+```
+
+The [design](experiments/cale/pivot_mace.py) specifies two new panels and the endpoint patterns, instructions and cues used in the preceding run. The [GPU pass](experiments/cale/pivot_mace_gpu.py) replaces only the last pre-MLP residual at layer 38. Run the rest of that layer and all of layer 39 again. Require prefix preservation, permutation invariance, unchanged native reconstruction and full-vocabulary recovery after subtracting the actual rounded move.
+
+For each matched direction the binary code HUG chooses the source of all other calculations H, the up value U and the activated gate G at shared channel 140. A one selects the perturbed state. Compare 010 with 000 for the isolated up effect and 111 with 101 for the effect lost by restoring up. Compare 011 with 000 and 111 with 100 for the joint contribution. Direct input clamps at the down projection must agree with the reconstructed 100, 101 and 110 states on every axis batch. The separate fixed comparison freezes the original layer 38 MLP write and layer 39 attention write to replicate the preceding study.
+
+The [independent audit](tests/test_cale_pivot_mace_audit.py) reconstructs the conditional differences, factorial interaction terms, ties, control gates, exact signs and bootstrap intervals from the three worker files. The [viewer](experiments/cale/pivot_mace_view.py) uses only cell summaries. Its nine selectors allow 3,072 combinations. The [descriptive tables](experiments/cale/pivot_mace_summary.py) treat a tie as a separate outcome and display gain and loss counts by type of transition. The [post hoc loss analysis](experiments/cale/pivot_mace_losses.py) classifies unique replacement tokens and checks which losses occurred with unchanged expert sets.
+
 ## Residual direction
 
 [Studies 597–600](experiments/cale/PIVOT_CRESS.md) test how much of a final shared-expert response travels along one fixed direction. Run [593–596](#native-up-transfer) first and keep OUT pointing at its output. Use Linux Bash in the same model environment with three GPUs. Keep model material, fitted directions, donor values, hidden states and raw outputs private.

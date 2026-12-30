@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>38층의 변화가 원래 경로에서 살아남을까 · Cale 601–604</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#1a3037;font:16px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1050px;margin:auto;padding:32px 26px 68px}
+header{border-top:4px solid #15353b;padding-top:14px}
+small,.note{color:#506268;font-size:14px}header small{letter-spacing:.05em;font-weight:650}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4.7vw,40px);letter-spacing:-.05em;line-height:1.25;margin:15px 0 10px}h2{font-size:21px;margin-bottom:8px;letter-spacing:-.03em}
+section{margin-top:25px;padding:20px 22px;border-radius:14px;background:#fff;border:1px solid #d9dfdb}
+form{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+label{font-size:14px;font-weight:680;min-width:0}select{display:block;background:white;border:1px solid #95a5a6;border-radius:8px;padding:10px 8px;color:inherit;font:inherit;width:100%;margin-top:4px;min-height:44px}
+select:focus-visible,summary:focus-visible{outline:3px solid #176884;outline-offset:3px}
+.wide{grid-column:1/-1}#status{margin:13px 0 0;padding-left:11px;border-left:3px solid #127065}
+.chart{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin:15px 0 6px}.card{background:#f0f4f2;padding:13px;border-radius:9px}.card strong{display:block;font-size:26px;font-weight:650}
+.neg{color:#9e4619}.pos{color:#006758}.neg .bar{background:#bd5624}.pos .bar{background:#168375}
+.line{display:grid;grid-template-columns:155px minmax(40px,1fr) 87px 100px;align-items:center;gap:10px;margin-top:10px}
+.track{position:relative;background:#f0f4f3;height:16px;border-radius:3px}.track:after{content:"";position:absolute;left:50%;height:100%;width:1px;background:#536469}
+.bar{position:absolute;top:2px;bottom:2px;border-radius:2px}b{text-align:right}em{font-style:normal;text-align:right;font-size:13px}
+p.note{margin:10px 0 2px}summary{cursor:pointer;font-weight:bold;padding:10px 0}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}th,td{text-align:right;padding:9px 4px;border-bottom:1px solid #e0e5e3}th:first-child,td:first-child{text-align:left}thead{background:#eff4f3}footer{margin-top:28px;color:#415359;font-size:14px}strong{font-weight:660}.scroll{overflow:auto}
+@media(max-width:680px){main{padding:16px 13px 42px}body{font-size:15px}form{grid-template-columns:1fr 1fr}section{padding:15px 12px;margin-top:16px}.chart{gap:5px}.card{padding:8px}.card strong{font-size:18px}.card small{font-size:12px}.line{grid-template-columns:100px 1fr 61px;gap:5px;font-size:13px;margin-top:11px}.line em{grid-column:1/-1;font-size:12px;line-height:1.1}td,th{font-size:12px;padding:9px 2px}h2{font-size:19px}}
+
+
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+select.hot{background:#e1f3eb;color:#16463e;border-color:#4b9684}
+.flows{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}
+.flows div{padding:14px;border-radius:10px;background:#e8efed}
+.flows div+div{background:#163b43;color:#fff}.flows div+div small{color:#c2dcde}
+.flows strong{font-size:26px;display:block}
+.hint{border-top:1px solid #c7d4cf;margin-top:15px;padding-top:11px}
+.pick{background:#e4f4ee}
+@media(max-width:680px){.choices{gap:5px}.choices label,.choices select{font-size:12px}.choices select{padding:6px 1px}.flows{gap:6px}.flows div{padding:10px}.flows strong{font-size:22px}.flows small{font-size:12px}.line{grid-template-columns:105px 1fr 65px}}
+</style></head><body><main>
+<header><small>CALE　/　601–604　　QWEN4 · 38층 → 39층</small>
+<h1>한 방향의 영향은 끝까지 남을까?</h1>
+<p>목록의 첫째와 마지막을 묻는 두 질문에서 잔차가 어떻게 달라지는지 봅니다. 그 차이에서 한 방향만 떼어 원래 질문의 38층에 더했습니다.</p></header>
+<section><h2>양끝 중 한 곳만 B인 1,536개 입력</h2>
+<p>같은 크기만큼 바꾼 뒤 계산을 어디까지 다시 했느냐에 따라 원래 정답과 반대쪽 글자의 점수 차이가 얼마나 달라졌는지 보여 줍니다.</p>
+<div class="flows" id="summary"></div>
+<p class="note" id="overall"></p>
+<details><summary>두 독립 묶음 비교</summary><table><thead><tr><th>묶음</th><th>기존 경로</th><th>up만</th><th>채널 전체</th><th>모두</th></tr></thead><tbody id="replicate"></tbody></table>
+<p class="note">기존 경로는 38층 MLP와 39층 어텐션이 더한 값을 고정합니다. 나머지 세 열은 두 부분을 다시 계산한 뒤 그 결과를 반영하는 범위만 다릅니다.</p></details></section>
+<section><h2>조건 선택</h2>
+<p>B는 관찰할 글자입니다. X와 Y는 B가 아닌 서로 다른 글자입니다. 목록의 양끝만 표시했습니다.</p>
+<form>
+<label>첫째 · 마지막<select id="code"><option>BX</option><option>XB</option><option>BB</option><option>XX</option><option>XY</option><option>YX</option></select></label>
+<label>질문<select id="side"><option value="0">첫째</option><option value="1">마지막</option></select></label>
+<label>문구<select id="word"><option value="state">목록 · state</option><option value="print">순서 · print</option></select></label>
+<label>묶음<select id="panel"><option value="1">1 · 96개</option><option value="2">2 · 96개</option></select></label>
+<label>측정값<select id="metric"><option value="gap">후보 격차</option><option value="B">B 점수</option><option value="margin">정답 여유</option><option value="strict">단독 정답률</option></select></label>
+<label>잔차 대조<select id="family"><option value="rotate">방향 회전</option><option value="peer">다른 채널</option></select></label>
+</form>
+<p id="status" role="status"></p>
+<div class="chart" id="shares"></div></section>
+<section><h2>세 요소를 따로 바꿔 보기</h2>
+<p>각 요소에 원래 계산값을 쓸지, 38층 개입 후 계산값을 쓸지 선택합니다. 선택한 조건의 96개 입력에 대한 결과입니다.</p>
+<div class="choices">
+<label>다른 경로<select id="host"><option value="1">변경</option><option value="0">원래</option></select></label>
+<label>140번 up<select id="up"><option value="1">변경</option><option value="0">원래</option></select></label>
+<label>140번 게이트<select id="gate"><option value="1">변경</option><option value="0">원래</option></select></label>
+</div>
+<p class="note" id="explain"></p>
+<div class="flows" aria-live="polite" id="picked"></div>
+<table><thead><tr><th>반영한 값</th><th>변화량</th><th>정답 획득</th><th>상실</th></tr></thead><tbody id="moves"></tbody></table>
+<p class="note">단독 정답만 셉니다. 1위 동점은 제외합니다. 게이트는 140번 up에 곱하는 활성값입니다. 다른 경로에는 잔차와 다른 모든 채널이 포함됩니다.</p></section>
+<section><h2>무엇이 영향을 주었나</h2>
+<p>단독 효과는 해당 요소만 변경했을 때 나타난 변화입니다. 제외 효과는 모두 바꾼 뒤 그 요소만 복구했을 때 사라지는 양입니다.</p>
+<div id="bars"></div>
+<p class="note">판정은 같은 유형에서 양끝 순서, 문구, 위치, 독립 묶음과 두 대조군을 모두 통과했는지 보여 줍니다. 미확인은 효과가 0이라는 뜻을 포함하지 않습니다.</p>
+<details><summary>95% 구간과 대조군 평균</summary>
+<div class="scroll"><table><thead><tr><th>효과</th><th>하한</th><th>상한</th><th>대조 1</th><th>대조 2</th></tr></thead><tbody id="effects"></tbody></table></div>
+<p class="note">목록 96개를 10,000번 짝지어 재표집했습니다. 회전 대조는 양방향 90도, 다른 채널 대조는 386번과 119번입니다.</p></details>
+<p class="hint" id="routes"></p></section>
+<footer>독립 목록 192개 · 입력 4,608개 · 단측 검정 21,888개</footer></main>
+<script>
+"use strict";
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const ids=["code","side","word","panel","metric","family","host","up","gate"];
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const fmt=x=>(x>0?"+":"")+x.toFixed(3);
+const tr=(a,on=false)=>'<tr'+(on?' class="pick"':'')+'>'+a.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+const card=(a,b)=>"<div><small>"+a+"</small><strong>"+b+"</strong></div>";
+const ops={fixed:"기존 경로",live:"모두",other:"다른 경로",up:"up 단독",need_up:"up 제외 효과",gate:"게이트 단독",need_gate:"게이트 제외 효과",joint:"채널 단독",need_joint:"채널 제외 효과"};
+const choices={"000":"원래 상태","001":"게이트","010":"up","011":"up과 게이트","100":"다른 경로","101":"다른 경로와 게이트","110":"다른 경로와 up","111":"모두"};
+const pairs=[["BX","XB"],["BB","XX"],["XY","YX"]];
+const avg=(panel,k)=>{
+ const rows=Object.entries(data.frames).filter(([key])=>key.includes(".change.")&&key.startsWith(panel)).flatMap(([,r])=>Object.values(r));
+ return sum(rows.map(r=>r.means[k][1]))/rows.length;
+};
+$("summary").innerHTML=card("140번 up만 · 기존 경로",fmt(avg("","fixed")))+card("모든 경로 재계산",fmt(avg("","live")));
+const mark=v=>v===1?"양의 방향 통과":v===-1?"음의 방향 통과":"미확인";
+$("overall").textContent="격차 변화는 로짓 단위이며 양수는 원래 정답에 유리합니다. 전체 재계산의 판정은 ‘"+mark(data.passing.change.votes["live.gap"])+"’입니다.";
+$("replicate").innerHTML=["1","2"].map(panel=>tr([panel,...["fixed","up","joint","live"].map(k=>fmt(avg(panel,k)))])).join("");
+function show(){
+ const [code,h,w,p,m,f,a,u,b]=ids.map(k=>$(k).value);
+ const g=pairs.findIndex(v=>v.includes(code)),z=pairs[g].indexOf(code),c=["change","same","absent"][g];
+ const key=[p,c,w,h].join("."),row=data.frames[key][z];
+ const idx=["B","gap","margin","strict"].indexOf(m);
+ const vals=Object.keys(ops);
+ const bits=a+u+b;
+ for(const k of ["host","up","gate"])$(k).className=$(k).value==="1"?"hot":"";
+ $("status").textContent="원래 정답 "+code[h]+"　·　반대 질문의 답 "+code[1-h]+"　·　비교 글자 "+(g===1?(z?"B":"X"):code[1-h]);
+ const total=sum(row.wins);
+ $("shares").innerHTML=[["원본 정답",total],["원본 동점",row.ties],["개입 후 정답",sum(row.matrix["111"].map(r=>r[0]))]].map(([k,x])=>'<div class="card"><small>'+k+'</small><strong>'+x+' / 96</strong></div>').join("");
+ $("explain").textContent=({B:"원래 정답이 B이면 B 점수 상승을, 그 외에는 하락을 양수로 봅니다.",gap:"정답과 비교 글자의 점수 차이가 커지면 양수입니다.",margin:"정답과 가장 높은 오답의 격차가 커지면 양수입니다.",strict:"정답률 차이입니다. 1은 100%p입니다."})[m];
+ const value=k=>row.delta[k][idx];
+ const outcomes=k=>{const r=row.matrix[k];return [r[1][0]+r[2][0],r[0][1]+r[0][2]]};
+ const [gain,lost]=outcomes(bits);
+ $("picked").innerHTML=card("선택 지표 변화량",fmt(value(bits)))+card("조합의 정답 수",(total+gain-lost)+" / 96");
+ $("moves").innerHTML=Object.keys(choices).sort().map(k=>tr([choices[k],fmt(value(k)),...outcomes(k)],bits===k)).join("");
+ const max=Math.max(1e-8,...vals.map(k=>Math.abs(row.means[k][idx])));
+ $("bars").innerHTML=vals.map(k=>{
+ const v=row.means[k][idx],pct=50*v/max;
+ return '<div class="line '+(v<0?'neg':'pos')+'"><span>'+ops[k]+'</span><div class="track"><span class="bar" style="left:'+(50+Math.min(pct,0))+'%;width:'+Math.abs(pct)+'%"></span></div><b>'+fmt(v)+'</b><em>'+mark(data.passing[c].votes[k+"."+m])+'</em></div>';
+ }).join("");
+ $("effects").innerHTML=vals.map(k=>tr([ops[k],...data.cells[key][z+"_"+f+"."+k+"."+m].map(fmt)])).join("");
+ $("routes").textContent="선택된 전문가 구성이 달라진 입력은 38층 "+row.routes.r38[0]+"개, 39층 "+row.routes.r39[0]+"개입니다. 이 수치만으로 점수 변화의 원인을 특정할 수 없습니다.";
+}
+for(const k of ids)$(k).addEventListener("change",show);
+show();
+</script></body></html>
