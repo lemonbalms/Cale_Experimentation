@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[489~492번 공유 채널 8개](experiments/cale/PIVOT_TEAK.md) · [재현 절차](REPRODUCE.md#shared-product-and-column-exchanges). 39층에서 공유 채널 8개를 되돌리면 A와 C의 정답 여유가 증가했다. B와 D로의 전이는 확인되지 않았다. 별도 프로세스에서 8개 채널을 원래 열 위치에 놓자 1,536개 입력의 공유 출력 기여를 모두 재현했다. 입력 벡터는 원본 모델이 계산했다.
+
 [485~488번 전문가와 출력 가중치](experiments/cale/PIVOT_PALM.md) · [재현 절차](REPRODUCE.md#expert-contributions-and-output-weights). 새 목록 192개에서 공유 전문가의 출력이 39층 MLP가 보탠 정답 여유의 약 70%(A)와 97%(C)를 설명했다. 선택 전문가 8개의 출력 가중치에서 A·C 성분을 지우자 전달량은 줄었지만 도착점의 정답 수 감소까지는 재현되지 않았다. 첫 글자 질문은 개입 오차로 판정을 보류했다.
 
 [481~484번 독립 검증](experiments/cale/PIVOT_YEW.md) · [재현 절차](REPRODUCE.md#held-out-additive-readout). 새 목록 288개에서 39층 최종 합과 MLP에 한 방향의 신호를 함께 전달하면 A와 C의 정답 수와 점수 변화가 세 집단 모두에서 재현됐다. 두 경로를 함께 바꿔야 돌아온 정답 1,125회 중 1,109회는 각 경로의 점수 변화를 더해도 1위가 됐다. 고정 크기 36에서는 C만 정답 수 기준을 넘었다.

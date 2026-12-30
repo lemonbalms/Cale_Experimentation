@@ -15,7 +15,10 @@ DESC = cube.prev.prev.describe
 METRICS = ("loss", "lead", "diff", "clean", "cue")
 
 
-def load(root, plan, key, num, prior, validate, *, source_id=None):
+def load(root, plan, key, num, prior, validate, *, source_id=None, groups=3):
+    # Both orders per frame, with one full pair audited instead of two single rows.
+    calls_expected = 16 * groups
+    audit = calls_expected + 2 * (64 - 1)
     hashes = {}
     name = f"pivot-{prior}.json"
     ref = r.screen.raw.read(root / name, hashes)
@@ -35,7 +38,7 @@ def load(root, plan, key, num, prior, validate, *, source_id=None):
             and job["job"] == j
             and job["spec"] == plan.spec()
             and job["prior"] == plan.PRIOR
-            and len(job["rows"]) == 24
+            and len(job["rows"]) == 8 * groups
             and r.digest(job["tokens"])
             and job["tokens"] != prev["tokens"]
             and all(
@@ -54,9 +57,9 @@ def load(root, plan, key, num, prior, validate, *, source_id=None):
         check(
             len(job["fold"]) == 38
             and all(
-                calls == 48
-                and 0 <= fallback <= 48
-                and 174 - 64 * fallback <= count <= 174
+                calls == calls_expected
+                and 0 <= fallback <= calls
+                and audit - 64 * fallback <= count <= audit
                 for calls, count, fallback in job["fold"]
             ),
             "packed verification",

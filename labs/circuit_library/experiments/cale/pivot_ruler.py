@@ -92,11 +92,11 @@ def pairs():
     return fresh(SEED, *history())
 
 
-def layout(rows, job):
-    check(job in (0, 1, 2) and len(rows) == 288, "layout")
+def layout(rows, job, groups=3):
+    check(job in (0, 1, 2) and groups > 0 and len(rows) == groups * 96, "layout")
     return [
         ([s for pair in rows[i * 96 + job : (i + 1) * 96 : 3] for s in pair], frame)
-        for i in range(3)
+        for i in range(groups)
         for frame in FRAMES
     ]
 

@@ -2,6 +2,83 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Shared product and column exchanges
+
+[Studies 489–492](experiments/cale/PIVOT_TEAK.md) freeze the channel search on 96 old A/C stems before scoring two new A/C panels and two new B/D panels. From `labs/circuit_library`, run the CPU checks with Python 3.12, NumPy and pytest.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_teak.py tests/test_cale_pivot_teak_effects.py tests/test_cale_pivot_teak_pipeline.py
+```
+
+Use PACKED and SOURCE from the study 473 instructions with the original model, verified tokenizer, BF16 kernels and matching GPU arithmetic. Run three workers concurrently in one fresh directory. Each writes a separate rank file. The 300-second timeout at the barrier is for worker skew. Never reuse a partially written directory. The screen must reproduce the original native readouts bit for bit. The view tests use Node. Keep the generated files local.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-489" "$OUT/private"
+python -m pytest -q tests/test_cale_pivot_teak_gpu.py
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_teak_gpu "$OUT/pivot-489" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-teak.json"
+test ! -e "$dest/pivot-teak.html"
+mkdir -p "$dest/pivot-489"
+for j in 0 1 2; do
+  file="pivot-489/teak-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_teak_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-teak.json"
+python -m experiments.cale.pivot_teak_view > "$dest/pivot-teak.html"
+python -m pytest -q tests/test_cale_pivot_teak*.py
+node tests/test_cale_pivot_teak_view.cjs
+```
+
+At the final token, take the peer's 512 products as the starting point and restore the host's products. The native background holds all other inputs on the host. The bridge background uses the direct sum input of the host with the other MLP values of the peer. On last-letter A/C prompts only, a third condition uses the peer projected toward the host on the axis tested in 485. Its direct input and target products come from this intervention, and its remaining MLP inputs stay on the peer.
+
+Exchange either operand alone, both in the subset, and everything except the subset. Compare every edge to the two realized rotations at the same start. Test a detached matrix with zeroed columns and a separate one stripped of their A/C direction component. For each compare to two matrix rotations of the removed component. Recalculate both endpoints, verifying restoration and equivalence to zeroing gate or linear input rows on native prompts. The top eight must also beat an absolute matched effect for opening, completion and both weight transfer tests.
+
+The audit regrades 109,728 signed comparisons from worker rows, recomputes eligibility and rotation checks and requires separate replication for every wording and panel. The viewer test checks all 432 allowed settings. The public synthetic integration test makes one B/D wording fail and checks that the failure propagates to the final decision.
+
+### Sub-operator precision check
+
+After the measurement, rerun just the copy/Reply prompts of the four confirmation panels for both cues. This reuses the same lists to test arithmetic. Never distribute the resulting safetensors or features. Each private module consists of the same eight gate rows, up rows and transposed down columns. The standalone script accepts only the features and this module. The comparison uses the full 512-column BF16 grid with 504 products set to zero. An output counts as exact only if every component matches.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_teak_unit.py
+mkdir "$dest/pivot-489/precision" "$dest/pivot-489/grids"
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_teak_replay prepare "$OUT/pivot-489" "$PACKED" "$SOURCE" "$OUT/private" "$j"
+  base_dir="$OUT/private"
+  unit="$base_dir/$j"
+  for dev in cpu cuda; do
+    device=cpu
+    if test "$dev" = cuda; then device=cuda:0; fi
+    CUDA_VISIBLE_DEVICES=$j python -I experiments/cale/pivot_teak_unit.py "$unit/unit.safetensors" "$unit/x.safetensors" "$unit/$dev.safetensors" --device "$device"
+    python -m experiments.cale.pivot_teak_replay "$dev" "$unit" > "$dest/pivot-489/precision/$j-$dev.json"
+  done
+  CUDA_VISIBLE_DEVICES=$j python -m experiments.cale.pivot_teak_grid "$unit" > "$dest/pivot-489/grids/$j-grid.json"
+done
+python -m experiments.cale.pivot_teak_precision > "$dest/pivot-teak-precision.json"
+python -m experiments.cale.pivot_teak_view > "$dest/pivot-teak.html"
+node tests/test_cale_pivot_teak_view.cjs
+```
+
+Keep both stages on the checkpoint host. The three jobs in the second stage can run concurrently. Exact reproduction of a masked contribution does not establish independent task solving.
+
+The CUDA grid check is post hoc. It repeats narrow computation, changes the batch dimension, pads the projection to 512 columns at its source indices, or places those eight columns first. The latter two variants also run on the 4096-row grid. The saved parameter count is unchanged. Padding changes runtime cost. Compare the stages separately and report exceptions to exact recovery.
+
 ## Expert contributions and output weights
 
 [Studies 485–488](experiments/cale/PIVOT_PALM.md) reuse the first 96 lists of study 481 for selection only. Confirmation uses two disjoint sets of 96 previously unused lists from the same capacity search. From `labs/circuit_library`, run Python 3.12 with NumPy and pytest.

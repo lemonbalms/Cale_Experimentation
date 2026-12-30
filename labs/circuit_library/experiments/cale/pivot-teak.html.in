@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>공유 채널의 작동 경로 · Cale 489–492</title>
+<style>
+:root{--ink:#142d39;--dim:#456170;--line:#d6dfdf;--neg:#9c3e22;--pos:#006658;--tint:#e1f2ee}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:var(--ink);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:32px 24px 70px}
+header{display:flex;justify-content:space-between;gap:18px;align-items:center;padding-bottom:15px;border-bottom:2px solid var(--ink)}
+header span,.k{font:600 12px/1.3 ui-monospace,monospace;letter-spacing:1.5px;color:var(--pos)}
+header span:last-child{color:var(--dim)}
+h1,h2,h3{margin:0;letter-spacing:-.04em;line-height:1.28}
+h1{font-size:clamp(30px,4vw,50px);margin:30px 0 14px}
+h2{font-size:25px;margin:7px 0 12px}h3{font-size:17px;margin:16px 0 6px}
+p{margin:6px 0 15px;max-width:880px;color:var(--dim)}
+label{display:flex;flex-direction:column;gap:4px;flex:1;min-width:120px;color:var(--dim);font-size:13px}
+select,button{font:inherit;color:var(--ink);border:1px solid #bacbcb;border-radius:7px;background:white;padding:10px;cursor:pointer}
+select{width:100%;font-size:15px;font-weight:600}select:focus-visible,button:focus-visible{outline:3px solid #3d85c6;outline-offset:1px}
+.tools,.cards,.split{display:flex;flex-wrap:wrap;gap:12px;margin:15px 0}
+.cards{background:var(--ink);color:white;gap:0;padding:18px 0;border-radius:12px}
+.cards div{flex:1;min-width:120px;padding:0 18px;border-left:1px solid #426070}
+.cards div:first-child{border:0}
+.cards b{display:block;font-size:31px;font-weight:600;line-height:1.25}
+.cards span{font-size:13px;color:#d7eded}
+section{margin-top:22px;border:1px solid var(--line);border-radius:15px;background:white;padding:24px}
+.split>div{flex:1;min-width:280px}
+small,.hint{font-size:13px;color:var(--dim)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:right;padding:8px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:500;font-size:13px}
+td:first-child,th:first-child{text-align:left}
+td strong{font-size:16px}.pos{color:var(--pos)}.neg{color:var(--neg)}
+.mark{font-weight:600;font-size:12px;color:var(--pos)}
+.bar{display:grid;grid-template-columns:105px 1fr 62px;align-items:center;gap:7px;font-size:14px;margin:9px 0}
+.track{background:#eef2f3;position:relative;height:16px;border-radius:4px}
+.track:after{content:"";position:absolute;left:50%;width:1px;height:100%;background:#748b8f}
+.track i{position:absolute;height:100%;background:var(--pos);border-radius:3px}
+.track i.minus{background:var(--neg)}.bar b{text-align:right}
+.note{padding:12px 15px;background:#edf3f5;border-radius:8px;font-size:14px;color:var(--ink)}
+a{color:var(--pos);text-underline-offset:4px}
+footer{margin:18px 0;color:var(--dim);font-size:14px}
+@media(max-width:650px){
+main{padding:18px 12px 40px}section{padding:16px 12px}h2{font-size:21px}.cards div{flex-basis:50%;padding:6px 14px}.cards div:nth-child(3){border:0}
+.cards b{font-size:26px}td,th{padding:7px 2px;font-size:12px}td strong{font-size:14px}
+.tools{gap:10px}.tools label{flex-basis:43%}.split>div{min-width:0;flex-basis:100%}
+
+}
+
+
+
+.path{display:grid;grid-template-columns:1fr 20px 1fr 20px 1fr;align-items:center;gap:6px;margin:22px 0}
+.node{background:var(--tint);text-align:center;padding:15px 4px;border-radius:9px;font-size:14px}
+.node b{display:block;font-weight:700}.node small{display:block;font-size:12px}
+.node.output{color:white;background:var(--ink)}
+.node.output small{color:#d4e8e7}
+.inputs{display:grid;gap:6px}
+.arrow{font-size:22px;color:var(--dim);text-align:center}
+.arrow:after{content:"→"}
+th[scope=row]{color:var(--ink);font-weight:600}
+td small{display:block;font-size:12px}
+.pass{background:var(--tint);color:var(--pos);font-weight:600}
+tr.active {background:#f1f6fd}
+.tag{display:inline-block;background:var(--tint);color:var(--pos);border-radius:5px;padding:4px 7px;font-size:13px}
+.bar{grid-template-columns:68px 1fr 66px}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.bars h3{margin-top:4px}
+@media(max-width:700px){.bars{grid-template-columns:1fr;gap:8px}.path{display:flex;flex-direction:column;gap:0}.node,.inputs{width:100%}.inputs{grid-template-columns:1fr 1fr}.node{padding:9px}.arrow:after{content:"↓"}.arrow{line-height:1.1;font-size:19px}.node b{display:inline;margin-right:6px}.node small{display:inline}.cards div{min-width:130px}.cards b{font-size:23px}td small{font-size:10px}}
+</style></head><body><main>
+<header><span>CALE / QWEN4</span><span>489 — 492 · SHARED MLP</span></header>
+<h1>어떤 채널이 끝 글자 신호를 옮길까?</h1>
+<p>39층 공유 전문가에는 두 입력을 곱하는 채널이 512개 있습니다. A와 C로 고른 채널을 고정하고, 같은 채널이 B와 D에서도 작동하는지 봅니다. 각 글자 쌍에 새 목록 96개씩 두 집단을 사용했습니다.</p>
+<div class="tools">
+<label>신호 방향<select id="letter"><option value="A">C → A</option><option value="C">A → C</option><option value="B">D → B</option><option value="D">B → D</option></select></label>
+<label>묻는 위치<select id="cue"><option value="last">끝 글자</option><option value="first">첫 글자</option></select></label>
+<label>주변 신호<select id="bg"><option value="native">원래 문항</option><option value="bridge">짝 문항 혼합</option><option id="axis" value="axis">A·C 축 이동</option></select></label>
+<label>채널 집합<select id="set"><option value="eight">상위 8개</option><option value="one">상위 1개</option><option value="wide">상위 32개</option><option value="match">대조 8개</option></select></label>
+<label>출력 열 개입<select id="mode"><option value="cut">열 전체 제거</option><option value="axis">A·C 성분 제거</option></select></label>
+<label>지표<select id="metric"><option value="margin">정답 여유</option><option value="pair">글자 점수 차</option><option value="win">정답률</option></select></label>
+</div>
+<p class="note" id="context"></p>
+<section><div class="k">01 / PRODUCT</div><h2>입력 두 개가 출력으로 가는 길</h2>
+<div class="path" aria-live="polite" id="path"></div>
+<p id="chosen" class="hint"></p>
+<p>시작할 때는 공유 채널의 곱에 짝 문항 값을 넣습니다. ‘단독 이동’은 선택한 채널만 목표값으로 바꿉니다. ‘마지막 복원’은 나머지 채널을 모두 바꾼 상태에서 선택한 채널을 되돌립니다. 두 입력도 같은 방식으로 순서를 바꿔 가며 시험합니다.</p>
+<table><thead><tr><th>개입</th><th>첫 집단</th><th>둘째 집단</th><th>재현</th></tr></thead><tbody id="effects"></tbody></table>
+<p class="hint" id="units"></p>
+</section>
+<section><div class="k">02 / OUTPUT WEIGHTS</div><h2>가중치를 지우면 바뀌는 두 점</h2>
+<p>각 막대는 제거 후 값에서 원래 값을 뺀 변화입니다. 전달량은 도착점에서 출발점을 뺀 값입니다. 도착점이 올라도 출발점이 더 크게 오르면 전달량은 줄어듭니다.</p>
+<div class="bars" id="shifts"></div>
+<p class="note" id="loss"></p>
+<table><thead><tr><th>도착점</th><th>정답 수</th><th>잃음</th><th>얻음</th><th>제거 후</th></tr></thead><tbody id="wins"></tbody></table>
+<p class="hint">각 집단의 정답 수는 96개 목록에 네 가지 질문을 적용한 384회 중 단독 1위 횟수입니다. 동률은 실패로 셉니다.</p>
+</section>
+<section><div class="k">03 / TRANSFER</div><h2>같은 채널로 다른 글자도 복원되는가?</h2>
+<p>각 칸은 두 집단에서 선택한 채널을 마지막에 복원한 효과입니다. 두 집단과 네 질문 표현에서 모두 대조를 넘어야 재현으로 표시합니다.</p>
+<table><thead><tr><th>목표</th><th>첫 집단</th><th>둘째 집단</th><th>재현</th></tr></thead><tbody id="transfer"></tbody></table>
+<p class="hint" id="scope"></p></section>
+<section id="replay" hidden><div class="k">04 / REPLAY</div><h2>8개 채널만 따로 계산하면</h2>
+<p>위 선택과 별개로 상위 8개 채널의 가중치 49,152개를 저장했습니다. 네 집단의 실제 입력 1,536개에서 별도 프로세스가 계산한 값과 원래 512개 중 같은 8개만 남긴 값을 비교했습니다. 모든 성분이 같은 입력 수입니다.</p>
+<table><thead><tr><th>계산 방식</th><th>SiLU</th><th>선형</th><th>곱</th><th>출력</th></tr></thead><tbody id="precision"></tbody></table>
+<p class="hint">기본 입력 묶음은 512행입니다. 원위치와 앞쪽 배치는 512열 중 나머지 504개를 0으로 채웁니다. 이 표는 공유 전문가 내부 출력의 재현성을 측정합니다. 전체 모델의 정답률과는 별개입니다.</p></section>
+<footer>‘보류’는 기준선 또는 개입 오차 기준이 충족되지 않은 경우입니다. ‘미통과’는 효과가 없다는 증명이 아닙니다. 95% 구간은 같은 목록의 질문을 묶어 10,000회 재표집한 기술 통계입니다. <a href="PIVOT_TEAK.md">실험 기록</a></footer>
+</main>
+<script>
+"use strict";
+const d=__DATA__;
+const $=id=>document.getElementById(id);
+const pairs={A:'AC',C:'AC',B:'BD',D:'BD'};
+const plus=x=>(x>=.005?'+':'')+(Math.abs(x)<.005?0:x).toFixed(2).replace('-','−');
+function render(){
+ const [letter,cue,k,mode,m]=['letter','cue','set','mode','metric'].map(k=>$(k).value);
+ $('axis').disabled=cue==='first'||pairs[letter]!=='AC';
+ if($('axis').disabled && $('bg').value==='axis') $('bg').value='native';
+ const bg=$('bg').value;
+ const tag=l=>[l,cue,bg].join('.');
+ const group=(l,j)=>pairs[l]+j+'.'+tag(l);
+ const mult=m==='win'?100:1, unit=m==='win'?'%p':'로짓';
+ const val=(key,j,l=letter)=>d.intervals[group(l,j)][key+'.'+m].map(x=>x*mult);
+ const avg=(key,j,l=letter)=>val(key,j,l)[0];
+ const verdict=(key,l=letter)=>{
+   if(d.quality[tag(l)][key]<8) return '보류';
+   const r=d.repeated[tag(l)][m];
+   return r.pos.includes(key)?'양의 효과':r.neg.includes(key)?'음의 효과':'미통과';
+ };
+ const short=mode==='cut'?'열 전체 제거':'A·C 성분 제거';
+ const a=k+'.'+mode;
+ const origin={native:'직접 경로와 나머지 MLP는 목표 문항에 고정합니다. 전체 복원 시 실제 원본 출력과 일치합니다.',bridge:'직접 경로는 목표 문항을 쓰고 나머지 MLP는 짝 문항을 씁니다. 이 조건은 서로 다른 문항의 신호를 섞습니다.',axis:'짝 문항의 39층 입력에서 A·C 방향만 목표값으로 옮깁니다. 직접 경로와 목표 곱은 이동 후 값을 씁니다. 나머지 MLP와 어텐션은 짝 문항에 고정합니다.'};
+ $('context').textContent=origin[bg]+(cue==='first'?' 두 목록의 첫 글자는 같습니다. 글자 점수 차는 끝 글자 사이의 변화만 따로 보여 줍니다.':'');
+ const node=(name,key,last=false)=>'<div class="node'+(last?' output':'')+'"><b>'+name+'</b><small>'+verdict(key)+'</small></div>';
+ const arrow='<div class="arrow"></div>';
+ $('path').innerHTML='<div class="inputs">'+node('SiLU 입력',k+'.act')+node('선형 입력',k+'.up')+'</div>'+arrow+'<div class="inputs">'+node('곱 단독 이동',k+'.open')+node('곱 마지막 복원',k+'.block')+'</div>'+arrow+node('출력 열의 전달 감소',a+'.change',true);
+ $('chosen').textContent='선택한 채널 번호는 '+d.selected[k].join(', ')+'입니다. 입력의 첫 단계 효과를 위에 표시했습니다.';
+ function cell(value){return '<td class="'+(value==='양의 효과'?'pass':'')+'">'+value+'</td>'}
+ function row(name,key,l=letter,active=false){
+  const metric=j=>{const [x,lo,hi]=val(key,j,l);return '<td>'+plus(x)+'<small>'+plus(lo)+' ~ '+plus(hi)+'</small></td>'};
+  return '<tr class="'+(active?'active':'')+'"><th scope="row">'+name+'</th>'+metric(1)+metric(2)+cell(verdict(key,l))+'</tr>';
+ }
+ $('effects').innerHTML=[['전체 곱','full'],['단독 이동',k+'.open'],['마지막 복원',k+'.block'],['SiLU 먼저',k+'.act'],['SiLU 나중',k+'.actLast'],['선형 먼저',k+'.up'],['선형 나중',k+'.upLast']].map(([name,key])=>row(name,key)).join('');
+ $('units').textContent='단위는 '+unit+'입니다. 작은 숫자는 95% 구간입니다. '+({margin:'정답 여유는 실제 정답에서 가장 강한 다른 토큰의 점수를 뺀 값입니다.',pair:'목표 끝 글자에서 짝의 끝 글자 점수를 뺍니다.',win:'정답률 변화는 퍼센트포인트입니다.'})[m];
+ const shifts=[1,2].map(j=>[avg(a+'.startShift',j),avg(a+'.endShift',j),-avg(a+'.change',j)]);
+ const scale=Math.max(.001,...shifts.flat().map(Math.abs));
+ $('shifts').innerHTML=shifts.map((v,i)=>'<div><h3>'+(i?'둘째':'첫')+' 집단 · '+unit+'</h3>'+v.map((x,j)=>{
+  const width=Math.abs(x)*50/scale;
+  return '<div class="bar"><span>'+['출발점','도착점','전달량'][j]+'</span><div class="track"><i class="'+(x<0?'minus':'')+'" style="left:'+(x<0?50-width:50)+'%;width:'+width+'%"></i></div><b>'+plus(x)+'</b></div>';
+ }).join('')+'</div>').join('');
+ $('loss').textContent=short+' 후 두 집단의 전달 감소 판정은 ‘'+verdict(a+'.change')+'’, 도착점 손실 판정은 ‘'+verdict(a+'.level')+'’입니다. 두 판정은 제거 전 값에서 제거 후 값을 빼서 계산합니다.';
+ $('wins').innerHTML=[1,2].map(j=>{
+  const v=d.behavior[group(letter,j)][a+'.level'];
+  return '<tr><th scope="row">'+(j===1?'첫':'둘째')+' 집단</th>'+['before','lost','gained','after'].map(k=>'<td>'+v[k]+'</td>').join('')+'</tr>';
+ }).join('');
+ $('transfer').innerHTML=[...(bg==='axis'?'AC':'ACBD')].map(l=>row(l,k+'.block',l,l===letter)).join('');
+ $('scope').textContent=(bg==='axis'?'축 이동은 A·C 끝 글자 질문에서만 시험했습니다. ':'')+'상위 8개의 단독 이동, 마지막 복원과 가중치 전달 감소에는 출력 열 크기를 맞춘 다른 8개 채널과의 비교도 포함됩니다.';
+}
+for(const id of ['letter','cue','bg','set','mode','metric'])$(id).addEventListener('change',render);
+if(d.replay){
+ $('replay').hidden=false;
+ const labels={cpu:'CPU 8열',cuda:'CUDA 8열',rows:'8열 · 4096행',front:'앞쪽 · 4096행',columns:'원위치 · 512행',original:'원위치 · 4096행'};
+ $('precision').innerHTML=Object.entries(labels).map(([key,label])=>'<tr><th scope="row">'+label+'</th>'+d.replay[key].map(n=>'<td class="'+(n===1536?'pass':'')+'">'+n+'</td>').join('')+'</tr>').join('');
+}
+render();
+</script>
+</body></html>

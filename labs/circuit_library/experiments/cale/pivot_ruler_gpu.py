@@ -67,8 +67,11 @@ def interventions(a, b, u, v, host):
     return outputs, stats
 
 
-def encode(tok, job, rows):
-    batch = [p.phrase.encode(tok, words, frame) for words, frame in p.layout(rows, job)]
+def encode(tok, job, rows, groups=3):
+    batch = [
+        p.phrase.encode(tok, words, frame)
+        for words, frame in p.layout(rows, job, groups)
+    ]
     for i, seq in enumerate(batch):
         for mask, idx in ((4, 21), (2, 27), (1, 23)):
             check(
@@ -160,7 +163,8 @@ def early(layer, slots):
         apply(layer, t, edits, rec)
 
 
-def execute(plan, dest, packed, source, job, key, idx, prior, operate):
+def execute(plan, dest, packed, source, job, key, idx, prior, operate, *, groups=3):
+    frames = 8 * groups
     path = dest / f"{key}-{job}.json"
     ref = plan.ROOT / f"pivot-{prior}.json"
     check(
@@ -181,7 +185,7 @@ def execute(plan, dest, packed, source, job, key, idx, prior, operate):
                 verify(layer)
             cube.prepare(layer, t)
             slots.append(t)
-            if len(slots) == 24:
+            if len(slots) == frames:
                 operate(layer, slots)
                 verify(layer)
                 for entry in slots:
@@ -192,11 +196,14 @@ def execute(plan, dest, packed, source, job, key, idx, prior, operate):
             check(layer.ple is None, "39 inputs")
             cube.prior.late(layer, lm, head, t)
 
-    out = g.port.compute(
-        packed, source, job, step, prompts=lambda tok: encode(tok, job, plan.pairs())
-    )
+    def prompts(tok):
+        # Existing three-panel overrides accept exactly three arguments.
+        args = tok, job, plan.pairs()
+        return encode(*args) if groups == 3 else encode(*args, groups=groups)
+
+    out = g.port.compute(packed, source, job, step, prompts=prompts)
     check(
-        out["weights"]["source38"] == p.prev.prev.OUTPUT and len(out["rows"]) == 24,
+        out["weights"]["source38"] == p.prev.prev.OUTPUT and len(out["rows"]) == frames,
         "grid",
     )
     out.update(
