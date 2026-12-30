@@ -1,5 +1,9 @@
 # 회로 도서관 실험
 
+[403~406번 실험](experiments/cale/PIVOT_HINGE.md) · [문구별 점수와 정답 수](experiments/cale/pivot-hinge.html) · [재현 절차](REPRODUCE.md#graded-lengths-and-learned-weights)
+
+38층 5번 헤드의 J−B와 J−D 신호로 B−D 방향을 예측했다. 406번의 B·D 여덟 조건에서 이 방향을 읽는 가중치를 제거한 효과가 두 직각 대조와 J·E, A·C의 감소량을 넘었다. 이 방향만 남겼을 때 상대 보존 기준은 모두 통과했지만 ±0.05점 이내 동등성은 하나도 입증되지 않았다. 가중치에서 회전한 대조는 실제 출력에서 허용 오차를 넘어 판정을 보류했다. 406번의 B·D 문항에서는 이 헤드의 출력 가중치를 통째로 지워도 원래대로 768회 모두 맞혔다.
+
 [401~402번 실험](experiments/cale/PIVOT_TWIN.md) · [64가지 조합 비교](experiments/cale/pivot-twin.html) · [재현 절차](REPRODUCE.md#six-wording-paths-and-independent-pairs)
 
 두 문구에서 5번 헤드를 짝 목록과 바꿀 때 잃는 글자 간 점수를 비교했다. 192쌍씩 두 실험에서 문구에 따른 차이에 38층 5번 헤드의 값이 가장 크게 기여했다. 독립 문항의 여덟 비교에서 차이 신호의 길이를 옮긴 효과가 방향을 옮긴 효과보다 컸다. 길이만으로 차이 전체의 효과를 재현한다는 검정은 통과하지 못했다. 문구 사이에서 헤드를 옮겨 얻은 단독 정답과 잃은 단독 정답은 각 3회였다.

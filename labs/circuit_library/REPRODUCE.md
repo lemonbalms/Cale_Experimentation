@@ -2,6 +2,73 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Graded lengths and learned weights
+
+[Studies 403–406](experiments/cale/PIVOT_HINGE.md) use separate new sets of prompts. The first tests half-difference magnitudes and matched rotations. The second edits the learned readout using the two frozen axes in the first report. Study 405 predicts B versus D by subtracting those unit axes. Study 406 compares three realized controls after rounding, using the same parameter ablation with output-matched rotations. No stems are reused. Use the CPU environment and Node.js in `labs/circuit_library`. All four CPU replays include the bootstrap. The complete 403 report must match before advancing to 404.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+for name in ruler hinge chord lattice; do
+  python -m "experiments.cale.pivot_${name}" > "$OUT/pivot-$name-inputs.json"
+  python -m "experiments.cale.pivot_${name}_report" > "$OUT/pivot-$name.json"
+  for suffix in -inputs.json .json; do
+    cmp "$OUT/pivot-$name$suffix" "experiments/cale/pivot-$name$suffix"
+  done
+done
+python -m experiments.cale.pivot_hinge_view > "$OUT/pivot-hinge.html"
+cmp "$OUT/pivot-hinge.html" experiments/cale/pivot-hinge.html
+node tests/test_cale_pivot_hinge_view.cjs
+python -m pytest -q tests/test_cale_pivot_ruler*.py tests/test_cale_pivot_hinge*.py tests/test_cale_pivot_chord*.py tests/test_cale_pivot_lattice*.py
+```
+
+The independent test in `tests/test_cale_pivot_lattice_audit.py` reads individual letter scores and top-two tokens directly. It checks the orientation of both endpoints, first versus last, the two intervention scopes and the exact sign tails at 0.025/8192. A CPU installation without PyTorch skips the tensor unit tests. Run these in the matching GPU environment.
+
+For a fresh GPU run use the [same packed trunk and original checkpoint](#head-selection-and-fresh-six-item-lists) with absolute paths for `PACKED` and `SOURCE` and one visible CUDA device. Each worker evaluates twenty-four batches per experiment. The 402 score files and report are pinned. The original projection file is never modified. The prefix optimization on layers 0–37 requires exact equality of inputs, expert indices and weights with audited outputs. Any ineligible call falls back to the original batch. Each of studies 404–406 writes a private 2048 × 128 parameter block per worker into the temporary directory for exact restoration. Keep these files local. No checkpoint or block is included here.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+umask 077
+OUT=$(mktemp -d)
+cp -R experiments/cale/pivot-402 "$OUT/"
+cp experiments/cale/pivot-ledger.json experiments/cale/pivot-twin.json "$OUT/"
+for name in ruler hinge chord lattice; do
+  cp "experiments/cale/pivot-$name-inputs.json" "$OUT/"
+done
+python - "$OUT" "$PACKED" "$SOURCE" <<'PY'
+import json, subprocess, sys
+from pathlib import Path
+from importlib import import_module
+root, packed, source = map(Path, sys.argv[1:])
+for i, name in enumerate(("ruler","hinge","chord","lattice"),403):
+    ident = "experiments.cale.pivot_" + name
+    dest = root / f"pivot-{i}"
+    dest.mkdir()
+    folder = root / f'private-{i}'
+    folder.mkdir(mode=0o700)
+    for j in range(3):
+        code = """
+import importlib, sys, torch
+from pathlib import Path
+module = importlib.import_module(sys.argv[1])
+module.p.ROOT = Path(sys.argv[2])
+module.g.port.p.ROOT = module.p.ROOT
+torch.set_num_threads(2)
+module.run(*map(Path,sys.argv[3:7]),int(sys.argv[7]))
+"""
+        subprocess.run([sys.executable,"-c",code,ident+"_gpu",root,dest,packed,source,folder,str(j)],check=True)
+    out = root / f"pivot-{name}.json"
+    report = import_module(ident+"_report").main(root)
+    with out.open("x") as fp:
+        print(json.dumps(report, indent=2, allow_nan=False), file=fp)
+    if out.read_bytes() != (Path("experiments/cale")/out.name).read_bytes():
+        raise RuntimeError(name + " report changed")
+    print(name, "published match")
+PY
+```
+
 ## Six wording paths and independent pairs
 
 [Studies 401–402](experiments/cale/PIVOT_TWIN.md) use separate new sets of prompts. The first crosses six inputs. The second repeats the full cube on fresh lists and splits the selected head into paired components. Use the CPU environment and Node.js in `labs/circuit_library`. Both CPU replays include the bootstrap. The complete 401 report must match before advancing to 402.

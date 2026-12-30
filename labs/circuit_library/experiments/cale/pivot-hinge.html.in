@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>두 방향을 지우면 글자 구별이 달라질까 · Cale</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f1;color:#173736;font:16px/1.63 -apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1030px;padding:40px 25px;margin:auto}
+h1,h2,p{margin:0 0 12px}h1{font-size:clamp(30px,4vw,44px);line-height:1.21;letter-spacing:-.05em}
+h2{font-size:21px;letter-spacing:-.04em}
+small,label,th{font-size:13px;color:#395958;font-weight:600}
+header small{display:block;color:#02695f;letter-spacing:.12em;margin-bottom:10px}
+p{color:#456060}
+.filters,.grid{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+section{border:1px solid #d5dfdb;padding:22px;border-radius:15px;background:#fff;min-width:0}
+.filters{grid-template-columns:1fr 1fr 1fr 1.7fr;gap:10px;margin:18px 0}
+select{display:block;margin-top:5px;background:white;width:100%;font:inherit;color:#143a36;min-width:0;font-size:15px;border-radius:7px;border:1px solid #a9bfba;padding:9px 6px}
+select:focus-visible{outline:3px solid #ae531e}
+label{min-width:0}
+svg{display:block;width:100%;height:auto;overflow:visible;margin:15px 0}
+svg text{font-family:inherit;font-size:13px;fill:#234543}
+.notice{background:#edf4f0;padding:12px;border-radius:9px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:right;padding:9px 4px;border-bottom:1px solid #e6ece8}
+td:first-child,th:first-child{text-align:left}
+td:nth-child(2){font-weight:700;color:#006c5e}
+a{color:#00665c}footer{margin-top:18px}
+@media(max-width:820px){main{padding:22px 13px}.filters{grid-template-columns:1fr 1fr}.filters label:last-child{grid-column:1/-1}.grid{grid-template-columns:1fr}section{padding:17px 13px}}
+</style></head>
+<body><main><header><small>CALE　 /　 QWEN4　 /　 403–406</small>
+<h1>두 방향을 지우면 글자 구별이 달라질까</h1>
+<p>끝 글자만 다른 여섯 글자 목록 두 개를 비교했습니다. 38층 5번 헤드의 신호를 바꾼 결과와, 그 신호를 읽는 가중치를 바꾼 결과를 서로 다른 문항에서 확인해 보세요.</p>
+</header>
+<div class="filters">
+<label>글자 쌍<select id="panel"><option>JB</option><option>JD</option></select></label>
+<label>동사<select id="verb"><option>copy</option><option>report</option></select></label>
+<label>답변 안내<select id="word"><option>Reply</option><option>Answer</option></select></label>
+<label>지표<select id="metric"><option value="loss">교환 손실 · 두 글자</option><option value="cue">교환 손실 · 마지막과 첫 질문 차이</option><option value="lead">교환 손실 · 최고 오답 대비</option><option value="diff">교환 전 · 두 글자</option><option value="clean">교환 전 · 최고 오답 대비</option></select></label>
+</div>
+<p id="meaning" class="notice"></p>
+<div class="grid">
+<section>
+<h2>403　신호 길이를 바꾼 결과</h2>
+<p>끝 글자가 J인 96문항입니다. 두 목록의 평균 신호는 그대로 두고, 평균에서 각 신호까지의 거리를 바꿨습니다.</p>
+<svg viewBox="0 0 396 242" id="line" role="img" aria-label="신호 길이별 측정값"></svg>
+<p id="curve" class="notice"></p>
+<h2>두 방향의 관계</h2>
+<p>403번에서 얻은 두 평균 방향을 길이 1로 맞췄습니다. 두 끝점을 연결하는 점선은 405번과 406번에서 검증할 B−D 방향을 예측합니다.</p>
+<svg viewBox="0 0 396 168" id="plane" role="img" aria-label="J−B에서 J−D로 향하는 점선이 예측한 B−D 방향"></svg>
+<p id="angle"></p>
+</section>
+<section>
+<h2>404　가중치를 바꾼 결과</h2>
+<p>새 목록에서 두 방향을 함께 제거하거나 그 두 방향만 남겼습니다. A와 C는 방향을 구할 때 쓰지 않은 대조 글자입니다.</p>
+<div class="filters grid" style="grid-template-columns:1fr 1fr">
+<label>평가할 끝 글자<select id="subject"><option value="target">J</option><option value="other">짝 글자</option><option>A</option><option>C</option></select></label>
+<label style="grid-column:auto">적용 위치<select id="scope"><option value="full">모든 위치</option><option value="last">답변 위치</option></select></label>
+</div>
+<p id="caption"></p>
+<table><thead><tr><th>편집</th><th>평균 로짓</th><th>정답 수</th></tr></thead><tbody id="rows"></tbody></table>
+<p><small>정답 수는 마지막 글자 질문에서 짝과 신호를 교환하기 전에 정답이 단독 1위인 횟수입니다. 각 조건은 96문항입니다.</small></p>
+<p id="check" class="notice"></p>
+<p>직각 대조는 같은 크기의 변화를 수직 방향으로 더하거나 빼도록 설계했습니다. 실제 출력에서 길이 비와 1의 차이, 코사인의 절댓값이 모두 0.05 이하여야 합니다.</p>
+<p id="dose"></p>
+</section></div>
+<section style="margin-top:16px">
+<h2>405–406　두 방향을 빼면 새로운 글자 쌍도 구별할까</h2>
+<p>J−D에서 J−B를 뺀 방향을 고정하고 새 B·D 목록에 적용했습니다. 위에서 선택한 동사와 답변 안내, 지표, 적용 위치를 사용합니다. 아래 글자 선택은 이 표에만 적용됩니다.</p>
+<label>실험과 대조 방식<select id="run"><option value="lattice">406 · 실제 출력에서 회전</option><option value="chord">405 · 가중치에서 회전</option></select></label>
+<label>글자 쌍과 평가할 끝 글자<select id="testcase"><option value="BD.B">B·D에서 B</option><option value="BD.D">B·D에서 D</option><option value="JE.J">J·E에서 J</option><option value="JE.E">J·E에서 E</option><option value="AC.A">A·C에서 A</option><option value="AC.C">A·C에서 C</option></select></label>
+<table><thead><tr><th>편집</th><th>평균 로짓</th><th>정답 수</th></tr></thead><tbody id="predicted"></tbody></table>
+<p id="chord" class="notice"></p><p id="chorddose"></p>
+<p id="summary"></p>
+</section>
+<footer><a href="PIVOT_HINGE.md">판정 기준과 전체 결과</a>　<a href="pivot-twin.html">이전 실험</a></footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const e=k=>document.getElementById(k),data=JSON.parse(e("data").textContent);
+const fmt=x=>(x>0?"+":"")+x.toFixed(3);
+const labels={native:"원래 가중치",remove:"두 방향 제거",only:"두 방향만 유지",all:"헤드 전체 제거",plus:"직각 대조 +",minus:"직각 대조 −"};
+const metricText={loss:"맞는 끝 글자와 짝 글자의 점수 차이가 교환 후 얼마나 줄었는지 봅니다.",cue:"마지막 글자 질문의 교환 손실에서 첫 글자 질문의 교환 손실을 뺍니다. 두 질문 모두 같은 끝 글자끼리 비교합니다.",lead:"정답과 최고 오답 사이의 점수 차이가 교환 후 얼마나 줄었는지 봅니다.",diff:"교환 전 정답 점수에서 짝 글자 점수를 뺍니다.",clean:"교환 전 정답 점수에서 가장 높은 오답 점수를 뺍니다."};
+function plot(values){
+ const lo=Math.min(0,...values),hi=Math.max(0,...values),span=hi-lo||1;
+ const x=i=>38+data.factors[i]*209;
+ const y=v=>185-149*(v-lo)/span;
+ let lines='<line x1="21" x2="378" y1="'+y(0)+'" y2="'+y(0)+'" stroke="#99aca8"/>';
+ const points=values.map((v,i)=>x(i)+","+y(v)).join(" ");
+ lines+='<polyline points="'+points+'" fill="none" stroke="#087467" stroke-width="3"/>';
+ values.forEach((v,i)=>{
+ const h=y(v),color=i===3?"#a44420":"#087467";
+ lines+='<g transform="translate('+x(i)+',0)"><circle cy="'+h+'" r="4.5" fill="'+color+'"/><text y="'+(h-11)+'" text-anchor="middle">'+v.toFixed(2)+'</text><text y="211" text-anchor="middle">'+data.factors[i]+'×</text></g>';
+ });
+ e("line").innerHTML=lines+'<text x="197" y="238" text-anchor="middle">원래 길이에 대한 배수</text>';
+}
+function plane(){
+ const a=data.angle*Math.PI/180;
+ let s="";
+ for(const [phi,label,color] of [[0,"J–B","#037465"],[a,"J–D","#a34522"]]){
+  const x=105+122*Math.cos(phi),y=138-122*Math.sin(phi);
+  s+='<line x1="105" y1="138" x2="'+x+'" y2="'+y+'" stroke="'+color+'" stroke-width="3"/><path d="M-11 -5L1 0L-11 5Z" transform="translate('+x+' '+y+') rotate('+(-phi*180/Math.PI)+')" fill="'+color+'"/><text x="'+(x+8)+'" y="'+(y+4)+'">'+label+'</text>';
+ }
+ const x=105+122*Math.cos(a),y=138-122*Math.sin(a),angle=Math.atan2(y-138,x-227)*180/Math.PI;
+ s+='<path d="M227 138L'+x+' '+y+'" stroke="#6553a0" stroke-dasharray="5 4" stroke-width="2.5"/><path d="M-10 -5L0 0L-10 5Z" fill="#6553a0" transform="translate('+x+' '+y+') rotate('+angle+')"/><text x="215" y="81">예측 B–D</text>';
+ e("plane").innerHTML=s+'<circle cx="105" cy="138" r="4" fill="#193f3c"/><text x="142" y="115">'+data.angle.toFixed(2)+'°</text>';
+ e("angle").textContent="두 방향 사이의 각도는 "+data.angle.toFixed(2)+"°입니다. 404번에서는 이 평면을 고정하고 가중치를 편집했습니다.";
+}
+function renderStudy(t,k,m,single){
+ const names=single?{...labels,remove:"예측 방향 제거",only:"예측 방향만 유지"}:labels;
+ e(single?"predicted":"rows").innerHTML=Object.keys(names).map(key=>"<tr><td>"+names[key]+"</td><td>"+fmt(t.means[m][k][key])+"</td><td>"+t.wins[k+"."+key+".clean"]+"</td></tr>").join("");
+ const ok=t.checks[k];
+ e(single?"chord":"check").textContent=t.valid?"두 글자 교환 손실에 대한 차단 검정 "+(ok.effect?"통과":"미통과")+" · 80% 초과 유지 및 제거 후 20% 미만 잔존 검정 "+(ok.relative?"통과":"미통과")+" · ±0.05 이내 동등성 "+(ok.equivalent?"통과":"미통과"):t.eligible?"실제 출력에서 직각 대조가 허용 오차를 벗어나 인과 판정을 보류했습니다.":"원래 정답 기준 미달로 판정을 보류했습니다.";
+ if(single && "specific" in ok && t.valid){
+  e("chord").textContent+=" · J·E와 A·C보다 큰 감소 "+(ok.specific?"확인":"미확인")+" · 교환 전 두 글자의 점수 차이 감소 "+(ok.clean?"확인":"미확인");
+ }
+ const err=key=>t.errors[key].map(x=>x.toFixed(4)).join(" / ");
+ e(single?"chorddose":"dose").textContent="두 답변 안내에서 배치별로 잰 최대 길이 비 오차 / 코사인 절댓값은 첫 글자 질문 "+err("first")+", 마지막 글자 질문 "+err("last")+"입니다.";
+}
+function render(){
+ const [p,v,w,m,s,k]=["panel","verb","word","metric","subject","scope"].map(id=>e(id).value);
+ const frame=data.curve[[p,v,w].join(".")],y=frame.values[m];
+ e("meaning").textContent="교환은 5번 헤드의 답변 위치 신호를 짝 목록의 신호로 바꾸는 조작입니다. "+metricText[m];
+ plot(y);
+ e("curve").textContent="0.5배 "+fmt(y[1])+"　원래 "+fmt(y[3])+"　1.5배 "+fmt(y[5])+" 로짓. 두 글자 교환 손실의 단계별 증가와 대조 검정은 "+(frame.checks.gradient?"통과했습니다.":"통과하지 못했습니다.");
+ const pair=["A","C"].includes(s)?"AC":p,letter=s==="target"?"J":s==="other"?pair[1]:s;
+ const t=data.patch[[pair,v,w,letter].join(".")];
+ e("caption").textContent=pair[0]+"와 "+pair[1]+" 중 "+letter+"로 끝나는 문항입니다.";
+ renderStudy(t,k,m,false);
+ const [a,b]=e("testcase").value.split(".");
+ renderStudy(data[e("run").value][[a,v,w,b].join(".")],k,m,true);
+ e("summary").textContent="406번의 같은 24개 조건에서 실제 변화의 크기와 각도 기준을 통과한 수는 가중치 회전 "+data.counts[0]+"개, 원래 좌표 순서대로 출력 회전 "+data.counts[1]+"개, 출력 크기가 비슷한 좌표끼리 회전 "+data.counts[2]+"개입니다. 406번에서 답 점수로 평가한 직각 대조는 세 번째 방식입니다.";
+}
+for(const k of ["panel","verb","word","metric","subject","scope","testcase","run"])e(k).addEventListener("change",render);
+plane();render();
+</script></body></html>
