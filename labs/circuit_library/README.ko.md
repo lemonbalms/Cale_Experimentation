@@ -1,5 +1,9 @@
 # 회로 도서관 실험
 
+**[경쟁 글자의 신호가 전달되는 경로](experiments/cale/PIVOT_CARRY.md)**　34층 18·19번 헤드에 경쟁 글자 신호를 섞었다. 후속 출력 11개를 고정해도 상대 점수 변화가 88.8%와 89.1% 남았다. 모든 조건에서 원래 글자가 768/768회 1위였다. [문항 비교](experiments/cale/pivot-rival.html) · [재현 방법](REPRODUCE.md#which-rival-and-which-path)
+
+**[두 헤드의 제거와 교환](experiments/cale/PIVOT_SPLIT.md)**　새 목록에서 두 헤드의 신호를 교환하면 짝 글자의 상대 점수가 올랐다. [두 신호의 평균](experiments/cale/PIVOT_MIDPOINT.md)과 [네 후보의 비교](experiments/cale/PIVOT_QUARTET.md)로 정답 우위의 변화와 어떤 글자가 유리해졌는지를 구분했다. [문항 비교](experiments/cale/pivot-split.html) · [재현 방법](REPRODUCE.md#layer-34-block-removal-and-natural-exchange)
+
 **[34층의 상태 읽기와 네 헤드](experiments/cale/PIVOT_CONDUIT.md)**　네 헤드로 개입에 따른 점수 변화 대부분이 전달됐다. 평상시 해당 출력 열을 제거해도 마지막 글자는 384/384회 정답이었다. [문항 비교](experiments/cale/pivot-conduit.html) · [재현 방법](REPRODUCE.md#layer-34-heads-and-projection-columns)
 
 **[신호 강도와 34층의 전달 시점](experiments/cale/PIVOT_STRIDE.md)**　다섯 층의 신호를 바꾼 상태에서 34층의 즉시 전달이 상대 점수에 영향을 줬다. 여섯 층의 강한 조작은 마지막 글자 답을 359/384회 짝으로 바꾸고 첫 글자 정답을 97/384회 잃었다. [문항 비교](experiments/cale/pivot-stride.html) · [재현 방법](REPRODUCE.md#dose-and-downstream-reads)

@@ -1,0 +1,4903 @@
+{
+  "plan": "ee1dfcd33d097470c90f26618ac52c3c5ab4211f1d544e13c1ccf1c8b9cc3f04",
+  "family": 512,
+  "hashes": {
+    "last": {
+      "pivot-346/quartet-0.json": "10802da812201f072e4dbc6995682b5c165086b8a3838b91d1922e2c4c985b88",
+      "pivot-346/quartet-1.json": "0a3d66305ab7e6b8d28935de1c19bdb60fdf4c7b5c6f4bc82425dc7f50670662",
+      "pivot-346/quartet-2.json": "0c091f00e1083e61f763729f3a92652fa31c787dd9b341c624f7acee7d4bce4e"
+    },
+    "first": {
+      "pivot-348/quartet-0.json": "686c7e25a7e28b27282ac58bc8b5cea4e64e1a5d6e05e1e7815eb67376830d2e",
+      "pivot-348/quartet-1.json": "930a7920a3911183bb7c19b334c4cb3f68bd231989d92ce063cfbcde122c94f7",
+      "pivot-348/quartet-2.json": "bb05c45611501679599928e0cc1e21f970659c52d2864e0b44e7e0e93818a121"
+    }
+  },
+  "cohorts": {
+    "A": {
+      "audit": {
+        "last": {
+          "gate": {
+            "clean": [
+              {
+                "sides": [
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      11.713541666666666,
+                      10.885416666666666,
+                      10.489583333333334,
+                      10.8125
+                    ],
+                    "pass": true
+                  },
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      11.526041666666666,
+                      11.604166666666666,
+                      10.354166666666666,
+                      10.552083333333334
+                    ],
+                    "pass": true
+                  }
+                ],
+                "pass": true
+              },
+              {
+                "sides": [
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      11.614583333333334,
+                      11.380208333333334,
+                      10.40625,
+                      10.895833333333334
+                    ],
+                    "pass": true
+                  },
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      10.947916666666666,
+                      11.276041666666666,
+                      10.135416666666666,
+                      10.395833333333334
+                    ],
+                    "pass": true
+                  }
+                ],
+                "pass": true
+              }
+            ],
+            "natural": [
+              {
+                "sides": [
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      11.71875,
+                      10.895833333333334,
+                      10.552083333333334,
+                      10.760416666666666
+                    ],
+                    "pass": true
+                  },
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      11.505208333333334,
+                      11.614583333333334,
+                      10.25,
+                      10.494791666666666
+                    ],
+                    "pass": true
+                  }
+                ],
+                "pass": true
+              },
+              {
+                "sides": [
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      11.59375,
+                      11.322916666666666,
+                      10.401041666666666,
+                      10.90625
+                    ],
+                    "pass": true
+                  },
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      11.041666666666666,
+                      11.244791666666666,
+                      10.119791666666666,
+                      10.458333333333334
+                    ],
+                    "pass": true
+                  }
+                ],
+                "pass": true
+              }
+            ]
+          },
+          "geometry": {
+            "missing": 0,
+            "mean": {
+              "clean": 0.0,
+              "with1": 1.199542345944792,
+              "with2": 1.204609024648865,
+              "with3": 1.1994683952070773,
+              "without1": 2.082685708999634,
+              "without2": 2.0755785067255297,
+              "without3": 2.0836244203771153,
+              "center": 1.4698243814830978,
+              "zero": 3.636577356606722,
+              "ctrl1": 0.584997316589579,
+              "ctrl2": 0.587193304595227,
+              "ctrl3": 0.5849489852941284,
+              "ctrl.center": 0.7170097186074903,
+              "ctrl.zero": 2.1518657340978584,
+              "rivals": 1.9596605313320954,
+              "undo": 0.0
+            },
+            "min_partner_change": 0.3854806125164032
+          },
+          "scores": {
+            "clean": {
+              "gap": 10.936848958333334,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.92236328125
+            },
+            "with1": {
+              "gap": 10.931315104166666,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.803168402777777
+            },
+            "with2": {
+              "gap": 10.915852864583334,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.809950086805555
+            },
+            "with3": {
+              "gap": 10.9228515625,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.804633246527779
+            },
+            "without1": {
+              "gap": 10.877115885416666,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.661078559027779
+            },
+            "without2": {
+              "gap": 10.892903645833334,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.659450954861112
+            },
+            "without3": {
+              "gap": 10.889322916666666,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.659071180555555
+            },
+            "center": {
+              "gap": 10.90625,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.737521701388888
+            },
+            "zero": {
+              "gap": 11.416341145833334,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -14.462239583333334
+            },
+            "ctrl1": {
+              "gap": 10.943033854166666,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.93603515625
+            },
+            "ctrl2": {
+              "gap": 10.9345703125,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.931315104166666
+            },
+            "ctrl3": {
+              "gap": 10.9365234375,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.923122829861109
+            },
+            "ctrl.center": {
+              "gap": 10.945638020833334,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.939995659722221
+            },
+            "ctrl.zero": {
+              "gap": 10.8681640625,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.868543836805557
+            },
+            "rivals": {
+              "gap": 10.878255208333334,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.656412760416666
+            },
+            "undo": {
+              "gap": 10.936848958333334,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.92236328125
+            },
+            "natural": {
+              "gap": 10.930013020833334,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.927571614583334
+            }
+          }
+        },
+        "first": {
+          "gate": {
+            "clean": [
+              {
+                "sides": [
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      6.463541666666667,
+                      6.473958333333333,
+                      6.875,
+                      6.744791666666667
+                    ],
+                    "pass": true
+                  },
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      6.442708333333333,
+                      6.161458333333333,
+                      6.447916666666667,
+                      6.739583333333333
+                    ],
+                    "pass": true
+                  }
+                ],
+                "pass": true
+              },
+              {
+                "sides": [
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      6.59375,
+                      6.526041666666667,
+                      6.739583333333333,
+                      6.411458333333333
+                    ],
+                    "pass": true
+                  },
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      6.380208333333333,
+                      6.53125,
+                      7.026041666666667,
+                      6.604166666666667
+                    ],
+                    "pass": true
+                  }
+                ],
+                "pass": true
+              }
+            ],
+            "natural": [
+              {
+                "sides": [
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      6.458333333333333,
+                      6.416666666666667,
+                      6.911458333333333,
+                      6.578125
+                    ],
+                    "pass": true
+                  },
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      6.4375,
+                      6.09375,
+                      6.40625,
+                      6.78125
+                    ],
+                    "pass": true
+                  }
+                ],
+                "pass": true
+              },
+              {
+                "sides": [
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      6.557291666666667,
+                      6.614583333333333,
+                      6.765625,
+                      6.463541666666667
+                    ],
+                    "pass": true
+                  },
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      6.375,
+                      6.505208333333333,
+                      6.994791666666667,
+                      6.640625
+                    ],
+                    "pass": true
+                  }
+                ],
+                "pass": true
+              }
+            ]
+          },
+          "geometry": {
+            "missing": 0,
+            "mean": {
+              "clean": 0.0,
+              "with1": 0.5967007300350815,
+              "with2": 0.5952666297089309,
+              "with3": 0.5967930787398169,
+              "without1": 1.0306055199665327,
+              "without2": 1.0344970220079024,
+              "without3": 1.0325744633252423,
+              "center": 0.7304312665170679,
+              "zero": 3.313539412493507,
+              "ctrl1": 0.4980471037949125,
+              "ctrl2": 0.49795761168934405,
+              "ctrl3": 0.49805025570094585,
+              "ctrl.center": 0.6097294650195787,
+              "ctrl.zero": 2.121424145065248,
+              "rivals": 0.973617239544789,
+              "undo": 0.0
+            },
+            "min_partner_change": 0.2981185019016266
+          },
+          "scores": {
+            "clean": {
+              "gap": 6.572591145833333,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -1.8996310763888886
+            },
+            "with1": {
+              "gap": 6.56640625,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -1.8863932291666667
+            },
+            "with2": {
+              "gap": 6.573893229166667,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -1.8898654513888886
+            },
+            "with3": {
+              "gap": 6.565755208333333,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -1.8805881076388886
+            },
+            "without1": {
+              "gap": 6.5576171875,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -1.8746202256944446
+            },
+            "without2": {
+              "gap": 6.567057291666667,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -1.8740234375
+            },
+            "without3": {
+              "gap": 6.565104166666667,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -1.878716362847222
+            },
+            "center": {
+              "gap": 6.572916666666667,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -1.879204644097222
+            },
+            "zero": {
+              "gap": 6.707682291666667,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -2.001356336805556
+            },
+            "ctrl1": {
+              "gap": 6.563802083333333,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -1.899468315972222
+            },
+            "ctrl2": {
+              "gap": 6.577473958333333,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -1.905056423611111
+            },
+            "ctrl3": {
+              "gap": 6.563802083333333,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -1.9122178819444444
+            },
+            "ctrl.center": {
+              "gap": 6.575846354166667,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -1.9073893229166667
+            },
+            "ctrl.zero": {
+              "gap": 6.516927083333333,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -1.9185655381944446
+            },
+            "rivals": {
+              "gap": 6.559244791666667,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -1.8766818576388886
+            },
+            "undo": {
+              "gap": 6.572591145833333,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -1.8996310763888886
+            },
+            "natural": {
+              "gap": 6.5625,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -1.9037000868055554
+            }
+          }
+        }
+      },
+      "tests": {
+        "last.included.margin": {
+          "mean": 0.37757704,
+          "threshold": 0,
+          "panels": [
+            0.372612847,
+            0.370876736,
+            0.39203559,
+            0.374782986
+          ],
+          "lower": [
+            0.348687066,
+            0.348714193
+          ],
+          "pass": true
+        },
+        "first.included.margin": {
+          "mean": 0.010633681,
+          "threshold": 0,
+          "panels": [
+            0.008572049,
+            0.025390625,
+            0.001736111,
+            0.006835938
+          ],
+          "lower": [
+            -0.001654731,
+            -0.001980252
+          ],
+          "pass": false
+        },
+        "cue.included.margin": {
+          "mean": 0.366943359,
+          "threshold": 0,
+          "panels": [
+            0.364040799,
+            0.345486111,
+            0.390299479,
+            0.367947049
+          ],
+          "lower": [
+            0.334011502,
+            0.334147135
+          ],
+          "pass": true
+        },
+        "last.excluded.margin": {
+          "mean": 0.383409288,
+          "threshold": 0,
+          "panels": [
+            0.380099826,
+            0.376519097,
+            0.404079861,
+            0.372938368
+          ],
+          "lower": [
+            0.351019965,
+            0.351453993
+          ],
+          "pass": true
+        },
+        "first.excluded.margin": {
+          "mean": 0.012532552,
+          "threshold": 0,
+          "panels": [
+            0.011284722,
+            0.003797743,
+            0.019097222,
+            0.015950521
+          ],
+          "lower": [
+            8.138e-05,
+            -2.7127e-05
+          ],
+          "pass": false
+        },
+        "cue.excluded.margin": {
+          "mean": 0.370876736,
+          "threshold": 0,
+          "panels": [
+            0.368815104,
+            0.372721354,
+            0.384982639,
+            0.356987847
+          ],
+          "lower": [
+            0.33460829,
+            0.333957248
+          ],
+          "pass": true
+        },
+        "last.adjusted.margin": {
+          "mean": 0.383707682,
+          "threshold": 0,
+          "panels": [
+            0.373806424,
+            0.378038194,
+            0.401367188,
+            0.381618924
+          ],
+          "lower": [
+            0.356608073,
+            0.356174045
+          ],
+          "pass": true
+        },
+        "first.adjusted.margin": {
+          "mean": 0.009440104,
+          "threshold": 0,
+          "panels": [
+            -0.004665799,
+            0.026475694,
+            0.00390625,
+            0.012044271
+          ],
+          "lower": [
+            -0.007703993,
+            -0.007866753
+          ],
+          "pass": false
+        },
+        "cue.adjusted.margin": {
+          "mean": 0.374267578,
+          "threshold": 0,
+          "panels": [
+            0.378472222,
+            0.3515625,
+            0.397460938,
+            0.369574653
+          ],
+          "lower": [
+            0.339952257,
+            0.340115017
+          ],
+          "pass": true
+        },
+        "last.contrast.margin": {
+          "mean": 0.760986328,
+          "threshold": 0,
+          "panels": [
+            0.752712674,
+            0.747395833,
+            0.796115451,
+            0.747721354
+          ],
+          "lower": [
+            0.701063368,
+            0.70195855
+          ],
+          "pass": true
+        },
+        "first.contrast.margin": {
+          "mean": 0.023166233,
+          "threshold": 0,
+          "panels": [
+            0.019856771,
+            0.029188368,
+            0.020833333,
+            0.022786458
+          ],
+          "lower": [
+            0.00398763,
+            0.00382487
+          ],
+          "pass": true
+        },
+        "cue.contrast.margin": {
+          "mean": 0.737820095,
+          "threshold": 0,
+          "panels": [
+            0.732855903,
+            0.718207465,
+            0.775282118,
+            0.724934896
+          ],
+          "lower": [
+            0.672390408,
+            0.672173394
+          ],
+          "pass": true
+        },
+        "last.zero.natural.margin": {
+          "mean": 0.486328125,
+          "threshold": 0,
+          "panels": [
+            0.43359375,
+            0.475260417,
+            0.48046875,
+            0.555989583
+          ],
+          "lower": [
+            0.405598958,
+            0.406901042
+          ],
+          "pass": true
+        },
+        "first.zero.natural.margin": {
+          "mean": 0.145182292,
+          "threshold": 0,
+          "panels": [
+            0.17578125,
+            0.131510417,
+            0.171875,
+            0.1015625
+          ],
+          "lower": [
+            0.043619792,
+            0.041666667
+          ],
+          "pass": true
+        },
+        "last.rivals.lead.margin": {
+          "mean": 0.027994792,
+          "threshold": 0,
+          "panels": [
+            0.03125,
+            0.022135417,
+            0.041666667,
+            0.016927083
+          ],
+          "lower": [
+            -0.006184896,
+            -0.005859375
+          ],
+          "pass": false
+        },
+        "first.rivals.lead.margin": {
+          "mean": 0.013671875,
+          "threshold": 0,
+          "panels": [
+            0.0078125,
+            -0.014322917,
+            0.022135417,
+            0.0390625
+          ],
+          "lower": [
+            -0.017903646,
+            -0.017252604
+          ],
+          "pass": false
+        },
+        "last.rivals.relative.margin": {
+          "mean": 0.081108941,
+          "threshold": 0,
+          "panels": [
+            0.0859375,
+            0.110894097,
+            0.078342014,
+            0.049262153
+          ],
+          "lower": [
+            0.047851563,
+            0.048394097
+          ],
+          "pass": true
+        },
+        "first.rivals.relative.margin": {
+          "mean": 0.002522786,
+          "threshold": 0,
+          "panels": [
+            0.009331597,
+            -0.011393229,
+            0.005425347,
+            0.006727431
+          ],
+          "lower": [
+            -0.018229167,
+            -0.017903646
+          ],
+          "pass": false
+        },
+        "last.above_outside.margin": {
+          "mean": 0.129199712,
+          "threshold": 0,
+          "panels": [
+            0.174558081,
+            0.102213542,
+            0.144442472,
+            0.095584754
+          ],
+          "lower": [
+            0.09891641,
+            0.099098899
+          ],
+          "pass": true
+        },
+        "first.above_outside.margin": {
+          "mean": 0.053503788,
+          "threshold": 0,
+          "panels": [
+            0.044211648,
+            0.057360717,
+            0.096946023,
+            0.015496765
+          ],
+          "lower": [
+            0.014448686,
+            0.014520202
+          ],
+          "pass": true
+        },
+        "last.outside_above_own.margin": {
+          "mean": 0.59551817,
+          "threshold": 0,
+          "panels": [
+            0.583688447,
+            0.608072917,
+            0.566495028,
+            0.623816288
+          ],
+          "lower": [
+            0.53396514,
+            0.534290661
+          ],
+          "pass": true
+        },
+        "first.outside_above_own.margin": {
+          "mean": 0.068647905,
+          "threshold": 0,
+          "panels": [
+            0.097064394,
+            0.053858902,
+            0.056048769,
+            0.067619555
+          ],
+          "lower": [
+            0.022623698,
+            0.022446141
+          ],
+          "pass": true
+        },
+        "last.center.lead.margin": {
+          "mean": 0.510091146,
+          "threshold": 0,
+          "panels": [
+            0.46875,
+            0.479166667,
+            0.505208333,
+            0.587239583
+          ],
+          "lower": [
+            0.416992188,
+            0.416015625
+          ],
+          "pass": true
+        },
+        "first.center.lead.margin": {
+          "mean": 0.134765625,
+          "threshold": 0,
+          "panels": [
+            0.153645833,
+            0.115885417,
+            0.166666667,
+            0.102864583
+          ],
+          "lower": [
+            0.038085938,
+            0.036783854
+          ],
+          "pass": true
+        },
+        "cue.center.lead.margin": {
+          "mean": 0.375325521,
+          "threshold": 0,
+          "panels": [
+            0.315104167,
+            0.36328125,
+            0.338541667,
+            0.484375
+          ],
+          "lower": [
+            0.2578125,
+            0.259440104
+          ],
+          "pass": true
+        },
+        "last.center.lead.over.margin": {
+          "mean": 0.587565104,
+          "threshold": 0,
+          "panels": [
+            0.545572917,
+            0.536458333,
+            0.60546875,
+            0.662760417
+          ],
+          "lower": [
+            0.478841146,
+            0.478841146
+          ],
+          "pass": true
+        },
+        "first.center.lead.over.margin": {
+          "mean": 0.193684896,
+          "threshold": 0,
+          "panels": [
+            0.208333333,
+            0.1796875,
+            0.217447917,
+            0.169270833
+          ],
+          "lower": [
+            0.090820312,
+            0.091796875
+          ],
+          "pass": true
+        },
+        "cue.center.lead.over.margin": {
+          "mean": 0.393880208,
+          "threshold": 0,
+          "panels": [
+            0.337239583,
+            0.356770833,
+            0.388020833,
+            0.493489583
+          ],
+          "lower": [
+            0.261067708,
+            0.261067708
+          ],
+          "pass": true
+        },
+        "last.center.relative.margin": {
+          "mean": 0.724717882,
+          "threshold": 0,
+          "panels": [
+            0.758246528,
+            0.710286458,
+            0.7109375,
+            0.719401042
+          ],
+          "lower": [
+            0.660861545,
+            0.661458333
+          ],
+          "pass": true
+        },
+        "first.center.relative.margin": {
+          "mean": 0.122151693,
+          "threshold": 0,
+          "panels": [
+            0.141276042,
+            0.111219618,
+            0.152994792,
+            0.083116319
+          ],
+          "lower": [
+            0.06882053,
+            0.068793403
+          ],
+          "pass": true
+        },
+        "cue.center.relative.margin": {
+          "mean": 0.602566189,
+          "threshold": 0,
+          "panels": [
+            0.616970486,
+            0.59906684,
+            0.557942708,
+            0.636284722
+          ],
+          "lower": [
+            0.523111979,
+            0.524441189
+          ],
+          "pass": true
+        },
+        "last.center.relative.over.margin": {
+          "mean": 0.796169705,
+          "threshold": 0,
+          "panels": [
+            0.836154514,
+            0.768446181,
+            0.800564236,
+            0.779513889
+          ],
+          "lower": [
+            0.715277778,
+            0.71609158
+          ],
+          "pass": true
+        },
+        "first.center.relative.over.margin": {
+          "mean": 0.110975477,
+          "threshold": 0,
+          "panels": [
+            0.113064236,
+            0.106011285,
+            0.132161458,
+            0.092664931
+          ],
+          "lower": [
+            0.048936632,
+            0.04828559
+          ],
+          "pass": true
+        },
+        "cue.center.relative.over.margin": {
+          "mean": 0.685194227,
+          "threshold": 0,
+          "panels": [
+            0.723090278,
+            0.662434896,
+            0.668402778,
+            0.686848958
+          ],
+          "lower": [
+            0.585720486,
+            0.586615668
+          ],
+          "pass": true
+        },
+        "last.clean.lead.margin": {
+          "mean": 0.479492188,
+          "threshold": 0,
+          "panels": [
+            0.447916667,
+            0.458333333,
+            0.46484375,
+            0.546875
+          ],
+          "lower": [
+            0.404296875,
+            0.404622396
+          ],
+          "pass": true
+        },
+        "first.clean.lead.margin": {
+          "mean": 0.135091146,
+          "threshold": 0,
+          "panels": [
+            0.162760417,
+            0.115885417,
+            0.169270833,
+            0.092447917
+          ],
+          "lower": [
+            0.0390625,
+            0.040039062
+          ],
+          "pass": true
+        },
+        "last.clean.lead.over.margin": {
+          "mean": 0.548177083,
+          "threshold": 0,
+          "panels": [
+            0.52734375,
+            0.513020833,
+            0.54296875,
+            0.609375
+          ],
+          "lower": [
+            0.470052083,
+            0.471028646
+          ],
+          "pass": true
+        },
+        "first.clean.lead.over.margin": {
+          "mean": 0.190755208,
+          "threshold": 0,
+          "panels": [
+            0.196614583,
+            0.190104167,
+            0.229166667,
+            0.147135417
+          ],
+          "lower": [
+            0.094075521,
+            0.093424479
+          ],
+          "pass": true
+        },
+        "last.clean.relative.margin": {
+          "mean": 0.539876302,
+          "threshold": 0,
+          "panels": [
+            0.583550347,
+            0.549913194,
+            0.498480903,
+            0.527560764
+          ],
+          "lower": [
+            0.481445312,
+            0.481065538
+          ],
+          "pass": true
+        },
+        "first.clean.relative.margin": {
+          "mean": 0.10172526,
+          "threshold": 0,
+          "panels": [
+            0.097005208,
+            0.102864583,
+            0.145616319,
+            0.061414931
+          ],
+          "lower": [
+            0.048068576,
+            0.048014323
+          ],
+          "pass": true
+        },
+        "last.clean.relative.over.margin": {
+          "mean": 0.593695747,
+          "threshold": 0,
+          "panels": [
+            0.659939236,
+            0.583767361,
+            0.557508681,
+            0.573567708
+          ],
+          "lower": [
+            0.529025608,
+            0.529730903
+          ],
+          "pass": true
+        },
+        "first.clean.relative.over.margin": {
+          "mean": 0.082790799,
+          "threshold": 0,
+          "panels": [
+            0.063151042,
+            0.097005208,
+            0.113932292,
+            0.057074653
+          ],
+          "lower": [
+            0.027289497,
+            0.026963976
+          ],
+          "pass": true
+        },
+        "last.included.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.included.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "cue.included.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.excluded.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.excluded.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "cue.excluded.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.adjusted.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.adjusted.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "cue.adjusted.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.contrast.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.contrast.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "cue.contrast.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.zero.natural.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.zero.natural.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.rivals.lead.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.rivals.lead.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.rivals.relative.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.rivals.relative.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.above_outside.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.above_outside.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.outside_above_own.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.outside_above_own.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.center.lead.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.center.lead.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "cue.center.lead.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.center.lead.over.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.center.lead.over.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "cue.center.lead.over.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.center.relative.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.center.relative.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "cue.center.relative.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.center.relative.over.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.center.relative.over.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "cue.center.relative.over.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.clean.lead.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.clean.lead.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.clean.lead.over.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.clean.lead.over.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.clean.relative.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.clean.relative.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.clean.relative.over.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.clean.relative.over.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        }
+      },
+      "denominators": {
+        "last.included.margin": 1,
+        "first.included.margin": 1,
+        "cue.included.margin": 1,
+        "last.excluded.margin": 1,
+        "first.excluded.margin": 1,
+        "cue.excluded.margin": 1,
+        "last.adjusted.margin": 1,
+        "first.adjusted.margin": 1,
+        "cue.adjusted.margin": 1,
+        "last.contrast.margin": 1,
+        "first.contrast.margin": 1,
+        "cue.contrast.margin": 1,
+        "last.zero.natural.margin": 1,
+        "first.zero.natural.margin": 1,
+        "last.rivals.lead.margin": 1,
+        "first.rivals.lead.margin": 1,
+        "last.rivals.relative.margin": 1,
+        "first.rivals.relative.margin": 1,
+        "last.above_outside.margin": 1,
+        "first.above_outside.margin": 1,
+        "last.outside_above_own.margin": 1,
+        "first.outside_above_own.margin": 1,
+        "last.center.lead.margin": 1,
+        "first.center.lead.margin": 1,
+        "cue.center.lead.margin": 1,
+        "last.center.lead.over.margin": 1,
+        "first.center.lead.over.margin": 1,
+        "cue.center.lead.over.margin": 1,
+        "last.center.relative.margin": 1,
+        "first.center.relative.margin": 1,
+        "cue.center.relative.margin": 1,
+        "last.center.relative.over.margin": 1,
+        "first.center.relative.over.margin": 1,
+        "cue.center.relative.over.margin": 1,
+        "last.clean.lead.margin": 1,
+        "first.clean.lead.margin": 1,
+        "last.clean.lead.over.margin": 1,
+        "first.clean.lead.over.margin": 1,
+        "last.clean.relative.margin": 1,
+        "first.clean.relative.margin": 1,
+        "last.clean.relative.over.margin": 1,
+        "first.clean.relative.over.margin": 1,
+        "last.included.wins": 24,
+        "first.included.wins": 24,
+        "cue.included.wins": 24,
+        "last.excluded.wins": 24,
+        "first.excluded.wins": 24,
+        "cue.excluded.wins": 24,
+        "last.adjusted.wins": 24,
+        "first.adjusted.wins": 24,
+        "cue.adjusted.wins": 24,
+        "last.contrast.wins": 24,
+        "first.contrast.wins": 24,
+        "cue.contrast.wins": 24,
+        "last.zero.natural.wins": 4,
+        "first.zero.natural.wins": 4,
+        "last.rivals.lead.wins": 4,
+        "first.rivals.lead.wins": 4,
+        "last.rivals.relative.wins": 12,
+        "first.rivals.relative.wins": 12,
+        "last.above_outside.wins": 264,
+        "first.above_outside.wins": 264,
+        "last.outside_above_own.wins": 88,
+        "first.outside_above_own.wins": 88,
+        "last.center.lead.wins": 4,
+        "first.center.lead.wins": 4,
+        "cue.center.lead.wins": 4,
+        "last.center.lead.over.wins": 4,
+        "first.center.lead.over.wins": 4,
+        "cue.center.lead.over.wins": 4,
+        "last.center.relative.wins": 12,
+        "first.center.relative.wins": 12,
+        "cue.center.relative.wins": 12,
+        "last.center.relative.over.wins": 12,
+        "first.center.relative.over.wins": 12,
+        "cue.center.relative.over.wins": 12,
+        "last.clean.lead.wins": 4,
+        "first.clean.lead.wins": 4,
+        "last.clean.lead.over.wins": 4,
+        "first.clean.lead.over.wins": 4,
+        "last.clean.relative.wins": 12,
+        "first.clean.relative.wins": 12,
+        "last.clean.relative.over.wins": 12,
+        "first.clean.relative.over.wins": 12
+      },
+      "by_receiver": {
+        "last.included.margin": [
+          0.3713107638888889,
+          0.3777126736111111,
+          0.3856336805555556,
+          0.3756510416666667
+        ],
+        "first.included.margin": [
+          0.019205729166666668,
+          0.0003255208333333333,
+          0.00954861111111111,
+          0.013454861111111112
+        ],
+        "cue.included.margin": [
+          0.35210503472222227,
+          0.37738715277777773,
+          0.3760850694444444,
+          0.3621961805555556
+        ],
+        "last.excluded.margin": [
+          0.37944878472222227,
+          0.3912760416666667,
+          0.3860677083333333,
+          0.3768446180555556
+        ],
+        "first.excluded.margin": [
+          0.011393229166666666,
+          0.009765625,
+          0.016818576388888888,
+          0.012152777777777778
+        ],
+        "cue.excluded.margin": [
+          0.3680555555555556,
+          0.3815104166666667,
+          0.3692491319444444,
+          0.36469184027777773
+        ],
+        "last.adjusted.margin": [
+          0.37445746527777773,
+          0.3858506944444444,
+          0.3916015625,
+          0.3829210069444444
+        ],
+        "first.adjusted.margin": [
+          0.017361111111111112,
+          0.006727430555555556,
+          0.010416666666666666,
+          0.0032552083333333335
+        ],
+        "cue.adjusted.margin": [
+          0.3570963541666667,
+          0.3791232638888889,
+          0.3811848958333333,
+          0.3796657986111111
+        ],
+        "last.contrast.margin": [
+          0.7507595486111112,
+          0.7689887152777778,
+          0.7717013888888888,
+          0.7524956597222222
+        ],
+        "first.contrast.margin": [
+          0.030598958333333332,
+          0.010091145833333334,
+          0.0263671875,
+          0.02560763888888889
+        ],
+        "cue.contrast.margin": [
+          0.7201605902777778,
+          0.7588975694444445,
+          0.7453342013888888,
+          0.7268880208333334
+        ],
+        "last.zero.natural.margin": [
+          0.4973958333333333,
+          0.4791666666666667,
+          0.5104166666666666,
+          0.4583333333333333
+        ],
+        "first.zero.natural.margin": [
+          0.17708333333333334,
+          0.140625,
+          0.1171875,
+          0.14583333333333334
+        ],
+        "last.rivals.lead.margin": [
+          0.041666666666666664,
+          0.026041666666666668,
+          0.013020833333333334,
+          0.03125
+        ],
+        "first.rivals.lead.margin": [
+          -0.0026041666666666665,
+          0.018229166666666668,
+          0.03515625,
+          0.00390625
+        ],
+        "last.rivals.relative.margin": [
+          0.08333333333333333,
+          0.091796875,
+          0.08029513888888888,
+          0.06901041666666667
+        ],
+        "first.rivals.relative.margin": [
+          -0.009331597222222222,
+          0.004123263888888889,
+          0.004123263888888889,
+          0.011176215277777778
+        ],
+        "last.above_outside.margin": [
+          0.13871133207070707,
+          0.1236584595959596,
+          0.13176688762626262,
+          0.12266216856060606
+        ],
+        "first.above_outside.margin": [
+          0.059185606060606064,
+          0.060517282196969696,
+          0.060872395833333336,
+          0.033439867424242424
+        ],
+        "last.outside_above_own.margin": [
+          0.5626775568181818,
+          0.5877130681818182,
+          0.6115056818181818,
+          0.6201763731060607
+        ],
+        "first.outside_above_own.margin": [
+          0.09641335227272728,
+          0.044951467803030304,
+          0.08951822916666667,
+          0.043708570075757576
+        ],
+        "last.center.lead.margin": [
+          0.5169270833333334,
+          0.46484375,
+          0.5455729166666666,
+          0.5130208333333334
+        ],
+        "first.center.lead.margin": [
+          0.18098958333333334,
+          0.10546875,
+          0.10546875,
+          0.14713541666666666
+        ],
+        "cue.center.lead.margin": [
+          0.3359375,
+          0.359375,
+          0.4401041666666667,
+          0.3658854166666667
+        ],
+        "last.center.lead.over.margin": [
+          0.59375,
+          0.5169270833333334,
+          0.6432291666666666,
+          0.5963541666666666
+        ],
+        "first.center.lead.over.margin": [
+          0.234375,
+          0.17578125,
+          0.15885416666666666,
+          0.20572916666666666
+        ],
+        "cue.center.lead.over.margin": [
+          0.359375,
+          0.3411458333333333,
+          0.484375,
+          0.390625
+        ],
+        "last.center.relative.margin": [
+          0.7013888888888888,
+          0.7113715277777778,
+          0.7432725694444445,
+          0.7428385416666666
+        ],
+        "first.center.relative.margin": [
+          0.15559895833333334,
+          0.10546875,
+          0.150390625,
+          0.0771484375
+        ],
+        "cue.center.relative.margin": [
+          0.5457899305555556,
+          0.6059027777777778,
+          0.5928819444444444,
+          0.6656901041666666
+        ],
+        "last.center.relative.over.margin": [
+          0.7777777777777778,
+          0.779296875,
+          0.806640625,
+          0.8209635416666666
+        ],
+        "first.center.relative.over.margin": [
+          0.1408420138888889,
+          0.09700520833333333,
+          0.13997395833333334,
+          0.06608072916666667
+        ],
+        "cue.center.relative.over.margin": [
+          0.636935763888889,
+          0.6822916666666666,
+          0.6666666666666666,
+          0.7548828125
+        ],
+        "last.clean.lead.margin": [
+          0.50390625,
+          0.4361979166666667,
+          0.4921875,
+          0.4856770833333333
+        ],
+        "first.clean.lead.margin": [
+          0.12890625,
+          0.12239583333333333,
+          0.14973958333333334,
+          0.13932291666666666
+        ],
+        "last.clean.lead.over.margin": [
+          0.5677083333333334,
+          0.48828125,
+          0.59375,
+          0.54296875
+        ],
+        "first.clean.lead.over.margin": [
+          0.1953125,
+          0.17317708333333334,
+          0.18489583333333334,
+          0.20963541666666666
+        ],
+        "last.clean.relative.margin": [
+          0.5345052083333334,
+          0.5364583333333334,
+          0.5258246527777778,
+          0.562717013888889
+        ],
+        "first.clean.relative.margin": [
+          0.15082465277777776,
+          0.11371527777777778,
+          0.11219618055555557,
+          0.030164930555555556
+        ],
+        "last.clean.relative.over.margin": [
+          0.6019965277777778,
+          0.5772569444444444,
+          0.5826822916666666,
+          0.6128472222222222
+        ],
+        "first.clean.relative.over.margin": [
+          0.1252170138888889,
+          0.07921006944444445,
+          0.10590277777777778,
+          0.020833333333333332
+        ],
+        "last.included.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.included.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cue.included.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.excluded.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.excluded.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cue.excluded.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.adjusted.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.adjusted.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cue.adjusted.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.contrast.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.contrast.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cue.contrast.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.zero.natural.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.zero.natural.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.rivals.lead.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.rivals.lead.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.rivals.relative.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.rivals.relative.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.above_outside.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.above_outside.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.outside_above_own.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.outside_above_own.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.center.lead.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.center.lead.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cue.center.lead.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.center.lead.over.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.center.lead.over.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cue.center.lead.over.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.center.relative.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.center.relative.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cue.center.relative.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.center.relative.over.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.center.relative.over.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cue.center.relative.over.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.clean.lead.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.clean.lead.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.clean.lead.over.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.clean.lead.over.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.clean.relative.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.clean.relative.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.clean.relative.over.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.clean.relative.over.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "verdict": {
+        "valid": true,
+        "identity.margin": true,
+        "cue.identity.margin": true,
+        "penalty.margin": true,
+        "cue.penalty.margin": true,
+        "above_outside.margin": true,
+        "outside_above_own.margin": true,
+        "rivals.lead.margin": false,
+        "rivals.relative.margin": true,
+        "identity.wins": false,
+        "cue.identity.wins": false,
+        "penalty.wins": false,
+        "cue.penalty.wins": false,
+        "above_outside.wins": false,
+        "outside_above_own.wins": false,
+        "rivals.lead.wins": false,
+        "rivals.relative.wins": false
+      }
+    },
+    "B": {
+      "audit": {
+        "last": {
+          "gate": {
+            "clean": [
+              {
+                "sides": [
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      10.947916666666666,
+                      11.182291666666666,
+                      11.239583333333334,
+                      10.744791666666666
+                    ],
+                    "pass": true
+                  },
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      11.234375,
+                      10.78125,
+                      10.9375,
+                      11.260416666666666
+                    ],
+                    "pass": true
+                  }
+                ],
+                "pass": true
+              },
+              {
+                "sides": [
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      10.708333333333334,
+                      10.515625,
+                      10.942708333333334,
+                      10.994791666666666
+                    ],
+                    "pass": true
+                  },
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      10.848958333333334,
+                      10.671875,
+                      10.71875,
+                      10.979166666666666
+                    ],
+                    "pass": true
+                  }
+                ],
+                "pass": true
+              }
+            ],
+            "natural": [
+              {
+                "sides": [
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      10.979166666666666,
+                      11.151041666666666,
+                      11.244791666666666,
+                      10.848958333333334
+                    ],
+                    "pass": true
+                  },
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      11.192708333333334,
+                      10.755208333333334,
+                      10.96875,
+                      11.177083333333334
+                    ],
+                    "pass": true
+                  }
+                ],
+                "pass": true
+              },
+              {
+                "sides": [
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      10.692708333333334,
+                      10.484375,
+                      10.958333333333334,
+                      11.020833333333334
+                    ],
+                    "pass": true
+                  },
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      10.838541666666666,
+                      10.65625,
+                      10.640625,
+                      10.947916666666666
+                    ],
+                    "pass": true
+                  }
+                ],
+                "pass": true
+              }
+            ]
+          },
+          "geometry": {
+            "missing": 0,
+            "mean": {
+              "clean": 0.0,
+              "with1": 1.1771487204047542,
+              "with2": 1.1803915059814851,
+              "with3": 1.1770811102663477,
+              "without1": 2.0421446009228625,
+              "without2": 2.037458261164526,
+              "without3": 2.042184970341623,
+              "center": 1.4417168898507953,
+              "zero": 3.513919080297152,
+              "ctrl1": 0.5890683216663698,
+              "ctrl2": 0.5893583598857125,
+              "ctrl3": 0.5889504929073155,
+              "ctrl.center": 0.721273041718329,
+              "ctrl.zero": 2.125662835625311,
+              "rivals": 1.9220677968114614,
+              "undo": 0.0
+            },
+            "min_partner_change": 0.37819918990135193
+          },
+          "scores": {
+            "clean": {
+              "gap": 10.919270833333334,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.786729600694443
+            },
+            "with1": {
+              "gap": 10.887044270833334,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.6435546875
+            },
+            "with2": {
+              "gap": 10.8876953125,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.634548611111109
+            },
+            "with3": {
+              "gap": 10.885091145833334,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.637966579861112
+            },
+            "without1": {
+              "gap": 10.857096354166666,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.488498263888891
+            },
+            "without2": {
+              "gap": 10.8369140625,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.480685763888891
+            },
+            "without3": {
+              "gap": 10.8544921875,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.48388671875
+            },
+            "center": {
+              "gap": 10.878255208333334,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.565212673611109
+            },
+            "zero": {
+              "gap": 11.412109375,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -14.31201171875
+            },
+            "ctrl1": {
+              "gap": 10.91796875,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.794325086805555
+            },
+            "ctrl2": {
+              "gap": 10.904296875,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.781792534722221
+            },
+            "ctrl3": {
+              "gap": 10.914713541666666,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.790798611111109
+            },
+            "ctrl.center": {
+              "gap": 10.923502604166666,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.803493923611112
+            },
+            "ctrl.zero": {
+              "gap": 10.835286458333334,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.721137152777779
+            },
+            "rivals": {
+              "gap": 10.864583333333334,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.49365234375
+            },
+            "undo": {
+              "gap": 10.919270833333334,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.786729600694443
+            },
+            "natural": {
+              "gap": 10.909830729166666,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -13.779676649305555
+            }
+          }
+        },
+        "first": {
+          "gate": {
+            "clean": [
+              {
+                "sides": [
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      5.890625,
+                      5.635416666666667,
+                      6.502604166666667,
+                      5.890625
+                    ],
+                    "pass": true
+                  },
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      6.020833333333333,
+                      5.895833333333333,
+                      6.255208333333333,
+                      6.114583333333333
+                    ],
+                    "pass": true
+                  }
+                ],
+                "pass": true
+              },
+              {
+                "sides": [
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      6.135416666666667,
+                      5.510416666666667,
+                      6.614583333333333,
+                      6.005208333333333
+                    ],
+                    "pass": true
+                  },
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      5.947916666666667,
+                      5.692708333333333,
+                      6.5,
+                      5.739583333333333
+                    ],
+                    "pass": true
+                  }
+                ],
+                "pass": true
+              }
+            ],
+            "natural": [
+              {
+                "sides": [
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      5.885416666666667,
+                      5.598958333333333,
+                      6.520833333333333,
+                      5.84375
+                    ],
+                    "pass": true
+                  },
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      5.994791666666667,
+                      5.953125,
+                      6.34375,
+                      6.072916666666667
+                    ],
+                    "pass": true
+                  }
+                ],
+                "pass": true
+              },
+              {
+                "sides": [
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      6.109375,
+                      5.552083333333333,
+                      6.6875,
+                      6.005208333333333
+                    ],
+                    "pass": true
+                  },
+                  {
+                    "wins": 96,
+                    "blocks": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "gap": [
+                      5.984375,
+                      5.692708333333333,
+                      6.544270833333333,
+                      5.739583333333333
+                    ],
+                    "pass": true
+                  }
+                ],
+                "pass": true
+              }
+            ]
+          },
+          "geometry": {
+            "missing": 0,
+            "mean": {
+              "clean": 0.0,
+              "with1": 0.6019116071208069,
+              "with2": 0.5895377595443279,
+              "with3": 0.6019969680346549,
+              "without1": 1.0287610169810553,
+              "without2": 1.0486433237480621,
+              "without3": 1.0280396225862205,
+              "center": 0.7321065667395791,
+              "zero": 3.293149103100101,
+              "ctrl1": 0.5184542154117177,
+              "ctrl2": 0.5122686033913245,
+              "ctrl3": 0.5184548327233642,
+              "ctrl.center": 0.6322708950998882,
+              "ctrl.zero": 2.1808068503936133,
+              "rivals": 0.9758916407202681,
+              "undo": 0.0
+            },
+            "min_partner_change": 0.30302390456199646
+          },
+          "scores": {
+            "clean": {
+              "gap": 6.02197265625,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -2.330322265625
+            },
+            "with1": {
+              "gap": 6.030598958333333,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -2.3186848958333335
+            },
+            "with2": {
+              "gap": 6.021158854166667,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -2.316514756944444
+            },
+            "with3": {
+              "gap": 6.017903645833333,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -2.317437065972222
+            },
+            "without1": {
+              "gap": 6.040364583333333,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -2.297498914930556
+            },
+            "without2": {
+              "gap": 6.022298177083333,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -2.313096788194444
+            },
+            "without3": {
+              "gap": 6.041666666666667,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -2.307101779513889
+            },
+            "center": {
+              "gap": 6.03564453125,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -2.3072374131944446
+            },
+            "zero": {
+              "gap": 6.113606770833333,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -2.4591742621527777
+            },
+            "ctrl1": {
+              "gap": 6.025553385416667,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -2.3223470052083335
+            },
+            "ctrl2": {
+              "gap": 6.014485677083333,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -2.326416015625
+            },
+            "ctrl3": {
+              "gap": 6.031087239583333,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -2.3294270833333335
+            },
+            "ctrl.center": {
+              "gap": 6.037272135416667,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -2.3259819878472223
+            },
+            "ctrl.zero": {
+              "gap": 5.961100260416667,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -2.3340928819444446
+            },
+            "rivals": {
+              "gap": 6.02685546875,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -2.307101779513889
+            },
+            "undo": {
+              "gap": 6.02197265625,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -2.330322265625
+            },
+            "natural": {
+              "gap": 6.033040364583333,
+              "correct": 384,
+              "ties": 0,
+              "rival_wins": 0,
+              "relative": -2.3172200520833335
+            }
+          }
+        }
+      },
+      "tests": {
+        "last.included.margin": {
+          "mean": 0.384467231,
+          "threshold": 0,
+          "panels": [
+            0.374240451,
+            0.406575521,
+            0.368706597,
+            0.388346354
+          ],
+          "lower": [
+            0.356092665,
+            0.355875651
+          ],
+          "pass": true
+        },
+        "first.included.margin": {
+          "mean": 0.008789062,
+          "threshold": 0,
+          "panels": [
+            0.002929688,
+            0.00922309,
+            0.00249566,
+            0.020507812
+          ],
+          "lower": [
+            -0.00531684,
+            -0.00523546
+          ],
+          "pass": false
+        },
+        "cue.included.margin": {
+          "mean": 0.375678168,
+          "threshold": 0,
+          "panels": [
+            0.371310764,
+            0.397352431,
+            0.366210938,
+            0.367838542
+          ],
+          "lower": [
+            0.343478733,
+            0.343288845
+          ],
+          "pass": true
+        },
+        "last.excluded.margin": {
+          "mean": 0.392605252,
+          "threshold": 0,
+          "panels": [
+            0.387803819,
+            0.41265191,
+            0.377278646,
+            0.392686632
+          ],
+          "lower": [
+            0.361246745,
+            0.361409505
+          ],
+          "pass": true
+        },
+        "first.excluded.margin": {
+          "mean": 0.003879123,
+          "threshold": 0,
+          "panels": [
+            -0.000976563,
+            0.00531684,
+            -0.006727431,
+            0.017903646
+          ],
+          "lower": [
+            -0.01171875,
+            -0.01180013
+          ],
+          "pass": false
+        },
+        "cue.excluded.margin": {
+          "mean": 0.388726128,
+          "threshold": 0,
+          "panels": [
+            0.388780382,
+            0.407335069,
+            0.384006076,
+            0.374782986
+          ],
+          "lower": [
+            0.354790582,
+            0.354654948
+          ],
+          "pass": true
+        },
+        "last.adjusted.margin": {
+          "mean": 0.388264974,
+          "threshold": 0,
+          "panels": [
+            0.382486979,
+            0.410698785,
+            0.3671875,
+            0.392686632
+          ],
+          "lower": [
+            0.35945638,
+            0.359320747
+          ],
+          "pass": true
+        },
+        "first.adjusted.margin": {
+          "mean": 0.012369792,
+          "threshold": 0,
+          "panels": [
+            0.002278646,
+            0.019639757,
+            0.005750868,
+            0.021809896
+          ],
+          "lower": [
+            -0.007676866,
+            -0.008110894
+          ],
+          "pass": false
+        },
+        "cue.adjusted.margin": {
+          "mean": 0.375895182,
+          "threshold": 0,
+          "panels": [
+            0.380208333,
+            0.391059028,
+            0.361436632,
+            0.370876736
+          ],
+          "lower": [
+            0.337809245,
+            0.33835178
+          ],
+          "pass": true
+        },
+        "last.contrast.margin": {
+          "mean": 0.777072483,
+          "threshold": 0,
+          "panels": [
+            0.762044271,
+            0.819227431,
+            0.745985243,
+            0.781032986
+          ],
+          "lower": [
+            0.718478733,
+            0.71891276
+          ],
+          "pass": true
+        },
+        "first.contrast.margin": {
+          "mean": 0.012668186,
+          "threshold": 0,
+          "panels": [
+            0.001953125,
+            0.014539931,
+            -0.004231771,
+            0.038411458
+          ],
+          "lower": [
+            -0.012152778,
+            -0.011664497
+          ],
+          "pass": false
+        },
+        "cue.contrast.margin": {
+          "mean": 0.764404297,
+          "threshold": 0,
+          "panels": [
+            0.760091146,
+            0.8046875,
+            0.750217014,
+            0.742621528
+          ],
+          "lower": [
+            0.701822917,
+            0.702419705
+          ],
+          "pass": true
+        },
+        "last.zero.natural.margin": {
+          "mean": 0.502278646,
+          "threshold": 0,
+          "panels": [
+            0.548177083,
+            0.490885417,
+            0.493489583,
+            0.4765625
+          ],
+          "lower": [
+            0.427408854,
+            0.427408854
+          ],
+          "pass": true
+        },
+        "first.zero.natural.margin": {
+          "mean": 0.080566406,
+          "threshold": 0,
+          "panels": [
+            0.01171875,
+            0.104166667,
+            0.095703125,
+            0.110677083
+          ],
+          "lower": [
+            -0.008138021,
+            -0.007486979
+          ],
+          "pass": false
+        },
+        "last.rivals.lead.margin": {
+          "mean": 0.013671875,
+          "threshold": 0,
+          "panels": [
+            0.014322917,
+            0.024739583,
+            0.0078125,
+            0.0078125
+          ],
+          "lower": [
+            -0.01953125,
+            -0.01953125
+          ],
+          "pass": false
+        },
+        "first.rivals.lead.margin": {
+          "mean": 0.008789062,
+          "threshold": 0,
+          "panels": [
+            0.009114583,
+            0.010416667,
+            0.005208333,
+            0.010416667
+          ],
+          "lower": [
+            -0.016927083,
+            -0.016927083
+          ],
+          "pass": false
+        },
+        "last.rivals.relative.margin": {
+          "mean": 0.07156033,
+          "threshold": 0,
+          "panels": [
+            0.072265625,
+            0.082899306,
+            0.048611111,
+            0.082465278
+          ],
+          "lower": [
+            0.038357205,
+            0.038140191
+          ],
+          "pass": true
+        },
+        "first.rivals.relative.margin": {
+          "mean": 0.000135634,
+          "threshold": 0,
+          "panels": [
+            0.007378472,
+            0.009657118,
+            -0.012586806,
+            -0.00390625
+          ],
+          "lower": [
+            -0.024088542,
+            -0.024007161
+          ],
+          "pass": false
+        },
+        "last.above_outside.margin": {
+          "mean": 0.137409249,
+          "threshold": 0,
+          "panels": [
+            0.133404356,
+            0.169685133,
+            0.132269965,
+            0.114277541
+          ],
+          "lower": [
+            0.108608053,
+            0.108171559
+          ],
+          "pass": true
+        },
+        "first.above_outside.margin": {
+          "mean": 0.075598514,
+          "threshold": 0,
+          "panels": [
+            0.053089489,
+            0.119352707,
+            0.030312895,
+            0.099638968
+          ],
+          "lower": [
+            0.043643219,
+            0.043325097
+          ],
+          "pass": true
+        },
+        "last.outside_above_own.margin": {
+          "mean": 0.609389796,
+          "threshold": 0,
+          "panels": [
+            0.610736269,
+            0.597241951,
+            0.627278646,
+            0.60230232
+          ],
+          "lower": [
+            0.556795987,
+            0.556011778
+          ],
+          "pass": true
+        },
+        "first.outside_above_own.margin": {
+          "mean": 0.076338335,
+          "threshold": 0,
+          "panels": [
+            0.095999053,
+            0.044167259,
+            0.135919744,
+            0.029267282
+          ],
+          "lower": [
+            0.029333866,
+            0.029404149
+          ],
+          "pass": true
+        },
+        "last.center.lead.margin": {
+          "mean": 0.533854167,
+          "threshold": 0,
+          "panels": [
+            0.52734375,
+            0.4921875,
+            0.579427083,
+            0.536458333
+          ],
+          "lower": [
+            0.462890625,
+            0.463216146
+          ],
+          "pass": true
+        },
+        "first.center.lead.margin": {
+          "mean": 0.07796224,
+          "threshold": 0,
+          "panels": [
+            0.002604167,
+            0.095052083,
+            0.138671875,
+            0.075520833
+          ],
+          "lower": [
+            -0.010742188,
+            -0.010416667
+          ],
+          "pass": false
+        },
+        "cue.center.lead.margin": {
+          "mean": 0.455891927,
+          "threshold": 0,
+          "panels": [
+            0.524739583,
+            0.397135417,
+            0.440755208,
+            0.4609375
+          ],
+          "lower": [
+            0.341145833,
+            0.342610677
+          ],
+          "pass": true
+        },
+        "last.center.lead.over.margin": {
+          "mean": 0.622070312,
+          "threshold": 0,
+          "panels": [
+            0.59375,
+            0.575520833,
+            0.6640625,
+            0.654947917
+          ],
+          "lower": [
+            0.53515625,
+            0.536783854
+          ],
+          "pass": true
+        },
+        "first.center.lead.over.margin": {
+          "mean": 0.154134115,
+          "threshold": 0,
+          "panels": [
+            0.10546875,
+            0.162760417,
+            0.202473958,
+            0.145833333
+          ],
+          "lower": [
+            0.051757812,
+            0.051269531
+          ],
+          "pass": true
+        },
+        "cue.center.lead.over.margin": {
+          "mean": 0.467936198,
+          "threshold": 0,
+          "panels": [
+            0.48828125,
+            0.412760417,
+            0.461588542,
+            0.509114583
+          ],
+          "lower": [
+            0.323893229,
+            0.323893229
+          ],
+          "pass": true
+        },
+        "last.center.relative.margin": {
+          "mean": 0.746799045,
+          "threshold": 0,
+          "panels": [
+            0.744140625,
+            0.766927083,
+            0.759548611,
+            0.716579861
+          ],
+          "lower": [
+            0.690863715,
+            0.69156901
+          ],
+          "pass": true
+        },
+        "first.center.relative.margin": {
+          "mean": 0.151936849,
+          "threshold": 0,
+          "panels": [
+            0.149088542,
+            0.163519965,
+            0.166232639,
+            0.12890625
+          ],
+          "lower": [
+            0.100884332,
+            0.100965712
+          ],
+          "pass": true
+        },
+        "cue.center.relative.margin": {
+          "mean": 0.594862196,
+          "threshold": 0,
+          "panels": [
+            0.595052083,
+            0.603407118,
+            0.593315972,
+            0.587673611
+          ],
+          "lower": [
+            0.516221788,
+            0.516221788
+          ],
+          "pass": true
+        },
+        "last.center.relative.over.margin": {
+          "mean": 0.829155816,
+          "threshold": 0,
+          "panels": [
+            0.804470486,
+            0.843532986,
+            0.839409722,
+            0.829210069
+          ],
+          "lower": [
+            0.760633681,
+            0.762369792
+          ],
+          "pass": true
+        },
+        "first.center.relative.over.margin": {
+          "mean": 0.143825955,
+          "threshold": 0,
+          "panels": [
+            0.143446181,
+            0.15625,
+            0.157335069,
+            0.118272569
+          ],
+          "lower": [
+            0.086046007,
+            0.085828993
+          ],
+          "pass": true
+        },
+        "cue.center.relative.over.margin": {
+          "mean": 0.685329861,
+          "threshold": 0,
+          "panels": [
+            0.661024306,
+            0.687282986,
+            0.682074653,
+            0.7109375
+          ],
+          "lower": [
+            0.591688368,
+            0.59109158
+          ],
+          "pass": true
+        },
+        "last.clean.lead.margin": {
+          "mean": 0.492838542,
+          "threshold": 0,
+          "panels": [
+            0.5390625,
+            0.46484375,
+            0.486979167,
+            0.48046875
+          ],
+          "lower": [
+            0.426106771,
+            0.425130208
+          ],
+          "pass": true
+        },
+        "first.clean.lead.margin": {
+          "mean": 0.091634115,
+          "threshold": 0,
+          "panels": [
+            0.006510417,
+            0.119791667,
+            0.151692708,
+            0.088541667
+          ],
+          "lower": [
+            0.005208333,
+            0.006510417
+          ],
+          "pass": true
+        },
+        "last.clean.lead.over.margin": {
+          "mean": 0.576822917,
+          "threshold": 0,
+          "panels": [
+            0.609375,
+            0.563802083,
+            0.545572917,
+            0.588541667
+          ],
+          "lower": [
+            0.500976562,
+            0.500651042
+          ],
+          "pass": true
+        },
+        "first.clean.lead.over.margin": {
+          "mean": 0.15250651,
+          "threshold": 0,
+          "panels": [
+            0.102864583,
+            0.1640625,
+            0.182942708,
+            0.16015625
+          ],
+          "lower": [
+            0.055338542,
+            0.057454427
+          ],
+          "pass": true
+        },
+        "last.clean.relative.margin": {
+          "mean": 0.525282118,
+          "threshold": 0,
+          "panels": [
+            0.578993056,
+            0.537326389,
+            0.513671875,
+            0.471137153
+          ],
+          "lower": [
+            0.471137153,
+            0.471462674
+          ],
+          "pass": true
+        },
+        "first.clean.relative.margin": {
+          "mean": 0.128851997,
+          "threshold": 0,
+          "panels": [
+            0.124782986,
+            0.134765625,
+            0.137152778,
+            0.118706597
+          ],
+          "lower": [
+            0.076931424,
+            0.076551649
+          ],
+          "pass": true
+        },
+        "last.clean.relative.over.margin": {
+          "mean": 0.590874566,
+          "threshold": 0,
+          "panels": [
+            0.624348958,
+            0.618489583,
+            0.565972222,
+            0.5546875
+          ],
+          "lower": [
+            0.530653212,
+            0.530598958
+          ],
+          "pass": true
+        },
+        "first.clean.relative.over.margin": {
+          "mean": 0.12508138,
+          "threshold": 0,
+          "panels": [
+            0.138237847,
+            0.127712674,
+            0.131293403,
+            0.103081597
+          ],
+          "lower": [
+            0.073811849,
+            0.074761285
+          ],
+          "pass": true
+        },
+        "last.included.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.included.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "cue.included.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.excluded.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.excluded.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "cue.excluded.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.adjusted.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.adjusted.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "cue.adjusted.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.contrast.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.contrast.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "cue.contrast.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.zero.natural.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.zero.natural.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.rivals.lead.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.rivals.lead.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.rivals.relative.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.rivals.relative.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.above_outside.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.above_outside.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.outside_above_own.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.outside_above_own.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.center.lead.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.center.lead.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "cue.center.lead.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.center.lead.over.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.center.lead.over.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "cue.center.lead.over.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.center.relative.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.center.relative.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "cue.center.relative.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.center.relative.over.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.center.relative.over.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "cue.center.relative.over.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.clean.lead.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.clean.lead.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.clean.lead.over.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.clean.lead.over.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.clean.relative.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.clean.relative.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "last.clean.relative.over.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        },
+        "first.clean.relative.over.wins": {
+          "mean": 0.0,
+          "threshold": 0,
+          "panels": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": [
+            0.0
+          ],
+          "pass": false
+        }
+      },
+      "denominators": {
+        "last.included.margin": 1,
+        "first.included.margin": 1,
+        "cue.included.margin": 1,
+        "last.excluded.margin": 1,
+        "first.excluded.margin": 1,
+        "cue.excluded.margin": 1,
+        "last.adjusted.margin": 1,
+        "first.adjusted.margin": 1,
+        "cue.adjusted.margin": 1,
+        "last.contrast.margin": 1,
+        "first.contrast.margin": 1,
+        "cue.contrast.margin": 1,
+        "last.zero.natural.margin": 1,
+        "first.zero.natural.margin": 1,
+        "last.rivals.lead.margin": 1,
+        "first.rivals.lead.margin": 1,
+        "last.rivals.relative.margin": 1,
+        "first.rivals.relative.margin": 1,
+        "last.above_outside.margin": 1,
+        "first.above_outside.margin": 1,
+        "last.outside_above_own.margin": 1,
+        "first.outside_above_own.margin": 1,
+        "last.center.lead.margin": 1,
+        "first.center.lead.margin": 1,
+        "cue.center.lead.margin": 1,
+        "last.center.lead.over.margin": 1,
+        "first.center.lead.over.margin": 1,
+        "cue.center.lead.over.margin": 1,
+        "last.center.relative.margin": 1,
+        "first.center.relative.margin": 1,
+        "cue.center.relative.margin": 1,
+        "last.center.relative.over.margin": 1,
+        "first.center.relative.over.margin": 1,
+        "cue.center.relative.over.margin": 1,
+        "last.clean.lead.margin": 1,
+        "first.clean.lead.margin": 1,
+        "last.clean.lead.over.margin": 1,
+        "first.clean.lead.over.margin": 1,
+        "last.clean.relative.margin": 1,
+        "first.clean.relative.margin": 1,
+        "last.clean.relative.over.margin": 1,
+        "first.clean.relative.over.margin": 1,
+        "last.included.wins": 24,
+        "first.included.wins": 24,
+        "cue.included.wins": 24,
+        "last.excluded.wins": 24,
+        "first.excluded.wins": 24,
+        "cue.excluded.wins": 24,
+        "last.adjusted.wins": 24,
+        "first.adjusted.wins": 24,
+        "cue.adjusted.wins": 24,
+        "last.contrast.wins": 24,
+        "first.contrast.wins": 24,
+        "cue.contrast.wins": 24,
+        "last.zero.natural.wins": 4,
+        "first.zero.natural.wins": 4,
+        "last.rivals.lead.wins": 4,
+        "first.rivals.lead.wins": 4,
+        "last.rivals.relative.wins": 12,
+        "first.rivals.relative.wins": 12,
+        "last.above_outside.wins": 264,
+        "first.above_outside.wins": 264,
+        "last.outside_above_own.wins": 88,
+        "first.outside_above_own.wins": 88,
+        "last.center.lead.wins": 4,
+        "first.center.lead.wins": 4,
+        "cue.center.lead.wins": 4,
+        "last.center.lead.over.wins": 4,
+        "first.center.lead.over.wins": 4,
+        "cue.center.lead.over.wins": 4,
+        "last.center.relative.wins": 12,
+        "first.center.relative.wins": 12,
+        "cue.center.relative.wins": 12,
+        "last.center.relative.over.wins": 12,
+        "first.center.relative.over.wins": 12,
+        "cue.center.relative.over.wins": 12,
+        "last.clean.lead.wins": 4,
+        "first.clean.lead.wins": 4,
+        "last.clean.lead.over.wins": 4,
+        "first.clean.lead.over.wins": 4,
+        "last.clean.relative.wins": 12,
+        "first.clean.relative.wins": 12,
+        "last.clean.relative.over.wins": 12,
+        "first.clean.relative.over.wins": 12
+      },
+      "by_receiver": {
+        "last.included.margin": [
+          0.3772786458333333,
+          0.3860677083333333,
+          0.39105902777777773,
+          0.3834635416666667
+        ],
+        "first.included.margin": [
+          0.014214409722222222,
+          0.007161458333333333,
+          0.0006510416666666666,
+          0.013129340277777778
+        ],
+        "cue.included.margin": [
+          0.3630642361111111,
+          0.37890625,
+          0.3904079861111111,
+          0.3703342013888889
+        ],
+        "last.excluded.margin": [
+          0.3899739583333333,
+          0.3982204861111111,
+          0.3977864583333333,
+          0.3844401041666667
+        ],
+        "first.excluded.margin": [
+          -0.0005425347222222222,
+          -0.001953125,
+          0.009874131944444444,
+          0.008138020833333334
+        ],
+        "cue.excluded.margin": [
+          0.3905164930555556,
+          0.4001736111111111,
+          0.3879123263888889,
+          0.3763020833333333
+        ],
+        "last.adjusted.margin": [
+          0.3778211805555556,
+          0.3943142361111111,
+          0.3938802083333333,
+          0.3870442708333333
+        ],
+        "first.adjusted.margin": [
+          0.011176215277777778,
+          0.01605902777777778,
+          0.0078125,
+          0.014431423611111112
+        ],
+        "cue.adjusted.margin": [
+          0.36664496527777773,
+          0.3782552083333333,
+          0.3860677083333333,
+          0.37261284722222227
+        ],
+        "last.contrast.margin": [
+          0.7672526041666666,
+          0.7842881944444445,
+          0.7888454861111112,
+          0.7679036458333334
+        ],
+        "first.contrast.margin": [
+          0.013671875,
+          0.005208333333333333,
+          0.010525173611111112,
+          0.02126736111111111
+        ],
+        "cue.contrast.margin": [
+          0.7535807291666666,
+          0.7790798611111112,
+          0.7783203125,
+          0.7466362847222222
+        ],
+        "last.zero.natural.margin": [
+          0.453125,
+          0.5065104166666666,
+          0.5234375,
+          0.5260416666666666
+        ],
+        "first.zero.natural.margin": [
+          0.140625,
+          0.08463541666666667,
+          0.046875,
+          0.050130208333333336
+        ],
+        "last.rivals.lead.margin": [
+          0.024739583333333332,
+          0.013020833333333334,
+          0.016927083333333332,
+          0.0
+        ],
+        "first.rivals.lead.margin": [
+          0.0032552083333333335,
+          0.015625,
+          0.018229166666666668,
+          -0.001953125
+        ],
+        "last.rivals.relative.margin": [
+          0.06966145833333333,
+          0.07421875,
+          0.07790798611111112,
+          0.064453125
+        ],
+        "first.rivals.relative.margin": [
+          -0.008246527777777778,
+          -0.002170138888888889,
+          0.0166015625,
+          -0.005642361111111111
+        ],
+        "last.above_outside.margin": [
+          0.14704663825757575,
+          0.12054135101010101,
+          0.1470269097222222,
+          0.13502209595959597
+        ],
+        "first.above_outside.margin": [
+          0.06876380997474747,
+          0.08151830808080808,
+          0.07389322916666667,
+          0.07821871054292928
+        ],
+        "last.outside_above_own.margin": [
+          0.5931877367424243,
+          0.6212121212121212,
+          0.6233723958333334,
+          0.5997869318181818
+        ],
+        "first.outside_above_own.margin": [
+          0.056670217803030304,
+          0.047821969696969696,
+          0.12337239583333334,
+          0.0774887547348485
+        ],
+        "last.center.lead.margin": [
+          0.4921875,
+          0.5299479166666666,
+          0.5598958333333334,
+          0.5533854166666666
+        ],
+        "first.center.lead.margin": [
+          0.11067708333333333,
+          0.057291666666666664,
+          0.06901041666666667,
+          0.07486979166666667
+        ],
+        "cue.center.lead.margin": [
+          0.3815104166666667,
+          0.47265625,
+          0.4908854166666667,
+          0.478515625
+        ],
+        "last.center.lead.over.margin": [
+          0.6041666666666666,
+          0.6171875,
+          0.6393229166666666,
+          0.6276041666666666
+        ],
+        "first.center.lead.over.margin": [
+          0.1953125,
+          0.13411458333333334,
+          0.13151041666666666,
+          0.15559895833333334
+        ],
+        "cue.center.lead.over.margin": [
+          0.4088541666666667,
+          0.4830729166666667,
+          0.5078125,
+          0.4720052083333333
+        ],
+        "last.center.relative.margin": [
+          0.740234375,
+          0.7417534722222222,
+          0.7703993055555555,
+          0.7348090277777778
+        ],
+        "first.center.relative.margin": [
+          0.12543402777777776,
+          0.12934027777777776,
+          0.197265625,
+          0.15570746527777776
+        ],
+        "cue.center.relative.margin": [
+          0.6148003472222222,
+          0.6124131944444444,
+          0.5731336805555556,
+          0.5791015625
+        ],
+        "last.center.relative.over.margin": [
+          0.8454861111111112,
+          0.8198784722222222,
+          0.8559027777777778,
+          0.7953559027777778
+        ],
+        "first.center.relative.over.margin": [
+          0.14691840277777776,
+          0.11566840277777778,
+          0.17393663194444445,
+          0.13878038194444445
+        ],
+        "cue.center.relative.over.margin": [
+          0.6985677083333334,
+          0.7042100694444445,
+          0.6819661458333334,
+          0.6565755208333334
+        ],
+        "last.clean.lead.margin": [
+          0.48046875,
+          0.4765625,
+          0.5221354166666666,
+          0.4921875
+        ],
+        "first.clean.lead.margin": [
+          0.123046875,
+          0.10416666666666667,
+          0.06901041666666667,
+          0.0703125
+        ],
+        "last.clean.lead.over.margin": [
+          0.5520833333333334,
+          0.55859375,
+          0.6067708333333334,
+          0.58984375
+        ],
+        "first.clean.lead.over.margin": [
+          0.19856770833333334,
+          0.15104166666666666,
+          0.11848958333333333,
+          0.14192708333333334
+        ],
+        "last.clean.relative.margin": [
+          0.531467013888889,
+          0.5052083333333334,
+          0.5577256944444444,
+          0.5067274305555556
+        ],
+        "first.clean.relative.margin": [
+          0.09895833333333333,
+          0.11805555555555557,
+          0.1684027777777778,
+          0.12999131944444445
+        ],
+        "last.clean.relative.over.margin": [
+          0.5785590277777778,
+          0.5831163194444444,
+          0.6280381944444444,
+          0.5737847222222222
+        ],
+        "first.clean.relative.over.margin": [
+          0.11328125,
+          0.1017795138888889,
+          0.1669921875,
+          0.11827256944444443
+        ],
+        "last.included.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.included.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cue.included.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.excluded.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.excluded.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cue.excluded.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.adjusted.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.adjusted.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cue.adjusted.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.contrast.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.contrast.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cue.contrast.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.zero.natural.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.zero.natural.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.rivals.lead.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.rivals.lead.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.rivals.relative.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.rivals.relative.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.above_outside.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.above_outside.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.outside_above_own.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.outside_above_own.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.center.lead.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.center.lead.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cue.center.lead.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.center.lead.over.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.center.lead.over.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cue.center.lead.over.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.center.relative.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.center.relative.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cue.center.relative.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.center.relative.over.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.center.relative.over.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cue.center.relative.over.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.clean.lead.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.clean.lead.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.clean.lead.over.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.clean.lead.over.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.clean.relative.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.clean.relative.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last.clean.relative.over.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first.clean.relative.over.wins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "verdict": {
+        "valid": true,
+        "identity.margin": true,
+        "cue.identity.margin": true,
+        "penalty.margin": true,
+        "cue.penalty.margin": true,
+        "above_outside.margin": true,
+        "outside_above_own.margin": true,
+        "rivals.lead.margin": false,
+        "rivals.relative.margin": true,
+        "identity.wins": false,
+        "cue.identity.wins": false,
+        "penalty.wins": false,
+        "cue.penalty.wins": false,
+        "above_outside.wins": false,
+        "outside_above_own.wins": false,
+        "rivals.lead.wins": false,
+        "rivals.relative.wins": false
+      }
+    }
+  },
+  "repeated": {
+    "valid": true,
+    "identity.margin": true,
+    "cue.identity.margin": true,
+    "penalty.margin": true,
+    "cue.penalty.margin": true,
+    "above_outside.margin": true,
+    "outside_above_own.margin": true,
+    "rivals.lead.margin": false,
+    "rivals.relative.margin": true,
+    "identity.wins": false,
+    "cue.identity.wins": false,
+    "penalty.wins": false,
+    "cue.penalty.wins": false,
+    "above_outside.wins": false,
+    "outside_above_own.wins": false,
+    "rivals.lead.wins": false,
+    "rivals.relative.wins": false
+  }
+}

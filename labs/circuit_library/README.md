@@ -1,5 +1,9 @@
 # Circuit library · Qwen4
 
+**[Where the rival signal travels](experiments/cale/PIVOT_CARRY.md)**　After mixing one rival into layer 34 heads 18 and 19, fixing all 11 downstream writes preserved 88.8% and 89.1% of the relative score effect. The original letter won all 768 trials per condition. [Explore the paired tests](experiments/cale/pivot-rival.html) · [Protocol](REPRODUCE.md#which-rival-and-which-path)
+
+**[Remove and exchange the two heads](experiments/cale/PIVOT_SPLIT.md)**　Exchanging the two outputs raised the rival’s score on fresh lists. The [two-input means](experiments/cale/PIVOT_MIDPOINT.md) and [four-way test](experiments/cale/PIVOT_QUARTET.md) separate a change in the correct answer’s lead from the identity of the rival. [Comparison](experiments/cale/pivot-split.html) · [Protocol](REPRODUCE.md#layer-34-block-removal-and-natural-exchange)
+
 **[Layer 34 heads and projection columns](experiments/cale/PIVOT_CONDUIT.md)**　Four heads carried most of the induced score change. Removing their output columns without the other interventions left 384/384 last-letter answers correct. [Offline comparison](experiments/cale/pivot-conduit.html) · [Reproduction](REPRODUCE.md#layer-34-heads-and-projection-columns)
 
 **[Dose and downstream reads](experiments/cale/PIVOT_STRIDE.md)**　The immediate layer 34 path changed relative letter scores under a five-layer intervention. The stronger six-layer shift switched 359/384 last-letter answers and cost 97/384 first-letter answers. [Offline comparison](experiments/cale/pivot-stride.html) · [Reproduction](REPRODUCE.md#dose-and-downstream-reads)

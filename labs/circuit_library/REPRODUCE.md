@@ -2,6 +2,111 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Which rival and which path
+
+[Two-input means](experiments/cale/PIVOT_MIDPOINT.md), [four-way controls](experiments/cale/PIVOT_QUARTET.md) and [clamped downstream writes](experiments/cale/PIVOT_CARRY.md) test the cause of the score transfer observed in 338–343. Use the [prefix explorer](experiments/cale/pivot-rival.html) offline. Each prefix is the statistical unit. Keep the matched cues and head controls paired.
+
+To reproduce the reported statistics from the records, run from this directory.
+
+```sh
+set -e
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+for task in midpoint quartet carry; do
+  python -m "experiments.cale.pivot_${task}_report" > "$OUT/$task.json"
+  cmp "$OUT/$task.json" "experiments/cale/pivot-$task.json"
+done
+python -m experiments.cale.pivot_rival_view > "$OUT/view.html"
+cmp "$OUT/view.html" experiments/cale/pivot-rival.html
+node tests/test_cale_pivot_rival_view.cjs
+python -m pytest -q tests/test_cale_pivot_midpoint*.py tests/test_cale_pivot_quartet*.py tests/test_cale_pivot_carry*.py tests/test_cale_pivot_rival_view.py
+```
+
+To repeat the interventions, use the same original checkpoint, packed reader, 64-row batches, token layouts and GPU worker environment as 338. Keep the distributed calibration checks and raw scores in the published tree for comparison. The programs read historical references there even when measuring into a new directory. The baseline calibration pairs are sentinels only. No fitted displacement enters the tested prompt histories. The scripts accept one visible GPU per worker. Run sequentially or distribute the three jobs per folder.
+
+```sh
+set -e
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/unused"
+cp experiments/cale/pivot-tap.json "$OUT/"
+for task in midpoint quartet carry; do
+  python -m "experiments.cale.pivot_$task" "$PACKED" > "$OUT/in-$task.json"
+  cmp "$OUT/in-$task.json" "experiments/cale/pivot-$task-inputs.json"
+  case "$task" in
+    midpoint) runs="344" ;;
+    quartet) runs="346 348" ;;
+    carry) runs="350 352" ;;
+  esac
+  for n in $runs; do
+    mkdir "$OUT/pivot-$n"
+    for job in 0 1 2; do
+      python -m "experiments.cale.pivot_${task}_gpu" "$OUT/pivot-$n" "$PACKED" "$SOURCE" "$OUT/unused" "$job"
+    done
+  done
+done
+python - "$OUT" <<'PY'
+from importlib import import_module
+import json, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+for task in ("midpoint", "quartet", "carry"):
+    result = import_module("experiments.cale.pivot_"+task+"_report").main(root)
+    with (root / ("pivot-"+task+".json")).open("x") as out:
+        print(json.dumps(result, indent=2, allow_nan=False), file=out)
+    print(task, result["repeated"])
+PY
+```
+
+Compare the token layout and input digests against the manifests, then verify calibration records, score deltas, all unique winners, excluded ties and control checks. The first implementation of the 350 audit failed on layer 35. It checked the MLP result against the residual before intervention. The corrected implementation verifies the exact residual returned by the gate including the attention clamp. No scores from the failed run entered the report. Different hardware or library versions can change low-order bits. Keep any discrepancies and assess them before combining evidence.
+
+## Layer 34 block removal and natural exchange
+
+[Studies 338–343](experiments/cale/PIVOT_SPLIT.md) compare two new cohorts of lists in two layouts. Each layout uses the same 192 test pairs. Interventions use weights read from the original checkpoint and natural activations from the two different prompts. Rebuild the paired interval decisions and [interactive comparison](experiments/cale/pivot-split.html) from the saved per-prompt records.
+
+```sh
+set -e
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+python -m experiments.cale.pivot_split_report > "$OUT/pivot-split.json"
+cmp "$OUT/pivot-split.json" experiments/cale/pivot-split.json
+python -m experiments.cale.pivot_split_view > "$OUT/pivot-split.html"
+cmp "$OUT/pivot-split.html" experiments/cale/pivot-split.html
+node tests/test_cale_pivot_split_view.cjs
+python -m pytest -q tests/test_cale_pivot_split*.py
+```
+
+For fresh raw measurements supply the same packed reader and source weights as in the previous study. The first redundant numerical audit failed. The repeat must recover every prior score and norm, then reproduce the matched-shape control lengths exactly. 342–343 are a numerical replay of 340–341 and use the same model inputs. The modules refuse to overwrite their raw files. Keep precision, tokenization, device count per worker and batch shape identical. The tokenizer check and projection matrix digest must match. Verify the head interventions in the GPU environment, where the Torch tests run. Execute one worker at a time on one visible GPU or distribute independent workers across three devices.
+
+```sh
+set -e
+umask 077
+OUT=$(mktemp -d)
+python -m experiments.cale.pivot_split "$PACKED" > "$OUT/inputs.json"
+cmp "$OUT/inputs.json" experiments/cale/pivot-split-inputs.json
+cp experiments/cale/pivot-tap.json experiments/cale/pivot-aligned.json "$OUT/"
+mkdir "$OUT/unused" "$OUT/pivot-338" "$OUT/pivot-340" "$OUT/pivot-342"
+for study in 338 340; do
+  for job in 0 1 2; do
+    python -m experiments.cale.pivot_split_gpu "$OUT/pivot-$study" "$PACKED" "$SOURCE" "$OUT/unused" "$job"
+  done
+done
+for job in 0 1 2; do
+  python -m experiments.cale.pivot_split_replay_gpu "$OUT/pivot-342" "$PACKED" "$SOURCE" "$OUT/unused" "$job"
+done
+python - "$OUT" <<'PY'
+import json, sys
+from pathlib import Path
+from experiments.cale import pivot_split_report
+out = Path(sys.argv[1])
+with (out / "pivot-split.json").open("x") as f:
+    print(json.dumps(pivot_split_report.main(out), indent=2, allow_nan=False), file=f)
+PY
+```
+
+Recheck the projection endpoint and upstream hashes, both complete cohorts and the separate reference batch. Preserve all disagreements, including downstream drift and null or opposite signs. Reproducing the report from recorded scores does not test new hardware or an independent prompt distribution.
+
 ## Layer 34 heads and projection columns
 
 [Studies 332–337](experiments/cale/PIVOT_CONDUIT.md) follow a controlled last-letter signal through a recurrent state read, gated value heads and the checkpoint output matrix. Only two evaluation cohorts are independent. The [offline comparison](experiments/cale/pivot-conduit.html) shows all 39,168 repeated decisions, including the original numerical mismatch and the matched-layout repeat.

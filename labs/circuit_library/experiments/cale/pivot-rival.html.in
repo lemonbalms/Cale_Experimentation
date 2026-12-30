@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>34층은 어떤 글자의 점수를 바꾸나 · Cale</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:940px;background:#f3f5f1;color:#182f2d;font:16px/1.62 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;padding:34px 21px 50px;word-break:keep-all}
+h1,h2,p{margin:0 0 12px}h1{font-size:clamp(27px,4.7vw,42px);letter-spacing:-.04em}h2{font-size:21px}header{letter-spacing:.16em;font-size:12px;color:#196453;font-weight:bold;margin-bottom:9px}
+nav,section{background:white;border:1px solid #d5dfd8;border-radius:16px;padding:22px;margin:17px 0}
+nav{display:flex;align-items:end;gap:12px;flex-wrap:wrap}label{flex:auto;font-size:13px;color:#496360;display:grid;gap:5px}
+button,select{font:inherit;background:#fafbf9;color:#143732;min-height:41px;border:1px solid #bacdc4;border-radius:9px;padding:6px 12px;font-size:15px}
+button{cursor:pointer}button:disabled{opacity:.42}button:hover:enabled{background:#def4eb}
+a{color:#075e51;text-underline-offset:4px}small,#unit{color:#556a67;font-size:14px}#words{font:600 22px/1.65 ui-monospace,monospace;letter-spacing:.06em;color:#16715f}
+.bar{display:grid;align-items:center;gap:12px;grid-template-columns:150px minmax(0,1fr) 76px;margin:12px 0;font-size:15px}
+.bar div{background:#edf1ee;height:18px;position:relative;border-radius:5px}
+.bar div:after{content:"";position:absolute;left:var(--origin);width:1px;height:100%;background:#566}
+.bar b{font-variant-numeric:tabular-nums;text-align:right}.bar i{height:100%;position:absolute;border-radius:4px}
+#caption{background:#edf5f0;padding:14px;border-radius:9px;margin-top:19px}
+@media(max-width:550px){body{padding:23px 12px}section,nav{padding:16px}.bar{grid-template-columns:106px minmax(0,1fr) 56px;gap:6px;font-size:13px}nav{gap:9px}#words{font-size:18px}label:first-child{width:100%}}
+</style></head><body>
+<header>CALE　/　QWEN4　·　344–353</header>
+<h1>34층은 어떤 글자의 점수를 바꾸나</h1>
+<p>앞의 세 글자를 고정하고 끝 글자만 바꿨습니다. 결과를 묶음별로 비교하거나 개별 문항으로 내려가서 평균과 다른 사례를 확인하세요.</p>
+<nav><label>비교할 실험<select id="study"><option value="0">1　두 신호 분리</option><option value="1">2　후보 글자 교체</option><option value="2" selected>3　이후 경로 고정</option></select></label>
+<label>독립 묶음<select id="panel"><option value="0">A</option><option value="1">B</option></select></label>
+<label>접두 조합<select id="prefix"></select></label>
+<button id="prev" aria-label="이전 조합">←</button><button id="next" aria-label="다음 조합">→</button></nav>
+<section aria-live="polite"><h2 id="question"></h2><p id="words"></p>
+<p id="unit"></p><div id="chart"></div><p id="caption"></p>
+<small>그래프는 화면마다 눈금이 달라집니다. 각 실험의 A와 B는 다른 문항입니다. 실험 간에도 같은 순번은 서로 다른 문항입니다.</small></section>
+<footer><a id="detail" href="PIVOT_CARRY.md">실험 설계와 통계 판정</a>　·　<a href="pivot-split.html">앞선 가중치 실험</a></footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id),raw=JSON.parse(get("data").textContent);
+const views=[
+ ["어떤 성분을 빼면 정답의 우위가 커지나","가장 높은 오답과 비교한 정답의 점수 차이 · 양방향 평균",["두 헤드 제거","평균만 유지","원래 입력","차이만 유지","짝과 교환","복원"],"평균은 두 목록에 공통이고 차이는 목록을 바꾸면 부호가 바뀝니다. 차이만 남기는 실험과 평균만 남기는 실험을 구분해서 보세요.","MIDPOINT"],
+ ["평균에 넣은 후보가 더 유리해지나","세 경쟁자 사이의 상대 점수 · 네 기준 입력과 세 경쟁자 선택의 평균",["끝 · 포함 우위","끝 · 제외 열세","끝 · 대조 차감","첫 · 포함 우위","첫 · 제외 열세","첫 · 대조 차감"],"포함 우위는 섞은 글자의 점수에서 다른 두 경쟁자의 평균을 뺀 값입니다. 제외 열세는 뺀 글자에 대해 부호를 뒤집었습니다. 대조 차감은 28·29번 헤드에서 얻은 포함 우위를 뺀 값입니다.","QUARTET"],
+ ["어느 경로를 열어야 글자 선호가 전달되나","신호에 섞은 글자와 다른 두 경쟁자의 점수 차이 · 네 입력과 세 후보 선택의 평균",["18·19　전체","18·19　잔차","18·19　전문가","18·19　어텐션","28·29　전체","28·29　잔차","28·29　전문가","28·29　어텐션"],"잔차 조건은 34층 이후의 추가 계산 결과를 원래 입력의 값으로 고정합니다. 전문가 또는 어텐션 조건에서는 해당 연산만 새 신호에 반응하도록 허용합니다. 마지막 출력 변환은 항상 작동합니다.","CARRY"]
+];
+get("prefix").innerHTML='<option value="0">96개 평균</option>'+Array.from({length:96},(_,j)=>'<option value="'+(j+1)+'">'+(j+1)+'번</option>').join("");
+get("prefix").value="0";
+function show(){
+ const s=+get("study").value,p=+get("panel").value,n=+get("prefix").value;
+ const [title,unit,labels,caption,link]=views[s],panel=raw[s].slice(p*96,p*96+96);
+ const values=n?panel[n-1][1]:labels.map((_,j)=>panel.reduce((a,b)=>a+b[1][j],0)/96);
+ get("question").textContent=title;get("unit").textContent=unit;
+ get("words").textContent=n?panel[n-1][0].join("  "):"AB"[p]+" · 96개 조합";
+ get("caption").textContent=caption;
+ get("detail").href="PIVOT_"+link+".md";
+ const lo=Math.min(0,...values),hi=Math.max(0,...values),scale=98/(hi-lo||1),zero=1-lo*scale;
+ get("chart").innerHTML=values.map((v,j)=>{
+   const color=v<0?"#af5029":j>=(s===2?4:3)?"#57779b":"#16866b";
+   const text=Math.abs(v)<1e-12?"0.000":v.toFixed(Math.abs(v)<.001?4:3);
+   return '<div class="bar"><span>'+labels[j]+'</span><div style="--origin:'+zero+'%"><i style="left:'+(zero+Math.min(v,0)*scale)+'%;width:'+Math.abs(v)*scale+'%;background:'+color+'"></i></div><b>'+text+'</b></div>';
+ }).join("");
+ get("prev").disabled=n===0;get("next").disabled=n===96;
+}
+for(const id of ["study","panel","prefix"])get(id).onchange=show;
+for(const [id,d] of [["prev",-1],["next",1]])get(id).onclick=()=>{get("prefix").value=String(Math.min(96,Math.max(0,+get("prefix").value+d)));show()};
+show();
+</script></body></html>
