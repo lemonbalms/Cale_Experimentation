@@ -2,6 +2,55 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Crossed wording sources
+
+[Studies 541–544](experiments/cale/PIVOT_SORREL.md) cross the host wording and the sources of two residual signals. Run in the private disposable environment of study 537 from the root of `labs/circuit_library`. Use the same packed experts PACKED and original checkpoint SOURCE. The 414 calibration is fixed. The registered trial needs no 537 worker scores. Use a fresh OUT. The paired output-row snapshots in OUT stay private and must be excluded from publication.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_sorrel.py tests/test_cale_pivot_sorrel_report.py
+```
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-541" "$OUT/private"
+python -m pytest -q tests/test_cale_pivot_sorrel_gpu.py
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_sorrel_gpu "$OUT/pivot-541" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-sorrel.json"
+test ! -e "$dest/pivot-sorrel.html"
+mkdir -p "$dest/pivot-541"
+for j in 0 1 2; do
+  file="pivot-541/sorrel-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_sorrel_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-sorrel.json"
+python -m experiments.cale.pivot_sorrel_view > "$dest/pivot-sorrel.html"
+python -m pytest -q tests/test_cale_pivot_sorrel*.py
+node tests/test_cale_pivot_sorrel_view.cjs
+```
+
+The [registered plan](experiments/cale/pivot_sorrel.py) fixes four wordings, both cues, 384 new paired stems and three sharded token hashes. Before layer 39 project the paired displacement onto the frozen 414 axis restricted to streams 0 and 2 (P), and keep the full paired difference in stream 3 (T). Cross all 64 choices of host and two source wordings. Keep the host's last attention and MLP additions fixed. Capture the native, changed-write-only, changed-skip-only and joint states with the actual decoder. Compare one or both wording changes in both directions. Distinguish fixing P and T from fixing the resulting absolute values.
+
+For the two extreme wordings, log last-position residuals after attention and the remaining branch at each layer in process memory. Hold both signals at wording 3 and include a rounding bridge. Add differences between individual net writes, or the cumulative difference up to each site, to the frozen terminal representation. Check the sum and final vocabulary scores in both directions. Later layers are not recomputed for each intermediate edit. At the output, subtract the other predicted direction before erasing a component of the row difference, then restore from disk. Inspect the actual drift in the retained projection and native top tokens.
+
+Use the study 537 baseline gates, paired exact tests with both rotations and zero, positive net votes in every consecutive group of 24, and p < 0.025 / 524288. Check the total and each moving stream per worker and ending. The two control norms must be within 5 percent of the actual norm and absolute cosines at most 0.05. Reject zero totals. Keep both endings of each stem together in 10,000 resamples for descriptive intervals. Verify all 172,032 tails with the [independent audit](tests/test_cale_pivot_sorrel_audit.py). For each directed wording effect require both panels and a replicated opposite sign on reversal. Report strict winners, ties and pair scores separately.
+
+After generating the JSON report, run `python -m experiments.cale.pivot_sorrel_competitors "$PACKED"` to recheck the tokenizer and tabulate the descriptive token changes for the C-ending report Answer condition. This follow-up keeps ties separate and leaves the original signed tests unchanged.
+
 ## Conditional residual exchanges
 
 [Studies 537–540](experiments/cale/PIVOT_WALNUT.md) compare both directions of three conditional interventions. Run in the private disposable environment of study 533 from the root of `labs/circuit_library`. Use the same packed experts PACKED and original checkpoint SOURCE. The 414 calibration is fixed. The registered trial needs no 533 worker scores. Use a fresh OUT. The paired output-row snapshots in OUT stay private and must be excluded from publication.

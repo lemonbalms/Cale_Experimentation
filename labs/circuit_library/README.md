@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 541–544](experiments/cale/PIVOT_SORREL.md) · [Local replay](REPRODUCE.md#crossed-wording-sources). Changing only the source wording of two paired signals raised strict A wins from 34/192 to 122/192 on C-ending prompts. Each source shifted the pair score in both panels and directions. With both signals fixed, no sustained positive host effect survived. Removing the unique stream 0/2 output direction also changed 873 native winners.
+
 [Studies 537–540](experiments/cale/PIVOT_WALNUT.md) · [Local replay](REPRODUCE.md#conditional-residual-exchanges). Adding stream 3 to the 02 projection raised strict C-to-A four-way matches from 7 to 462 of 768. Score changes replicated in both directions. In the report / Answer wording only 15 of 96 skip-only prompts in each panel chose A. Removing the predicted stream 3 component of the output rows also changed one unshifted top token.
 
 [Studies 533–536](experiments/cale/PIVOT_PECAN.md) · [Local replay](REPRODUCE.md#residual-transfer-and-output-rows). With final attention fixed, an exchange of streams 0, 2 and 3 produced strict residual-following answers in all four configurations on 2,812 of 3,072 last-letter prompts. Removing one calibrated direction from the exchange left zero four-way matches. That direction alone transferred both ways for B/D, with only 6 of 768 matches for C to A. Editing the predicted vocabulary reader also changed 831 unshifted choices.

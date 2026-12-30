@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cale 541–544 · 문구가 답을 바꾸는 경로</title>
+<style>
+:root{color-scheme:light;--ink:#122f37;--muted:#526267;--ok:#00614f;--neg:#9a3a25;--rule:#d5dcd9}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:var(--ink);font:16px/1.55 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:30px clamp(12px,4vw,42px) 48px}
+header{border-top:4px solid;padding:10px 0}small,th,label{font-size:14px;font-weight:600;color:var(--muted)}
+h1{font-size:clamp(29px,4vw,46px);letter-spacing:-.044em;line-height:1.23;margin:24px 0 8px}h2{font-size:21px;letter-spacing:-.03em;margin:25px 0 8px}
+p{margin:6px 0 12px;color:var(--muted)}.tools,.summary{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0}
+select{display:block;width:100%;padding:9px;margin-top:4px;background:white;border-radius:6px;border:1px solid #94a6a5;color:var(--ink);font:inherit}
+article{padding:14px;background:white;border-top:3px solid var(--ok)}
+article strong{display:block;font-size:23px}span{display:block;font-size:13px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+th:first-child{text-align:left}thead th{background:#e7eeea}tr.active{background:#fff}td b{font-size:17px}td .zero{color:var(--muted)}td .pos{color:var(--ok)}td .neg{color:var(--neg)}
+
+small{letter-spacing:.06em}
+tbody tr.focus{background:#e0efea}
+td{vertical-align:top}td b{display:block;line-height:1.3}
+i{display:flex;height:6px;background:#d9e1e0;margin:7px 0;border-radius:2px;overflow:hidden}
+i em{height:100%;background:#147d68}i em+em{background:#b95c36}
+.legend{font-size:13px;color:var(--muted)}.partner{color:var(--neg)}.answer{color:var(--ok)}
+h3{font-size:17px;margin:16px 0 6px}
+caption{text-align:left;font-size:14px;color:var(--muted);margin:.4em auto}
+@media(max-width:640px){.tools,.summary{grid-template-columns:1fr 1fr}.tools label:last-child,.summary article:first-child{grid-column:1/-1}td,th{padding:8px 3px;font-size:13px}span{font-size:12px}td b{font-size:14px}h2{font-size:19px}article strong{font-size:19px}body{font-size:15px}}
+
+h2 span{font-weight:500;letter-spacing:0;margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px auto}
+.grid article{border-top-width:2px;padding:10px}
+.grid article b{font-size:13px}
+.grid article.focus{outline:2px solid var(--ok);background:#e5f4ef}
+.highlight{padding:12px 16px;background:#18383e;color:#fff}
+.highlight span{color:#d9eee4}
+.highlight strong{font-size:24px;letter-spacing:-.02em}
+code{font:600 14px system-ui;color:#214951}
+caption{text-align:left;color:var(--muted);padding:5px 0}
+th{font-weight:600}article strong{line-height:1.5}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid article b{font-size:12px}th:first-child{width:25%}.highlight strong{font-size:20px}}
+
+.trace{border:1px solid var(--rule);background:#fff;padding:12px}
+svg{width:100%;height:auto;display:block}
+summary{cursor:pointer;font-weight:600;margin:12px 0}
+details{margin:12px 0}th,td{vertical-align:middle}
+#terms th:first-child,#terms td:first-child{width:31%}
+#terms th:first-child{text-align:left}
+#grid td b{font-size:15px}
+#grid th:first-child{width:24%}
+@media(max-width:640px){#grid td b{font-size:13px}#grid td span{font-size:11px}#grid td{padding:7px 1px}#grid thead th{font-size:12px}}
+</style>
+<main>
+<header><small>CALE　/　541–544　·　QWEN4　/　0–39층</small>
+<h1>같은 신호를 옮겨도<br>왜 문구에 따라 답이 달라질까?</h1>
+<p>끝 글자만 다른 목록 한 쌍에서 신호를 옮깁니다. 아래에서 원래 질문과 두 신호를 가져온 질문을 따로 바꿔 보세요. 각 묶음은 96쌍입니다.</p></header>
+<div class="tools">
+<label>끝 글자와 신호 방향<select id="pair"><option value="C">C → A</option><option value="A">A → C</option><option value="D">D → B</option><option value="B">B → D</option></select></label>
+<label>어디를 묻나<select id="cue"><option value="last">마지막 글자</option><option value="first">첫 글자 · 대조군</option></select></label>
+<label>독립 목록<select id="panel"><option value="1">첫 번째 묶음</option><option value="2">두 번째 묶음</option></select></label>
+</div>
+<div class="highlight" id="summary" aria-live="polite"></div>
+<h2>두 신호를 모두 옮긴 결과</h2>
+<p>문구별로 0·2번 갈래의 한 방향 성분(P)과 3번 갈래의 차이 전체(T)를 더했습니다. 마지막 층의 어텐션과 MLP가 더하는 값은 원래대로 고정했습니다.</p>
+<div id="cards" class="grid"></div>
+<p class="legend" id="legend"></p>
+<h2>두 신호를 각각 어디서 가져왔나</h2>
+<label>원래 질문 문구<select id="host"><option value="3">report Answer</option><option value="0">copy Reply</option><option value="1">copy Answer</option><option value="2">report Reply</option></select></label>
+<table id="grid">
+<caption>행은 P의 출처, 열은 T의 출처입니다. 굵은 숫자는 평균 점수 차이, 아래는 옮긴 글자가 단독 1위인 횟수입니다.</caption>
+<thead id="columns"></thead><tbody id="cells"></tbody></table>
+<h2>문구 차이가 어느 경로로 전달됐나</h2>
+<p>copy Reply에서 report Answer로 한 조건씩 바꿉니다. 마지막 열은 양방향 실험과 독립 목록 두 묶음에서 점수 차이의 같은 방향이 확인된 경우만 표시합니다.</p>
+<table><thead><tr><th>바꾼 조건</th><th>평균 변화</th><th>회전 대조 ±</th><th>재현</th></tr></thead><tbody id="terms"></tbody></table>
+<p class="legend">P·T 고정은 두 신호를 report Answer에서 가져옵니다. 절대 상태 고정은 0·2·3번 갈래를 같은 값으로 맞춘 뒤 나머지만 바꿉니다. 각 행의 기준이 달라 값을 합산할 수 없습니다.</p>
+<h2>층별로 더한 값의 영향</h2>
+<p>두 신호를 고정하고 마지막 토큰의 상태에서 한 단계의 차이 또는 그 단계까지 쌓인 차이를 바꿨습니다. 이후 연산을 처음부터 다시 실행한 결과와는 구분합니다.</p>
+<div class="trace"><div id="plot"></div>
+<p class="legend"><b class="answer">━ 누적 차이</b>　<b class="partner">━ 한 단계의 차이</b>　세로축은 점수 차이의 변화입니다.</p>
+<div id="onset"></div></div>
+<details><summary>81단계별 수치와 재현 판정 보기</summary>
+<table><thead><tr><th>층·단계</th><th>한 단계</th><th>누적</th><th>누적 재현</th></tr></thead><tbody id="routes"></tbody></table>
+</details>
+<h2>출력 가중치의 두 방향을 따로 지우면</h2>
+<div id="reader" class="summary"></div>
+<p>각 방향에서 상대 방향과 겹치는 성분을 뺀 뒤 해당 방향을 제거했습니다. 원본 1위 변화는 해당 글자 쌍의 두 묶음, 네 문구, 두 질문과 양 끝을 모두 셌습니다.</p>
+<p class="legend">각 점수는 생성 전의 원시 출력값입니다. 재현 판정에는 0과 두 회전 대조, 크기·각도 조건, 24쌍씩 네 구간과 다중 비교 보정을 적용했습니다. 미확인은 효과가 없다는 뜻이 아닙니다.</p>
+</main>
+<script>
+const data=__RESULTS__;
+const el=k=>document.getElementById(k);
+const put=(k,s)=>el(k).innerHTML=s;
+const cell=x=>'<td>'+x+'</td>';
+const tr=x=>'<tr>'+x+'</tr>';
+const heading=x=>'<th scope="row">'+x+'</th>';
+const fmt=x=>(x>0?'+':'')+x.toFixed(2);
+const flag=v=>v>0?'증가':v<0?'감소':'미확인';
+const label=k=>!k?'미확인':k==='round'?'반올림':k.slice(0,-1)+'층 '+(k.endsWith('a')?'어텐션':'후속 쓰기');
+
+function render(){
+ const c=el('pair').value, cue=el('cue').value, panel=Number(el('panel').value), h=Number(el('host').value);
+ const other={A:'C',B:'D',C:'A',D:'B'}[c], pair='AC'.includes(c)?'AC':'BD';
+ const base=(pair==='AC'?0:16)+(panel-1)*8+(cue==='last'?1:0);
+ const get=f=>data.frames[(base+2*f)+'.'+c];
+ const votes=data.votes[c+'.'+cue];
+ const words=data.words;
+ const score=f=>get(f).scores.PT;
+ const diff=k=>get(0).diff[k];
+ const first=score(0),last=score(3),n=cue==='first'?'첫 글자':c;
+ put('summary','<span>copy Reply → report Answer　·　'+other+' 단독 1위</span><strong>'+first[1]+'회 → '+last[1]+'회</strong><span>'+c+' − '+other+' 평균 점수 차이　'+fmt(first[0])+' → '+fmt(last[0])+'</span>');
+ put('cards',words.map((w,f)=>{
+  const [gap,peer,strict,ties]=score(f);
+  return '<article class="'+(h===f?'focus':'')+'"><b>'+w+'</b><strong>'+fmt(gap)+'</strong><i><em style="width:'+strict/96*100+'%"></em><em style="width:'+peer/96*100+'%"></em></i><span>'+n+' '+strict+'회 · '+other+' '+peer+'회</span><span>공동 1위 '+ties+'회</span></article>';
+ }).join(''));
+ put('legend','점수가 양수면 '+c+' 쪽, 음수면 '+other+' 쪽이 우세합니다. 초록은 '+n+', 주황은 '+other+'의 단독 1위입니다. 동점이나 다른 답은 회색으로 남습니다.');
+ put('columns',tr('<th>P ↓　T →</th>'+words.map(w=>'<th scope="col">'+w+'</th>').join('')));
+ put('cells',words.map((w,b)=>tr(heading(w)+words.map((v,t)=>{
+  const [gap,peer]=get(h).scores['grid'+h+b+t];
+  return cell('<b class="'+(gap>0?'pos':gap<0?'neg':'zero')+'">'+fmt(gap)+'</b><span>'+peer+' / 96</span>');
+ }).join(''))).join(''));
+ const roles={host:'원래 질문',P:'P의 출처',T:'T의 출처',all:'세 조건 모두',fixed:'P·T 고정 후 질문',absolute:'0·2·3번 상태만',background:'절대 상태 고정'};
+ put('terms',Object.entries(roles).map(([k,v])=>{
+  const z=diff(k+'3');
+  return tr(heading(v)+cell('<b>'+fmt(z[0])+'</b>')+cell(fmt(z[1])+'<br>'+fmt(z[2]))+cell(flag(votes['03'][k][3])));
+ }).join(''));
+ const series=k=>data.steps.map(step=>diff(k+'.'+step)[0]);
+ const prefix=series('prefix'),single=series('single');
+ const max=Math.max(1,...prefix.concat(single).map(Math.abs));
+ const points=a=>a.map((z,i)=>(50+i*7.8)+','+(135-z/max*104)).join(' ');
+ const line=(a,color)=>'<polyline fill="none" stroke="'+color+'" stroke-width="3" points="'+points(a)+'"/>';
+ const text=(x,y,s)=>'<text x="'+x+'" y="'+y+'" fill="#384d53" font-size="20">'+s+'</text>';
+ let plot='<svg role="img" aria-label="층별 점수 변화. 아래 표에서 단계별 수치를 확인할 수 있습니다." viewBox="0 0 700 280">';
+ for(let i of [-1,0,1])plot+='<path d="M50 '+(135+i*104)+'h628" stroke="#bdcbc8"/>'+text(1,141+i*104,(-i*max).toFixed(1));
+ for(let i of [0,10,20,30,39])plot+=text(41+i*15.6,270,i+'층');
+ put('plot',plot+line(single,'#b95c36')+line(prefix,'#147d68')+'</svg>');
+ put('onset','<b>누적 변화에서 증가가 처음 재현된 지점</b>　'+label(votes.gap_onset.prefix[0])+'<br><b>이후 끝까지 증가가 재현된 시작점</b>　'+label(votes.gap_onset.prefix[1]));
+ put('routes',data.steps.map((k,i)=>tr(heading(label(k))+cell(fmt(single[i]))+cell(fmt(prefix[i]))+cell(flag(votes.prefix[i][3])))).join(''));
+ put('reader',['unique02','unique3'].map((a,j)=>{
+  const z=data.parameters[pair][a];
+  return '<article><b>'+(j?'3번':'0·2번')+' 고유 방향 제거</b><strong>'+get(h).scores[a+'.actual.PT'][1]+' / 96</strong><span>'+words[h]+' · '+other+' 단독 1위</span><span>원본 1위 변화 '+z.flips+' / '+z.total+'</span></article>';
+ }).join(''));
+}
+for(const k of ['pair','cue','panel','host'])el(k).addEventListener('change',render);
+render();
+</script>
+</html>

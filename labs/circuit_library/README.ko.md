@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[541~544번 문구 차이가 전달되는 경로](experiments/cale/PIVOT_SORREL.md) · [재현 절차](REPRODUCE.md#crossed-wording-sources). C → A에서 질문은 그대로 두고 두 신호의 출처만 바꾸면 A 단독 1위가 34/192에서 122/192로 늘었다. 두 신호의 출처가 각각 점수 차이를 바꿨다. 원래 문맥의 직접 영향은 마지막까지 재현되지 않았다. 0·2번 고유 출력 방향을 지우면 원본 1위도 873건 바뀌었다.
+
 [537~540번 끝 글자 선택과 3번 갈래](experiments/cale/PIVOT_WALNUT.md) · [재현 절차](REPRODUCE.md#conditional-residual-exchanges). 0·2번의 한 방향에 3번을 더하자 C → A의 네 조합 일치가 7/768에서 462/768로 증가했다. 점수 효과는 추가와 제거에서 재현됐다. report / Answer에서는 두 집단 모두 A 단독 선택이 15/96에 머물렀다. 3번의 예측 출력 방향을 제거하자 원본의 1위도 한 번 바뀌었다.
 
 [533~536번 잔차의 한 방향과 출력 가중치](experiments/cale/PIVOT_PECAN.md) · [재현 절차](REPRODUCE.md#residual-transfer-and-output-rows). 0·2·3번을 교체하면 마지막 글자 질문 3,072개 중 2,812개에서 네 조합 모두 잔차 출처를 따랐다. 미리 정한 한 방향을 빼면 0개였다. 그 방향만 옮겨 양방향으로 재현된 쌍은 B/D였다. 출력 행에서 대응하는 성분을 제거하면 원본 831개의 1위도 바뀌었다.
