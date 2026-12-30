@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cale 529–531 · 정답이 바뀌는 경로</title>
+<style>
+:root{color-scheme:light;--ink:#122f37;--muted:#526267;--ok:#00614f;--neg:#9a3a25;--rule:#d5dcd9}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:var(--ink);font:16px/1.55 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:30px clamp(12px,4vw,42px) 48px}
+header{border-top:4px solid;padding:10px 0}small,th,label{font-size:14px;font-weight:600;color:var(--muted)}
+h1{font-size:clamp(29px,4vw,46px);letter-spacing:-.044em;line-height:1.23;margin:24px 0 8px}h2{font-size:21px;letter-spacing:-.03em;margin:25px 0 8px}
+p{margin:6px 0 12px;color:var(--muted)}.tools,.summary{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0}
+select{display:block;width:100%;padding:9px;margin-top:4px;background:white;border-radius:6px;border:1px solid #94a6a5;color:var(--ink);font:inherit}
+article{padding:14px;background:white;border-top:3px solid var(--ok)}
+article strong{display:block;font-size:23px}span{display:block;font-size:13px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+th:first-child{text-align:left}thead th{background:#e7eeea}tr.active{background:#fff}td b{font-size:17px}td .zero{color:var(--muted)}td .pos{color:var(--ok)}td .neg{color:var(--neg)}
+i{display:block;height:5px;background:#dfe7e4;margin:4px auto;position:relative}i:before{content:"";display:block;width:1px;height:9px;position:absolute;background:#516e6b;top:-2px;left:50%}i em{display:block;position:absolute;height:100%;background:#097463}i em.left{background:var(--neg)}
+details{margin:18px 0;border-top:1px solid var(--rule);padding-top:12px}summary{cursor:pointer;font-weight:600}
+@media(max-width:640px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.summary{grid-template-columns:1fr 1fr}.summary article:first-child{grid-column:1/-1}td,th{padding:8px 3px;font-size:13px}span{font-size:12px}td b{font-size:14px}h2{font-size:19px}article strong{font-size:19px}body{font-size:15px}}
+</style>
+<main>
+<header><small>CALE　/　529–531　·　QWEN4　/　39층</small>
+<h1>어느 경로가 실제 선택을 바꿀까?</h1>
+<p>끝 글자만 다른 두 목록의 신호를 바꿨다가 원래 값으로 돌립니다. 점수가 바뀌면서 실제로 답도 달라졌는지 두 독립 집단에서 확인합니다.</p></header>
+<div class="tools">
+<label>목록의 끝<select id="pair"><option value="AC">AC</option><option value="BD">BD</option></select></label>
+<label>질문<select id="cue"><option value="last">마지막 글자</option><option value="first">첫 글자</option></select></label>
+<label>원래 점수 차이<select id="band"><option value="all">전체</option><option value="near">절댓값 2 이하</option><option value="far">절댓값 2 초과</option></select></label>
+<label>선택 경로<select id="path"><option value="joint">잔차 + MLP</option><option value="skip">잔차만</option><option value="write">MLP만</option><option value="shared">공유 출력만</option><option value="scalar">한 채널만</option></select></label>
+<label>내적 항을 바꿀 갈래<select id="group"><option value="03">0 + 3</option><option value="3">3</option><option value="0">0</option></select></label>
+<label>비교 지표<select id="metric"><option value="1">정답 점수 차이</option><option value="2">정답률</option><option value="3">단독 1위 비율</option><option value="0">원래 경쟁자 대비</option><option value="4">끝 글자 점수 차이</option></select></label>
+</div>
+<div class="summary" id="stats" aria-live="polite"></div>
+<section><h2>1　바꾼 신호를 되돌린 효과</h2>
+<p id="unit"></p>
+<table><thead><tr><th>교체 경로</th><th>집단 1</th><th>집단 2</th><th>통과 수</th></tr></thead><tbody id="routes"></tbody></table></section>
+<section><h2>2　내적 항을 빼거나 다시 넣은 효과</h2>
+<p>복원한 벡터는 그대로 둡니다. 제거 행은 전체에서 한 경로를 뺀 손실이고, 도입 행은 두 경로에서 모두 뺀 상태에 하나만 되돌린 이득입니다.</p>
+<table><thead><tr><th>내적 경로</th><th>집단 1</th><th>집단 2</th><th>통과 수</th></tr></thead><tbody id="terms"></tbody></table>
+<p id="verdict"></p></section>
+<details open><summary>숫자 읽는 법</summary>
+<p>작은 숫자는 실제 1위가 바뀐 횟수와 두 회전 대조의 변경 횟수입니다. 통과 수는 끝 글자별로 양수와 음수 방향을 각각 표시합니다. 두 집단과 네 문구를 조합한 8개 조건이 같은 방향으로 모두 통과해야 재현으로 셉니다.</p>
+<p>정답 점수 차이는 정답에서 가장 높은 오답 점수를 뺀 값입니다. 원래 경쟁자 대비는 개입 전 가장 높은 오답을 고정합니다. 끝 글자 점수 차이는 실제 끝 글자에서 짝 목록의 끝 글자를 뺍니다. 첫 글자 질문에서는 끝 글자가 정답이 아닙니다.</p>
+<p>같은 목록의 반복 질문은 독립 표본으로 세지 않습니다. 끝 글자별 문구 하나에 선택된 목록이 24개 미만이거나 네 묶음 중 하나라도 순찬성이 양수가 아니면 통과할 수 없습니다. 미달에는 표본 부족도 포함됩니다.</p></details>
+</main>
+<script>
+const data=__RESULTS__, el=k=>document.getElementById(k), keys=["pair","cue","band","path","group","metric"];
+const paths={scalar:"한 채널",shared:"공유 출력",write:"MLP",skip:"잔차",joint:"잔차 + MLP"};
+function show(){
+ const [pair,cue,band,path,group,metric]=keys.map(k=>el(k).value);
+ const m=+metric,ratio=m===2||m===3;
+ const vals=k=>[1,2].map(j=>data.panels[[pair+j,cue,k,band].join(".")]);
+ const votes=(k,j)=>[...pair].map(c=>data.votes[[c,cue,k,band].join(".")].map(s=>s[j][m]));
+ const items=vals(path),label=pair==="AC"?"129":"116";
+ el("stats").innerHTML="<article><small>선택 경로</small><strong>"+paths[path]+(path==="scalar"?" "+label+"번":"")+"</strong><span>내적 갈래 "+(group==="03"?"0 + 3":group)+"</span></article>"+items.map((v,i)=>"<article><small>집단 "+(i+1)+" · "+v.n+"개 입력</small><strong>"+(v.n?v.before.correct[0]+" → "+v.after.correct[0]:"자료 없음")+"</strong><span>정답 수 · 목록 "+v.stems+"쌍</span></article>").join("");
+ el("unit").textContent="단위는 "+(ratio?"퍼센트포인트(%p)":"로짓")+"입니다. 한 채널은 "+label+"번입니다. 각 표의 막대는 그 표에서 가장 큰 절댓값에 맞췄습니다.";
+ function table(id,lines){
+  const rows=lines.map(([title,k,key])=>{
+    const j=data.labels.indexOf(key),v=vals(k);
+    return {title,k,j,panels:v,y:v.map(z=>z.n?z.mean[j][0][m]*(ratio?100:1):null)};
+  });
+  const peak=Math.max(1e-12,...rows.flatMap(z=>z.y.map(Math.abs)));
+  el(id).innerHTML=rows.map(({title,k,j,panels,y})=>{
+    const cells=panels.map((z,i)=>{
+      const x=y[i];
+      if(x===null)return "<td>자료 없음</td>";
+      const w=50*Math.abs(x)/peak;
+      return '<td><b class="'+(x===0?"zero":x>0?"pos":"neg")+'">'+(x>0?"+":"")+x.toFixed(ratio?2:4)+'</b><i><em class="'+(x<0?"left":"")+'" style="width:'+w+'%;left:'+(x<0?50-w:50)+'%"></em></i><span>변경 '+z.flips[j][0]+'</span><span>대조 '+z.flips[j][1]+' / '+z.flips[j][2]+'</span></td>';
+    });
+    const score=votes(k,j).map(([a,b],i)=>"<span>"+pair[i]+"　+"+a+" / −"+b+"</span>").join("");
+    return '<tr class="'+(k===path?"active":"")+'"><th>'+title+'</th>'+cells.join("")+'<td>'+score+"</td></tr>";
+  }).join("");
+ }
+ table("routes",Object.entries(paths).map(([k,name])=>[name,k,"restore"]));
+ table("terms",[["직접 제거","direct"],["직접 도입","add_direct"],["게이트 제거","gate"],["게이트 도입","add_gate"],["둘 다 제거","both"]].map(([name,k])=>[name,path,k+group]));
+ el("verdict").textContent=["direct","gate"].map((k,i)=>{
+  const a=votes(path,data.labels.indexOf(k+group)),b=votes(path,data.labels.indexOf("add_"+k+group));
+  const ok=[0,1].find(s=>a.every((v,j)=>v[s]===8&&b[j][s]===8));
+  return (i?"게이트":"직접")+" 경로 "+(ok===undefined?"판정 보류":(ok?"음수":"양수")+" 재현");
+ }).join("　·　");
+}
+for(const key of keys)el(key).addEventListener("change",show);
+show();
+</script></html>

@@ -2,6 +2,63 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Native decision paths
+
+[Studies 529–532](experiments/cale/PIVOT_QUINCE.md) compare a single shared channel with wider changes in a final-token write and bypass, and test whether two uses of the inverse RMS transmit the same changes. Use the environment of study 525 from `labs/circuit_library`, with the same original SOURCE, packed experts PACKED, tokenizer and reference measurements. Work in a private disposable checkout. Keep the three study 525 measurement files locally for the separate numerical audit. The fresh comparison does not use those measurements.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_quince.py tests/test_cale_pivot_quince_report.py
+```
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-529" "$OUT/private"
+python -m pytest -q tests/test_cale_pivot_quince_gpu.py
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_quince_gpu "$OUT/pivot-529" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-quince.json"
+test ! -e "$dest/pivot-quince.html"
+mkdir -p "$dest/pivot-529"
+for j in 0 1 2; do
+  file="pivot-529/quince-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_quince_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-quince.json"
+python -m experiments.cale.pivot_quince_view > "$dest/pivot-quince.html"
+python -m experiments.cale.pivot_quince_choices > "$OUT/choices.json"
+# Old error replay requires study 525's three local cocoa worker files.
+mkdir "$dest/pivot-532"
+for j in 1 2; do
+  CUDA_VISIBLE_DEVICES=0 python -um experiments.cale.pivot_quince_replay "$dest/pivot-532" "$PACKED" "$SOURCE" "$OUT/private" "$j"
+done
+python -m pytest -q tests/test_cale_pivot_quince*.py
+node tests/test_cale_pivot_quince_view.cjs
+```
+
+The [preregistered plan](experiments/cale/pivot_quince.py) excludes the earlier sets of the first five, middle four and full six letters through 528. Save the overlap for the final five separately. Run the 32 frames with each worker in the original order. Record the best alternative to the true token on the intact model before any intervention. Keep incorrect and tied responses. A near example has absolute margin at most 2 logits.
+
+At layer 39 swap the incoming residual streams 0, 2, 3 with those from the other ending of the same list, keeping host attention. Construct five starts in [the worker](experiments/cale/pivot_quince_gpu.py). Exchange one product on the original column, the full shared output before its host sigmoid, the whole MLP write, the residual alone, or both residual and write. Return each to its original host state and compare two quarter-turn controls. Remove the dot contribution to the inverse RMS on stream 0, 3 or both. Change the direct multiplier, the gate input or both while keeping each endpoint vector fixed. Verify exact full-vocabulary restoration. Check rotation lengths and orthogonality globally and per stream in each worker and ending. Only unchanged stream 1 of residual-only transfer has a structural zero exception.
+
+Record correct-vs-fixed and correct-vs-current rival margins, actual and strict wins, and the actual ending vs its peer. Compute per-ending paired signs against zero and both absolute control changes. Use the original 24-stem blocks, at least 24 selected stems, positive net signs in each block and exact p < 0.025 / 524288. Require the same direction for four wordings and two panels, for both removal and reintroduction of an input. There are 460,800 one-sided comparisons. For descriptive uncertainty resample the 96 stems in each panel 10,000 times, retaining both endings and all four wordings. Exclude empty draws from conditional intervals only.
+
+[Token destinations](experiments/cale/pivot_quince_choices.py) are a descriptive follow-up. Inspect all four combinations of source and host residual and write for each input. Count a residual-following pattern only if both unchanged-residual runs give the host answer and both exchanged-residual runs give the paired ending. Report strict winners separately. Check the first cue for invariance.
+
+[The numerical replay](experiments/cale/pivot_quince_replay.py) reuses one intact batch for each of the largest FP64 prediction errors in two previously failed endpoint panels. Inspect the mismatched projection coordinates and inject or repair one at a time. This is a retrospective diagnostic. Restoring a measured reference coordinate is not a prospective forecast.
+
 ## Within-stream alignment
 
 [Studies 525–528](experiments/cale/PIVOT_COCOA.md) ask whether a specific term of the normalization within a particular stream mediates a change in score, then test how much precision downstream replay needs. Run from `labs/circuit_library` using the Python 3.12, NumPy, pytest, Node, PyTorch and Qwen4 environment of study 521. The independent audit needs all three private worker measurements.

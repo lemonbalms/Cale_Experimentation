@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 529–532](experiments/cale/PIVOT_QUINCE.md) · [Local replay](REPRODUCE.md#native-decision-paths). Under fixed attention, exchanging the residual and MLP write left zero correct last-letter choices. Restoring only the residual rescued 3,000 of 3,072 inputs, and restoring only the write rescued 41. The near-margin subset was too small for inference.
+
 [Studies 525–528](experiments/cale/PIVOT_COCOA.md) · [Local replay](REPRODUCE.md#within-stream-alignment). A dot term in stream 3 mediated part of the cue effect at layer 39, channel 129. Omitting it left last-cue top tokens unchanged. A 6 KiB source projection passed the total score-change criteria with both scalar inputs supplied. All tested formats missed some intermediate changes.
 
 [Studies 521–524](experiments/cale/PIVOT_GUAVA.md) · [Local replay](REPRODUCE.md#four-inverse-rms-paths). At fixed channel 129 inputs on lists ending in C, introducing and withholding stream 3 normalization reproduced a cue-context effect across all eight cells. A separate intervention implicated the pooled dot term. With a cached FP64 source projection, the full pair-score forecast met both panel criteria in 64 conditions and 96 paired differences.
