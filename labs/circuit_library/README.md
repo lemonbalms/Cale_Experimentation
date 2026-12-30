@@ -1,5 +1,9 @@
 # Circuit library · Qwen4
 
+[Studies 397–398](experiments/cale/PIVOT_VALVE.md) · [Explore the interventions](experiments/cale/pivot-valve.html) · [Reproduce](REPRODUCE.md#signal-direction-and-learned-injection)
+
+On 192 fresh pairs, matching displacement lengths bounded the mean effect of switching directions within ±0.05 logits. On another 192 pairs, exchanging two layer 38 injection rows reversed the mean ordering of the two signals at fixed readout positions. Only the `report` prompts passed the full set of path and control tests. Neither study established a change in strict accuracy.
+
 [Studies 395–396](experiments/cale/PIVOT_MIXER.md) separate the final residual from RMS scaling and the learned mixer. Value carried most of the score shift. On another 192 new pairs, stream four at its native reader exceeded the other three together. The second displacement produced a larger mean effect at reader four in all 16 last-item conditions. Universal reader dominance and strict accuracy changes were unconfirmed. [Factor swaps](experiments/cale/pivot-mixer.html) · [Cross all streams](experiments/cale/pivot-crossbar.html) · [Reproduction](REPRODUCE.md#direct-residual-and-final-mixer)
 
 [Studies 393–394](experiments/cale/PIVOT_BYPASS.md) isolate the direct attention write at layer 38. On 192 new pairs, swapping only this write lowered the last-item lead of J by 0.664–1.117 with product 241 held fixed. Restoring it raised the lead by 0.673–1.273. The score effect exceeded the three other writes and four control directions. Changes in strict accuracy remain unconfirmed. [Compare the four writes](experiments/cale/pivot-bypass.html) · [Reproduction](REPRODUCE.md#attention-write-and-two-product-clamps)

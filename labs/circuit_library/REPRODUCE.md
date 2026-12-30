@@ -2,6 +2,71 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Signal direction and learned injection
+
+[Studies 397–398](experiments/cale/PIVOT_VALVE.md) use separate new sets of prompts. The first crosses lengths, directions and three readout factors. The second exchanges two rows of the layer 38 injection matrix, with matched weight-space controls. Use the CPU environment and Node.js in `labs/circuit_library`. Both CPU replays include the bootstrap. The complete 397 report must match before advancing to 398.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+for name in polar valve; do
+  python -m "experiments.cale.pivot_${name}" > "$OUT/pivot-$name-inputs.json"
+  python -m "experiments.cale.pivot_${name}_report" > "$OUT/pivot-$name.json"
+  for suffix in -inputs.json .json; do
+    cmp "$OUT/pivot-$name$suffix" "experiments/cale/pivot-$name$suffix"
+  done
+done
+for name in valve; do
+  python -m "experiments.cale.pivot_${name}_view" > "$OUT/pivot-$name.html"
+  cmp "$OUT/pivot-$name.html" "experiments/cale/pivot-$name.html"
+  node "tests/test_cale_pivot_${name}_view.cjs"
+done
+python -m pytest -q tests/test_cale_pivot_polar*.py tests/test_cale_pivot_valve*.py
+```
+
+For a fresh GPU run use the [same packed trunk and original checkpoint](#head-selection-and-fresh-six-item-lists) with absolute paths for `PACKED` and `SOURCE` and one visible CUDA device. Each worker evaluates eight batches per experiment. The 396 score files and report are pinned. The injection variants are computed in memory. No weight file is written.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/unused"
+cp -R experiments/cale/pivot-396 "$OUT/"
+cp experiments/cale/pivot-ledger.json experiments/cale/pivot-crossbar.json "$OUT/"
+for name in polar valve; do
+  cp "experiments/cale/pivot-$name-inputs.json" "$OUT/"
+done
+python - "$OUT" "$PACKED" "$SOURCE" <<'PY'
+import json, subprocess, sys
+from pathlib import Path
+from importlib import import_module
+root, packed, source = map(Path, sys.argv[1:])
+for i, name in enumerate(("polar","valve"),397):
+    ident = "experiments.cale.pivot_" + name
+    dest = root / f"pivot-{i}"
+    dest.mkdir()
+    for j in range(3):
+        code = """
+import importlib, sys, torch
+from pathlib import Path
+module = importlib.import_module(sys.argv[1])
+module.p.ROOT = Path(sys.argv[2])
+module.g.port.p.ROOT = module.p.ROOT
+torch.set_num_threads(2)
+module.run(*map(Path,sys.argv[3:7]),int(sys.argv[7]))
+"""
+        subprocess.run([sys.executable,"-c",code,ident+"_gpu",root,dest,packed,source,root/"unused",str(j)],check=True)
+    out = root / f"pivot-{name}.json"
+    report = import_module(ident+"_report").main(root)
+    with out.open("x") as fp:
+        print(json.dumps(report, indent=2, allow_nan=False), file=fp)
+    if out.read_bytes() != (Path("experiments/cale")/out.name).read_bytes():
+        raise RuntimeError(name + " report changed")
+    print(name, "published match")
+PY
+```
+
 ## Direct residual and final mixer
 
 [Study 395](experiments/cale/PIVOT_MIXER.md) checks the eight direct readout endpoints in each 394 batch, then applies the same frozen interventions to disjoint prompts. These sets have separate decisions. Study 396 then freezes stream four and crosses all four displacements with all four readers on a third set of 192 pairs. All eight three-factor subsets, individual streams, controls and alternative matrices contribute to the CPU replay below. Use the CPU environment and Node.js in `labs/circuit_library`.

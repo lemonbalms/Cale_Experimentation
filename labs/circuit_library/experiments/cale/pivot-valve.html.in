@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>신호의 길이와 38층 배율 · Cale 397–398</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f0;color:#152e30;font:16px/1.62 -apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:980px;margin:auto;padding:44px 25px}
+h1,h2,p{margin:0 0 12px}h1{font-size:clamp(28px,4vw,42px);line-height:1.24;letter-spacing:-.05em}
+h2{font-size:21px;letter-spacing:-.04em}p{color:#425757}
+header p{max-width:780px}
+small,label{font-weight:600;color:#516767;font-size:13px}
+header small{display:block;color:#006a62;letter-spacing:.11em;margin-bottom:15px}
+form{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+select{display:block;background:white;border:1px solid #ccdad7;border-radius:6px;width:100%;margin-top:4px;padding:10px 6px;font:inherit;font-size:15px;color:#133e3f}
+select:focus-visible{outline:3px solid #0b8077}
+section{border-top:1px solid #b5c6bf;padding:24px 0 12px}
+.sums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.sums b{display:block;font-size:28px;line-height:1.3;color:#026960}
+.sums div{border-left:3px solid #86b4aa;padding-left:12px}
+#title{color:#006a62;font-size:14px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{border-bottom:1px solid #d8e1d9;text-align:right;padding:9px 5px}
+th:first-child{text-align:left}th{font-weight:600}
+thead{color:#526661;font-size:14px}
+.note{font-size:14px;color:#445c58;margin:10px 0}
+#verdict{background:#e0ece5;padding:13px 16px;border-radius:6px;font-size:15px}
+a{color:#006a62}
+@media(max-width:620px){main{padding:27px 16px}form{grid-template-columns:1fr 1fr}table,thead{font-size:13px}.sums{gap:6px}.sums b{font-size:21px}.sums div{padding-left:6px}.sums small{font-size:12px}th,td{padding:8px 2px}}
+
+
+
+#chart{font-size:14px;margin:12px 0}
+.bar{display:grid;grid-template-columns:74px 1fr 66px;align-items:center;gap:10px;margin:6px 0}
+.bar strong{text-align:right}
+.track{position:relative;background:#e6ece9;height:18px;border-radius:3px}
+.fill{height:100%;position:absolute;background:#087768}
+.alt{background:#516aa9}
+.track:before{content:"";width:1px;background:#50625e;height:100%;left:var(--zero);position:absolute}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+fieldset label{padding:8px 12px;cursor:pointer;background:#e7ece8;border-radius:5px}
+fieldset label:has(:checked){color:white;background:#006a62}
+input{accent-color:#0d3636}
+#cross td{font-size:18px} #cross .native{font-weight:bold;color:#006c5f}
+#chosen{font-size:15px;padding:10px 14px;border-left:3px solid #187266;background:#e6efea}
+@media(max-width:620px){fieldset label{padding:7px}#cross td{font-size:15px}.bar{grid-template-columns:63px 1fr 60px;gap:6px}.sums b{font-size:18px}}
+</style></head>
+<body><main>
+<header>
+<small>CALE　/　QWEN4　 ·　 397–398</small>
+<h1>신호가 강해지는 지점 찾기</h1>
+<p>여섯 글자의 마지막이 J인 목록과 끝만 B 또는 D인 목록을 짝지었습니다. 38층 어텐션의 영향을 두 가지 방법으로 측정했습니다. 두 실험은 서로 다른 192쌍을 사용합니다.</p>
+</header>
+<form><label>마지막 글자<select id="panel"><option value="JB">J ↔ B</option><option value="JD">J ↔ D</option></select></label>
+<label>지시 표현<select id="style"><option value="copy">copy · 복사</option><option value="report">report · 답하기</option></select></label>
+<label>질문 위치<select id="cue"><option value="last">마지막 글자</option><option value="first">첫 글자</option></select></label>
+<label>241번 곱 고정값<select id="pin"><option value="0">교환 전 값</option><option value="1">교환 후 값</option></select></label>
+
+<label>38층 어텐션 개입<select id="mode"><option value="insert">이식 · 손실</option><option value="restore">복원 · 이득</option></select></label>
+
+<label>점수 차<select id="metric"><option value="lead">정답과 가장 강한 오답</option><option value="diff">J와 상대 글자</option></select></label>
+<label>공통 읽기 위치<select id="slot"><option value="4">위치 4</option><option value="1">위치 1</option></select></label></form>
+<section aria-live="polite">
+<p id="title"></p>
+<h2>397　길이와 방향을 따로 바꾸기</h2>
+<p>신호 2와 4에서 한 문항씩 길이와 방향을 분리했습니다. 같은 열의 숫자를 비교하면 길이를 맞췄을 때 방향의 차이가 보입니다.</p>
+<table id="cross"><thead><tr><th>방향 ↓</th><th>2의 길이</th><th>4의 길이</th></tr></thead><tbody id="matrix"></tbody></table>
+<p class="note">녹색은 실제 길이와 방향을 유지한 조건입니다. 양수는 이식 때의 손실, 복원 때의 이득입니다. 단위는 로짓입니다.</p>
+<p id="verdict"></p>
+<h2>읽는 방식을 바꾸면</h2>
+<p class="note">선택한 위치에서 세 요소를 각각 위치 1 또는 4의 값으로 바꿉니다. 모든 조합에서 해당 조건의 기준 점수를 다시 계산했습니다.</p>
+<fieldset aria-label="체크한 항목은 위치 4, 나머지는 위치 1">
+<label><input type="checkbox" id="rms" checked>정규화 배율</label>
+<label><input type="checkbox" id="scale" checked>학습 보정치</label>
+<label><input type="checkbox" id="gate" checked>혼합 계수</label>
+</fieldset>
+<p class="note">선택한 항목은 위치 4의 값을 쓰고 나머지는 위치 1의 값을 씁니다.</p>
+<div class="sums"><div><small>기준 점수 차</small><b id="origin"></b></div><div><small>신호 2 효과</small><b id="two"></b></div><div><small>신호 4 효과</small><b id="four"></b></div></div>
+</section>
+<section aria-live="polite">
+<h2>398　신호를 넣는 38층 가중치 바꾸기</h2>
+<p>네 묶음에 신호를 넣는 배율을 정하는 행렬에서 두 행만 바꿨습니다. 아래는 각 묶음에 도달한 변화를 같은 위치에서 읽은 효과입니다.</p>
+<div id="chart"></div>
+<label>자세히 볼 가중치<select id="edit"><option value="native">원래 행렬</option><option value="swap">두 행 교환</option><option value="equal">두 행 평균</option><option value="plus">직각 대조 +</option><option value="minus">직각 대조 −</option></select></label>
+<table><thead><tr><th>항목</th><th>묶음 2</th><th>묶음 4</th></tr></thead><tbody id="details"></tbody></table>
+<p id="chosen"></p>
+<p class="note">위의 표는 신호를 한 위치에서 읽은 실험입니다. 아래는 네 묶음을 함께 읽고 정규화와 혼합 계수도 다시 계산한 결과입니다. 이때 앞에서 선택한 공통 읽기 위치는 적용되지 않습니다.</p>
+<table><thead><tr><th>가중치</th><th>점수 효과</th><th>단독 정답 수</th></tr></thead><tbody id="direct"></tbody></table>
+<p class="note" id="strict"></p>
+</section>
+<footer><a href="PIVOT_VALVE.md">연구 기록</a>　<a href="pivot-polar.json">397번 집계</a>　<a href="pivot-valve.json">398번 집계</a></footer>
+</main>
+<script id="data" type="application/json">@@RESULTS@@</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), data=JSON.parse(el("data").textContent);
+const fields=["panel","style","cue","pin","mode","metric","slot","edit"];
+const bits=["rms","scale","gate"];
+const num=x=>x.toFixed(3);
+const labels={native:"원래 행렬",swap:"두 행 교환",equal:"두 행 평균",plus:"직각 대조 +",minus:"직각 대조 −"};
+const test=pass=>pass?"통과":"미통과";
+function draw(){
+ const [panel,style,cue,pin,mode,metric,slot,edit]=fields.map(k=>el(k).value);
+ const cell=data[panel+"."+style+"_"+cue+"."+pin+"."+mode];
+ const p=cell.polar, v=cell.valve, sign=mode==="insert"?1:-1;
+ const effect=(rows,tag,start="base")=>sign*(rows[start][metric]-rows[tag][metric]);
+ el("title").textContent="J와 "+panel[1]+" · "+style+" "+cue+" · "+(pin==="0"?"원래 곱":"교환 후 곱")+" 고정 · 위치 "+slot+" · "+(sign===1?"이식 손실":"복원 이득")+" · 96쌍";
+ el("matrix").innerHTML=[2,4].map(i=>"<tr><th>신호 "+i+"</th>"+[2,4].map(j=>'<td class="'+(i===j?"native":"")+'">'+num(effect(p,slot+"."+i+j))+"</td>").join("")+"</tr>").join("");
+ const t=cell.polarTest;
+ el("verdict").textContent=t?"이 조건에서 두 위치와 두 점수 지표를 함께 평가했습니다. 방향 차이 ±0.05점 이내 검정 "+test(t.equivalent)+" · 길이 우세 검정 "+test(t.dominant):"첫 글자는 두 목록에서 같습니다. 질문 위치에 대한 대조입니다.";
+ const mask=bits.reduce((n,k,i)=>n+(el(k).checked?(1<<i):0),0);
+ const key=i=>mask===(slot==="4"?7:0)?(i?slot+"."+i+i:"base"):slot+"."+mask+"."+i;
+ el("origin").textContent=num(p[key(0)][metric]);
+ el("two").textContent=num(effect(p,key(2),key(0)));
+ el("four").textContent=num(effect(p,key(4),key(0)));
+ const score=(k,i)=>effect(v,k+"."+i+slot);
+ const values=["native","swap","equal"].flatMap(k=>[score(k,2),score(k,4)]);
+ const lo=Math.min(0,...values),hi=Math.max(0,...values);
+ const unit=100/Math.max(.000001,hi-lo);
+ el("chart").innerHTML=values.map((x,n)=>{
+   const title=["원래","교환","평균"][Math.floor(n/2)]+" · "+(n%2?4:2);
+   return '<div class="bar"><span>'+title+'</span><div class="track" style="--zero:'+(-lo*unit)+'%"><div class="fill '+(n%2?"alt":"")+'" style="left:'+((Math.min(0,x)-lo)*unit)+'%;width:'+(Math.abs(x)*unit)+'%"></div></div><strong>'+num(x)+'</strong></div>';
+ }).join("");
+ const rows=[["주입 배율",cell.gain[edit]],["더하기 전 변화 길이",cell.pre[edit]],["더한 뒤 변화 길이",cell.after[edit]],["공통 위치의 효과",[score(edit,2),score(edit,4)]]];
+ el("details").innerHTML=rows.map(([name,x])=>"<tr><th>"+name+"</th><td>"+num(x[0])+"</td><td>"+num(x[1])+"</td></tr>").join("");
+ el("chosen").textContent=labels[edit]+" · 두 변화 사이의 평균 코사인은 더하기 전 "+cell.pre[edit][2].toFixed(5)+", 더한 뒤 "+cell.after[edit][2].toFixed(5)+"입니다.";
+ el("direct").innerHTML=Object.entries(labels).map(([k,text])=>"<tr><th>"+text+"</th><td>"+num(effect(v,k+".1",k+".0"))+"</td><td>"+v[k+".0"].wins+" → "+v[k+".1"].wins+"</td></tr>").join("");
+ const q=cell.valveTest;
+ el("strict").textContent=q?"공통 위치에서 순위 반전 "+test(q.reverse)+" · 전체 점수 효과 증가 "+test(q.direct)+" · 단독 정답 검정 "+test(q.strict):"첫 글자 조건은 별도로 판정하지 않았습니다.";
+}
+for(const id of [...fields,...bits])el(id).addEventListener("change",draw);
+draw();
+</script></body></html>

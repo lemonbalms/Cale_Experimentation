@@ -1,5 +1,9 @@
 # 회로 도서관 실험
 
+[397~398번 실험](experiments/cale/PIVOT_VALVE.md) · [교체 실험 화면](experiments/cale/pivot-valve.html) · [재현 절차](REPRODUCE.md#signal-direction-and-learned-injection)
+
+새 192쌍에서 두 신호의 변화 길이를 맞추자 방향 교체에 따른 평균 효과 차이는 ±0.05점 안에 있었다. 별도 192쌍에서 38층 주입 행렬의 두 행을 교환하면 같은 위치에서 읽은 평균 효과의 순위가 뒤집혔다. 대조를 포함한 전체 경로 검정은 `report` 문구에서만 통과했다. 단독 정답률 변화는 두 실험 모두 입증하지 못했다.
+
 [395~396번](experiments/cale/PIVOT_MIXER.md)에서 잔차 값이 정답 점수 변화의 대부분을 전달했다. 별도의 새 192쌍에서 원래 위치끼리 비교하면 네 번째 묶음의 효과가 가장 컸다. 같은 네 번째 위치에 두 번째 묶음의 변화를 넣으면 16개 조건에서 모두 더 크게 작용했다. 단독 정답 변화는 미확인이다. [세 요소 비교](experiments/cale/pivot-mixer.html) · [교차표](experiments/cale/pivot-crossbar.html) · [재현 절차](REPRODUCE.md#direct-residual-and-final-mixer)
 
 [393~394번](experiments/cale/PIVOT_BYPASS.md)에서 241번 곱을 고정하고 네 출력을 따로 교환했다. 새 192쌍에서 38층 어텐션만 이식했을 때 마지막 J의 정답 여유가 0.664~1.117 줄었고 복원하면 0.673~1.273 늘었다. 단독 정답 검정은 통과하지 못했다. [네 출력 비교](experiments/cale/pivot-bypass.html) · [재현 절차](REPRODUCE.md#attention-write-and-two-product-clamps)
