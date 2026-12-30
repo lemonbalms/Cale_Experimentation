@@ -1,5 +1,9 @@
 # 회로 도서관 실험
 
+[399~400번 실험](experiments/cale/PIVOT_LEXEME.md) · [단어와 신호 교체 비교](experiments/cale/pivot-lexeme.html) · [재현 절차](REPRODUCE.md#two-instruction-tokens-and-a-live-rerun)
+
+두 영어 단어를 각각 바꿔 38층 배율 차이의 원인을 추적했다. 새 목록에서 입력 첫 묶음의 한 방향만 옮겨도 그 묶음 전체가 미치는 평균 배율 효과를 ±0.03 안에서 재현했다. 이후 층을 다시 실행하자 J로 끝나는 마지막 글자 문항 768회에서 단독 정답 여부가 바뀐 사례는 없었다.
+
 [397~398번 실험](experiments/cale/PIVOT_VALVE.md) · [교체 실험 화면](experiments/cale/pivot-valve.html) · [재현 절차](REPRODUCE.md#signal-direction-and-learned-injection)
 
 새 192쌍에서 두 신호의 변화 길이를 맞추자 방향 교체에 따른 평균 효과 차이는 ±0.05점 안에 있었다. 별도 192쌍에서 38층 주입 행렬의 두 행을 교환하면 같은 위치에서 읽은 평균 효과의 순위가 뒤집혔다. 대조를 포함한 전체 경로 검정은 `report` 문구에서만 통과했다. 단독 정답률 변화는 두 실험 모두 입증하지 못했다.

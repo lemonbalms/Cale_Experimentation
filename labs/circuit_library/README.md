@@ -1,5 +1,9 @@
 # Circuit library · Qwen4
 
+[Studies 399–400](experiments/cale/PIVOT_LEXEME.md) · [Explore the word and signal swaps](experiments/cale/pivot-lexeme.html) · [Reproduce](REPRODUCE.md#two-instruction-tokens-and-a-live-rerun)
+
+Crossing two instruction tokens separated a reply cue from the verb. On a fresh set of lists, a single direction in the first input block reproduced the block’s mean effect on the layer 38 gain gap within ±0.03. With subsequent computations rerun, transferring that direction changed strict correctness in zero of 768 last-item trials ending in J. These trials repeat the same 192 lists across four phrasings.
+
 [Studies 397–398](experiments/cale/PIVOT_VALVE.md) · [Explore the interventions](experiments/cale/pivot-valve.html) · [Reproduce](REPRODUCE.md#signal-direction-and-learned-injection)
 
 On 192 fresh pairs, matching displacement lengths bounded the mean effect of switching directions within ±0.05 logits. On another 192 pairs, exchanging two layer 38 injection rows reversed the mean ordering of the two signals at fixed readout positions. Only the `report` prompts passed the full set of path and control tests. Neither study established a change in strict accuracy.
