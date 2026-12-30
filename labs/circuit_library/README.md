@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 513–516](experiments/cale/PIVOT_MANGO.md) · [Local replay](REPRODUCE.md#readout-precision). On held-out last-letter prompts after removal of channel 116’s raw vocabulary component, upgrading only the vocabulary read reduced relative error under a fixed final mixer from 22.55–31.31% to 2.49–3.55%. Rounding separate predicted scores reduced error on the unchanged BF16 path to 11.52–19.92%. That forecast missed the threshold for channel 129.
+
 [Studies 509–512](experiments/cale/PIVOT_KIWI.md) · [Local replay](REPRODUCE.md#readout-transport). Removing the raw D−B component of shared channel 116 left about 47% of its paired response. Correcting the direction for the learned final normalization weights before removal brought that response close to zero with a small sign reversal. The difference replicated across both endings, four wordings and two panels. Relative prediction error on individual prompts was 22.46–29.30%, above the prespecified 20% limit.
 
 [Studies 505–508](experiments/cale/PIVOT_PEAR.md) · [Local replay](REPRODUCE.md#bounded-channel-replay). Restoring one channel shifted the score toward the requested ending. Subtracting just the interaction favored C or D on both endings. Channel 116 retained a B versus D response after its raw decoder direction was removed, even with the final mixer factors held fixed.

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>두 글자 사이의 오차 추적 · Cale 513–516</title>
+<style>
+:root{color-scheme:light;--ink:#112e36;--sub:#465d64;--rule:#cedbd8;--pos:#006f5f;--neg:#a0452b;--paper:#f5f6f1}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1100px;padding:32px clamp(14px,4vw,46px) 60px;margin:auto}
+header{border-top:4px solid;padding-top:12px}
+small,label,th{color:var(--sub);font-size:14px;font-weight:600}
+.top{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.045em;line-height:1.2;margin:24px 0 10px}
+h2{font-size:22px;letter-spacing:-.03em;margin:24px 0 8px}
+p{margin:7px 0 13px;color:var(--sub);max-width:850px}
+section{margin:26px 0;padding-top:1px;border-top:1px solid var(--rule)}
+.controls,.stats{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+select{display:block;width:100%;margin-top:4px;padding:10px;color:var(--ink);border-radius:6px;border:1px solid #9daead;font:inherit;background:white}
+:focus-visible{outline:3px solid #ce7026;outline-offset:3px}
+.stats{grid-template-columns:repeat(3,1fr);margin:12px 0}
+article{background:white;padding:13px 17px;border-top:3px solid #718789}
+article.exact{border-color:var(--pos)}
+article strong{display:block;font-size:clamp(20px,3vw,30px);letter-spacing:-.03em}
+article span{display:block;color:var(--sub);font-size:14px}
+#ids{color:var(--pos);font-weight:650;overflow-wrap:anywhere}
+table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:left;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}
+th:first-child{width:23%}
+th:last-child{width:17%}
+tbody th{color:var(--ink)}
+td span{display:block;font-size:12px;color:var(--sub)}
+b{color:var(--pos)}
+b.neg{color:var(--neg)}
+.track{position:relative;height:13px;background:linear-gradient(to right,#e1e8e5 49.7%,#849792 49.7%,#849792 50.3%,#e1e8e5 50.3%);margin:4px 0}
+.track i{position:absolute;top:2px;height:9px;background:var(--pos)}
+.track i.neg{background:var(--neg)}
+#note{border-left:3px solid var(--pos);padding-left:14px}
+details{margin-top:16px;color:var(--sub)}
+summary{cursor:pointer;color:var(--ink);font-weight:650}
+footer{font-size:14px;border-top:1px solid var(--rule);padding-top:14px;color:var(--sub)}
+@media(max-width:650px){
+ main{padding-top:16px}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats{grid-template-columns:1fr;gap:6px}article{padding:9px 12px}article strong{float:right;font-size:18px}article span{clear:both}
+ table,th,td,td span{font-size:12px}td,th{padding:7px 3px;overflow-wrap:anywhere}
+ th:first-child{width:19%}th:last-child{width:19%}h2{font-size:19px}p{font-size:14px}
+}
+
+
+.flow{display:flex;gap:6px;align-items:center;margin:18px 0 20px}
+.flow span{flex:1;text-align:center;background:#e1ece8;padding:7px 3px;border-radius:4px;color:#1f5651;font-size:14px}
+.flow span:last-child{background:#173f4a;color:white}
+.stats{grid-template-columns:repeat(2,1fr)}
+.meter{height:9px;background:#e1e7e9;position:relative;margin:4px 0}
+.meter i{background:#417187;display:block;height:100%}
+.strong .meter i{background:#007260}
+.strong{background:#ebf3ed}
+thead th:first-child{width:24%}thead th:last-child{width:25%}
+details{padding:6px 0 9px}
+@media(max-width:650px){.flow{gap:3px}.flow span{font-size:12px}.stats{grid-template-columns:1fr}thead th:first-child{width:21%}}
+</style>
+<main>
+<header><div class="top"><small>CALE　/　513 – 516</small><small>Qwen4-35B-A3B　·　39층 공유 전문가</small></div>
+<h1>어디에서 오차가 생길까?</h1>
+<p>마지막 글자만 다른 두 목록에서 채널 값 하나를 바꿨다가 되돌렸습니다. 네 계산 단계를 한 번에 하나씩 더 정밀하게 실행해 두 글자의 점수 차이가 예측과 얼마나 가까워지는지 비교합니다.</p>
+<div class="flow"><span>출력 투영</span> → <span>잔차 쓰기</span> → <span>최종 혼합</span> → <span>어휘 출력</span></div></header>
+<div class="controls">
+<label>공유 채널<select id="group"><option value="c116">116번 · D − B</option><option value="c129">129번 · C − A</option></select></label>
+<label>목록 끝 글자<select id="letter"><option value="B">B</option><option value="D">D</option><option value="A">A</option><option value="C">C</option></select></label>
+<label>질문 위치<select id="cue"><option value="last">마지막 글자</option><option value="first">첫 글자</option></select></label>
+<label>출력 열 개입<select id="arm"><option value="raw">어휘 방향 제거</option><option value="original">원래 가중치</option><option value="static">정적 보정 후 제거</option><option value="plus">회전 대조 ＋</option><option value="minus">회전 대조 −</option></select></label>
+</div>
+<p id="note" aria-live="polite"></p>
+<div class="stats" id="summary"></div>
+<section><h2>한 단계만 정밀하게 계산하면</h2>
+<p>가로 막대는 예측과 실측의 차이를 나타냅니다. 짧을수록 정확합니다. 각 열은 서로 다른 목록 96개에 질문 네 표현을 적용한 결과입니다. 단위는 로짓입니다.</p>
+<table><thead><tr><th>FP64로 변경</th><th>집단 1 오차</th><th>집단 2 오차</th><th>어휘 출력만 바꿀 때 우세</th></tr></thead><tbody id="rows"></tbody></table>
+<p>마지막 열은 어휘 출력만 정밀하게 계산한 조건에서 각 행보다 절대 오차가 작아진 검정의 통과 수입니다. 두 집단의 네 표현에서 모두 통과하려면 8/8이 필요합니다.</p>
+<details><summary>한 단계만 원래 정밀도로 남기는 역방향 검증</summary>
+<table><thead><tr><th>원래 단계</th><th>집단 1 오차</th><th>집단 2 오차</th><th>어휘 출력만 남길 때 더 큰 오차</th></tr></thead><tbody id="reverse"></tbody></table>
+<p>고정밀 단계의 출력을 원래 정밀도 단계에 연결할 때 그 입력도 원래 자료형으로 바꿉니다. 경계의 반올림까지 포함합니다.</p></details>
+</section>
+<section><h2>단계별로 늘거나 줄어든 오차</h2>
+<p>같은 두 끝점에서 앞 단계부터 원래 계산을 하나씩 복구했습니다. 각 단계가 만든 변화량의 제곱평균제곱근을 표시합니다. 부호가 섞이므로 아래 값들을 단순히 더해 전체 오차를 구할 수 없습니다.</p>
+<table><thead><tr><th>복구 단계</th><th>집단 1</th><th>집단 2</th><th>평균 기여율</th></tr></thead><tbody id="steps"></tbody></table>
+<p>기여율은 정밀도를 높이는 24가지 순서에서 제곱 오차 감소율을 평균한 기술 통계입니다. 마지막 두 행은 어휘 출력 단계의 세부 내역입니다.</p></section>
+<section><h2>원래 모델의 출력을 그대로 예측하면</h2>
+<p>문항에 맞는 두 글자의 점수를 따로 예측한 뒤 각각 반올림해 차이를 구했습니다. 마지막 행은 복원 후의 실제 중간값을 알아야 계산할 수 있는 검산입니다.</p>
+<table><thead><tr><th>방식</th><th>집단 1 상대 오차</th><th>집단 2 상대 오차</th><th>방향 일치율<br>집단 1 / 2</th></tr></thead><tbody id="terms"></tbody></table>
+<p id="blind"></p></section>
+<footer>판정 기준은 상대 오차 20% 이하와 방향 일치율 85% 이상입니다. 실측 신호가 모두 0이면 판정을 보류합니다. 각 개입의 출발점에서 역 RMS와 게이트를 고정했습니다. 지시 이행이나 전체 정답률의 개선 여부는 별도 검증이 필요합니다.</footer>
+</main>
+<script>
+const data=__DATA__;
+const $=k=>document.getElementById(k);
+const settings=["group","letter","cue","arm"];
+const pct=n=>n===null?"판정 보류":(n*100).toFixed(2)+"%";
+const stages={projection:"출력 투영",write:"잔차 쓰기",mix:"최종 혼합",head:"어휘 출력"};
+function draw(){
+ const [g,c,cue,a]=settings.map(k=>$(k).value);
+ const pair="BD".includes(c)?"BD":"AC", tag=[c,cue,g,a].join(".");
+ const panels=[1,2].map(j=>data.panels[pair+j+"."+tag]);
+ const votes=data.counts[tag].pos;
+ const values=fn=>panels.map(fn);
+ const metric=g==="c116"?"D − B":"C − A";
+ $("note").textContent="두 집단 모두 "+c+"로 끝납니다. "+(cue==="last"?"정답은 "+c+"입니다. ":"정답은 두 목록의 공통 첫 글자입니다. ")+"비교할 점수는 "+metric+"입니다.";
+ $("summary").innerHTML=panels.map((rec,j)=>{
+   const x=rec.results.head;
+   return '<article class="'+(x.pass?"exact":"")+'"><small>집단 '+(j+1)+'　·　어휘 출력만 FP64</small><strong>'+pct(rec.results.native.relative)+' → '+pct(x.relative)+'</strong><span>상대 오차　·　방향 일치 '+pct(x.sign)+'　·　'+(x.relative===null?"보류":x.pass?"통과":"미통과")+'</span></article>';
+ }).join("");
+ const fixed=["native","projection","write","mix","head"],reverse=["14","13","11","7"];
+ const max=Math.max(1e-10,...[...fixed,...reverse].flatMap(k=>values(v=>v.results[k].rms)));
+ function line(label,k,contrast){
+  const cells=values(v=>v.results[k]).map(q=>'<td>'+q.rms.toFixed(5)+'<div class="meter"><i style="width:'+100*q.rms/max+'%"></i></div><span>상대 '+pct(q.relative)+'</span></td>');
+  return '<tr class="'+(contrast?"":"strong")+'"><th scope="row">'+label+'</th>'+cells.join("")+'<td>'+(contrast?votes[contrast]+"/8":"비교 기준")+'</td></tr>';
+ }
+ $("rows").innerHTML=fixed.map(k=>line(stages[k]||"변경 없음",k,k==="head"?null:"head_vs_"+k)).join("");
+ $("reverse").innerHTML=Object.keys(stages).map((k,j)=>line(stages[k],reverse[j],k==="head"?null:"only_head_low_vs_"+k)).join("");
+ $("steps").innerHTML=Object.entries({...stages,rounding:"점수 반올림",matmul:"나머지 수치 차이"}).map(([k,name])=>{
+   const v=values(x=>x.allocation[k]);
+   const share=k in stages?(v.includes(null)?"보류":pct((v[0]+v[1])/2)):"—";
+   return '<tr><th scope="row">'+name+'</th>'+values(x=>'<td>'+x.increments[k].toFixed(5)+'</td>').join("")+'<td>'+share+'</td></tr>';
+ }).join("");
+ $("terms").innerHTML=Object.entries({native:"선형 예측",round:"글자별 반올림",exact:"실측 후 검산"}).map(([k,name])=>{
+  const parts=values(v=>v.results[k]);
+  return '<tr><th scope="row">'+name+'</th>'+parts.map(x=>'<td>'+pct(x.relative)+'</td>').join("")+'<td>'+parts.map(x=>pct(x.sign)).join(" / ")+'</td></tr>';
+ }).join("");
+ $("blind").textContent="글자별 반올림으로 원래 점수 차이의 변화를 정확히 맞힌 횟수는 집단별 "+values(x=>x.blind_equal+"/384").join(" · ")+"입니다. 선형 예측과의 직접 비교는 "+votes.round_vs_linear+"/8입니다.";
+}
+settings.forEach(k=>$(k).addEventListener("change",draw));
+draw();
+</script>
+</html>

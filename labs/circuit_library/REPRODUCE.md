@@ -2,6 +2,58 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Readout precision
+
+[Studies 513–516](experiments/cale/PIVOT_MANGO.md) localize numerical error in the transfer from one shared scalar to a pair of vocabulary scores. Run the checks from `labs/circuit_library` with Python 3.12, NumPy and pytest, plus Node for the HTML check. Use the PyTorch environment of study 509 for model execution. The small tensor tests check the 16 settings, constant controls and exact reversal on native endpoints.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_mango.py tests/test_cale_pivot_mango_report.py tests/test_cale_pivot_mango_pipeline.py tests/test_cale_pivot_mango_bits.py
+```
+
+Start with the same original SOURCE, packed experts PACKED, tokenizer and 406 reference used for 509. Rerun in a private disposable checkout. Keep individual measurements local. The offline viewer has no external assets.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-513" "$OUT/private"
+python -m pytest -q tests/test_cale_pivot_mango_gpu.py
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_mango_gpu "$OUT/pivot-513" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-mango.json"
+test ! -e "$dest/pivot-mango.html"
+mkdir -p "$dest/pivot-513"
+for j in 0 1 2; do
+  file="pivot-513/mango-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_mango_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-mango.json"
+python -m experiments.cale.pivot_mango_view > "$dest/pivot-mango.html"
+python -m pytest -q tests/test_cale_pivot_mango*.py
+node tests/test_cale_pivot_mango_view.cjs
+python -m experiments.cale.pivot_mango_bits > "$OUT/bits.json"
+```
+
+In four independent 96-stem panels, switch only incoming streams 0, 2 and 3 of the last token at layer 39, under unchanged attention. Restore only the selected scalar product at 129 or 116 in its host context, one at a time. Read C−A and D−B respectively. Use the original matrix, remove the raw axis or the direction corrected by learned normalization, or rotate the raw edit in either direction. Retain native attention, routing, shared sigmoid and write gains. Freeze inverse RMS and final sigmoid at each matrix’s switched endpoint. Verify original logits, full column blocking and reversal.
+
+The four bits 1, 2, 4 and 8 select FP64 for the shared down projection, residual write, final blend and vocabulary output respectively. Keep the model weights fixed. Use a native input cast before each native stage. Compute native projection on the original 4096-row grid, native vocabulary on the full head and high-precision vocabulary on the two relevant rows. Verify the score *change* at mask 15 from an independent reverse multiplication. Insert the measured intermediates by stepping through masks 15, 14, 12, 8 and 0. Split the last step by rounding both exact row scores from mask 8 to BF16. Average squared-error reductions over all 24 orders. These summaries depend on the casting convention.
+
+For a forecast of the unchanged native response, use the switched mixed vector to compute both unrounded source scores. Add their separate transported changes, round each to BF16 and subtract the actual native starting gap. This forecast never uses the restored scores. Casting the actual restored dot products is a separate diagnostic. Compare each absolute error on the same inputs using the directional sign tests in the plan. Require p < 0.025 / 65536, all four blocks positive, both held-out panels and all four wordings. Match the source eligibility checks from 509. Report zero observed power as undefined. Use 10000 bootstrap draws over stems with all wordings grouped. The independent test verifies 12800 one-sided comparisons, panel measures and allocations. The viewer covers 80 combinations and never includes individual prompt records.
+
+An auxiliary sensitivity analysis was defined while the forward run was still in progress. For the matching letter pair and last cue, cast mask 8 endpoints to FP32, retain the exponent and round to 5 through 23 explicit fraction bits using nearest-even. Choose the lowest width that passes the relative-error and sign criteria at that width and all greater widths on panel 1. Evaluate it unchanged on panel 2. Check seven bits against the actual BF16 endpoint disagreement count. This is a numerical simulation with no device performance claim.
+
 ## Readout transport
 
 [Studies 509–512](experiments/cale/PIVOT_KIWI.md) ask how a change of one shared channel at layer 39 reaches a fixed letter contrast. Run these commands from `labs/circuit_library` with Python 3.12, NumPy, pytest, and Node for the optional viewer. The real forward runs additionally require PyTorch and the model environment from 505. The CPU fixtures inject large baseline offsets, a failed rotation on one wording and an interaction of three factors. The accelerator fixtures check the ideal forward write, reverse transfer and weights after reversal.
