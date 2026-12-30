@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>위치와 글자 · Cale</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#1a303a;--dim:#465f6d;--teal:#006959;--warm:#9b4319;--pale:#d9efe9;--line:#d4dedb}
+body{margin:0;background:#f6f7f2;font:16px/1.6 system-ui,sans-serif;color:var(--ink);word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1000px;margin:auto;padding:32px 18px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(27px,4vw,41px);line-height:1.2;letter-spacing:-.045em}h2{font-size:22px;letter-spacing:-.03em}
+p,small,footer{color:var(--dim)}small,footer{font-size:14px}a{color:var(--teal)}header{border-top:3px solid var(--ink);padding:14px 0}header small{letter-spacing:.15em;color:var(--teal);font-weight:700;display:block;margin-bottom:14px}
+nav,.grid,.two{display:grid;gap:10px}nav{grid-template-columns:1fr 1fr 1fr}.two{grid-template-columns:1fr 1fr;gap:26px}.grid{grid-template-columns:repeat(4,1fr);margin:10px 0}
+button,select{border-radius:6px;border:1px solid #8fa8a5;padding:10px 5px;background:white;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;width:100%}
+label{font-size:14px;color:var(--dim)}select{margin-top:5px}button[aria-pressed=true]{background:var(--pale);color:var(--teal);box-shadow:inset 0 -3px var(--teal)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--warm)}button span{display:block;font-size:13px;font-weight:500}
+section{border-radius:12px;border:1px solid var(--line);background:white;padding:20px;margin:15px 0}
+.bar{display:flex;overflow:hidden;border-radius:5px;height:20px;background:#d6dfdf;margin:12px 0}.bar i:first-child{background:var(--teal)}.bar i:last-child{background:#c26129}
+.key{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}b{color:var(--teal)}.peer{color:var(--warm)}
+.note{background:#f0f8f6;color:#174f46;margin:12px 0 0;padding:12px 14px;border-left:3px solid var(--teal);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;padding:7px 3px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--dim)}td:first-child,th:first-child{text-align:left}td:nth-child(2){color:var(--warm);font-weight:650}
+#paths{grid-template-columns:repeat(3,1fr)}.large{font-size:26px;letter-spacing:-.04em}.metric{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+@media(max-width:800px){main{padding:16px 10px}.two{grid-template-columns:1fr;gap:16px}.grid,nav{gap:5px}section{padding:14px 11px}h2{font-size:19px}p,.note{font-size:15px}button,label{font-size:13px}button span,td,th{font-size:12px}td,th{padding:7px 2px}select{font-size:13px}nav{grid-template-columns:1.25fr 1fr 1fr}.large{font-size:23px}.note{padding:10px}.key{font-size:13px}}
+svg{width:100%;display:block;background:#f7f8f6;border:1px solid var(--line);border-radius:8px}svg text{fill:var(--dim);font-size:13px}#example{display:flex;justify-content:space-between;gap:5px;margin:7px 0}#example span{flex:1;font-size:21px;font-weight:700;text-align:center;padding:4px;background:#eef2f1;border-radius:5px}#example span.hit{background:var(--ink);color:white}
+input{accent-color:var(--teal);width:100%;margin:10px 0}#letters{grid-template-columns:1fr 1fr}#note{min-height:3em}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr}.note{font-size:14px}}
+</style></head>
+<body><main>
+<header><small>CALE　/　QWEN4　/　421–422</small><h1>처음과 끝을 바꾸면 답이 어떻게 달라질까</h1>
+<p>같은 네 글자를 가운데 두고 B와 D의 위치와 질문을 바꿨습니다. 각 조건은 96쌍입니다. 38층에서 옮긴 신호와 최종 출력에서 바꾼 가중치의 효과를 비교할 수 있습니다.</p></header>
+<div class="grid">
+<label>배치와 질문<select id="pair"><option value="last.last">끝만 변경 · 끝 묻기</option><option value="first.first">처음만 변경 · 처음 묻기</option><option value="cross.first">양끝 교환 · 처음 묻기</option><option value="cross.last">양끝 교환 · 끝 묻기</option></select></label>
+<label>질문 문구<select id="template"><option>copy.Reply</option><option>copy.Answer</option><option>report.Reply</option><option>report.Answer</option></select></label>
+<label>출력 가중치<select id="dose"><option value="erase">성분 제거</option><option value="invert">부호 반전</option></select></label>
+<label>원래 점수의 변화<select id="mode"><option value="raw">그대로 포함</option><option value="anchor">원래 점수 보존</option><option value="bias">변화량만 적용</option></select></label>
+</div>
+<section>
+<div class="two">
+<div>
+<h2>38층 신호와 답의 관계</h2>
+<p>가로축은 0·2번 잔차 갈래에서 읽은 한 방향의 값입니다. 세로축은 개입 전 B 점수에서 D 점수를 뺀 값입니다.</p>
+<svg id="plot" role="img" aria-label="원래 신호와 B D 점수 차이 산점도" viewBox="0 0 380 245"></svg>
+<div class="key"><b>● 정답 B</b><b class="peer">● 정답 D</b><span>◎ 선택 문항</span></div>
+</div>
+<div>
+<h2>한 문항 따라가기</h2>
+<nav id="letters"><button id="B" type="button">정답 B</button><button id="D" type="button">정답 D</button></nav>
+<label for="sample" id="number"></label><input type="range" min="1" max="96" value="1" id="sample">
+<div id="example" aria-label="강조한 위치가 질문의 대상"></div>
+<table><thead><tr><th>신호와 출력 행</th><th>B 점수</th><th>D 점수</th><th>기타 최고</th><th>결과</th></tr></thead><tbody id="details"></tbody></table>
+<p class="note" id="note" aria-live="polite"></p></div>
+</div></section>
+<section>
+<h2>같은 질문 96쌍의 결과</h2>
+<p>신호 교환은 38층에서 한 방향만 옮기고 이후 세 연산이 더하는 값을 고정했습니다. 전환은 원래 정답이 단독 1위였다가 짝 글자가 단독 1위가 된 경우입니다.</p>
+<table><thead><tr><th>정답</th><th>출력 행</th><th>교환 전<br>정답</th><th>교환 후<br>전환</th><th>교환 후<br>정답</th><th>기타<br>우세</th><th>경계<br>동점</th></tr></thead><tbody id="counts"></tbody></table>
+<p class="note" id="gates"></p>
+</section>
+<footer>원래 점수 보존은 가중치를 바꿀 때 발생한 원래 문항의 B·D 점수 변화를 두 상태에서 뺍니다. 변화량만 적용하면 그 변화만 두 상태에 더합니다. 두 조건은 문항별 원점수가 필요한 분석 도구입니다. 기타 우세는 두 글자 이외의 최고 점수가 둘을 모두 넘은 경우입니다. 경계 동점에는 B 또는 D가 최고점에 함께 오른 경우만 셉니다.<br>
+<a href="PIVOT_PARALLAX.md">판정과 한계</a>　<a href="pivot-ribbon.html">418~420번</a></footer>
+</main><script id="data" type="application/json">@@DATA@@</script>
+<script>
+const el=id=>document.getElementById(id), data=JSON.parse(el("data").textContent);
+const row=xs=>"<tr>"+xs.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+const fmt=x=>x.toFixed(2);
+function classify([o,b,d]){return b>Math.max(o,d)?"B":d>Math.max(o,b)?"D":o>Math.max(b,d)?"기타":"동점"}
+let ch="B";
+function render(){
+ const [layout,cue]=el("pair").value.split("."), mode=el("mode").value,dose=el("dose").value;
+ const source=data[[layout,el("template").value,cue].join(".")], n=Number(el("sample").value)-1;
+ const edit=(p,state,active)=>{
+  const x=p[state],k=dose==="erase"?3:5;
+  return [x[0],...[1,2].map(j=>{
+    const delta=p[2][j+k-1]-p[2][j];
+    return !active?x[j]:mode==="anchor"?x[j+k-1]-delta:mode==="bias"?x[j]+delta:x[j+k-1]
+  })]
+ };
+ const pts=["B","D"].flatMap(c=>source[c].points.map((p,i)=>[p[1],p[2][1]-p[2][2],c,i]));
+ const lx=Math.max(1,Math.ceil(Math.max(...pts.map(p=>Math.abs(p[0]))))),ly=Math.max(1,Math.ceil(Math.max(...pts.map(p=>Math.abs(p[1])))));
+ const dot=([x,y,c,i],ring)=>'<circle cx="'+(199+155*x/lx)+'" cy="'+(111-87*y/ly)+'" r="'+(ring?7:3)+'" fill="'+(ring?"none":c==="B"?"#006959":"#b35220")+'" stroke="'+(ring?"#1a303a":"none")+'" opacity="'+(ring?1:.6)+'"><title>'+c+' '+(i+1)+' · '+fmt(x)+' / '+fmt(y)+'</title></circle>';
+ el("plot").innerHTML='<path d="M35 111H366 M199 13V209" stroke="#93a8ac"/><text x="10" y="17">B−D</text><text x="206" y="20">'+ly+'</text><text x="206" y="207">−'+ly+'</text><text x="9" y="128">−'+lx+'</text><text x="370" text-anchor="end" y="128">'+lx+'</text><text x="191" y="235" text-anchor="middle">38층 신호</text>'+pts.map(q=>dot(q,false)).join("")+dot(pts[n+(ch==="B"?0:96)],true);
+ const p=source[ch].points[n];
+ el("example").innerHTML=[...p[0]].map((s,i)=>'<span class="'+(i===(cue==="first"?0:5)?"hit":"")+'">'+s+'</span>').join("");
+ el("number").textContent=(n+1)+" / 96　·　38층 신호 "+fmt(p[1]);
+ el("details").innerHTML=["원래","신호 교환","출력 편집","둘 다"].map((s,i)=>{let z=edit(p,2+i%2,i>1);return row([s,fmt(z[1]),fmt(z[2]),fmt(z[0]),classify(z)])}).join("");
+ el("note").textContent="신호를 교환한 뒤의 답은 "+classify(edit(p,3,false))+"입니다. 선택한 출력 편집까지 적용한 결과는 "+classify(edit(p,3,true))+"입니다.";
+ const messages=[];
+ el("counts").innerHTML=["B","D"].map(c=>{
+   el(c).setAttribute("aria-pressed",String(c===ch));
+   const v=source[c];
+   messages.push(c+"의 전환 감소와 정답 회복 "+(v.score[dose][mode]?"통과":"미통과"));
+   return [false,true].map(active=>{
+    const total=[0,0,0,0,0];
+    for(const pt of v.points){
+      const orig=classify(edit(pt,2,false)),before=classify(edit(pt,2,active)),after=classify(edit(pt,3,active));
+      [before===c,orig===c&&after===(c==="B"?"D":"B"),after===c,after==="기타",after==="동점"].forEach((flag,k)=>total[k]+=Number(flag));
+    }
+    return row([c,active?"편집":"원래",...total])
+   }).join("")
+ }).join("");
+ el("gates").textContent=messages.join("　·　");
+}
+for(const id of ["template","mode","dose","pair"])el(id).addEventListener("change",render);
+el("sample").addEventListener("input",render);
+for(const k of ["B","D"])el(k).addEventListener("click",()=>{ch=k;render()});
+render();
+</script></body></html>

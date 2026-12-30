@@ -2,6 +2,91 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Position crossover and anchored readout
+
+[Studies 421–422](experiments/cale/PIVOT_PARALLAX.md) test the held-out B/D contrast on 96 groups of six letters. Both studies use the same three worker files. Each group contributes six lists with eight prompts per list. The crossed panel exchanges B and D between the endpoints and changes the question by one token on the same list. The original row edits and two perpendicular controls are measured on the GPU. The anchor and offset-only comparisons operate on their archived logits. They depend on the original output for each prompt.
+
+### Replay the paired decisions
+
+From `labs/circuit_library` use the CPU environment plus Node.js. The scalar audit independently checks the full-vocabulary winners, reader contrasts and 4,448 paired tests. The tensor tests require the GPU environment.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+python -m experiments.cale.pivot_parallax > "$OUT/pivot-parallax-inputs.json"
+python -m experiments.cale.pivot_parallax_report > "$OUT/pivot-parallax.json"
+python -m experiments.cale.pivot_parallax_view > "$OUT/pivot-parallax.html"
+for f in "$OUT"/pivot-parallax*; do
+  cmp "$f" "experiments/cale/$(basename "$f")"
+done
+node tests/test_cale_pivot_parallax_view.cjs
+python -m pytest -q tests/test_cale_pivot_parallax*.py
+```
+
+### Recompute the paired lists
+
+Use the same [checkpoint, packed trunk](#head-selection-and-fresh-six-item-lists) and GPU software as in 418. Set absolute `PACKED` and `SOURCE` paths. Expose one GPU for serial runs. Only the three JSON records in `pivot-421` are input to the new analysis. Keep scratch files private because they contain the two rows for restoration.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-421" "$OUT/scratch"
+cp -R experiments/cale/pivot-406 experiments/cale/pivot-414 "$OUT/"
+cp experiments/cale/pivot-ledger.json experiments/cale/pivot-lattice.json "$OUT/"
+cp experiments/cale/pivot-filament-calibration.json experiments/cale/pivot-parallax-inputs.json "$OUT/"
+for j in 0 1 2; do
+  python - "$OUT" "$PACKED" "$SOURCE" "$j" <<'PY'
+import sys, torch
+from pathlib import Path
+from experiments.cale import pivot_parallax_gpu as m
+root, packed, source=map(Path,sys.argv[1:4])
+m.p.ROOT=m.iris.r.p.ROOT=m.base.g.port.p.ROOT=root
+torch.set_num_threads(2)
+m.run(root/"pivot-421",packed,source,root/"scratch",int(sys.argv[4]))
+PY
+done
+python - "$OUT" > "$OUT/result.json" <<'PY'
+import sys,json
+from pathlib import Path
+from experiments.cale import pivot_parallax_report as analysis
+print(json.dumps(analysis.main(Path(sys.argv[1])),indent=2,allow_nan=False))
+PY
+cmp "$OUT/result.json" experiments/cale/pivot-parallax.json
+```
+
+Inspect raw differences if kernels or software versions differ. The runner checks route inputs and weights before reusing a common 40-token prefix. It validates one full batch in each order at every layer through 37, spot-checks the rest and falls back to exact evaluation on any prefix mismatch. The last two layers also check batch rotation and restoration.
+
+Reconstruct the token hashes from complete chat templates and compare with the archive.
+
+```sh
+python - "$PACKED" <<'PY'
+import json,sys
+from pathlib import Path
+from experiments.cale import preflight,lab_plan,pivot_parallax as p
+t=preflight.check_tokenizer(Path(sys.argv[1]))
+rows=p.pairs()
+old,f=p.history()
+assert all(frozenset(w) not in f and frozenset(w[:-1]) not in old and frozenset(w[1:]) not in old for pair in rows for w in pair)
+encode=p.ref.arrow.ruler.phrase.anchor.prev.prev.prev.p.task.encode
+tasks=tuple((p.ref.arrow.ruler.phrase.anchor.TASKS[0][0].replace("copy",v).replace("Reply",r),("first","last")) for v,r,c in p.FRAMES[::2])
+digests=[]
+for j in range(3):
+    sets=[]
+    for group in range(3):
+        batch=[encode(t,w,tasks) for pair in rows[96*group+j:96*(group+1):3] for w in pair]
+        assert len(batch)==64 and all(len(item)==8 for item in batch)
+        for a,word in zip(batch,(w for pair in rows[96*group+j:96*(group+1):3] for w in pair),strict=True):
+            assert all(len(q)==64 and q[40:56:3]==[ord(x)-33 for x in word] for q in a)
+        sets.extend([list(x)for x in zip(*batch,strict=True)])
+    digests.append(lab_plan.digest(sets))
+assert digests==json.loads((p.ROOT/"pivot-parallax.json").read_bytes())["tokens"]
+print("All three worker token sequences matched")
+PY
+```
+
 ## Restricted residual and vocabulary readout
 
 [Studies 418–420](experiments/cale/PIVOT_RIBBON.md) share one new sample and the directions from 414. Run these steps in `labs/circuit_library` with the CPU dependencies and Node.js. The independent tests reconstruct all 8,712 paired comparisons from strict winners and raw letter scores.

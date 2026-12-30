@@ -1,5 +1,9 @@
 # Circuit library · Qwen4
 
+[Studies 421–422](experiments/cale/PIVOT_PARALLAX.md) · [Inspect individual items](experiments/cale/pivot-parallax.html) · [Reproduce](REPRODUCE.md#position-crossover-and-anchored-readout)
+
+The same layer 38 direction switched 574 of 768 last-letter predictions and 138 of 768 first-letter predictions on matched lists. On the last-letter task, removing the predicted output component restored only 20 of 183 D answers that had switched under both downstream settings. Subtracting the edit’s effect on the original two scores restored all 183. This decomposition uses an unedited reference for every prompt.
+
 [Studies 418–420](experiments/cale/PIVOT_RIBBON.md) · [Explore](experiments/cale/pivot-ribbon.html) · [Reproduce](REPRODUCE.md#restricted-residual-and-vocabulary-readout)
 
 On new B/D lists, exchanging a single direction restricted to residual streams 0 and 2 at layer 38 switched 562 of 768 predictions from a correct answer to the opposite ending. Restoring this direction during a full swap left zero switches. Erasing a predicted component in the B and D vocabulary rows attenuated the score response in all eight conditions. Only the four with B as the original answer passed both switch suppression and correct-answer recovery.

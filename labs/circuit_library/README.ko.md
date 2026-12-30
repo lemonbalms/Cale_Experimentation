@@ -1,5 +1,9 @@
 # 회로 도서관 실험
 
+[421~422번 결과](experiments/cale/PIVOT_PARALLAX.md) · [문항별 신호와 점수](experiments/cale/pivot-parallax.html) · [재현 절차](REPRODUCE.md#position-crossover-and-anchored-readout)
+
+짝지은 목록에서 38층의 같은 방향을 바꾸자 끝 글자 질문은 768회 중 574회, 첫 글자 질문은 138회가 정답에서 상대 글자로 바뀌었다. 끝 글자 D가 두 경로에서 모두 바뀐 183회 중 출력 성분 제거로 20회만 회복됐다. 편집이 원래 두 점수에 준 변화를 문항별로 빼자 183회가 모두 회복됐다. 이 분석에는 문항별 원점수가 필요하다.
+
 [418~420번 결과](experiments/cale/PIVOT_RIBBON.md) · [개입·복원 화면](experiments/cale/pivot-ribbon.html) · [재현 절차](REPRODUCE.md#restricted-residual-and-vocabulary-readout)
 
 38층의 0·2번 잔차 갈래에서 한 방향만 바꾸면 새 B·D 문항 768회 중 562회가 정답에서 상대 글자로 바뀌었다. 전체 교환에서 이 방향만 복원하면 전환이 0회였다. 예측한 B·D 출력 가중치 성분을 지우면 점수 반응은 8개 조건 모두에서 줄었다. 전환 감소와 정답 회복이 함께 확인된 조건은 B가 정답인 4개였다.
