@@ -1,0 +1,2915 @@
+{
+  "plan": "457becd14c7ead0f96f008adefe98efb75267570c07c19c0e2342f0057c9a12f",
+  "hashes": {
+    "pivot-quill.json": "f25deb9e7b3845c79f4066140d60dec473a5cbb42940add279838488f6d98f0c",
+    "pivot-381/quill_edit-0.json": "c3d81ed6e1fe78888f0baf21500c5dc12df994891e21d746fd06593d63bcea6c",
+    "pivot-382/quill_path-0.json": "22db3965ac617370a6a0fad8ddf575be0e26044343fd678cdaba9290194a0bc4",
+    "pivot-381/quill_edit-1.json": "fb161d3cc30b93094aa662b35a0294086d6532560bf9313bbf4cd44fef49566f",
+    "pivot-382/quill_path-1.json": "8910f6227d5c77a5f2d1052b94173d54e31cb003e3144470e82d0f72b2794ce5",
+    "pivot-381/quill_edit-2.json": "7faba01e382cea67cbdbc66ba7a530ec070836cf4f7cb0c1528c87d839a6714f",
+    "pivot-382/quill_path-2.json": "4e3ba62f60b6763aa1fca47f3256307ae9b4a7b002749855a5228c645680f336"
+  },
+  "groups": {
+    "ABCD-A": {
+      "last": {
+        "dose": {
+          "equal": {
+            "n": 384,
+            "max": 0.0012863532591889499,
+            "over": 0,
+            "mean_target": 34.851864059766136,
+            "mean_actual": 34.852030058701835
+          },
+          "parallel": {
+            "n": 384,
+            "max": 0.00015342636244756831,
+            "over": 0,
+            "mean_target": 15.904868934303522,
+            "mean_actual": 15.904871368159851
+          },
+          "rest": {
+            "n": 384,
+            "max": 0.00023132589911376082,
+            "over": 0,
+            "mean_target": 15.905168399214745,
+            "mean_actual": 15.905175300935904
+          }
+        },
+        "length_fraction": 0.45296543553254587,
+        "outcomes": {
+          "clean": {
+            "correct": 381,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 10.292643229166666,
+            "relative": 13.345811631944443,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          },
+          "columns": {
+            "correct": 380,
+            "ties": 1,
+            "lost": 1,
+            "gained": 0,
+            "donor": 0,
+            "lead": 9.681640625,
+            "relative": 11.917263454861112,
+            "drop": 1.4285481770833333,
+            "loss": 0.6110026041666666,
+            "shift": 1.4137369791666667
+          },
+          "matched": {
+            "correct": 381,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 10.248697916666666,
+            "relative": 13.279025607638891,
+            "drop": 0.0667860243055555,
+            "loss": 0.0439453125,
+            "shift": 0.068359375
+          },
+          "equal": {
+            "correct": 381,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 9.556315104166666,
+            "relative": 13.022677951388891,
+            "drop": 0.3231336805555555,
+            "loss": 0.736328125,
+            "shift": 0.3234049479166667
+          },
+          "parallel": {
+            "correct": 382,
+            "ties": 0,
+            "lost": 0,
+            "gained": 1,
+            "donor": 0,
+            "lead": 11.014322916666666,
+            "relative": 13.403537326388891,
+            "drop": -0.057725694444444475,
+            "loss": -0.7216796875,
+            "shift": -0.06673177083333333
+          },
+          "cross": {
+            "correct": 380,
+            "ties": 1,
+            "lost": 1,
+            "gained": 0,
+            "donor": 0,
+            "lead": 9.479817708333334,
+            "relative": 11.73779296875,
+            "drop": 1.6080186631944444,
+            "loss": 0.8128255208333334,
+            "shift": 1.59521484375
+          },
+          "rest": {
+            "correct": 380,
+            "ties": 0,
+            "lost": 1,
+            "gained": 0,
+            "donor": 0,
+            "lead": 9.193033854166666,
+            "relative": 11.909830729166666,
+            "drop": 1.4359809027777777,
+            "loss": 1.099609375,
+            "shift": 1.4303385416666667
+          },
+          "other": {
+            "correct": 381,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 10.516927083333334,
+            "relative": 13.503146701388891,
+            "drop": -0.1573350694444445,
+            "loss": -0.22428385416666666,
+            "shift": -0.15755208333333334
+          },
+          "restore": {
+            "correct": 381,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 10.292643229166666,
+            "relative": 13.345811631944443,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          }
+        },
+        "tests": {
+          "equal.control.drop.margin": {
+            "mean": 1.105414497,
+            "threshold": 0,
+            "panels": [
+              1.125868056,
+              1.103949653,
+              1.081597222,
+              1.110243056
+            ],
+            "lower": [
+              1.048611111,
+              1.047471788
+            ],
+            "pass": true
+          },
+          "parallel.raw.drop.margin": {
+            "mean": 1.486273872,
+            "threshold": 0,
+            "panels": [
+              1.477647569,
+              1.489583333,
+              1.467013889,
+              1.510850694
+            ],
+            "lower": [
+              1.442925347,
+              1.443305122
+            ],
+            "pass": true
+          },
+          "parallel.control.drop.margin": {
+            "mean": 1.665744358,
+            "threshold": 0,
+            "panels": [
+              1.655598958,
+              1.670355903,
+              1.640190972,
+              1.696831597
+            ],
+            "lower": [
+              1.611328125,
+              1.611165365
+            ],
+            "pass": true
+          },
+          "rest.raw.drop.margin": {
+            "mean": 1.435980903,
+            "threshold": 0,
+            "panels": [
+              1.427300347,
+              1.432942708,
+              1.413194444,
+              1.470486111
+            ],
+            "lower": [
+              1.395128038,
+              1.395670573
+            ],
+            "pass": true
+          },
+          "rest.control.drop.margin": {
+            "mean": 1.593315972,
+            "threshold": 0,
+            "panels": [
+              1.579644097,
+              1.597222222,
+              1.563151042,
+              1.633246528
+            ],
+            "lower": [
+              1.546115451,
+              1.546115451
+            ],
+            "pass": true
+          },
+          "equal.control.loss.margin": {
+            "mean": -0.125325521,
+            "threshold": 0,
+            "panels": [
+              -0.052083333,
+              -0.149739583,
+              -0.220052083,
+              -0.079427083
+            ],
+            "lower": [
+              -0.236328125,
+              -0.235351562
+            ],
+            "pass": false
+          },
+          "parallel.raw.loss.margin": {
+            "mean": 1.332682292,
+            "threshold": 0,
+            "panels": [
+              1.345052083,
+              1.333333333,
+              1.2578125,
+              1.39453125
+            ],
+            "lower": [
+              1.244466146,
+              1.243815104
+            ],
+            "pass": true
+          },
+          "parallel.control.loss.margin": {
+            "mean": 1.534505208,
+            "threshold": 0,
+            "panels": [
+              1.515625,
+              1.5390625,
+              1.501302083,
+              1.58203125
+            ],
+            "lower": [
+              1.443684896,
+              1.442708333
+            ],
+            "pass": true
+          },
+          "rest.raw.loss.margin": {
+            "mean": 1.099609375,
+            "threshold": 0,
+            "panels": [
+              1.130208333,
+              1.083333333,
+              1.049479167,
+              1.135416667
+            ],
+            "lower": [
+              1.038411458,
+              1.038736979
+            ],
+            "pass": true
+          },
+          "rest.control.loss.margin": {
+            "mean": 1.323893229,
+            "threshold": 0,
+            "panels": [
+              1.3203125,
+              1.32421875,
+              1.274739583,
+              1.376302083
+            ],
+            "lower": [
+              1.240559896,
+              1.239583333
+            ],
+            "pass": true
+          }
+        },
+        "verdict": {
+          "equal": false,
+          "parallel": true,
+          "rest": true
+        }
+      },
+      "paraphrase": {
+        "dose": {
+          "equal": {
+            "n": 384,
+            "max": 0.0012262996585015648,
+            "over": 0,
+            "mean_target": 19.73168619722128,
+            "mean_actual": 19.73168233036995
+          },
+          "parallel": {
+            "n": 384,
+            "max": 0.000712149894494637,
+            "over": 0,
+            "mean_target": 5.358606739280124,
+            "mean_actual": 5.358621700666845
+          },
+          "rest": {
+            "n": 384,
+            "max": 0.0005886691532389352,
+            "over": 0,
+            "mean_target": 5.3584787752479315,
+            "mean_actual": 5.358468777500093
+          }
+        },
+        "length_fraction": 0.2679002738859722,
+        "outcomes": {
+          "clean": {
+            "correct": 365,
+            "ties": 2,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 3.3714192708333335,
+            "relative": 6.758029513888888,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          },
+          "columns": {
+            "correct": 363,
+            "ties": 1,
+            "lost": 2,
+            "gained": 0,
+            "donor": 0,
+            "lead": 3.1761067708333335,
+            "relative": 6.13232421875,
+            "drop": 0.6257052951388888,
+            "loss": 0.1953125,
+            "shift": 0.6202799479166666
+          },
+          "matched": {
+            "correct": 366,
+            "ties": 1,
+            "lost": 0,
+            "gained": 1,
+            "donor": 0,
+            "lead": 3.3671875,
+            "relative": 6.720703125,
+            "drop": 0.03732638888888886,
+            "loss": 0.004231770833333333,
+            "shift": 0.0380859375
+          },
+          "equal": {
+            "correct": 366,
+            "ties": 1,
+            "lost": 0,
+            "gained": 1,
+            "donor": 0,
+            "lead": 3.3466796875,
+            "relative": 6.652506510416667,
+            "drop": 0.10552300347222222,
+            "loss": 0.024739583333333332,
+            "shift": 0.10563151041666667
+          },
+          "parallel": {
+            "correct": 367,
+            "ties": 2,
+            "lost": 0,
+            "gained": 2,
+            "donor": 0,
+            "lead": 3.5302734375,
+            "relative": 6.638509114583333,
+            "drop": 0.11952039930555551,
+            "loss": -0.15885416666666666,
+            "shift": 0.11767578125
+          },
+          "cross": {
+            "correct": 364,
+            "ties": 0,
+            "lost": 1,
+            "gained": 0,
+            "donor": 0,
+            "lead": 3.1116536458333335,
+            "relative": 6.1129014756944455,
+            "drop": 0.6451280381944445,
+            "loss": 0.259765625,
+            "shift": 0.64013671875
+          },
+          "rest": {
+            "correct": 360,
+            "ties": 4,
+            "lost": 5,
+            "gained": 0,
+            "donor": 0,
+            "lead": 3.0231119791666665,
+            "relative": 6.265896267361112,
+            "drop": 0.4921332465277777,
+            "loss": 0.3483072916666667,
+            "shift": 0.49169921875
+          },
+          "other": {
+            "correct": 366,
+            "ties": 2,
+            "lost": 1,
+            "gained": 2,
+            "donor": 0,
+            "lead": 3.4195963541666665,
+            "relative": 6.78173828125,
+            "drop": -0.023708767361111147,
+            "loss": -0.048177083333333336,
+            "shift": -0.02392578125
+          },
+          "restore": {
+            "correct": 365,
+            "ties": 2,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 3.3714192708333335,
+            "relative": 6.758029513888888,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          }
+        },
+        "tests": {
+          "equal.control.drop.margin": {
+            "mean": 0.520182292,
+            "threshold": 0,
+            "panels": [
+              0.524305556,
+              0.543836806,
+              0.522135417,
+              0.490451389
+            ],
+            "lower": [
+              0.471679688,
+              0.471028646
+            ],
+            "pass": true
+          },
+          "parallel.raw.drop.margin": {
+            "mean": 0.506184896,
+            "threshold": 0,
+            "panels": [
+              0.489149306,
+              0.536892361,
+              0.525173611,
+              0.473524306
+            ],
+            "lower": [
+              0.457899306,
+              0.457573785
+            ],
+            "pass": true
+          },
+          "parallel.control.drop.margin": {
+            "mean": 0.525607639,
+            "threshold": 0,
+            "panels": [
+              0.499565972,
+              0.547743056,
+              0.559895833,
+              0.495225694
+            ],
+            "lower": [
+              0.473198785,
+              0.473307292
+            ],
+            "pass": true
+          },
+          "rest.raw.drop.margin": {
+            "mean": 0.492133247,
+            "threshold": 0,
+            "panels": [
+              0.474826389,
+              0.524522569,
+              0.504774306,
+              0.464409722
+            ],
+            "lower": [
+              0.445095486,
+              0.444607205
+            ],
+            "pass": true
+          },
+          "rest.control.drop.margin": {
+            "mean": 0.515842014,
+            "threshold": 0,
+            "panels": [
+              0.498697917,
+              0.554253472,
+              0.532552083,
+              0.477864583
+            ],
+            "lower": [
+              0.464626736,
+              0.464084201
+            ],
+            "pass": true
+          },
+          "equal.control.loss.margin": {
+            "mean": 0.170572917,
+            "threshold": 0,
+            "panels": [
+              0.158854167,
+              0.15234375,
+              0.174479167,
+              0.196614583
+            ],
+            "lower": [
+              0.131510417,
+              0.131184896
+            ],
+            "pass": true
+          },
+          "parallel.raw.loss.margin": {
+            "mean": 0.354166667,
+            "threshold": 0,
+            "panels": [
+              0.333333333,
+              0.369791667,
+              0.377604167,
+              0.3359375
+            ],
+            "lower": [
+              0.316731771,
+              0.317382812
+            ],
+            "pass": true
+          },
+          "parallel.control.loss.margin": {
+            "mean": 0.418619792,
+            "threshold": 0,
+            "panels": [
+              0.403645833,
+              0.428385417,
+              0.455729167,
+              0.38671875
+            ],
+            "lower": [
+              0.354492188,
+              0.354166667
+            ],
+            "pass": true
+          },
+          "rest.raw.loss.margin": {
+            "mean": 0.348307292,
+            "threshold": 0,
+            "panels": [
+              0.329427083,
+              0.375,
+              0.360677083,
+              0.328125
+            ],
+            "lower": [
+              0.313802083,
+              0.313151042
+            ],
+            "pass": true
+          },
+          "rest.control.loss.margin": {
+            "mean": 0.396484375,
+            "threshold": 0,
+            "panels": [
+              0.3828125,
+              0.444010417,
+              0.41796875,
+              0.341145833
+            ],
+            "lower": [
+              0.333333333,
+              0.332682292
+            ],
+            "pass": true
+          }
+        },
+        "verdict": {
+          "equal": true,
+          "parallel": true,
+          "rest": true
+        }
+      },
+      "first": {
+        "dose": {
+          "equal": {
+            "n": 384,
+            "max": 0.0020789956514753174,
+            "over": 0,
+            "mean_target": 25.86098002890746,
+            "mean_actual": 25.860882590214413
+          },
+          "parallel": {
+            "n": 384,
+            "max": 0.0015125391867732722,
+            "over": 0,
+            "mean_target": 3.2295212210156024,
+            "mean_actual": 3.2295335203719637
+          },
+          "rest": {
+            "n": 384,
+            "max": 0.0014172050059284714,
+            "over": 0,
+            "mean_target": 3.2292839221966765,
+            "mean_actual": 3.229289294220507
+          }
+        },
+        "length_fraction": 0.12382476796935908,
+        "outcomes": {
+          "clean": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 6.090169270833333,
+            "relative": 1.7339952256944446,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          },
+          "columns": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 6.021158854166667,
+            "relative": 1.5637478298611114,
+            "drop": 0.17024739583333334,
+            "loss": 0.06901041666666667,
+            "shift": 0.17268880208333334
+          },
+          "matched": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 5.9873046875,
+            "relative": 1.7100694444444446,
+            "drop": 0.02392578125,
+            "loss": 0.10286458333333333,
+            "shift": 0.0244140625
+          },
+          "equal": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 5.79296875,
+            "relative": 1.658203125,
+            "drop": 0.07579210069444443,
+            "loss": 0.2972005208333333,
+            "shift": 0.07600911458333333
+          },
+          "parallel": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 6.016276041666667,
+            "relative": 1.6342230902777777,
+            "drop": 0.09977213541666667,
+            "loss": 0.07389322916666667,
+            "shift": 0.10139973958333333
+          },
+          "cross": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 6.022135416666667,
+            "relative": 1.5547960069444446,
+            "drop": 0.17919921875,
+            "loss": 0.06803385416666667,
+            "shift": 0.18310546875
+          },
+          "rest": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 6.0947265625,
+            "relative": 1.666069878472222,
+            "drop": 0.06792534722222222,
+            "loss": -0.004557291666666667,
+            "shift": 0.07242838541666667
+          },
+          "other": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 6.092122395833333,
+            "relative": 1.739800347222222,
+            "drop": -0.005805121527777786,
+            "loss": -0.001953125,
+            "shift": -0.007975260416666666
+          },
+          "restore": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 6.090169270833333,
+            "relative": 1.7339952256944446,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          }
+        }
+      }
+    },
+    "ABCD-B": {
+      "last": {
+        "dose": {
+          "equal": {
+            "n": 384,
+            "max": 0.0008257778206685833,
+            "over": 0,
+            "mean_target": 34.95257282753786,
+            "mean_actual": 34.9526536266009
+          },
+          "parallel": {
+            "n": 384,
+            "max": 0.0001485844585362021,
+            "over": 0,
+            "mean_target": 15.972858193020025,
+            "mean_actual": 15.972865814963976
+          },
+          "rest": {
+            "n": 384,
+            "max": 0.00021378957702226312,
+            "over": 0,
+            "mean_target": 15.972939146061739,
+            "mean_actual": 15.972958460450172
+          }
+        },
+        "length_fraction": 0.4538004068189572,
+        "outcomes": {
+          "clean": {
+            "correct": 381,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 9.724283854166666,
+            "relative": 13.125271267361112,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          },
+          "columns": {
+            "correct": 381,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 9.2353515625,
+            "relative": 11.699490017361109,
+            "drop": 1.42578125,
+            "loss": 0.4889322916666667,
+            "shift": 1.4230143229166667
+          },
+          "matched": {
+            "correct": 381,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 9.680013020833334,
+            "relative": 13.049913194444443,
+            "drop": 0.07535807291666657,
+            "loss": 0.044270833333333336,
+            "shift": 0.08056640625
+          },
+          "equal": {
+            "correct": 381,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 9.154622395833334,
+            "relative": 12.802788628472221,
+            "drop": 0.3224826388888889,
+            "loss": 0.5696614583333334,
+            "shift": 0.3258463541666667
+          },
+          "parallel": {
+            "correct": 382,
+            "ties": 0,
+            "lost": 0,
+            "gained": 1,
+            "donor": 0,
+            "lead": 10.510091145833334,
+            "relative": 13.188747829861112,
+            "drop": -0.0634765625,
+            "loss": -0.7858072916666666,
+            "shift": -0.054036458333333336
+          },
+          "cross": {
+            "correct": 381,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 9.003580729166666,
+            "relative": 11.517415364583334,
+            "drop": 1.607855902777778,
+            "loss": 0.720703125,
+            "shift": 1.60693359375
+          },
+          "rest": {
+            "correct": 379,
+            "ties": 0,
+            "lost": 2,
+            "gained": 0,
+            "donor": 0,
+            "lead": 8.643880208333334,
+            "relative": 11.679307725694443,
+            "drop": 1.4459635416666667,
+            "loss": 1.0804036458333333,
+            "shift": 1.4405924479166667
+          },
+          "other": {
+            "correct": 380,
+            "ties": 2,
+            "lost": 1,
+            "gained": 0,
+            "donor": 0,
+            "lead": 9.963216145833334,
+            "relative": 13.274251302083334,
+            "drop": -0.1489800347222223,
+            "loss": -0.23893229166666666,
+            "shift": -0.1494140625
+          },
+          "restore": {
+            "correct": 381,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 9.724283854166666,
+            "relative": 13.125271267361112,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          }
+        },
+        "tests": {
+          "equal.control.drop.margin": {
+            "mean": 1.103298611,
+            "threshold": 0,
+            "panels": [
+              1.100911458,
+              1.133029514,
+              1.075520833,
+              1.103732639
+            ],
+            "lower": [
+              1.043023003,
+              1.042588976
+            ],
+            "pass": true
+          },
+          "parallel.raw.drop.margin": {
+            "mean": 1.489257812,
+            "threshold": 0,
+            "panels": [
+              1.511501736,
+              1.500868056,
+              1.463975694,
+              1.480685764
+            ],
+            "lower": [
+              1.441189236,
+              1.440212674
+            ],
+            "pass": true
+          },
+          "parallel.control.drop.margin": {
+            "mean": 1.671332465,
+            "threshold": 0,
+            "panels": [
+              1.69140625,
+              1.686197917,
+              1.635199653,
+              1.672526042
+            ],
+            "lower": [
+              1.613823785,
+              1.613389757
+            ],
+            "pass": true
+          },
+          "rest.raw.drop.margin": {
+            "mean": 1.445963542,
+            "threshold": 0,
+            "panels": [
+              1.458333333,
+              1.467013889,
+              1.413411458,
+              1.445095486
+            ],
+            "lower": [
+              1.400716146,
+              1.400553385
+            ],
+            "pass": true
+          },
+          "rest.control.drop.margin": {
+            "mean": 1.594943576,
+            "threshold": 0,
+            "panels": [
+              1.610026042,
+              1.612196181,
+              1.563368056,
+              1.594184028
+            ],
+            "lower": [
+              1.542263455,
+              1.541883681
+            ],
+            "pass": true
+          },
+          "equal.control.loss.margin": {
+            "mean": -0.080729167,
+            "threshold": 0,
+            "panels": [
+              -0.040364583,
+              -0.17578125,
+              -0.0390625,
+              -0.067708333
+            ],
+            "lower": [
+              -0.194335938,
+              -0.193033854
+            ],
+            "pass": false
+          },
+          "parallel.raw.loss.margin": {
+            "mean": 1.274739583,
+            "threshold": 0,
+            "panels": [
+              1.272135417,
+              1.319010417,
+              1.233072917,
+              1.274739583
+            ],
+            "lower": [
+              1.181640625,
+              1.183268229
+            ],
+            "pass": true
+          },
+          "parallel.control.loss.margin": {
+            "mean": 1.506510417,
+            "threshold": 0,
+            "panels": [
+              1.549479167,
+              1.53515625,
+              1.43359375,
+              1.5078125
+            ],
+            "lower": [
+              1.411783854,
+              1.411783854
+            ],
+            "pass": true
+          },
+          "rest.raw.loss.margin": {
+            "mean": 1.080403646,
+            "threshold": 0,
+            "panels": [
+              1.059895833,
+              1.119791667,
+              1.037760417,
+              1.104166667
+            ],
+            "lower": [
+              1.021484375,
+              1.020833333
+            ],
+            "pass": true
+          },
+          "rest.control.loss.margin": {
+            "mean": 1.319335938,
+            "threshold": 0,
+            "panels": [
+              1.364583333,
+              1.328125,
+              1.251302083,
+              1.333333333
+            ],
+            "lower": [
+              1.206705729,
+              1.207356771
+            ],
+            "pass": true
+          }
+        },
+        "verdict": {
+          "equal": false,
+          "parallel": false,
+          "rest": false
+        }
+      },
+      "paraphrase": {
+        "dose": {
+          "equal": {
+            "n": 384,
+            "max": 0.001605429385562095,
+            "over": 0,
+            "mean_target": 19.7884890884161,
+            "mean_actual": 19.78845376521349
+          },
+          "parallel": {
+            "n": 384,
+            "max": 0.0004951150872441252,
+            "over": 0,
+            "mean_target": 5.328078236896545,
+            "mean_actual": 5.328084024290244
+          },
+          "rest": {
+            "n": 384,
+            "max": 0.0010432176965826227,
+            "over": 0,
+            "mean_target": 5.3280106092182296,
+            "mean_actual": 5.328007752231012
+          }
+        },
+        "length_fraction": 0.2648343329717282,
+        "outcomes": {
+          "clean": {
+            "correct": 360,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 3.1350911458333335,
+            "relative": 6.7197265625,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          },
+          "columns": {
+            "correct": 359,
+            "ties": 0,
+            "lost": 1,
+            "gained": 0,
+            "donor": 0,
+            "lead": 2.9423828125,
+            "relative": 6.084743923611111,
+            "drop": 0.6349826388888888,
+            "loss": 0.19270833333333334,
+            "shift": 0.6311848958333334
+          },
+          "matched": {
+            "correct": 360,
+            "ties": 1,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 3.1233723958333335,
+            "relative": 6.672417534722222,
+            "drop": 0.04730902777777777,
+            "loss": 0.01171875,
+            "shift": 0.047526041666666664
+          },
+          "equal": {
+            "correct": 360,
+            "ties": 2,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 3.1103515625,
+            "relative": 6.6036241319444455,
+            "drop": 0.11610243055555557,
+            "loss": 0.024739583333333332,
+            "shift": 0.1171875
+          },
+          "parallel": {
+            "correct": 359,
+            "ties": 2,
+            "lost": 1,
+            "gained": 0,
+            "donor": 0,
+            "lead": 3.2975260416666665,
+            "relative": 6.5870225694444455,
+            "drop": 0.13270399305555555,
+            "loss": -0.16243489583333334,
+            "shift": 0.13834635416666666
+          },
+          "cross": {
+            "correct": 357,
+            "ties": 2,
+            "lost": 3,
+            "gained": 0,
+            "donor": 0,
+            "lead": 2.8746744791666665,
+            "relative": 6.0635850694444455,
+            "drop": 0.6561414930555555,
+            "loss": 0.2604166666666667,
+            "shift": 0.6569010416666666
+          },
+          "rest": {
+            "correct": 355,
+            "ties": 2,
+            "lost": 5,
+            "gained": 0,
+            "donor": 0,
+            "lead": 2.7770182291666665,
+            "relative": 6.2196180555555545,
+            "drop": 0.5001085069444443,
+            "loss": 0.3580729166666667,
+            "shift": 0.4944661458333333
+          },
+          "other": {
+            "correct": 360,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 3.18359375,
+            "relative": 6.736545138888889,
+            "drop": -0.016818576388888926,
+            "loss": -0.048502604166666664,
+            "shift": -0.016276041666666668
+          },
+          "restore": {
+            "correct": 360,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 3.1350911458333335,
+            "relative": 6.7197265625,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          }
+        },
+        "tests": {
+          "equal.control.drop.margin": {
+            "mean": 0.518880208,
+            "threshold": 0,
+            "panels": [
+              0.525173611,
+              0.536892361,
+              0.520833333,
+              0.492621528
+            ],
+            "lower": [
+              0.464301215,
+              0.464409722
+            ],
+            "pass": true
+          },
+          "parallel.raw.drop.margin": {
+            "mean": 0.502278646,
+            "threshold": 0,
+            "panels": [
+              0.516059028,
+              0.480902778,
+              0.534722222,
+              0.477430556
+            ],
+            "lower": [
+              0.448893229,
+              0.448893229
+            ],
+            "pass": true
+          },
+          "parallel.control.drop.margin": {
+            "mean": 0.5234375,
+            "threshold": 0,
+            "panels": [
+              0.532552083,
+              0.505208333,
+              0.55859375,
+              0.497395833
+            ],
+            "lower": [
+              0.466905382,
+              0.466579861
+            ],
+            "pass": true
+          },
+          "rest.raw.drop.margin": {
+            "mean": 0.500108507,
+            "threshold": 0,
+            "panels": [
+              0.516059028,
+              0.482638889,
+              0.522135417,
+              0.479600694
+            ],
+            "lower": [
+              0.44921875,
+              0.448567708
+            ],
+            "pass": true
+          },
+          "rest.control.drop.margin": {
+            "mean": 0.516927083,
+            "threshold": 0,
+            "panels": [
+              0.528645833,
+              0.502604167,
+              0.542100694,
+              0.494357639
+            ],
+            "lower": [
+              0.461914063,
+              0.461914062
+            ],
+            "pass": true
+          },
+          "equal.control.loss.margin": {
+            "mean": 0.16796875,
+            "threshold": 0,
+            "panels": [
+              0.166666667,
+              0.188802083,
+              0.153645833,
+              0.162760417
+            ],
+            "lower": [
+              0.12890625,
+              0.129557292
+            ],
+            "pass": true
+          },
+          "parallel.raw.loss.margin": {
+            "mean": 0.355143229,
+            "threshold": 0,
+            "panels": [
+              0.361979167,
+              0.342447917,
+              0.37890625,
+              0.337239583
+            ],
+            "lower": [
+              0.313151042,
+              0.313151042
+            ],
+            "pass": true
+          },
+          "parallel.control.loss.margin": {
+            "mean": 0.422851562,
+            "threshold": 0,
+            "panels": [
+              0.447916667,
+              0.399739583,
+              0.436197917,
+              0.407552083
+            ],
+            "lower": [
+              0.357747396,
+              0.358723958
+            ],
+            "pass": true
+          },
+          "rest.raw.loss.margin": {
+            "mean": 0.358072917,
+            "threshold": 0,
+            "panels": [
+              0.37109375,
+              0.350260417,
+              0.369791667,
+              0.341145833
+            ],
+            "lower": [
+              0.319335938,
+              0.318684896
+            ],
+            "pass": true
+          },
+          "rest.control.loss.margin": {
+            "mean": 0.406575521,
+            "threshold": 0,
+            "panels": [
+              0.423177083,
+              0.390625,
+              0.42578125,
+              0.38671875
+            ],
+            "lower": [
+              0.346679688,
+              0.346679688
+            ],
+            "pass": true
+          }
+        },
+        "verdict": {
+          "equal": true,
+          "parallel": true,
+          "rest": true
+        }
+      },
+      "first": {
+        "dose": {
+          "equal": {
+            "n": 384,
+            "max": 0.0012934144465345772,
+            "over": 0,
+            "mean_target": 25.99801533917586,
+            "mean_actual": 25.99753958483537
+          },
+          "parallel": {
+            "n": 384,
+            "max": 0.0020164432660359235,
+            "over": 0,
+            "mean_target": 3.3154707263844707,
+            "mean_actual": 3.315510271117091
+          },
+          "rest": {
+            "n": 384,
+            "max": 0.0015463581592728506,
+            "over": 0,
+            "mean_target": 3.316162378837665,
+            "mean_actual": 3.3161248113028705
+          }
+        },
+        "length_fraction": 0.12592891959126704,
+        "outcomes": {
+          "clean": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 6.027669270833333,
+            "relative": 1.667914496527778,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          },
+          "columns": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 5.936848958333333,
+            "relative": 1.5016276041666667,
+            "drop": 0.16628689236111113,
+            "loss": 0.0908203125,
+            "shift": 0.16878255208333334
+          },
+          "matched": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 5.939453125,
+            "relative": 1.6402452256944446,
+            "drop": 0.027669270833333332,
+            "loss": 0.08821614583333333,
+            "shift": 0.027506510416666668
+          },
+          "equal": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 5.74609375,
+            "relative": 1.5896267361111114,
+            "drop": 0.07828776041666667,
+            "loss": 0.2815755208333333,
+            "shift": 0.08170572916666667
+          },
+          "parallel": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 5.924479166666667,
+            "relative": 1.5654839409722223,
+            "drop": 0.10243055555555558,
+            "loss": 0.10319010416666667,
+            "shift": 0.1025390625
+          },
+          "cross": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 5.931315104166667,
+            "relative": 1.5007052951388886,
+            "drop": 0.16720920138888892,
+            "loss": 0.09635416666666667,
+            "shift": 0.17122395833333334
+          },
+          "rest": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 6.032877604166667,
+            "relative": 1.6104600694444444,
+            "drop": 0.057454427083333336,
+            "loss": -0.005208333333333333,
+            "shift": 0.059895833333333336
+          },
+          "other": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 6.0224609375,
+            "relative": 1.6770290798611114,
+            "drop": -0.009114583333333334,
+            "loss": 0.005208333333333333,
+            "shift": -0.0107421875
+          },
+          "restore": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 6.027669270833333,
+            "relative": 1.667914496527778,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          }
+        }
+      }
+    },
+    "JKLM-A": {
+      "last": {
+        "dose": {
+          "equal": {
+            "n": 384,
+            "max": 0.0004508089165614293,
+            "over": 0,
+            "mean_target": 28.659025604526203,
+            "mean_actual": 28.659067526459694
+          },
+          "parallel": {
+            "n": 384,
+            "max": 0.0004632246913703232,
+            "over": 0,
+            "mean_target": 12.76973129188021,
+            "mean_actual": 12.769779215256372
+          },
+          "rest": {
+            "n": 384,
+            "max": 0.0008869803498146384,
+            "over": 0,
+            "mean_target": 12.76983761228621,
+            "mean_actual": 12.769784349327287
+          }
+        },
+        "length_fraction": 0.4375552710286407,
+        "outcomes": {
+          "clean": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 11.212239583333334,
+            "relative": 13.350043402777777,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          },
+          "columns": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 10.43359375,
+            "relative": 12.278645833333334,
+            "drop": 1.0713975694444444,
+            "loss": 0.7786458333333334,
+            "shift": 1.0603841145833333
+          },
+          "matched": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 11.150716145833334,
+            "relative": 13.292697482638888,
+            "drop": 0.057345920138888916,
+            "loss": 0.0615234375,
+            "shift": 0.0595703125
+          },
+          "equal": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 11.171549479166666,
+            "relative": 13.313096788194443,
+            "drop": 0.03694661458333338,
+            "loss": 0.040690104166666664,
+            "shift": 0.035807291666666664
+          },
+          "parallel": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 11.044596354166666,
+            "relative": 13.00634765625,
+            "drop": 0.34369574652777785,
+            "loss": 0.16764322916666666,
+            "shift": 0.33935546875
+          },
+          "cross": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 10.516276041666666,
+            "relative": 12.338595920138891,
+            "drop": 1.0114474826388888,
+            "loss": 0.6959635416666666,
+            "shift": 0.9983723958333334
+          },
+          "rest": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 10.650065104166666,
+            "relative": 12.638888888888891,
+            "drop": 0.711154513888889,
+            "loss": 0.5621744791666666,
+            "shift": 0.7041015625
+          },
+          "other": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 10.9169921875,
+            "relative": 13.28515625,
+            "drop": 0.0648871527777778,
+            "loss": 0.2952473958333333,
+            "shift": 0.06429036458333333
+          },
+          "restore": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 11.212239583333334,
+            "relative": 13.350043402777777,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          }
+        },
+        "tests": {
+          "equal.control.drop.margin": {
+            "mean": 1.034450955,
+            "threshold": 0,
+            "panels": [
+              1.016710069,
+              1.007161458,
+              1.025824653,
+              1.088107639
+            ],
+            "lower": [
+              0.972167969,
+              0.970106337
+            ],
+            "pass": true
+          },
+          "parallel.raw.drop.margin": {
+            "mean": 0.727701823,
+            "threshold": 0,
+            "panels": [
+              0.714192708,
+              0.704861111,
+              0.741970486,
+              0.749782986
+            ],
+            "lower": [
+              0.695909288,
+              0.695800781
+            ],
+            "pass": true
+          },
+          "parallel.control.drop.margin": {
+            "mean": 0.667751736,
+            "threshold": 0,
+            "panels": [
+              0.649088542,
+              0.648654514,
+              0.684678819,
+              0.688585069
+            ],
+            "lower": [
+              0.639268663,
+              0.639811198
+            ],
+            "pass": true
+          },
+          "rest.raw.drop.margin": {
+            "mean": 0.711154514,
+            "threshold": 0,
+            "panels": [
+              0.700303819,
+              0.685546875,
+              0.720486111,
+              0.73828125
+            ],
+            "lower": [
+              0.681586372,
+              0.681694878
+            ],
+            "pass": true
+          },
+          "rest.control.drop.margin": {
+            "mean": 0.646267361,
+            "threshold": 0,
+            "panels": [
+              0.634114583,
+              0.624348958,
+              0.648220486,
+              0.678385417
+            ],
+            "lower": [
+              0.616644965,
+              0.616210938
+            ],
+            "pass": true
+          },
+          "equal.control.loss.margin": {
+            "mean": 0.737955729,
+            "threshold": 0,
+            "panels": [
+              0.723958333,
+              0.731770833,
+              0.764322917,
+              0.731770833
+            ],
+            "lower": [
+              0.627278646,
+              0.627604167
+            ],
+            "pass": true
+          },
+          "parallel.raw.loss.margin": {
+            "mean": 0.611002604,
+            "threshold": 0,
+            "panels": [
+              0.614583333,
+              0.6015625,
+              0.634114583,
+              0.59375
+            ],
+            "lower": [
+              0.564778646,
+              0.563476562
+            ],
+            "pass": true
+          },
+          "parallel.control.loss.margin": {
+            "mean": 0.528320312,
+            "threshold": 0,
+            "panels": [
+              0.506510417,
+              0.544270833,
+              0.544270833,
+              0.518229167
+            ],
+            "lower": [
+              0.458984375,
+              0.458333333
+            ],
+            "pass": true
+          },
+          "rest.raw.loss.margin": {
+            "mean": 0.562174479,
+            "threshold": 0,
+            "panels": [
+              0.5546875,
+              0.569010417,
+              0.583333333,
+              0.541666667
+            ],
+            "lower": [
+              0.518229167,
+              0.518880208
+            ],
+            "pass": true
+          },
+          "rest.control.loss.margin": {
+            "mean": 0.266927083,
+            "threshold": 0,
+            "panels": [
+              0.264322917,
+              0.34375,
+              0.220052083,
+              0.239583333
+            ],
+            "lower": [
+              0.163085938,
+              0.162434896
+            ],
+            "pass": true
+          }
+        },
+        "verdict": {
+          "equal": true,
+          "parallel": true,
+          "rest": true
+        }
+      },
+      "paraphrase": {
+        "dose": {
+          "equal": {
+            "n": 384,
+            "max": 0.002193501598785182,
+            "over": 0,
+            "mean_target": 11.876480296254158,
+            "mean_actual": 11.876567705223957
+          },
+          "parallel": {
+            "n": 384,
+            "max": 0.0014853493473710778,
+            "over": 0,
+            "mean_target": 5.332882711974283,
+            "mean_actual": 5.3328676091817515
+          },
+          "rest": {
+            "n": 384,
+            "max": 0.001197096600973972,
+            "over": 0,
+            "mean_target": 5.333028952746342,
+            "mean_actual": 5.333056641121705
+          }
+        },
+        "length_fraction": 0.4342316170295284,
+        "outcomes": {
+          "clean": {
+            "correct": 372,
+            "ties": 2,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 4.006184895833333,
+            "relative": 6.599066840277779,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          },
+          "columns": {
+            "correct": 366,
+            "ties": 1,
+            "lost": 6,
+            "gained": 0,
+            "donor": 0,
+            "lead": 3.5052083333333335,
+            "relative": 6.019097222222221,
+            "drop": 0.5799696180555555,
+            "loss": 0.5009765625,
+            "shift": 0.5748697916666666
+          },
+          "matched": {
+            "correct": 372,
+            "ties": 2,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 3.9778645833333335,
+            "relative": 6.552571614583333,
+            "drop": 0.046495225694444454,
+            "loss": 0.0283203125,
+            "shift": 0.0458984375
+          },
+          "equal": {
+            "correct": 372,
+            "ties": 2,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 4.001627604166667,
+            "relative": 6.592013888888889,
+            "drop": 0.007052951388888891,
+            "loss": 0.004557291666666667,
+            "shift": 0.009440104166666666
+          },
+          "parallel": {
+            "correct": 368,
+            "ties": 1,
+            "lost": 4,
+            "gained": 0,
+            "donor": 0,
+            "lead": 3.748046875,
+            "relative": 6.345052083333333,
+            "drop": 0.2540147569444445,
+            "loss": 0.2581380208333333,
+            "shift": 0.2571614583333333
+          },
+          "cross": {
+            "correct": 367,
+            "ties": 0,
+            "lost": 5,
+            "gained": 0,
+            "donor": 0,
+            "lead": 3.517578125,
+            "relative": 6.035590277777779,
+            "drop": 0.5634765625,
+            "loss": 0.4886067708333333,
+            "shift": 0.5569661458333334
+          },
+          "rest": {
+            "correct": 369,
+            "ties": 0,
+            "lost": 3,
+            "gained": 0,
+            "donor": 0,
+            "lead": 3.7555338541666665,
+            "relative": 6.268337673611111,
+            "drop": 0.3307291666666667,
+            "loss": 0.2506510416666667,
+            "shift": 0.3219401041666667
+          },
+          "other": {
+            "correct": 372,
+            "ties": 2,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 3.9739583333333335,
+            "relative": 6.5702039930555545,
+            "drop": 0.028862847222222196,
+            "loss": 0.0322265625,
+            "shift": 0.0322265625
+          },
+          "restore": {
+            "correct": 372,
+            "ties": 2,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 4.006184895833333,
+            "relative": 6.599066840277779,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          }
+        },
+        "tests": {
+          "equal.control.drop.margin": {
+            "mean": 0.572916667,
+            "threshold": 0,
+            "panels": [
+              0.580078125,
+              0.552517361,
+              0.584201389,
+              0.574869792
+            ],
+            "lower": [
+              0.507595486,
+              0.508246528
+            ],
+            "pass": true
+          },
+          "parallel.raw.drop.margin": {
+            "mean": 0.325954861,
+            "threshold": 0,
+            "panels": [
+              0.316840278,
+              0.307291667,
+              0.349826389,
+              0.329861111
+            ],
+            "lower": [
+              0.291015625,
+              0.291232639
+            ],
+            "pass": true
+          },
+          "parallel.control.drop.margin": {
+            "mean": 0.309461806,
+            "threshold": 0,
+            "panels": [
+              0.298177083,
+              0.295572917,
+              0.326822917,
+              0.317274306
+            ],
+            "lower": [
+              0.276692708,
+              0.277018229
+            ],
+            "pass": true
+          },
+          "rest.raw.drop.margin": {
+            "mean": 0.330729167,
+            "threshold": 0,
+            "panels": [
+              0.313151042,
+              0.311631944,
+              0.349826389,
+              0.348307292
+            ],
+            "lower": [
+              0.297309028,
+              0.297417535
+            ],
+            "pass": true
+          },
+          "rest.control.drop.margin": {
+            "mean": 0.301866319,
+            "threshold": 0,
+            "panels": [
+              0.294704861,
+              0.29296875,
+              0.313802083,
+              0.305989583
+            ],
+            "lower": [
+              0.270182292,
+              0.270616319
+            ],
+            "pass": true
+          },
+          "equal.control.loss.margin": {
+            "mean": 0.496419271,
+            "threshold": 0,
+            "panels": [
+              0.505208333,
+              0.485677083,
+              0.505208333,
+              0.489583333
+            ],
+            "lower": [
+              0.439778646,
+              0.440755208
+            ],
+            "pass": true
+          },
+          "parallel.raw.loss.margin": {
+            "mean": 0.242838542,
+            "threshold": 0,
+            "panels": [
+              0.236979167,
+              0.227864583,
+              0.266927083,
+              0.239583333
+            ],
+            "lower": [
+              0.209635417,
+              0.209309896
+            ],
+            "pass": true
+          },
+          "parallel.control.loss.margin": {
+            "mean": 0.23046875,
+            "threshold": 0,
+            "panels": [
+              0.234375,
+              0.234375,
+              0.235677083,
+              0.217447917
+            ],
+            "lower": [
+              0.192382812,
+              0.192382812
+            ],
+            "pass": true
+          },
+          "rest.raw.loss.margin": {
+            "mean": 0.250651042,
+            "threshold": 0,
+            "panels": [
+              0.239583333,
+              0.240885417,
+              0.274739583,
+              0.247395833
+            ],
+            "lower": [
+              0.21875,
+              0.219075521
+            ],
+            "pass": true
+          },
+          "rest.control.loss.margin": {
+            "mean": 0.218424479,
+            "threshold": 0,
+            "panels": [
+              0.22265625,
+              0.21875,
+              0.220052083,
+              0.212239583
+            ],
+            "lower": [
+              0.176757812,
+              0.176757812
+            ],
+            "pass": true
+          }
+        },
+        "verdict": {
+          "equal": true,
+          "parallel": true,
+          "rest": true
+        }
+      },
+      "first": {
+        "dose": {
+          "equal": {
+            "n": 384,
+            "max": 0.0008863684398222457,
+            "over": 0,
+            "mean_target": 19.69692371537288,
+            "mean_actual": 19.696785289794207
+          },
+          "parallel": {
+            "n": 384,
+            "max": 0.0008393489505166221,
+            "over": 0,
+            "mean_target": 5.907574988901615,
+            "mean_actual": 5.907567562224965
+          },
+          "rest": {
+            "n": 384,
+            "max": 0.0013206125342689898,
+            "over": 0,
+            "mean_target": 5.907487605387966,
+            "mean_actual": 5.907491000679632
+          }
+        },
+        "length_fraction": 0.3015501404009184,
+        "outcomes": {
+          "clean": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 5.937825520833333,
+            "relative": 2.032172309027778,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          },
+          "columns": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 6.007161458333333,
+            "relative": 1.776312934027778,
+            "drop": 0.255859375,
+            "loss": -0.0693359375,
+            "shift": 0.2607421875
+          },
+          "matched": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 5.871744791666667,
+            "relative": 2.025607638888889,
+            "drop": 0.006564670138888873,
+            "loss": 0.06608072916666667,
+            "shift": 0.010904947916666666
+          },
+          "equal": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 5.887369791666667,
+            "relative": 2.0264214409722223,
+            "drop": 0.005750868055555545,
+            "loss": 0.050455729166666664,
+            "shift": 0.0087890625
+          },
+          "parallel": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 6.019856770833333,
+            "relative": 1.8851996527777777,
+            "drop": 0.14697265625,
+            "loss": -0.08203125,
+            "shift": 0.15169270833333334
+          },
+          "cross": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 6.053385416666667,
+            "relative": 1.7796766493055554,
+            "drop": 0.25249565972222215,
+            "loss": -0.11555989583333333,
+            "shift": 0.2584635416666667
+          },
+          "rest": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 5.916015625,
+            "relative": 1.9259982638888886,
+            "drop": 0.10617404513888888,
+            "loss": 0.021809895833333332,
+            "shift": 0.11181640625
+          },
+          "other": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 5.8720703125,
+            "relative": 2.02685546875,
+            "drop": 0.005316840277777776,
+            "loss": 0.06575520833333333,
+            "shift": 0.009602864583333334
+          },
+          "restore": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 5.937825520833333,
+            "relative": 2.032172309027778,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          }
+        }
+      }
+    },
+    "JKLM-B": {
+      "last": {
+        "dose": {
+          "equal": {
+            "n": 384,
+            "max": 0.00047044383929557924,
+            "over": 0,
+            "mean_target": 28.32308815171321,
+            "mean_actual": 28.32313556720813
+          },
+          "parallel": {
+            "n": 384,
+            "max": 0.0007479232736062586,
+            "over": 0,
+            "mean_target": 12.590617262447873,
+            "mean_actual": 12.590561707193652
+          },
+          "rest": {
+            "n": 384,
+            "max": 0.0004775015265754711,
+            "over": 0,
+            "mean_target": 12.590804435312748,
+            "mean_actual": 12.590793849900365
+          }
+        },
+        "length_fraction": 0.43576805428071513,
+        "outcomes": {
+          "clean": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 11.299153645833334,
+            "relative": 13.313205295138888,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          },
+          "columns": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 10.461263020833334,
+            "relative": 12.218858506944443,
+            "drop": 1.0943467881944444,
+            "loss": 0.837890625,
+            "shift": 1.09912109375
+          },
+          "matched": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 11.233723958333334,
+            "relative": 13.262803819444443,
+            "drop": 0.05040147569444443,
+            "loss": 0.0654296875,
+            "shift": 0.051920572916666664
+          },
+          "equal": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 11.259440104166666,
+            "relative": 13.28369140625,
+            "drop": 0.02951388888888887,
+            "loss": 0.039713541666666664,
+            "shift": 0.030110677083333332
+          },
+          "parallel": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 11.068684895833334,
+            "relative": 12.937825520833334,
+            "drop": 0.3753797743055555,
+            "loss": 0.23046875,
+            "shift": 0.375
+          },
+          "cross": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 10.512044270833334,
+            "relative": 12.271375868055557,
+            "drop": 1.0418294270833333,
+            "loss": 0.787109375,
+            "shift": 1.0472005208333333
+          },
+          "rest": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 10.73046875,
+            "relative": 12.612196180555555,
+            "drop": 0.7010091145833334,
+            "loss": 0.5686848958333334,
+            "shift": 0.7029622395833334
+          },
+          "other": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 11.036783854166666,
+            "relative": 13.258192274305555,
+            "drop": 0.05501302083333332,
+            "loss": 0.2623697916666667,
+            "shift": 0.052571614583333336
+          },
+          "restore": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 11.299153645833334,
+            "relative": 13.313205295138888,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          }
+        },
+        "tests": {
+          "equal.control.drop.margin": {
+            "mean": 1.064832899,
+            "threshold": 0,
+            "panels": [
+              1.079861111,
+              1.063368056,
+              1.059678819,
+              1.056423611
+            ],
+            "lower": [
+              1.001302083,
+              1.002224392
+            ],
+            "pass": true
+          },
+          "parallel.raw.drop.margin": {
+            "mean": 0.718967014,
+            "threshold": 0,
+            "panels": [
+              0.730902778,
+              0.700954861,
+              0.703776042,
+              0.740234375
+            ],
+            "lower": [
+              0.689941406,
+              0.690266927
+            ],
+            "pass": true
+          },
+          "parallel.control.drop.margin": {
+            "mean": 0.666449653,
+            "threshold": 0,
+            "panels": [
+              0.672526042,
+              0.6484375,
+              0.666666667,
+              0.678168403
+            ],
+            "lower": [
+              0.637478299,
+              0.637641059
+            ],
+            "pass": true
+          },
+          "rest.raw.drop.margin": {
+            "mean": 0.701009115,
+            "threshold": 0,
+            "panels": [
+              0.713975694,
+              0.688368056,
+              0.686197917,
+              0.715494792
+            ],
+            "lower": [
+              0.671061198,
+              0.670410156
+            ],
+            "pass": true
+          },
+          "rest.control.drop.margin": {
+            "mean": 0.645996094,
+            "threshold": 0,
+            "panels": [
+              0.661675347,
+              0.633463542,
+              0.633897569,
+              0.654947917
+            ],
+            "lower": [
+              0.617838542,
+              0.617675781
+            ],
+            "pass": true
+          },
+          "equal.control.loss.margin": {
+            "mean": 0.798177083,
+            "threshold": 0,
+            "panels": [
+              0.803385417,
+              0.783854167,
+              0.830729167,
+              0.774739583
+            ],
+            "lower": [
+              0.685546875,
+              0.688151042
+            ],
+            "pass": true
+          },
+          "parallel.raw.loss.margin": {
+            "mean": 0.607421875,
+            "threshold": 0,
+            "panels": [
+              0.638020833,
+              0.572916667,
+              0.59375,
+              0.625
+            ],
+            "lower": [
+              0.564453125,
+              0.564127604
+            ],
+            "pass": true
+          },
+          "parallel.control.loss.margin": {
+            "mean": 0.556640625,
+            "threshold": 0,
+            "panels": [
+              0.565104167,
+              0.526041667,
+              0.559895833,
+              0.575520833
+            ],
+            "lower": [
+              0.498372396,
+              0.498372396
+            ],
+            "pass": true
+          },
+          "rest.raw.loss.margin": {
+            "mean": 0.568684896,
+            "threshold": 0,
+            "panels": [
+              0.587239583,
+              0.549479167,
+              0.536458333,
+              0.6015625
+            ],
+            "lower": [
+              0.525716146,
+              0.525716146
+            ],
+            "pass": true
+          },
+          "rest.control.loss.margin": {
+            "mean": 0.306315104,
+            "threshold": 0,
+            "panels": [
+              0.313802083,
+              0.30859375,
+              0.34375,
+              0.259114583
+            ],
+            "lower": [
+              0.199544271,
+              0.201822917
+            ],
+            "pass": true
+          }
+        },
+        "verdict": {
+          "equal": true,
+          "parallel": true,
+          "rest": true
+        }
+      },
+      "paraphrase": {
+        "dose": {
+          "equal": {
+            "n": 384,
+            "max": 0.003133921722172137,
+            "over": 0,
+            "mean_target": 12.005236951013407,
+            "mean_actual": 12.005397606641054
+          },
+          "parallel": {
+            "n": 384,
+            "max": 0.0010101725637771384,
+            "over": 0,
+            "mean_target": 5.386780348916848,
+            "mean_actual": 5.386768621547769
+          },
+          "rest": {
+            "n": 384,
+            "max": 0.0007565193197976428,
+            "over": 0,
+            "mean_target": 5.3866203821574645,
+            "mean_actual": 5.386665403842926
+          }
+        },
+        "length_fraction": 0.43227653963811336,
+        "outcomes": {
+          "clean": {
+            "correct": 362,
+            "ties": 2,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 3.7955729166666665,
+            "relative": 6.5380859375,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          },
+          "columns": {
+            "correct": 346,
+            "ties": 4,
+            "lost": 16,
+            "gained": 0,
+            "donor": 0,
+            "lead": 3.3030598958333335,
+            "relative": 5.9463975694444455,
+            "drop": 0.5916883680555556,
+            "loss": 0.4925130208333333,
+            "shift": 0.5940755208333334
+          },
+          "matched": {
+            "correct": 364,
+            "ties": 2,
+            "lost": 0,
+            "gained": 2,
+            "donor": 0,
+            "lead": 3.7662760416666665,
+            "relative": 6.500162760416667,
+            "drop": 0.037923177083333336,
+            "loss": 0.029296875,
+            "shift": 0.036946614583333336
+          },
+          "equal": {
+            "correct": 362,
+            "ties": 4,
+            "lost": 1,
+            "gained": 1,
+            "donor": 0,
+            "lead": 3.7945963541666665,
+            "relative": 6.53564453125,
+            "drop": 0.0024414062499999657,
+            "loss": 0.0009765625,
+            "shift": 0.0032552083333333335
+          },
+          "parallel": {
+            "correct": 353,
+            "ties": 5,
+            "lost": 10,
+            "gained": 1,
+            "donor": 0,
+            "lead": 3.5481770833333335,
+            "relative": 6.280002170138888,
+            "drop": 0.2580837673611111,
+            "loss": 0.24739583333333334,
+            "shift": 0.2587890625
+          },
+          "cross": {
+            "correct": 346,
+            "ties": 6,
+            "lost": 16,
+            "gained": 0,
+            "donor": 0,
+            "lead": 3.3160807291666665,
+            "relative": 5.972601996527779,
+            "drop": 0.5654839409722222,
+            "loss": 0.4794921875,
+            "shift": 0.5691731770833334
+          },
+          "rest": {
+            "correct": 354,
+            "ties": 5,
+            "lost": 8,
+            "gained": 0,
+            "donor": 0,
+            "lead": 3.5520833333333335,
+            "relative": 6.208713107638889,
+            "drop": 0.3293728298611111,
+            "loss": 0.24348958333333334,
+            "shift": 0.3289388020833333
+          },
+          "other": {
+            "correct": 361,
+            "ties": 4,
+            "lost": 1,
+            "gained": 0,
+            "donor": 0,
+            "lead": 3.7786458333333335,
+            "relative": 6.516764322916667,
+            "drop": 0.021321614583333343,
+            "loss": 0.016927083333333332,
+            "shift": 0.018229166666666668
+          },
+          "restore": {
+            "correct": 362,
+            "ties": 2,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 3.7955729166666665,
+            "relative": 6.5380859375,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          }
+        },
+        "tests": {
+          "equal.control.drop.margin": {
+            "mean": 0.589246962,
+            "threshold": 0,
+            "panels": [
+              0.593532986,
+              0.569010417,
+              0.608289931,
+              0.586154514
+            ],
+            "lower": [
+              0.527560764,
+              0.526529948
+            ],
+            "pass": true
+          },
+          "parallel.raw.drop.margin": {
+            "mean": 0.333604601,
+            "threshold": 0,
+            "panels": [
+              0.343532986,
+              0.323350694,
+              0.342447917,
+              0.325086806
+            ],
+            "lower": [
+              0.297743056,
+              0.298177083
+            ],
+            "pass": true
+          },
+          "parallel.control.drop.margin": {
+            "mean": 0.307400174,
+            "threshold": 0,
+            "panels": [
+              0.312717014,
+              0.305338542,
+              0.315104167,
+              0.296440972
+            ],
+            "lower": [
+              0.272840712,
+              0.272569444
+            ],
+            "pass": true
+          },
+          "rest.raw.drop.margin": {
+            "mean": 0.32937283,
+            "threshold": 0,
+            "panels": [
+              0.340060764,
+              0.325086806,
+              0.325954861,
+              0.326388889
+            ],
+            "lower": [
+              0.293891059,
+              0.294053819
+            ],
+            "pass": true
+          },
+          "rest.control.drop.margin": {
+            "mean": 0.308051215,
+            "threshold": 0,
+            "panels": [
+              0.317708333,
+              0.308376736,
+              0.307725694,
+              0.298394097
+            ],
+            "lower": [
+              0.274522569,
+              0.274359809
+            ],
+            "pass": true
+          },
+          "equal.control.loss.margin": {
+            "mean": 0.491536458,
+            "threshold": 0,
+            "panels": [
+              0.477864583,
+              0.483072917,
+              0.489583333,
+              0.515625
+            ],
+            "lower": [
+              0.434244792,
+              0.433919271
+            ],
+            "pass": true
+          },
+          "parallel.raw.loss.margin": {
+            "mean": 0.245117188,
+            "threshold": 0,
+            "panels": [
+              0.2421875,
+              0.236979167,
+              0.243489583,
+              0.2578125
+            ],
+            "lower": [
+              0.215494792,
+              0.215820312
+            ],
+            "pass": true
+          },
+          "parallel.control.loss.margin": {
+            "mean": 0.232096354,
+            "threshold": 0,
+            "panels": [
+              0.227864583,
+              0.243489583,
+              0.22265625,
+              0.234375
+            ],
+            "lower": [
+              0.19921875,
+              0.199544271
+            ],
+            "pass": true
+          },
+          "rest.raw.loss.margin": {
+            "mean": 0.243489583,
+            "threshold": 0,
+            "panels": [
+              0.251302083,
+              0.24609375,
+              0.236979167,
+              0.239583333
+            ],
+            "lower": [
+              0.214192708,
+              0.214192708
+            ],
+            "pass": true
+          },
+          "rest.control.loss.margin": {
+            "mean": 0.2265625,
+            "threshold": 0,
+            "panels": [
+              0.231770833,
+              0.229166667,
+              0.23046875,
+              0.21484375
+            ],
+            "lower": [
+              0.194335938,
+              0.194010417
+            ],
+            "pass": true
+          }
+        },
+        "verdict": {
+          "equal": true,
+          "parallel": true,
+          "rest": true
+        }
+      },
+      "first": {
+        "dose": {
+          "equal": {
+            "n": 384,
+            "max": 0.0011549025277873338,
+            "over": 0,
+            "mean_target": 20.08368729799986,
+            "mean_actual": 20.083796908458073
+          },
+          "parallel": {
+            "n": 384,
+            "max": 0.002499469462012375,
+            "over": 0,
+            "mean_target": 5.861298433194558,
+            "mean_actual": 5.861319839954376
+          },
+          "rest": {
+            "n": 384,
+            "max": 0.0019702018247528845,
+            "over": 0,
+            "mean_target": 5.8612605053931475,
+            "mean_actual": 5.861308944722016
+          }
+        },
+        "length_fraction": 0.29266439403086786,
+        "outcomes": {
+          "clean": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 5.805338541666667,
+            "relative": 2.1812608506944446,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          },
+          "columns": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 5.8623046875,
+            "relative": 1.9180772569444444,
+            "drop": 0.26318359375,
+            "loss": -0.056966145833333336,
+            "shift": 0.267578125
+          },
+          "matched": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 5.732421875,
+            "relative": 2.178602430555556,
+            "drop": 0.002658420138888881,
+            "loss": 0.07291666666666667,
+            "shift": 0.005208333333333333
+          },
+          "equal": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 5.749348958333333,
+            "relative": 2.181260850694444,
+            "drop": 0.0,
+            "loss": 0.055989583333333336,
+            "shift": 0.0008138020833333334
+          },
+          "parallel": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 5.8681640625,
+            "relative": 2.0313042534722223,
+            "drop": 0.1499565972222222,
+            "loss": -0.06282552083333333,
+            "shift": 0.15250651041666666
+          },
+          "cross": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 5.912434895833333,
+            "relative": 1.9202473958333333,
+            "drop": 0.26101345486111116,
+            "loss": -0.10709635416666667,
+            "shift": 0.2609049479166667
+          },
+          "rest": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 5.791666666666667,
+            "relative": 2.0702039930555554,
+            "drop": 0.11105685763888888,
+            "loss": 0.013671875,
+            "shift": 0.11393229166666667
+          },
+          "other": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 5.734375,
+            "relative": 2.177680121527778,
+            "drop": 0.003580729166666663,
+            "loss": 0.07096354166666667,
+            "shift": 0.006184895833333333
+          },
+          "restore": {
+            "correct": 384,
+            "ties": 0,
+            "lost": 0,
+            "gained": 0,
+            "donor": 0,
+            "lead": 5.805338541666667,
+            "relative": 2.1812608506944446,
+            "drop": 0.0,
+            "loss": 0.0,
+            "shift": -0.0
+          }
+        }
+      }
+    }
+  },
+  "replicated": {
+    "equal": false,
+    "parallel": false,
+    "rest": false
+  }
+}

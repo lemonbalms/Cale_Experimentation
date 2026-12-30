@@ -2,6 +2,102 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## A prospective test of channel 241
+
+[Study 383](experiments/cale/PIVOT_QUILL.md) follows up the concentration of errors on J in study 381. Use the independent J/K sets only. Keep all losses, ties and gains separate. The sign comparisons test transitions. The margin tests evaluate score differences.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+python -m experiments.cale.pivot_duet > "$OUT/pivot-duet-inputs.json"
+python -m experiments.cale.pivot_duet_report > "$OUT/pivot-duet.json"
+cmp "$OUT/pivot-duet-inputs.json" experiments/cale/pivot-duet-inputs.json
+cmp "$OUT/pivot-duet.json" experiments/cale/pivot-duet.json
+python -m experiments.cale.pivot_duet_view > "$OUT/pivot-duet.html"
+cmp "$OUT/pivot-duet.html" experiments/cale/pivot-duet.html
+node tests/test_cale_pivot_duet_view.cjs
+python -m pytest -q tests/test_cale_pivot_duet*.py
+```
+
+With the same model and one visible CUDA device, use the following commands for an independent rerun. This recomputes all 40 layers without the earlier private caches. Use the published selection and matrix norms from 381.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/unused" "$OUT/pivot-383"
+for f in pivot-duet-inputs.json pivot-quill.json; do
+  ln -s "$PWD/experiments/cale/$f" "$OUT/$f"
+done
+for j in 0 1 2; do
+  python -m experiments.cale.pivot_duet_gpu "$OUT/pivot-383" "$PACKED" "$SOURCE" "$OUT/unused" "$j"
+done
+python - "$OUT" <<'PY'
+from experiments.cale import pivot_duet_report as duet
+from pathlib import Path
+import json, sys
+root = Path(sys.argv[1])
+out = root / "pivot-duet.json"
+with out.open("x") as f:
+    print(json.dumps(duet.main(root), indent=2, allow_nan=False), file=f)
+print("published match", out.read_bytes() == Path("experiments/cale/pivot-duet.json").read_bytes())
+PY
+```
+
+## Layer 39 columns and restored coordinates
+
+[Studies 380–382](experiments/cale/PIVOT_QUILL.md) compare original and rewritten last-item requests against first-item controls on the same 384 newly reserved stems. [Explore the columns](experiments/cale/pivot-quill.html) offline. The CPU replay requires Python 3.12, the CPU test dependencies and Node.js. It verifies the audit tables and reconstructs the contrasts from stored scores. Exact replay of hidden states requires the GPU step.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+python -m experiments.cale.pivot_quill > "$OUT/pivot-quill-inputs.json"
+python -m experiments.cale.pivot_quill_report > "$OUT/pivot-quill.json"
+python -m experiments.cale.pivot_quill_path_report > "$OUT/pivot-quill-path.json"
+python -m experiments.cale.pivot_quill_view > "$OUT/pivot-quill.html"
+for f in "$OUT"/*; do cmp "$f" "experiments/cale/$(basename "$f")"; done
+node tests/test_cale_pivot_quill_view.cjs
+python -m pytest -q tests/test_cale_pivot_quill*.py
+```
+
+For new measurements make one CUDA device visible. Use the same `PACKED` scaffold, full `SOURCE` checkpoint and GPU environment as study 378. Use the published 378 scores for calibration checks. The host needs space for private last-token caches and for the paired 64-row activations in RAM. Use a new, private directory. Keep the three cache files on the inference host. They allow the second and third stages to avoid another full forward pass.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/private" "$OUT/pivot-380" "$OUT/pivot-381" "$OUT/pivot-382"
+for f in pivot-378 pivot-quill-inputs.json; do
+  ln -s "$PWD/experiments/cale/$f" "$OUT/$f"
+done
+for n in 380 381 382; do
+  case "$n" in
+    380) key=quill ;;
+    381) key=quill_edit ;;
+    382) key=quill_path ;;
+  esac
+  for j in 0 1 2; do
+    python -m "experiments.cale.pivot_${key}_gpu" "$OUT/pivot-$n" "$PACKED" "$SOURCE" "$OUT/private" "$j"
+  done
+done
+python - "$OUT" <<'PY'
+import json, sys
+from pathlib import Path
+from experiments.cale import pivot_quill_report as main, pivot_quill_path_report as path
+root = Path(sys.argv[1])
+for key, module in [("quill", main), ("quill-path", path)]:
+    out = root / ("pivot-"+key+".json")
+    with out.open("x") as f:
+        print(json.dumps(module.main(root), indent=2, allow_nan=False), file=f)
+    print(key, "published match", out.read_bytes() == (Path("experiments/cale") / out.name).read_bytes())
+PY
+```
+
+Preserve 64 tokens, rotation by 17 rows, the checkpoint tensor check and exact baseline replay. The raw scores cover the first answer token, including the vocabulary top two and 26 uppercase letters. No generated continuation is graded. Keep all ties and native failures. Do not count the paired instructions as additional independent stems. Individual column tests, exchange and selective restoration were specified during the native forward pass before inspecting the outputs. They reuse the main items. Keep all 512 comparisons, including failed gates. The selection metadata and actual displacements are sufficient for the CPU consistency checks. Reconstructing the vectors, QR basis and matrix copies requires the source checkpoint and private replay.
+
 ## Expert counts and transfer to new prompts
 
 [Studies 374–377](experiments/cale/PIVOT_ATLAS.md) separate changes caused by grouped arithmetic from signals in shared expert 39. The [offline comparison](experiments/cale/pivot-atlas.html) includes all 62 previous errors and all 1,536 new test lists, including ties and errors. Each test stem is the unit of analysis. Keep the original 32 calibration stems out of testing. The same calibration is repeated on each worker as a check.

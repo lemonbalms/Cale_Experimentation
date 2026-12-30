@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>한 열이 J의 점수를 바꿀 때 · Cale</title>
+<style>@@STYLE@@
+.route{display:grid;grid-template-columns:1fr 22px 1fr;align-items:center;text-align:center;margin:18px 0;gap:9px 0;font-size:15px}
+.route div{border:1px solid #8caaa2;border-radius:8px;padding:10px 3px;background:#f0f6f3}
+.route .full{grid-column:1/-1}
+.route span{display:block;font-size:13px;line-height:1.4;color:var(--hint)}
+.route .weight{color:white;background:#215667;border-color:#215667}
+.route .weight span{color:#edf5f4}
+#change{padding:12px;background:var(--paper);border-radius:8px;line-height:1.6}
+</style>
+<main>
+<header>
+<div class="cap">CALE &nbsp; / &nbsp; QWEN4 &nbsp; / &nbsp; 383</div>
+<h1>한 열이 J의 점수를 바꿀 때</h1>
+<p>마지막 한 글자만 다른 J·K 목록 192쌍을 세 가지 지시문으로 비교했습니다. 39층 공유 전문가가 답 직전에 계산하는 512개 입력 중 241번을 살펴봅니다.</p>
+<nav><a href="PIVOT_QUILL.md">검증 보고서</a><a href="pivot-quill.html">512개 열의 위치</a></nav>
+</header>
+<section>
+<div class="cap">01 &nbsp; / &nbsp; 같은 접두 조합에서 두 값 교환</div>
+<h2>두 입력을 곱한 뒤 한 열을 거쳐 전달합니다</h2>
+<div class="pickers">
+<label>지시문<select id="cue"><option value="paraphrase">마지막 글자 · 다른 표현</option><option value="last">마지막 글자 · 기존 표현</option><option value="first">첫 글자</option></select></label>
+<label>두 목록<select id="stem"></select></label>
+<label>확인할 끝 글자<select id="letter"><option>J</option><option>K</option></select></label>
+</div>
+<div class="cols">
+<div>
+<h3 id="question"></h3>
+<div class="route">
+<div>게이트 값<span>활성화 함수 통과 후</span></div><b>×</b><div>상향 투영 값<span>같은 241번 입력</span></div>
+<b class="full">↓</b>
+<div class="full weight">출력 행렬의 241번 열<span>곱한 값을 2,048개 방향 성분으로 전달</span></div>
+<b class="full">↓</b>
+<div class="full">공유 출력과 선택 전문가 합산<span>스칼라 게이트와 잔차를 거쳐 어휘 점수 산출</span></div>
+</div>
+<p id="change"></p>
+<p class="hint">교환할 때에는 짝이 되는 목록의 해당 값만 옮깁니다. 대조 열은 가중치 크기가 0.137% 차이 나는 186번입니다. 번호는 0부터 셉니다.</p>
+</div>
+<div>
+<h3>이 문항의 단독 1위와 정답 여유</h3>
+<table><thead><tr><th>개입</th><th>1위</th><th>여유</th><th>변화</th></tr></thead><tbody id="items"></tbody></table>
+<p class="hint">여유는 요청한 글자 점수에서 전체 어휘의 가장 강한 다른 답 점수를 뺀 값입니다. 첫 예시는 변화를 보여 주려고 고른 NVCZJ입니다. 아래 표는 접두 조합 192개 전체를 집계합니다.</p>
+</div>
+</div>
+</section>
+<section>
+<div class="cap">02 &nbsp; / &nbsp; 두 독립 묶음의 결과</div>
+<h2>해당 지시문과 끝 글자의 전체 192개 문항</h2>
+<table><thead><tr><th>조건</th><th>정답</th><th>잃음</th><th>회복</th><th>평균 변화</th></tr></thead><tbody id="aggregate"></tbody></table>
+<p class="hint">잃음과 회복은 무개입 대비 단독 정답의 변화입니다. 동점도 단독 정답을 잃은 경우에 포함됩니다.</p>
+<p id="verdict"></p>
+</section>
+<footer>40층의 행 순서 검증 &nbsp; · &nbsp; 1,152개 응답 &nbsp; · &nbsp; 오프라인 검산</footer>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+"use strict";
+const $=s=>document.getElementById(s),data=JSON.parse($("data").textContent);
+const arms=["clean","cut","matched","gate","up","both","gate_ctl","up_ctl","both_ctl","restore"];
+const names=["무개입","241번 제거","186번 제거","게이트 교환","상향 값 교환","두 값 교환","게이트 대조","상향 값 대조","두 값 대조","원상 복원"];
+const fmt=x=>(x>0?"+":"")+x.toFixed(3),win=x=>x===-1?"동점":x>=32&&x<58?String.fromCharCode(x+33):"#"+x;
+$("stem").innerHTML=Object.keys(data.rows).sort().map(q=>'<option value="'+q+'">'+q+'J · '+q+'K</option>').join("");
+$("stem").value="NVCZ";
+function paint(){
+ const f=$("cue").value,t=$("stem").value,c=$("letter").value,v=data.rows[t][f+c];
+ const ans=f==="first"?t[0]:c,peer=t+(c==="J"?"K":"J");
+ $("question").textContent=data.rows[t].panel+" · "+t+c+"　←　"+peer+"　정답 "+ans;
+ $("change").textContent="241번을 제거하면 1위는 "+win(v[0][0])+" → "+win(v[1][0])+", 정답 여유는 "+fmt(v[0][1])+" → "+fmt(v[1][1])+"입니다. 복원 후 여유는 "+fmt(v[9][1])+"입니다.";
+ $("items").innerHTML=v.map(([id,x],i)=>'<tr class="'+(i===1||i===9?"highlight":"")+'"><td>'+[names[i],win(id),fmt(x),fmt(x-v[0][1])].join("</td><td>")+"</td></tr>").join("");
+ const s=data.summary;
+ $("aggregate").innerHTML=arms.map((a,i)=>{
+  const pair=Object.values(s.groups).map(g=>g[f].endings[c].outcomes[a]);
+  const sum=k=>pair[0][k]+pair[1][k];
+  return "<tr><td>"+[names[i],sum("correct"),sum("lost"),sum("gained"),fmt(-sum("lead")/2)].join("</td><td>")+"</td></tr>";
+ }).join("");
+ $("verdict").textContent=f==="first"||c==="K"?"이 조건은 J를 답할 때와 비교하기 위한 대조입니다.":"두 묶음에서 J의 점수 하락은 "+(s.replicated[f].cut?"재현됐습니다.":"기준 미달입니다.")+" 실제 정답 상실의 통계 기준은 "+(s.replicated[f].strict?"통과했습니다.":"충족하지 못했습니다.");
+}
+for(const k of ["cue","stem","letter"])$(k).onchange=paint;
+paint();
+</script>
+</html>

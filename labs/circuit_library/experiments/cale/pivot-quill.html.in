@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>39층 가중치와 세 좌표의 연결 · Cale</title>
+<style>@@STYLE@@
+#grid{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px;max-width:510px;margin:16px 0}
+#grid i{display:block;background:#e0e6e2;aspect-ratio:1;border-radius:2px}
+#grid i.key,.key{background:#006950;color:white}
+#grid i.ctrl,.ctrl{background:#9f4829;color:white}
+#grid i.focus{outline:2px solid #14272a;outline-offset:1px;z-index:1}
+em{padding:2px 6px;font-style:normal;border-radius:3px}
+#signal{border-left:3px solid var(--teal);padding:6px 12px;margin:14px 0}
+#window{margin-top:18px}
+#checks td:last-child{white-space:normal}
+small{font-size:13px;font-weight:500}
+</style>
+<main>
+<header>
+<div class="cap">CALE &nbsp; / &nbsp; QWEN4 &nbsp; / &nbsp; 380 – 382</div>
+<h1>39층 가중치와 세 좌표의 연결</h1>
+<p>새 목록 1,536개를 세 가지 지시문으로 검사했습니다. 공유 전문가의 마지막 출력 직전에서 가중치와 활성값을 따로 바꿨습니다. 아래 점수는 선택한 384개 문항의 평균입니다.</p>
+<nav><a href="PIVOT_QUILL.md">검증 보고서</a><a href="pivot-plane.html">이전 실험 · 세 좌표</a></nav>
+</header>
+<section>
+<div class="cap">01 &nbsp; / &nbsp; 실험 조건</div>
+<h2>어떤 입력이 답에 영향을 주는가</h2>
+<div class="pickers">
+<label>검증 묶음<select id="panel"><option value="0">A · ABCD</option><option value="1">B · ABCD</option><option value="2">A · JKLM</option><option value="3">B · JKLM</option></select></label>
+<label>요청한 위치<select id="cue"><option value="last">마지막 글자</option><option value="paraphrase">마지막 글자 · 다른 표현</option><option value="first">첫 글자 · 대조</option></select></label>
+<label>기준 문항에서 정한 순위<select id="rank"></select></label>
+</div>
+<div class="cols">
+<div>
+<h3>512개 열 중 선택한 16개</h3>
+<p class="hint">왼쪽 위 0번부터 오른쪽으로 한 줄에 32개입니다. 칸 하나는 출력 가중치 2,048개가 연결된 입력 하나입니다.</p>
+<div id="grid" role="img" aria-label="512개 입력과 선택한 열, 대조 열의 위치"></div>
+<p class="hint"><em class="key">선택</em> &nbsp;<em class="ctrl">대조</em> &nbsp; 테두리는 현재 비교 중인 두 열입니다.</p>
+<p id="signal"></p>
+</div>
+<div>
+<h3>제거 후 점수 하락 <small>단위는 로짓</small></h3>
+<div class="pickers"><label>비교할 점수<select id="metric"><option value="loss">요청한 정답과 최강 경쟁자의 차이</option><option value="drop">끝 글자와 같은 그룹의 세 글자 평균 차이</option></select></label></div>
+<div id="bars"></div>
+<p class="hint">오른쪽으로 길수록 제거 후 점수가 더 많이 떨어졌습니다. 첫 글자를 물어도 끝 글자 점수는 같은 방식으로 계산합니다.</p>
+</div>
+</div>
+</section>
+<section>
+<div class="cap">02 &nbsp; / &nbsp; 경로와 실제 답</div>
+<h2>열을 제거한 뒤 세 좌표만 되살리면</h2>
+<p>공유 전문가 출력에서 사라진 벡터를 세 축에 투영한 성분과 나머지 성분으로 나눕니다. 한쪽씩 복원해 원래의 정답 여유와 비교합니다.</p>
+<div class="cols" id="window">
+<div>
+<h3>요청한 글자가 전체 어휘에서 단독 1위인 문항</h3>
+<table><thead><tr><th>조건</th><th>정답</th><th>잃음</th><th>회복</th><th>정답 여유</th></tr></thead><tbody id="scores"></tbody></table>
+<p class="hint">잃음과 회복은 무개입 대비 변화입니다. 동점은 단독 정답으로 세지 않습니다. 복원 대조는 다른 글자 그룹의 축을 사용합니다.</p>
+</div>
+<div>
+<h3>두 묶음과 두 지시문에서의 종합 판정</h3>
+<table><tbody id="checks"></tbody></table>
+<p class="hint" id="errors"></p>
+<p class="hint">모든 판정은 새 접두 조합을 기준으로 합니다. 한 조건의 평균이 양수여도 대조군과의 차이, 재표집 하한, 원본 정답률, 이동 거리 조건을 모두 충족해야 합니다.</p>
+</div>
+</div>
+</section>
+<footer>오프라인 검산 &nbsp; · &nbsp; 384개 접두 조합 &nbsp; · &nbsp; 지시문 3개 &nbsp; · &nbsp; 재학습 없음</footer>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+"use strict";
+const $=s=>document.getElementById(s),d=JSON.parse($("data").textContent);
+const w=d.weight,p=d.path,groups=Object.keys(w.groups);
+const fmt=v=>(v>0?"+":"")+v.toFixed(4);
+$("rank").innerHTML=Array.from({length:16},(_,i)=>'<option value="'+i+'">'+(i+1)+'위</option>').join("");
+function render(){
+ const n=+$("panel").value,j=Math.floor(n/2),c=$("cue").value,k=+$("rank").value,m=$("metric").value;
+ const family=groups[n].slice(0,4),b=w.banks[j],col=b.ids[k],pair=b.matched[k],g=w.groups[groups[n]][c].outcomes,h=p.groups[groups[n]][c];
+ $("grid").innerHTML=b.scores.map((v,i)=>'<i title="'+i+'번 · '+fmt(v)+'" class="'+(b.ids.includes(i)?"key":b.matched.includes(i)?"ctrl":"")+([col,pair].includes(i)?" focus":"")+'"></i>').join("");
+ $("signal").textContent="입력 "+col+"번과 대조 "+pair+"번을 비교합니다. 가중치 크기 차이는 "+(100*w.errors[j].single[k]).toFixed(2)+"%입니다. 이 열의 개별 점수 효과는 "+family+"에서 "+(w.single_columns[family].includes(col)?"재현됐습니다.":"재현 기준에 미달했습니다.");
+ const arms=["rank"+k,"pair"+k,"columns","matched","foreign","matrix","other_matrix","output","union","zero"];
+ const labels=[col+"번 한 열",pair+"번 대조","선택 16개","크기 대조 16개","다른 그룹 16개","세 축 제거","세 축 대조","출력에서 제거","두 집합 합집합","공유 출력 전체"];
+ const scale=Math.max(.001,...arms.map(a=>Math.abs(g[a][m])));
+ $("bars").innerHTML=arms.map((a,i)=>{
+  const v=g[a][m],size=48*Math.abs(v)/scale;
+  return '<div class="row"><span>'+labels[i]+'</span><span class="rail"><i style="background:'+(v>=0?"#007961":"#ac4c26")+';left:'+(v>=0?50:50-size)+'%;width:'+size+'%"></i></span><b>'+fmt(v)+'</b></div>';
+ }).join("");
+ const tests=["clean","columns","parallel","cross","rest","other","restore"];
+ const names=["무개입","16개 열 제거","세 좌표 복원","복원 대조","나머지 복원","제거 대조","전체 복원"];
+ $("scores").innerHTML=tests.map((x,i)=>{
+  const a=h.outcomes[x];return "<tr><td>"+[names[i],a.correct,a.lost,a.gained,fmt(a.lead)].join("</td><td>")+"</td></tr>";
+ }).join("");
+ const checks={matrix:"세 축을 쓰는 행렬 성분 제거",columns:"16개 열의 기여",columns_role:"요청한 위치에 따른 열의 효과",union:"공통 합집합 제거",only:"합집합만 남겨 일부 회복",swap:"활성값 교환으로 상대 글자 강화",equal:"출력 이동 거리까지 맞춘 비교",parallel:"세 좌표만 복원",rest:"세 좌표만 제거"};
+ $("checks").innerHTML=Object.entries(checks).map(([key,title])=>{
+  const ok=w.replicated[key]??p.replicated[key];
+  return '<tr><td>'+title+'</td><td class="'+(ok?"pos":"neg")+'">'+(ok?"통과":"미달")+'</td></tr>'
+ }).join("");
+ $("errors").textContent="선택 묶음에서 복원 대조의 최대 이동 거리 오차는 "+(100*h.dose.parallel.max).toFixed(3)+"%입니다. 3%를 넘은 문항은 "+h.dose.parallel.over+"개입니다.";
+}
+for(const id of ["panel","rank","metric","cue"])$(id).onchange=render;
+render();
+</script>
+</html>
