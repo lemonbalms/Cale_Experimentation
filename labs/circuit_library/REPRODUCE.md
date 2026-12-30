@@ -2,6 +2,45 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Shared context paths
+
+[Studies 581–584](experiments/cale/PIVOT_CAPER.md) use 192 new stems in 3,072 prompts. Complete [577–580](#shared-direction-library) first in a disposable checkout. Leave OUT set to the previous private run directory and retain the previous data, checkpoint, tokenizer and environment. Use Bash on Linux. The sealed library digest in the [protocol](experiments/cale/pivot_caper.py) must match exactly. Record any differences as a separate replication.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_caper*.py
+PREVIOUS=$OUT
+OUT=$(mktemp -d)
+dest=experiments/cale
+data=$dest/pivot-581
+mkdir "$OUT/private" "$data"
+PAIR_DIR="$PREVIOUS/private"
+cp "$PAIR_DIR"/path-[012].safetensors "$PAIR_DIR"/bank.safetensors "$PAIR_DIR"/library.json "$OUT/private/"
+run_stage() {
+  pids=""
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_caper_$1" "$data" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+    pids="$pids $!"
+  done
+  rc=0
+  for pid in $pids; do wait "$pid" || rc=1; done
+  test "$rc" = 0
+}
+sha256sum "$OUT/private"/bank.safetensors "$OUT/private"/library.json > "$OUT/before.sha256"
+run_stage gpu
+sha256sum -c "$OUT/before.sha256"
+run_stage replay
+sha256sum -c "$OUT/before.sha256"
+python -m experiments.cale.pivot_caper_report > "$dest/pivot-caper.json"
+python -m pytest -q tests/test_cale_pivot_caper*.py
+python -m experiments.cale.pivot_caper_view > "$dest/pivot-caper.html"
+node tests/test_cale_pivot_caper_view.cjs
+```
+
+All bits are in A, M, T order. A is the post-attention residual of layer 38. M and T are the actual writes of MLP 38 and attention 39 including their gains. One selects the unedited signal and zero selects the state with U removed. Require both endpoints to recover exactly. Store all intermediate states and per-prompt data locally. Compare all seven changes from 000 in the four coordinates. Separately apply both fixed codes at the live input and swap gate and up factors across questions on the same string. Run the independent score audit, the 44,544 directional tests and the offline chart checks. Report strict answers separately from shifts in model scores.
+
 ## Shared direction library
 
 [Studies 577–580](experiments/cale/PIVOT_DILL.md) cross the direction and magnitude on 3,072 unseen inputs. In a disposable checkout, first complete [573–576](#shared-input-coordinates). Keep OUT set to that prior private run directory. Use the same checkpoint, tokenizer, environment and working directory. Run in Bash on Linux. Keep the two codes and the per-item database private alongside the checkpoint.

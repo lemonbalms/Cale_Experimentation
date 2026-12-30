@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>두 채널의 곱과 문맥 · Cale 581–584</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#1a3037;font:16px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1050px;margin:auto;padding:32px 26px 68px}
+header{border-top:4px solid #15353b;padding-top:14px}
+small,.note{color:#506268;font-size:14px}header small{letter-spacing:.05em;font-weight:650}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4.7vw,40px);letter-spacing:-.05em;line-height:1.25;margin:15px 0 10px}h2{font-size:21px;margin-bottom:8px;letter-spacing:-.03em}
+section{margin-top:25px;padding:20px 22px;border-radius:14px;background:#fff;border:1px solid #d9dfdb}
+form{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+label{font-size:14px;font-weight:680;min-width:0}select{display:block;background:white;border:1px solid #95a5a6;border-radius:8px;padding:10px 8px;color:inherit;font:inherit;width:100%;margin-top:4px;min-height:44px}
+select:focus-visible,summary:focus-visible{outline:3px solid #176884;outline-offset:3px}
+.wide{grid-column:1/-1}#status{margin:13px 0 0;padding-left:11px;border-left:3px solid #127065}
+.chart{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin:15px 0 6px}.card{background:#f0f4f2;padding:13px;border-radius:9px}.card strong{display:block;font-size:26px;font-weight:650}
+.neg{color:#9e4619}.pos{color:#006758}.neg .bar{background:#bd5624}.pos .bar{background:#168375}
+.line{display:grid;grid-template-columns:155px minmax(40px,1fr) 87px 100px;align-items:center;gap:10px;margin-top:10px}
+.track{position:relative;background:#f0f4f3;height:16px;border-radius:3px}.track:after{content:"";position:absolute;left:50%;height:100%;width:1px;background:#536469}
+.bar{position:absolute;top:2px;bottom:2px;border-radius:2px}b{text-align:right}em{font-style:normal;text-align:right;font-size:13px}
+p.note{margin:10px 0 2px}summary{cursor:pointer;font-weight:bold;padding:10px 0}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}th,td{text-align:right;padding:9px 4px;border-bottom:1px solid #e0e5e3}th:first-child,td:first-child{text-align:left}thead{background:#eff4f3}footer{margin-top:28px;color:#415359;font-size:14px}strong{font-weight:660}.scroll{overflow:auto}
+@media(max-width:680px){main{padding:16px 13px 42px}body{font-size:15px}form{grid-template-columns:1fr 1fr}section{padding:15px 12px;margin-top:16px}.chart{gap:5px}.card{padding:8px}.card strong{font-size:18px}.card small{font-size:12px}.line{grid-template-columns:100px 1fr 61px;gap:5px;font-size:13px;margin-top:11px}.line em{grid-column:1/-1;font-size:12px;line-height:1.1}td,th{font-size:12px;padding:9px 2px}h2{font-size:19px}}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.bin{padding:13px;background:#f5f6f4;border-radius:10px}
+.current{background:#e5f0ef;box-shadow:inset 0 0 0 1px #8cb7b0}
+.arrow{color:#47646b;font-size:17px;padding:0 3px}
+legend{font-size:14px}h3{font-size:16px;margin:0}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.arrow{font-size:13px}.bin{padding:10px}.line{grid-template-columns:109px 1fr 60px}.card strong{font-size:16px}}
+
+.pipeline{display:grid;grid-template-columns:1fr auto 1.2fr auto 1fr;align-items:center;gap:16px;margin-top:22px}
+.step{padding:15px;background:#e7efeb;border-radius:10px;min-height:132px}
+.step.mid{background:#193e46;color:white}.step.mid small{color:#bfd7d6}
+.step b{display:block;text-align:left;font-size:24px;line-height:1.2;margin:8px 0}
+.step strong{font-size:15px}
+.dot{color:#846040}
+#verdict{border-left:3px solid #196e63;padding-left:14px;margin-top:14px}
+summary{margin-top:18px}
+@media(max-width:680px){.pipeline{grid-template-columns:1fr;gap:4px}.step{padding:10px;min-height:0}.step b{display:inline-block;margin:0 14px;font-size:19px}.pipeline .arrow{transform:rotate(90deg);justify-self:center}}
+
+.matrix{table-layout:fixed} .matrix td{font-weight:700;font-size:clamp(16px,2vw,22px);background:#eef3f0;border:2px solid white;text-align:center}.matrix th{text-align:center;background:#eef0ec;font-size:14px}.matrix td.pos{background:#d5eee7}.matrix td.neg{background:#f9e5d6}.matrix td small{display:block;font-size:12px;font-weight:500}
+</style></head><body><main>
+<header><small>CALE　/　581–584　　QWEN4　·　문맥의 영향</small>
+<h1>같은 신호를 다른 질문에 넣으면?</h1>
+<p>한 문자열에서 첫 글자와 끝 글자를 번갈아 묻습니다. 같은 두 신호를 넣고 질문이 달라질 때 어느 연산이 신호의 효과를 바꾸는지 봅니다.</p></header>
+<form>
+<label>첫 글자 · 끝 글자<select id="code"><option>BD</option><option>DB</option><option>BN</option><option>DN</option></select></label>
+<label>질문<select id="cue"><option value="last">끝 글자</option><option value="first">첫 글자</option></select></label>
+<label>지시 문구<select id="word"><option value="copy">copy · Reply</option><option value="report">report · Answer</option></select></label>
+<label>문항 묶음<select id="panel"><option value="1">1 · 96개</option><option value="2">2 · 96개</option></select></label>
+<label>측정값<select id="metric"><option value="B">B 점수</option><option value="gap">D − B</option><option value="strict">단독 정답률</option><option value="margin">정답 여유</option></select></label>
+<label>대조 조건<select id="family"><option value="rot">39층 방향 회전</option><option value="peer">다른 채널 쌍</option></select></label>
+
+<label>그래프<select id="op"><option value="native">39층 신호 해석</option><option value="add">38→39층 전달</option></select></label>
+</form><p id="status" role="status"></p>
+<section><h2>두 채널에서 무엇을 교환했나?</h2>
+<p class="note">223번과 140번 채널은 게이트에 입력값(up)을 곱합니다. 같은 문자열에서 반대쪽 끝을 묻는 질문으로 두 값을 각각 바꿔 봅니다. 각 칸은 D 신호를 넣은 결과에서 B 신호를 넣은 결과를 뺀 값입니다.</p>
+<table class="matrix"><thead><tr><th>게이트 ↓　입력 →</th><th>현재 질문</th><th>반대 질문</th></tr></thead><tbody id="matrix"></tbody></table>
+<p class="note" id="angle"></p>
+</section>
+<section><h2 id="explain"></h2>
+<div id="bars"></div>
+<p class="note">‘양쪽 통과’는 두 문구와 두 묶음, 두 대조 방식 모두에서 같은 방향으로 통과한 경우입니다. ‘한쪽 통과’는 선택한 대조 방식에 한정합니다. 미확인인 경우 효과가 없다고 단정할 수 없습니다.</p></section>
+<section><h2>세 경로로 나눈 신호</h2>
+<div class="chart" id="shares"></div>
+<p class="note">38층 5번 헤드 성분을 복원할 때 네 좌표가 바뀐 방향을 기준으로, 세 경로를 되돌리는 여섯 가지 순서의 기여분을 평균했습니다. 음수는 전체 변화와 반대 방향입니다. 이 비율은 점수나 정답률과 별개입니다.</p>
+<div class="scroll"><table><thead><tr><th>경로</th><th>그 경로만</th><th>전체 − 그 경로 제외</th><th>각각의 판정</th></tr></thead><tbody id="pairs"></tbody></table></div>
+<p class="note">위 표는 38층 성분을 제거한 뒤 네 좌표만 복원한 결과입니다. 공유 전문가 바깥은 원본으로 유지했습니다.</p></section>
+<section><h2>단독 정답이 달라진 문항 수</h2>
+<div class="scroll"><table><thead><tr><th>신호</th><th>상실</th><th>획득</th><th>대조 1 상실 / 획득</th><th>대조 2 상실 / 획득</th></tr></thead><tbody id="edits"></tbody></table></div>
+<p class="note">개입 전 원본과 비교합니다. 동점은 단독 정답에 포함하지 않습니다. 최종 배경은 반대 질문의 완성된 상태로 바꿔 놓고 기존 질문으로 채점하므로 원래 답을 잃습니다. 이 행은 두 신호 사이의 점수 차이만 해석하세요.</p></section>
+<details><summary>평균 효과의 95% 구간과 대조군</summary>
+<div class="scroll"><table><thead><tr><th>비교</th><th>하한</th><th>상한</th><th>대조 1</th><th>대조 2</th></tr></thead><tbody id="effects"></tbody></table></div>
+<p class="note">96개를 짝지어 10,000회 재표집했습니다. 판정에는 별도 단측 검정을 사용했습니다. 한쪽만 통과하면 선택한 방식에서만 재현됐다는 뜻입니다. 평균 부호만으로 결론을 내릴 수 없습니다.</p></details>
+<footer>새 입력 3,072개 · 추출에 쓴 이전 입력 1,536개 · 단측 검정 44,544개 · N은 문항별로 다른 대문자입니다.</footer>
+</main>
+<script>
+"use strict";
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const ids=["code","cue","word","panel","metric","family","op"];
+const fmt=x=>(x>0?"+":"")+x.toFixed(3);
+const color=x=>x<0?"neg":x>0?"pos":"";
+const incoming=[["111","세 경로 전체"],["100","잔차만"],["010","MLP만"],["001","어텐션만"],["needA","전체 − 잔차 제외"],["needM","전체 − MLP 제외"],["needT","전체 − 어텐션 제외"]];
+const output=[["full","512개 전체"],["own","두 채널만"],["gate","게이트 교환"],["up","입력 교환"],["both","둘 다 교환"],["outer","외부 게이트 교환"],["gain","출력 배율 교환"],["scale","외부 둘 다 교환"],["late","최종 배경 교환"]];
+const diff=[["gateOnly","게이트 교환 − 원래 쌍"],["upOnly","입력 교환 − 원래 쌍"],["bothOnly","둘 다 교환 − 원래 쌍"],["extraGate","둘 다 − 입력 교환"],["extraUp","둘 다 − 게이트 교환"]];
+function show(){
+ const [code,cue,w,panel,m,f,op]=ids.map(k=>$(k).value);
+ const key=panel+"."+cue+"."+w, row=data.frames[key][code];
+ const tag=(k,family=f)=>[code,family,k].join("_");
+ const get=(k,family=f)=>data.cells[key][tag(k,family)+"."+m];
+ const mark=k=>{
+   const a=get(k)[5],b=get(k,f==="rot"?"peer":"rot")[5];
+   return !row.gates[tag(k)]?"조건 미달":a&&b===a?"양쪽 통과":a?"한쪽 통과":"미확인";
+ };
+ const paths=op==="native"?output:incoming;
+ $("status").textContent="정답 "+code[cue==="last"?1:0]+"　·　원본 "+row.wins.reduce((a,b)=>a+b,0)+" / 96　·　"+({B:"B 점수",gap:"D − B 점수",strict:"단독 정답률 차이 (1 = 100%p)",margin:"정답 점수 − 가장 높은 오답 점수"})[m];
+ $("explain").textContent=op==="native"?"신호에 대한 반응이 어디서 바뀔까?":"세 경로를 바꾸면 얼마나 전달될까?";
+ const cell=k=>'<td class="'+color(get(k)[0][0])+'">'+fmt(get(k)[0][0])+'<small>'+mark(k)+'</small></td>';
+ $("matrix").innerHTML='<tr><th>현재 질문</th>'+cell("own")+cell("up")+'</tr><tr><th>반대 질문</th>'+cell("gate")+cell("both")+'</tr>';
+ $("angle").textContent="두 채널의 곱 차이 (223번 / 140번)　현재 "+row.products.own.mean.map(fmt).join(" / ")+"　·　둘 다 교환 "+row.products.both.mean.map(fmt).join(" / ");
+ const names=["38층 잔차","38층 MLP","39층 어텐션"];
+ $("shares").innerHTML=names.map((t,j)=>'<div class="card"><small>'+t+'</small><strong>'+ (row.shares["AMT"[j]]*100).toFixed(1)+'%</strong></div>').join("");
+ const max=Math.max(1e-8,...paths.map(([k])=>Math.abs(get(k)[0][0])));
+ $("bars").innerHTML=paths.map(([k,title])=>{
+   const v=get(k)[0][0],pct=50*v/max;
+   return '<div class="line '+color(v)+'"><span>'+title+'</span><div class="track"><span class="bar" style="left:'+(50+Math.min(pct,0))+'%;width:'+Math.abs(pct)+'%"></span></div><b>'+fmt(v)+'</b><em>'+mark(k)+'</em></div>';
+ }).join("");
+ const tr=items=>"<tr>"+items.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+ $("effects").innerHTML=[...incoming,...output,...diff].map(([k,title])=>{
+   const [v,lo,hi]=get(k);return tr([title,...[lo,hi,...v.slice(1)].map(fmt)]);
+ }).join("");
+ $("pairs").innerHTML=names.map((t,j)=>{
+  const a=incoming[j+1][0],b=incoming[j+4][0];
+  return tr([t,fmt(get(a)[0][0]),fmt(get(b)[0][0]),mark(a)+" / "+mark(b)]);
+ }).join("");
+ const edits=[...output.flatMap(([k,title])=>["D","B"].map(letter=>[k+letter,title+" "+letter])),...incoming.slice(0,4),["110","잔차 + MLP"],["101","잔차 + 어텐션"],["011","MLP + 어텐션"]];
+ $("edits").innerHTML=edits.map(([k,title])=>{
+  const v=row.moves[k];
+  return tr([title,...v[0],v[f==="rot"?1:3].join(" / "),v[f==="rot"?2:4].join(" / ")]);
+ }).join("");
+}
+for(const k of ids)$(k).addEventListener("change",show);
+show();
+</script></body></html>

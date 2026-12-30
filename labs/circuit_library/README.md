@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 581–584](experiments/cale/PIVOT_CAPER.md) · [Reproduction](REPRODUCE.md#shared-context-paths). The layer 38 post-attention residual carried most of the projected change on D-requesting BD and DB prompts. Swapping both factors of two shared channels reversed the B-logit contrast. Strict accuracy gains remain unconfirmed.
+
 [Studies 577–580](experiments/cale/PIVOT_DILL.md) · [Reproduction](REPRODUCE.md#shared-direction-library). Orientation reversed B-logit modulation at both fixed lengths on D-requesting BD and DB prompts. Two frozen four-number codes transferred to new stems in the same checkpoint. Their effects depended on the receiving context. Adding either to the original input left strict correctness unchanged.
 
 [Studies 573–576](experiments/cale/PIVOT_ANISE.md) · [Reproduction](REPRODUCE.md#shared-input-coordinates). On D answers, four incoming directions reproduced 86.7–94.7% of the B-logit drop through the shared expert. Swapping the donor question reversed the mean sign on BD and DB. Strict accuracy gains remain unconfirmed.
