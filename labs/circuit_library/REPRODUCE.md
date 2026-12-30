@@ -2,6 +2,88 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Pre-product crossings and live repairs
+
+[Studies 473–476](experiments/cale/PIVOT_FIR.md) use two fresh 96-stem AC panels and replay the first 96 stems of 469 to check matched endpoints. Never count the replay as independent evidence. Every stem has four versions of the first and last query, with C and A endings in randomized order. All comparisons here use C endings.
+
+Hold MLP 38 native during operand swaps. For each recipient and donor choose the clean SiLU and up outputs before adding changes. Cast each sum and then the product to BF16. Compare with a zero change at the same starting point. For the other experiment, allow MLP 38 to respond. In `zImJ`, I selects the input to the last residual sum and J selects the input to the MLP. A 1 bit restores the direct carry and a 2 bit restores the attention write with its gain. Keep all 16 combinations, including fully perturbed and fully restored endpoints. The four edge contributions average over all 24 orders, a descriptive decomposition. Require strict-win and margin improvements over controls separately in both new groups and each wording before claiming rescue. The opportunity diagnostic added after freezing does not relax any gate.
+
+Use Python 3.12, NumPy and pytest for public checks from `labs/circuit_library`.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_fir.py tests/test_cale_pivot_fir_effects.py tests/test_cale_pivot_fir_capacity.py tests/test_cale_pivot_fir_agreement.py
+python -m experiments.cale.pivot_fir_capacity
+```
+
+### Rerun the 473 measurements
+
+Prepare the private calibration as in study 453. Point PRIVATE to the folder holding the three files and PACKED and SOURCE to the verified checkpoints. The three jobs are independent and can also run sequentially. The example assumes the three intended GPUs are visible at indices 0 through 2.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-473" "$OUT/private"
+for f in component.safetensors intervention.safetensors calibration.json; do
+  cp "$PRIVATE/$f" "$OUT/private"
+done
+python -m pytest -q tests/test_cale_pivot_fir_gpu.py
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_fir_gpu "$OUT/pivot-473" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-fir.json"
+test ! -e "$dest/pivot-fir.html"
+mkdir -p "$dest/pivot-473"
+for j in 0 1 2; do
+  file="pivot-473/fir-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_fir_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-fir.json"
+python -m experiments.cale.pivot_fir_view > "$dest/pivot-fir.html"
+python -m experiments.cale.pivot_fir_agreement
+python -m pytest -q tests/test_cale_pivot_fir*.py
+node tests/test_cale_pivot_fir_view.cjs
+python - "$PACKED" <<'PY'
+import json,sys
+from experiments.cale import pivot_alder as al
+from pathlib import Path
+from experiments.cale import preflight,lab_plan,pivot_fir as p
+t=preflight.check_tokenizer(Path(sys.argv[1]))
+encode=al.fit.r.arrow.ruler.phrase.anchor.prev.prev.prev.p.task.encode
+tasks=tuple((al.fit.r.arrow.ruler.phrase.anchor.TASKS[0][0].replace("copy",v).replace("Reply",r),("first","last")) for v,r,c in p.FRAMES[::2])
+all_hashes=[]
+for b in range(1):
+    rows=p.pairs()
+    digests=[]
+    for j in range(3):
+        sets=[]
+        for group in range(3):
+            batch=[encode(t,w,tasks) for pair in rows[96*group+j:96*(group+1):3] for w in pair]
+            assert len(batch)==64 and all(len(item)==8 for item in batch)
+            for a,word in zip(batch,(w for pair in rows[96*group+j:96*(group+1):3] for w in pair),strict=True):
+                assert all(len(q)==64 and q[40:56:3]==[ord(x)-33 for x in word] for q in a)
+            sets.extend([list(x)for x in zip(*batch,strict=True)])
+        digests.append(lab_plan.digest(sets))
+    all_hashes.append(digests)
+    print("block",b,digests)
+assert len(set(all_hashes[0]))==3
+assert all_hashes[0]==json.loads((p.ROOT/"pivot-fir.json").read_bytes())["tokens"]
+PY
+```
+
+The corrected decoder check binds three named rows to the seven-row 453 calibration before loading model blocks. The original attempt stopped on a row-count mismatch before saving measurements. It contributed no estimates. The repeat run uses the same three token digests. The archived controls never alter the question set. A CPU-only checkout without PyTorch skips the three GPU helper tests. Testing all 78,432 signed comparisons requires locally produced measurements. With a complete local replay of 469 available, an additional test compares the repeated panel to the earlier raw records. Keep both sets of measurements and derived JSON and HTML files private.
+
 ## Matched changes across question cues
 
 [Studies 469–472](experiments/cale/PIVOT_BEECH.md) fix channels 58 and 82 before generating any of the three disjoint 96-stem panels. Insert or restore their products, then transplant their change between first- and last-letter questions on the same list. Also transfer the signed input dose from one question to the other. Confirm both standard panels independently, and report the panel with both B and D separately.

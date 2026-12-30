@@ -192,7 +192,7 @@ def load(root=p.ROOT):
     }
 
 
-def read(jobs, i, *keys):
+def read(jobs, i, *keys, plan=p):
     parts = []
     for job in jobs:
         z = job[i]
@@ -202,7 +202,7 @@ def read(jobs, i, *keys):
         parts.append(a.reshape(32, 2, *a.shape[1:]))
     y = d.r.base.order(parts)
     offset = 96 * (i // 8)
-    flip = [a.endswith("C") for a, _ in p.pairs()[offset : offset + 96]]
+    flip = [a.endswith("C") for a, _ in plan.pairs()[offset : offset + 96]]
     y[flip] = y[flip, ::-1]
     return y
 
@@ -216,15 +216,15 @@ def margin(x, truth, edit=2):
     return score - rival
 
 
-def context(jobs, i):
+def context(jobs, i, plan=p):
     offset = (i // 8) * 96
-    first = np.array([ord(a[0]) - 33 for a, _ in p.pairs()[offset : offset + 96]])
+    first = np.array([ord(a[0]) - 33 for a, _ in plan.pairs()[offset : offset + 96]])
     truth = np.broadcast_to(np.array([32, 34]) if i % 2 else first[:, None], (96, 2))
-    native = read(jobs, i, "native")
+    native = read(jobs, i, "native", plan=plan)
     lead = margin(native, truth)
     eligible = d.r.base.cube.prev.prev.eligibility({"lead": lead})
     preservation = {}
-    for j, k in enumerate(p.EDITS, 9):
+    for j, k in enumerate(plan.EDITS, 9):
         clean = lead > 0
         held = ((margin(native, truth, j) > 0) & clean).sum(0)
         mae = abs(native[..., j] - native[..., 2]).mean(0)

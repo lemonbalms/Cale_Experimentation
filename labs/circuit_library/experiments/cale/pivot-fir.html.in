@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>39층에서 되찾은 정답 · Cale 473–476</title>
+<style>
+:root{--ink:#142d39;--dim:#456170;--line:#d6dfdf;--neg:#9c3e22;--pos:#006658;--tint:#e1f2ee}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:var(--ink);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:32px 24px 70px}
+header{display:flex;justify-content:space-between;gap:18px;align-items:center;padding-bottom:15px;border-bottom:2px solid var(--ink)}
+header span,.k{font:600 12px/1.3 ui-monospace,monospace;letter-spacing:1.5px;color:var(--pos)}
+header span:last-child{color:var(--dim)}
+h1,h2,h3{margin:0;letter-spacing:-.04em;line-height:1.28}
+h1{font-size:clamp(30px,4vw,50px);margin:30px 0 14px}
+h2{font-size:25px;margin:7px 0 12px}h3{font-size:17px;margin:16px 0 6px}
+p{margin:6px 0 15px;max-width:880px;color:var(--dim)}
+label{display:flex;flex-direction:column;gap:4px;flex:1;min-width:120px;color:var(--dim);font-size:13px}
+select,button{font:inherit;color:var(--ink);border:1px solid #bacbcb;border-radius:7px;background:white;padding:10px;cursor:pointer}
+select{width:100%;font-size:15px;font-weight:600}select:focus-visible,button:focus-visible{outline:3px solid #3d85c6;outline-offset:1px}
+.tools,.cards,.split{display:flex;flex-wrap:wrap;gap:12px;margin:15px 0}
+.cards{background:var(--ink);color:white;gap:0;padding:18px 0;border-radius:12px}
+.cards div{flex:1;min-width:120px;padding:0 18px;border-left:1px solid #426070}
+.cards div:first-child{border:0}
+.cards b{display:block;font-size:31px;font-weight:600;line-height:1.25}
+.cards span{font-size:13px;color:#d7eded}
+section{margin-top:22px;border:1px solid var(--line);border-radius:15px;background:white;padding:24px}
+.split>div{flex:1;min-width:280px}
+small,.hint{font-size:13px;color:var(--dim)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:right;padding:8px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:500;font-size:13px}
+td:first-child,th:first-child{text-align:left}
+td strong{font-size:16px}.pos{color:var(--pos)}.neg{color:var(--neg)}
+.mark{font-weight:600;font-size:12px;color:var(--pos)}
+.board{display:grid;grid-template-columns:1.45fr repeat(4,1fr);gap:5px;margin:8px 0 18px;align-items:stretch}
+.board>*{display:flex;align-items:center;justify-content:center}
+.board span{font-size:13px;color:var(--dim)}.board span:nth-child(5n+1){justify-content:start}
+.board button{border:2px solid transparent;border-radius:6px;font-weight:650;min-height:46px;padding:5px}
+.board button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.bar{display:grid;grid-template-columns:105px 1fr 62px;align-items:center;gap:7px;font-size:14px;margin:9px 0}
+.track{background:#eef2f3;position:relative;height:16px;border-radius:4px}
+.track:after{content:"";position:absolute;left:50%;width:1px;height:100%;background:#748b8f}
+.track i{position:absolute;height:100%;background:var(--pos);border-radius:3px}
+.track i.minus{background:var(--neg)}.bar b{text-align:right}
+.note{padding:12px 15px;background:#edf3f5;border-radius:8px;font-size:14px;color:var(--ink)}
+a{color:var(--pos);text-underline-offset:4px}
+footer{margin:18px 0;color:var(--dim);font-size:14px}
+@media(max-width:650px){
+main{padding:18px 12px 40px}section{padding:16px 12px}h2{font-size:21px}.cards div{flex-basis:50%;padding:6px 14px}.cards div:nth-child(3){border:0}
+.cards b{font-size:26px}td,th{padding:7px 2px;font-size:12px}td strong{font-size:14px}
+.tools{gap:10px}.tools label{flex-basis:43%}.split>div{min-width:0;flex-basis:100%}
+.board{gap:4px}.board span{font-size:11px}.board button{font-size:13px;padding:3px}header span{font-size:10px}
+}
+</style></head>
+<body><main>
+<header><span>CALE / QWEN4</span><span>39층 · 473–476</span></header>
+<h1>어느 경로를 돌려놓으면<br>정답이 돌아올까?</h1>
+<p>여섯 글자 중 처음 또는 끝 글자를 묻습니다. 끝이 C인 목록에서 38층 신호를 A 쪽으로 36만큼 옮긴 뒤, 39층의 경로를 하나씩 원래 상태로 돌려놓았습니다.</p>
+<div class="tools">
+<label>목록 집단<select id="group"><option value="primary">새 목록 1</option><option value="repeat">새 목록 2</option><option value="replay">이전 목록 재실행</option></select></label>
+<label>답을 읽는 질문<select id="host"><option value="last">끝 글자</option><option value="first">처음 글자</option></select></label>
+</div>
+<p class="hint" id="scope"></p>
+<section>
+<div class="k">01 / 원래 출력에서의 복원</div>
+<h2>같은 문항에서 복원 전후 비교</h2>
+<label>복원할 부분<select id="arm">
+<option value="z1m0">최종 합으로 가는 잔차만</option>
+<option value="z2m0">최종 합으로 가는 어텐션만</option>
+<option value="z3m0">최종 합으로 가는 두 경로</option>
+<option value="z0m1">MLP로 가는 잔차만</option>
+<option value="z0m2">MLP로 가는 어텐션만</option>
+<option value="z0m3">MLP 전체</option>
+<option value="pair">58·82번 곱</option>
+<option value="58">58번 곱</option><option value="82">82번 곱</option>
+<option value="shared">공유 전문가와 외부 게이트</option>
+<option value="routed">라우팅된 전문가의 출력</option>
+<option value="gain">MLP 배율</option>
+<option value="content">배율을 제외한 MLP 출력</option>
+<option value="except_pair">58·82번 곱을 제외한 MLP</option>
+<optgroup label="경로 조합" id="rest"></optgroup>
+</select></label>
+<div class="cards" id="cards" aria-live="polite"></div>
+<p class="note" id="summary"></p>
+<p class="hint" id="bound"></p>
+<div class="split"><div>
+<h3>경로 조합에 따른 정답 수 증감</h3>
+<p class="hint">세로는 최종 합, 가로는 MLP에 들어가는 신호입니다. 각 칸을 눌러 복원 결과를 확인하세요.</p>
+<div class="board" id="grid"></div>
+</div><div>
+<h3>정답 여유에 대한 네 경로의 기여</h3>
+<p class="hint">한 번에 한 경로씩 되돌리는 24가지 순서에서 평균을 냈습니다. 단위는 로짓입니다.</p>
+<div id="bars"></div>
+<p class="hint" id="margin"></p>
+</div></div>
+<p class="hint">정답 여유는 정답과 가장 높은 오답의 점수 차이입니다. 동점은 실패입니다. 모두 복원한 결과는 원래 계산과 일치하는지 확인하는 데만 사용합니다.</p>
+</section>
+<section>
+<div class="k">02 / 공유 전문가의 곱</div>
+<h2>곱하기 전의 시작값과 변화량</h2>
+<p>이번에는 38층 MLP를 고정합니다. 39층의 SiLU 값과 상향 투영값을 바꾼 뒤, 같은 시작값에서 변화량을 더한 경우와 더하지 않은 경우를 비교합니다.</p>
+<div class="tools">
+<label>변화량을 가져올 질문<select id="donor"><option value="first">처음 글자</option><option value="last">끝 글자</option></select></label>
+<label>교체할 채널<select id="factor"><option value="82">82번</option><option value="pair">58·82번</option></select></label>
+<label>출력에서 읽을 값<select id="metric"><option value="S">편집 민감도 S</option><option value="C">원래 C 점수</option><option value="margin">정답 여유</option><option value="win">정답률</option></select></label>
+</div>
+<p class="hint" id="unit"></p>
+<table><thead><tr><th>시작값의 출처</th><th>82번 곱 변화</th><th>출력 변화</th><th>95% 구간</th></tr></thead><tbody id="operands"></tbody></table>
+<p class="hint">‘교체’는 선택한 질문의 해당 값만 반대 질문에서 가져온 경우입니다. ●는 그 값의 부호가 네 표현 모두에서 대조 검사를 통과했다는 표시입니다. 표시가 없으면 방향 판정을 보류합니다.</p>
+<p class="hint">S는 원래 C 점수에서 고정 편집을 적용한 C 점수를 뺀 값입니다. 양수일수록 편집으로 C 점수가 더 내려갑니다. 구간은 같은 목록의 네 표현을 묶고 96개 목록을 10,000회 복원 추출해 계산했습니다.</p>
+</section>
+<footer>오프라인 비교 · <a href="PIVOT_FIR.md">방법과 판정</a> · <a href="pivot-fir.json">세부 검산</a></footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const el=k=>document.getElementById(k), get=k=>el(k).value;
+const data=JSON.parse(el("data").textContent),paths=["유지","잔차","어텐션","둘 다"],cues={first:"처음 질문",last:"끝 질문"};
+const keys=Array.from({length:16},(_,i)=>"z"+Math.floor(i/4)+"m"+i%4);
+el("rest").innerHTML=keys.filter(k=>!["z1m0","z2m0","z3m0","z0m1","z0m2","z0m3"].includes(k)).map(k=>'<option value="'+k+'">최종 합 '+paths[k[1]]+' / MLP '+paths[k[3]]+'</option>').join("");
+const fmt=x=>x.toFixed(3).replace("-0.000","0.000").replace("-","−");
+const sign=x=>(x>0?"+":"")+String(x).replace("-","−");
+function draw(){
+ const group=get("group"),host=get("host"),arm=get("arm"),key=group+"."+host,m=get("metric"),factor=get("factor");
+ const b=data.behavior[key],v=data.intervals[key],ok=data.passed[key],r=b[arm],delta=r.after-r.live;
+ el("scope").textContent="96개 목록 × 네 표현 = 384회. "+(group==="replay"?"469번의 첫 집단을 재실행했습니다. 독립 재현 수에서 제외합니다.":"네 표현은 같은 목록을 공유합니다. 독립 표본은 96개입니다.");
+ el("cards").innerHTML=[["원래 정답",r.clean],["교란 후",r.live],["복원 후",r.after],["정답 수 증감",sign(delta)]].map(([label,x])=>"<div><span>"+label+"</span><b>"+x+"</b></div>").join("");
+ const upper=data.opportunity[key],limited=upper.filter(x=>!x.any.possible).length;
+ el("bound").textContent="표현별 교란 후 오답 수는 "+upper.map(x=>x.any.errors).join(" · ")+"개입니다. "+(limited?("네 표현 중 "+limited+"개는 전부 맞혀도 정답 수 검정을 통과할 수 없습니다. 최소 23개와 네 구간 모두의 개선이 필요합니다."):"네 표현 모두 정답 수 검정을 시도하기에 충분한 오답이 있습니다. 대조를 넘는지는 별도 판정합니다.");
+ const passed=data.replicated_repairs[host].includes(arm);
+ const status=arm==="z3m3"?"전체 복원 검산입니다.":arm==="z0m0"?"복원하지 않은 기준입니다.":passed?"두 새 집단 모두에서 정답 수와 정답 여유가 대조를 넘었습니다.":"두 새 집단에서 정답 수와 정답 여유의 동시 개선은 확인되지 않았습니다.";
+ el("summary").textContent="교란으로 잃은 정답 "+r.induced+"개 중 "+r.recovered+"개를 되찾았습니다. 원래 오답이었고 교란 후에도 틀렸던 문항 중 "+r.paths[1]+"개를 맞혔고, 교란 후 맞혔던 문항 중 "+r.new_losses+"개를 새로 잃었습니다. "+status;
+ let grid="<span>합 ↓ / MLP →</span>"+paths.map(x=>"<span>"+x+"</span>").join("");
+ for(const k of keys){
+  if(k[3]==="0")grid+="<span>"+paths[k[1]]+"</span>";
+  const d=b[k].after-b[k].live,col=d>0?"0,109,92":d<0?"178,65,20":"76,111,123";
+  const alpha=.07+.26*Math.abs(d)/Math.max(1,...keys.map(j=>Math.abs(b[j].after-b[j].live)));
+  grid+='<button type="button" aria-pressed="'+(arm===k)+'" data-key="'+k+'" aria-label="최종 합 '+paths[k[1]]+' MLP '+paths[k[3]]+' 정답 증감 '+sign(d)+'" style="background:rgba('+col+','+alpha+')">'+sign(d)+'</button>';
+ }
+ el("grid").innerHTML=grid;
+ const bars=["합 · 잔차","합 · 어텐션","MLP · 잔차","MLP · 어텐션"].map((name,i)=>[name,v["share."+i+".margin"][0]]);
+ const max=Math.max(.001,...bars.map(x=>Math.abs(x[1])));
+ el("bars").innerHTML=bars.map(([name,x])=>{
+  const w=49*Math.abs(x)/max;
+  return '<div class="bar"><span>'+name+'</span><div class="track"><i class="'+(x<0?"minus":"")+'" style="left:'+(x<0?50-w:50)+'%;width:'+w+'%"></i></div><b>'+fmt(x)+'</b></div>';
+ }).join("");
+ el("margin").textContent="정답 여유가 교란 후 "+fmt(v["live.margin"][0])+"에서 전체 복원 후 "+fmt(v["clean.margin"][0])+"로 바뀌었습니다.";
+ const q=host===get("donor")?"self":"other",scale=m==="win"?100:1;
+ el("unit").textContent=cues[host]+"에서 읽은 출력입니다. 출력 단위는 "+(m==="win"?"%p":"로짓")+"입니다. 곱의 값은 채널 내부 단위입니다.";
+ const cell=(key,n)=>'<td><strong class="'+(n<0?"neg":n>0?"pos":"")+'">'+fmt(n)+'</strong>'+(ok[key].pos||ok[key].neg?' <span class="mark">●</span>':'')+'</td>';
+ el("operands").innerHTML=[["self",cues[host]],["act","SiLU 교체"],["up","상향 투영 교체"],["direct","잔차 교체"],["attention","어텐션 교체"],["other",cues[host==="first"?"last":"first"]]].map(([a,name])=>{
+   const x=a+".82."+q+".P",y=a+"."+factor+"."+q+"."+m;
+   const [mean,lo,hi]=v[y].map(n=>n*scale);
+   return "<tr><td>"+name+"</td>"+cell(x,v[x][0])+cell(y,mean)+"<td>"+fmt(lo)+" ~ "+fmt(hi)+"</td></tr>";
+ }).join("");
+}
+for(const k of ["group","host","arm","factor","metric","donor"])el(k).addEventListener("change",draw);
+el("grid").addEventListener("click",e=>{const k=e.target.dataset.key;if(keys.includes(k)){el("arm").value=k;draw();el("grid").querySelector('[data-key="'+k+'"]').focus({preventScroll:true});}});
+draw();
+</script></main></body></html>

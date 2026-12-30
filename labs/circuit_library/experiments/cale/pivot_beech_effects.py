@@ -13,7 +13,7 @@ NULLS = ("plus", "minus")
 NAMES = (*p.FACTORS, "remove", "interaction", "foreign")
 
 
-def sign(x):
+def sign(x, family=p.FAMILY):
     check(x.shape == (96,) and np.isfinite(x).all(), "one paired vote")
     y = np.sign(x).astype(int)
     a, b = int((y > 0).sum()), int((y < 0).sum())
@@ -24,16 +24,16 @@ def sign(x):
         "against": b,
         "p": prob,
         "blocks": blocks,
-        "pass": prob < 0.025 / p.FAMILY and min(blocks) > 0,
+        "pass": prob < 0.025 / family and min(blocks) > 0,
     }
 
 
-def contrasts(x, rivals, valid):
+def contrasts(x, rivals, valid, family=p.FAMILY):
     tests = {}
     ok = {}
     for direction, s in DIRECTIONS.items():
         for name, y in {"zero": 0, **rivals}.items():
-            tests[direction + "." + name] = sign(s * x - abs(y))
+            tests[direction + "." + name] = sign(s * x - abs(y), family)
         ok[direction] = bool(
             valid
             and all(
@@ -241,12 +241,12 @@ def split(arms, valid):
     return result, traces
 
 
-def intervals(rows):
+def intervals(rows, seed=p.SEED):
     check(len(rows) == 4, "four wordings")
     keys = list(rows[0])
     mean = np.stack([[r[k] for k in keys] for r in rows]).mean(0)
     check(mean.shape == (len(keys), 96), "same stems")
-    rng = np.random.default_rng(p.SEED)
+    rng = np.random.default_rng(seed)
     weights = rng.multinomial(96, np.full(96, 1 / 96), size=10000)
     low, high = np.quantile(weights @ mean.T / 96, [0.025, 0.975], axis=0)
     return {
