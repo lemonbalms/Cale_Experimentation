@@ -1,5 +1,9 @@
 # 회로 도서관 실험
 
+[418~420번 결과](experiments/cale/PIVOT_RIBBON.md) · [개입·복원 화면](experiments/cale/pivot-ribbon.html) · [재현 절차](REPRODUCE.md#restricted-residual-and-vocabulary-readout)
+
+38층의 0·2번 잔차 갈래에서 한 방향만 바꾸면 새 B·D 문항 768회 중 562회가 정답에서 상대 글자로 바뀌었다. 전체 교환에서 이 방향만 복원하면 전환이 0회였다. 예측한 B·D 출력 가중치 성분을 지우면 점수 반응은 8개 조건 모두에서 줄었다. 전환 감소와 정답 회복이 함께 확인된 조건은 B가 정답인 4개였다.
+
 [414~417번 결과](experiments/cale/PIVOT_STRAND.md) · [전환·복원 화면](experiments/cale/pivot-strand.html) · [재현 절차](REPRODUCE.md#residual-streams-and-downstream-clamps)
 
 새 B·D 문항에서 38층 잔차 0번과 2번을 함께 교환하면 768회 중 654회가 정답에서 상대 글자로 바뀌었다. 단독 교환은 각각 1회와 0회였다. 앞선 목록으로 정한 방향 하나를 옮기면 660회가 전환됐다. 전체 교환에서 이 방향만 되돌리면 전환은 0회였다. J·E와 A·C에서 한 방향의 효과는 일부 조건에 한정됐다.

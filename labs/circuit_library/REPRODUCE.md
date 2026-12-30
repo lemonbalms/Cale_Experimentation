@@ -2,6 +2,141 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Restricted residual and vocabulary readout
+
+[Studies 418–420](experiments/cale/PIVOT_RIBBON.md) share one new sample and the directions from 414. Run these steps in `labs/circuit_library` with the CPU dependencies and Node.js. The independent tests reconstruct all 8,712 paired comparisons from strict winners and raw letter scores.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+python -m experiments.cale.pivot_filament_fit > "$OUT/calibration.json"
+cmp "$OUT/calibration.json" experiments/cale/pivot-filament-calibration.json
+for name in ribbon iris beacon; do
+  python -m "experiments.cale.pivot_${name}" > "$OUT/pivot-$name-inputs.json"
+  python -m "experiments.cale.pivot_${name}_report" > "$OUT/pivot-$name.json"
+  for suffix in -inputs.json .json; do
+    cmp "$OUT/pivot-$name$suffix" "experiments/cale/pivot-$name$suffix"
+  done
+done
+python -m experiments.cale.pivot_ribbon_view > "$OUT/pivot-ribbon.html"
+cmp "$OUT/pivot-ribbon.html" experiments/cale/pivot-ribbon.html
+node tests/test_cale_pivot_ribbon_view.cjs
+python -m pytest -q tests/test_cale_pivot_ribbon*.py tests/test_cale_pivot_iris*.py tests/test_cale_pivot_beacon*.py
+```
+
+The following descriptive cross-tabulation uses the original ending as the grouping variable. The columns count transfers with later layers recomputed, transfers with three writes fixed, their intersection, original answers recovered after the weight edit in that intersection, and the subset also correct with edited weights on the unmodified hidden state. These are post hoc counts.
+
+```sh
+python - <<'PY'
+from experiments.cale import pivot_ribbon as r
+from experiments.cale.pivot_strand_overlap import winner
+from collections import Counter
+import json
+for i,panel in enumerate(r.PANELS):
+    for letter in panel:
+        counts = Counter()
+        for j in range(3):
+            batches = [json.loads((r.ROOT/f"pivot-{n}/{k}-{j}.json").read_bytes())
+                       for n,k in [(418,"ribbon"),(419,"iris"),(420,"beacon")]]
+            for t in range(8*i+1,8*i+8,2):
+                a,b,c = [batch["rows"][t]["scores"] for batch in batches]
+                for z,pair in enumerate(r.pairs()[96*i+j:96*(i+1):3]):
+                    end = int(pair[0][-1] != letter)
+                    row = 2*z+end
+                    y = ord(letter)-33
+                    other = ord(pair[1-end][-1])-33
+                    if winner(a[r.NATIVE],row) != y:
+                        counts["miss"] += 1
+                        continue
+                    src = winner(a["core"],row)==other
+                    mix = winner(b["core.7"],row)==other
+                    back = winner(c["erase.core.7"],row)==y
+                    kept = winner(c["erase.native.clean"],row)==y
+                    counts.update(src=src,mix=mix,both=src and mix,
+                                  back=src and mix and back,
+                                  stable=src and mix and back and kept)
+        print(letter,dict(counts))
+PY
+```
+
+### Recompute the three linked studies
+
+Use the same [checkpoint and packed trunk](#head-selection-and-fresh-six-item-lists), kernels and GPU environment as for 414. Supply absolute `SOURCE` and `PACKED` paths, expose one GPU and rerun the tests above for tensor coverage. The script runs workers serially in separate processes. Each worker produces all three records. Keep the temporary scratch directories private. They contain the two original vocabulary rows used for restoration. No checkpoint file is modified. Compare raw scores and verdicts independently if another environment produces different bytes.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+umask 077
+OUT=$(mktemp -d)
+cp -R experiments/cale/pivot-406 experiments/cale/pivot-414 "$OUT/"
+cp experiments/cale/pivot-filament-calibration.json "$OUT/"
+cp experiments/cale/pivot-ledger.json experiments/cale/pivot-lattice.json "$OUT/"
+for name in ribbon iris beacon; do
+  cp "experiments/cale/pivot-$name-inputs.json" "$OUT/"
+done
+python - "$OUT" "$PACKED" "$SOURCE" <<'PY'
+from pathlib import Path
+import json, subprocess, sys
+from importlib import import_module
+root,packed,source=map(Path,sys.argv[1:])
+for n in range(418,421):
+    (root/f"pivot-{n}").mkdir()
+code="""
+from pathlib import Path
+import sys,torch
+from experiments.cale import pivot_beacon_gpu as m
+m.p.ROOT=m.w.p.ROOT=m.w.r.p.ROOT=m.w.g.port.p.ROOT=Path(sys.argv[1])
+torch.set_num_threads(2)
+m.run(*map(Path,sys.argv[2:6]),int(sys.argv[6]))
+"""
+for j in range(3):
+    scratch=root/f"scratch-{j}"
+    scratch.mkdir(mode=0o700)
+    subprocess.run([sys.executable,"-c",code,root,root/"pivot-418",packed,source,scratch,str(j)],check=True)
+for name in ("ribbon","iris","beacon"):
+    r=import_module("experiments.cale.pivot_"+name+"_report").main(root)
+    out=root/f"pivot-{name}.json"
+    with out.open("x") as h:
+        print(json.dumps(r,indent=2,allow_nan=False),file=h)
+    if out.read_bytes()!=(Path("experiments/cale")/out.name).read_bytes():
+        raise RuntimeError(name+" changed")
+    print(name,"published match")
+PY
+```
+
+Use the tokenizer from the same GPU environment to check the disjoint input sets and archived worker digests.
+
+```sh
+python - "$PACKED" <<'PY'
+from pathlib import Path
+from experiments.cale import lab_plan, pivot_strand, pivot_filament, pivot_ribbon, pivot_ruler_gpu as g, preflight
+import json,sys
+tok=preflight.check_tokenizer(Path(sys.argv[1]))
+hashes={}
+seen=set()
+for name,plan in (("414",pivot_strand),("415",pivot_filament),("418",pivot_ribbon)):
+    stems,full=set(),set()
+    for a,b in plan.pairs():
+        stems.add(frozenset(a[:-1]))
+        full.update(map(frozenset,(a,b)))
+    assert (len(stems),len(full))==(288,576) and seen.isdisjoint(stems|full)
+    seen.update(stems|full)
+    if name!="418": continue
+    for j in range(3):
+        seq=g.encode(tok,j,plan.pairs())
+        hashes[name+"-"+str(j)]=lab_plan.digest(seq)
+        for group,(words,frame) in zip(seq,g.p.layout(plan.pairs(),j),strict=True):
+            for v,word in zip(group,words,strict=True):
+                assert len(v)==64 and v[55]==ord(word[-1])-33 and all(tok.encode(c,add_special_tokens=False)==[ord(c)-33] for c in word) and v[58]==v[61]==198
+for n,name in [(418,"ribbon"),(419,"iris"),(420,"beacon")]:
+    for j in range(3):
+        worker=pivot_ribbon.ROOT/f"pivot-{n}/{name}-{j}.json"
+        assert json.loads(worker.read_text())["tokens"]==hashes[f"418-{j}"]
+print("9 batch digests matched")
+PY
+```
+
 ## Residual streams and downstream clamps
 
 [Studies 414–417](experiments/cale/PIVOT_STRAND.md) examine pairs of synthetic six-letter lists. Study 414 uses its own inputs. Studies 415–417 share a second independent sample. The joint pair hypothesis in 417 was selected after 414, before running the second sample. All counts refer to the first predicted token across the full vocabulary.

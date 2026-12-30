@@ -1,5 +1,9 @@
 # Circuit library · Qwen4
 
+[Studies 418–420](experiments/cale/PIVOT_RIBBON.md) · [Explore](experiments/cale/pivot-ribbon.html) · [Reproduce](REPRODUCE.md#restricted-residual-and-vocabulary-readout)
+
+On new B/D lists, exchanging a single direction restricted to residual streams 0 and 2 at layer 38 switched 562 of 768 predictions from a correct answer to the opposite ending. Restoring this direction during a full swap left zero switches. Erasing a predicted component in the B and D vocabulary rows attenuated the score response in all eight conditions. Only the four with B as the original answer passed both switch suppression and correct-answer recovery.
+
 [Studies 414–417](experiments/cale/PIVOT_STRAND.md) · [Explore](experiments/cale/pivot-strand.html) · [Reproduce](REPRODUCE.md#residual-streams-and-downstream-clamps)
 
 On held-out B/D lists, exchanging streams 0 and 2 together at layer 38 shifted 654 of 768 last-letter predictions from a correct answer to the other ending. The individual swaps shifted one and zero. A single direction estimated on earlier lists shifted 660. Restoring that component during a full swap left zero transfers. These are activation effects on one task. The single-direction test failed in some J/E and A/C conditions.
