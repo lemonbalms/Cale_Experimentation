@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[395~396번](experiments/cale/PIVOT_MIXER.md)에서 잔차 값이 정답 점수 변화의 대부분을 전달했다. 별도의 새 192쌍에서 원래 위치끼리 비교하면 네 번째 묶음의 효과가 가장 컸다. 같은 네 번째 위치에 두 번째 묶음의 변화를 넣으면 16개 조건에서 모두 더 크게 작용했다. 단독 정답 변화는 미확인이다. [세 요소 비교](experiments/cale/pivot-mixer.html) · [교차표](experiments/cale/pivot-crossbar.html) · [재현 절차](REPRODUCE.md#direct-residual-and-final-mixer)
+
 [393~394번](experiments/cale/PIVOT_BYPASS.md)에서 241번 곱을 고정하고 네 출력을 따로 교환했다. 새 192쌍에서 38층 어텐션만 이식했을 때 마지막 J의 정답 여유가 0.664~1.117 줄었고 복원하면 0.673~1.273 늘었다. 단독 정답 검정은 통과하지 못했다. [네 출력 비교](experiments/cale/pivot-bypass.html) · [재현 절차](REPRODUCE.md#attention-write-and-two-product-clamps)
 
 **[두 값이 가까워져도 곱은 멀어진 이유](experiments/cale/PIVOT_BILINEAR.md)**　새 192쌍에서 두 표현으로 마지막을 요청하면 두 값이 상대 쪽으로 가면서도 실제 곱은 363/384회 반대로 갔다. 첫 글자 요청에서는 0/384회였다. 원래 게이트가 상향 투영의 변화를 키웠다. 241번 곱만 이식하면 J 점수가 오르고 5번 헤드 전체를 바꾸면 내려갔다. 첫 대조가 각도 기준을 넘었고 안정적인 정답 복원은 확인되지 않았다. [문항별 그림](experiments/cale/pivot-bilinear.html) · [재현 절차](REPRODUCE.md#product-arithmetic-and-independent-prompts)

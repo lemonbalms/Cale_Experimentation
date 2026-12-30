@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>네 입력과 네 읽기 위치 · Cale 396</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f0;color:#152e30;font:16px/1.62 -apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:980px;margin:auto;padding:44px 25px}
+h1,h2,p{margin:0 0 12px}h1{font-size:clamp(28px,4vw,42px);line-height:1.24;letter-spacing:-.05em}
+h2{font-size:21px;letter-spacing:-.04em}p{color:#425757}
+header p{max-width:780px}
+small,label{font-weight:600;color:#516767;font-size:13px}
+header small{display:block;color:#006a62;letter-spacing:.11em;margin-bottom:15px}
+form{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+select{display:block;background:white;border:1px solid #ccdad7;border-radius:6px;width:100%;margin-top:4px;padding:10px 6px;font:inherit;font-size:15px;color:#133e3f}
+select:focus-visible{outline:3px solid #0b8077}
+section{border-top:1px solid #b5c6bf;padding:24px 0 12px}
+.sums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.sums b{display:block;font-size:28px;line-height:1.3;color:#026960}
+.sums div{border-left:3px solid #86b4aa;padding-left:12px}
+#title{color:#006a62;font-size:14px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{border-bottom:1px solid #d8e1d9;text-align:right;padding:9px 5px}
+th:first-child{text-align:left}th{font-weight:600}
+thead{color:#526661;font-size:14px}
+.note{font-size:14px;color:#445c58;margin:10px 0}
+#verdict{background:#e0ece5;padding:13px 16px;border-radius:6px;font-size:15px}
+a{color:#006a62}
+@media(max-width:620px){main{padding:27px 16px}form{grid-template-columns:1fr 1fr}table,thead{font-size:13px}.sums{gap:6px}.sums b{font-size:21px}.sums div{padding-left:6px}.sums small{font-size:12px}th,td{padding:8px 2px}}
+
+
+#matrix td{padding:14px 4px;text-align:center;font-size:17px;border:3px solid #f6f6f0;font-weight:600}
+#matrix th:not(:first-child){text-align:center}
+#matrix .self{outline:2px solid #153237;outline-offset:-4px}
+#matrix{table-layout:fixed}
+@media(max-width:600px){#matrix td{font-size:14px;padding:11px 1px}#matrix th{padding:5px 1px}.sums b{font-size:18px}}
+</style></head><body><main>
+<header>
+<small>CALE　/　QWEN4　 ·　 396</small>
+<h1>어디에서 커지는 신호일까요?</h1>
+<p>38층 어텐션이 네 잔차 묶음에 남긴 변화를 각각 가져와 네 위치에서 읽었습니다. 가로로 보면 같은 신호가 위치에 따라 얼마나 달라지는지, 세로로 보면 같은 위치가 어느 신호에 강하게 반응하는지 알 수 있습니다.</p>
+</header>
+<form><label>마지막 글자<select id="panel"><option value="JB">J ↔ B</option><option value="JD">J ↔ D</option></select></label>
+<label>지시 표현<select id="style"><option value="copy">copy · 복사</option><option value="report">report · 답하기</option></select></label>
+<label>질문 위치<select id="cue"><option value="last">마지막 글자</option><option value="first">첫 글자</option></select></label>
+<label>241번 곱 고정값<select id="pin"><option value="0">교환 전 값</option><option value="1">교환 후 값</option></select></label>
+
+<label>38층 어텐션 개입<select id="mode"><option value="insert">이식 · 손실</option><option value="restore">복원 · 이득</option></select></label>
+
+<label>점수 차<select id="metric"><option value="lead">정답과 최강 오답</option><option value="diff">J와 상대 글자</option></select></label></form>
+<section aria-live="polite">
+<p id="title"></p>
+<h2>행은 입력 신호, 열은 읽는 위치입니다</h2>
+<table id="matrix"><thead><tr><th>입력 ↓</th><th>위치 1</th><th>위치 2</th><th>위치 3</th><th>위치 4</th></tr></thead><tbody id="grid"></tbody></table>
+<p class="note">테두리는 원래 위치입니다. 진한 녹색일수록 양의 효과가 큽니다. 갈색은 반대 방향입니다. 색의 진하기는 표 안에서만 비교하세요. 이식은 손실, 복원은 이득으로 표시합니다.</p>
+<p id="verdict"></p>
+</section>
+<section><h2>각 묶음을 원래 위치에서 교체하면</h2>
+<table><thead><tr><th>묶음</th><th>변화 길이</th><th>단독 효과</th><th>나머지 셋</th><th>단독 정답</th></tr></thead><tbody id="scores"></tbody></table>
+<p id="base" class="note"></p>
+<p class="note">변화 길이는 입력 벡터의 변화량을 유클리드 거리로 잰 평균입니다. 모든 교차 조건에서 위치별 정규화 배율과 혼합 계수를 고정했습니다. 단독 정답은 전체 어휘에서 정답이 동점 없이 1위를 차지한 횟수입니다.</p>
+</section>
+<section><h2>위치 4의 가중치만 바꾸면</h2>
+<p>마지막 혼합기에서 네 번째 묶음에 해당하는 상향 투영 행렬의 2,048개 행만 바꿨습니다. 각 조건의 기준 점수에서 같은 묶음을 교체한 효과를 계산했습니다.</p>
+<table><thead><tr><th>가중치</th><th>기준 점수 차</th><th>효과</th><th>정답 수 변화</th></tr></thead><tbody id="edits"></tbody></table>
+<p class="note" id="weight"></p></section>
+<footer><a href="PIVOT_MIXER.md">연구 기록</a>　<a href="pivot-crossbar.json">집계</a>　<a href="pivot-mixer.html">세 요소 실험</a></footer>
+</main>
+<script id="data" type="application/json">@@RESULTS@@</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el("data").textContent);
+const controls=["panel","style","cue","pin","mode","metric"];
+const num=x=>x.toFixed(3);
+function draw(){
+  const [panel,style,cue,pin,mode,metric]=controls.map(k=>el(k).value);
+  const row=data[panel+"."+style+"_"+cue+"."+pin+"."+mode], s=row.scores;
+  const sign=mode==="insert"?1:-1;
+  const effect=(key,from="base")=>sign*(s[from][metric]-s[key][metric]);
+  const ids=[0,1,2,3];
+  const values=ids.map(i=>ids.map(j=>effect(""+i+j)));
+  const top=Math.max(.001,...values.flat().map(Math.abs));
+  el("title").textContent="J와 "+panel[1]+" · "+style+" "+cue+" · "+(pin==="0"?"원래 곱":"교환 후 곱")+" 고정 · "+(sign===1?"이식 손실":"복원 이득")+" · 96쌍";
+  el("grid").innerHTML=values.map((line,i)=>"<tr><th>묶음 "+(i+1)+"</th>"+line.map((v,j)=>{
+    const color=v<0?"176,97,30":"0,148,128";
+    return '<td class="'+(i===j?"self":"")+'" style="background:rgba('+color+','+(.04+.50*Math.abs(v)/top)+')">'+num(v)+'</td>';
+  }).join("")+"</tr>").join("");
+  const t=row.tests;
+  el("verdict").textContent=t?[["원래 위치 4의 효과",t.path],["모든 위치에서 입력 4 우세",t.inlet],["모든 입력에서 위치 4 우세",t.reader]].map(([name,v])=>name+" "+(v?"통과":"미통과")).join(" · ")+" · 두 지표에 공통으로 적용한 판정입니다.":"첫 글자는 양쪽 목록에서 같습니다. 마지막 글자 질문과 비교하기 위한 대조입니다.";
+  el("scores").innerHTML=ids.map(i=>"<tr><th>"+(i+1)+"</th><td>"+num(row.lengths[i])+"</td><td>"+num(values[i][i])+"</td><td>"+num(effect("omit"+i))+"</td><td>"+s[""+i+i].wins+"/96</td></tr>").join("");
+  el("base").textContent="기준 단독 정답 "+s.base.wins+"/96 · 네 묶음의 값 전체를 교체한 효과 "+num(effect("value"))+"점";
+  const edits=[["원래 행렬","base","33"],["0으로 고정","zero0","zero1"],["두 배","double0","double1"],["직각 대조 +","left0","left1"],["직각 대조 −","right0","right1"]];
+  el("edits").innerHTML=edits.map(([label,x,y])=>"<tr><th>"+label+"</th><td>"+num(s[x][metric])+"</td><td>"+num(effect(y,x))+"</td><td>"+s[x].wins+" → "+s[y].wins+"</td></tr>").join("");
+  el("weight").textContent=t?"가중치 대조 "+(t.weight?"통과":"미통과")+" · 단독 정답 검정 "+(t.strict?"통과":"미통과"):"첫 글자 조건은 별도로 판정하지 않았습니다.";
+}
+for(const id of controls)el(id).addEventListener("change",draw);
+draw();
+</script></body></html>
