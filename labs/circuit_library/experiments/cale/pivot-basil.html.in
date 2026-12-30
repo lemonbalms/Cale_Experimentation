@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cale 549–552 · 두 계산 경로의 연결</title>
+<style>
+:root{--ink:#143331;--soft:#526560;--teal:#036659;--amber:#934413;--rule:#c9d4ce}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f5f5f0;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}
+main{margin:auto;max-width:1000px;padding:32px clamp(14px,4vw,46px) 60px}
+header{border-top:4px solid;padding-top:12px}
+small,label,th{color:var(--soft);font-size:14px;font-weight:650}
+small{letter-spacing:.09em}h1,h2{letter-spacing:-.04em;line-height:1.25}
+h1{font-size:clamp(28px,4vw,43px);margin:24px 0 8px}h2{font-size:22px;margin:0 0 12px}
+p{color:var(--soft);margin:8px 0 12px}section{padding-top:22px;border-top:1px solid var(--rule);margin-top:22px}
+.tools,.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+select{font:inherit;color:var(--ink);display:block;width:100%;padding:9px 6px;background:#fff;border:1px solid #82978e;border-radius:4px;margin-top:4px}
+article{padding:14px 18px;background:white;border-top:3px solid var(--teal)}
+article+article{border-color:var(--amber)}article:last-child{border-color:var(--ink)}
+strong,span{display:block}strong{font-size:24px;margin:6px 0}span,caption,.note{color:var(--soft);font-size:14px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+td,th{text-align:right;border-bottom:1px solid var(--rule);padding:9px 6px;overflow-wrap:anywhere}
+th:first-child,caption{text-align:left}th:first-child{width:28%}caption{padding-bottom:6px}thead th{background:#e5ebe5}
+tr.active{background:#fff}em{font-style:normal;color:var(--teal);font-weight:700}
+i{display:block;background:#dddcd2;height:6px;margin:8px 0 4px}i b{display:block;background:var(--teal);height:100%}article+article i b{background:var(--amber)}
+summary{cursor:pointer;font-weight:650;margin:18px 0 10px}
+@media(max-width:670px){.tools,.flow{grid-template-columns:1fr 1fr;gap:8px}.flow article:last-child{grid-column:1/-1}main{padding-top:18px}td,th{font-size:13px;padding:7px 3px}span{font-size:12px}article{padding:10px}strong{font-size:20px}body{font-size:15px}}
+</style>
+<main>
+<header><small>CALE　/　549–552　·　QWEN4</small>
+<h1>38층을 거쳐야<br>답이 달라질까?</h1>
+<p>여섯 글자 중 한 글자를 묻는 같은 문제에서 지시 문구만 바꿉니다. 다른 문구로 계산한 중간 결과를 원래 계산에 넣고, 38층의 반응을 허용하거나 고정해서 비교합니다.</p></header>
+<div class="tools">
+<label>원래 끝 → 짝 글자<select id="letter"><option value="C">C → A</option><option value="A">A → C</option><option value="B">B → D</option><option value="D">D → B</option></select></label>
+<label>질문<select id="cue"><option value="last">마지막 글자</option><option value="first">첫 글자</option></select></label>
+<label>독립 목록<select id="group"><option value="1">묶음 1</option><option value="2">묶음 2</option></select></label>
+<label>원래 문구<select id="host"><option value="3">report Answer</option><option value="0">copy Reply</option></select></label>
+<label>읽는 방법<select id="route"><option value="PT">P와 T만 옮김</option><option value="live">뒷층 재계산</option><option value="P">P만 변경</option><option value="T">T만 변경</option><option value="joint">P·T와 MLP 재계산</option></select></label>
+<label>비교할 조건<select id="contrast"><option value="via">38층 반응 허용</option><option value="extra">앞쪽 교체 추가</option></select></label>
+</div>
+<p id="direction"></p>
+<div id="cards" class="flow" aria-live="polite"></div>
+<p id="meaning"></p>
+<section>
+<h2>1　어떤 조건에서 답이 바뀌나?</h2>
+<p>앞쪽은 31층 어텐션, 34층 후속 연산, 36층 어텐션입니다. 뒤쪽은 38층 어텐션과 후속 연산입니다. 층 번호는 0부터 시작합니다.</p>
+<table><caption id="caption"></caption><thead><tr><th>바꾼 위치</th><th>점수 차이</th><th>짝 1위</th><th>정답 1위</th><th>재현</th></tr></thead><tbody id="changes"></tbody></table>
+<p class="note">1위는 동점 제외 횟수입니다. 재현 열은 교체 전과 비교한 점수 차이의 변화입니다. 두 묶음에서 모두 대조를 넘고 반대로 옮기면 부호가 뒤집혀야 합니다. 미확인은 효과가 없다는 뜻이 아닙니다.</p>
+<details><summary>선택한 비교의 대조 크기와 검정 결과</summary>
+<p id="threshold" class="note"></p>
+<table><thead><tr><th>조건</th><th>최소 비율</th><th>최대 비율</th><th>최대 |cos|</th></tr></thead><tbody id="geometry"></tbody></table>
+<p class="note">실제 개입으로 변한 벡터를 단계별로 기록하고 직각으로 돌려서 각 대조군의 현재 위치에 더합니다. 반올림 뒤 변화량 비율 0.95~1.05, 절대 코사인 0.05 이하를 요구합니다. 38층 고정은 두 대조에도 똑같이 적용합니다.</p>
+</details>
+</section>
+<section>
+<h2>2　어느 신호가 전달되나?</h2>
+<p>원래 끝 글자와 짝 글자만 다른 두 목록 사이의 차이를 측정합니다. P는 0·2번 갈래의 한 방향이고 T는 3번 갈래 전체입니다. 100%는 목표 방향으로 필요한 만큼 움직였다는 뜻입니다. 다른 방향의 오차가 남을 수 있습니다.</p>
+<table><thead><tr><th>바꾼 위치</th><th>P 이동률</th><th>T 이동률</th><th>방향 재현</th></tr></thead><tbody id="signals"></tbody></table>
+</section>
+<section>
+<h2>3　마지막 MLP만 바꾸면?</h2>
+<p>위의 경로 비교와 별도입니다. 원래 문구에서 P와 T를 옮기고 39층 어텐션은 고정한 채 MLP 출력만 교체합니다. 고정 경쟁자는 교체 전 두 글자 밖에서 점수가 가장 높았던 토큰입니다.</p>
+<table><thead><tr><th>지표</th><th>교체 전</th><th>교체 후</th><th>두 묶음</th></tr></thead><tbody id="reader"></tbody></table>
+</section>
+</main>
+<script>
+const d=__RESULTS__;
+const el=id=>document.getElementById(id);
+const put=(id,s)=>el(id).innerHTML=s;
+const fmt=n=>(n>0?'+':'')+n.toFixed(2);
+const flag=n=>n>0?'증가':n<0?'감소':'미확인';
+const tr=(k,x,active=false)=>'<tr'+(active?' class="active"':'')+'><th scope="row">'+k+'</th>'+x.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+const names={early:'앞쪽 세 곳',cut:'앞쪽 교체<br>38층 고정',am:'뒤쪽 두 곳',all:'다섯 곳','31a':'31층 어텐션','34m':'34층 후속','36a':'36층 어텐션',a:'38층 어텐션',m:'38층 후속'};
+function render(){
+ const [c,q,g,h,r,k]=['letter','cue','group','host','route','contrast'].map(id=>el(id).value);
+ const peer={A:'C',C:'A',B:'D',D:'B'}[c],gap=c+' − '+peer;
+ const i=('AC'.includes(c)?0:16)+8*(g-1)+2*h+(q==='last'?1:0);
+ const f=d.frames[i+'.'+c],o=f.out,v=d.paired[c+'.'+q],both=d.panels[c+'.'+q+'.'+h];
+ const vote=(name,metric)=>v[name+'.'+r+'.'+metric]*(h==='3'?-1:1);
+ const [a,b]=k==='via'?['early','cut']:['all','am'];
+ const z=name=>o[name+'.actual.'+r];
+ const card=(title,name)=>{
+   const x=z(name);
+   return '<article><span>'+title+'</span><strong>'+fmt(x.gap)+'</strong><span>'+peer+' 단독 1위　'+x.peer+' / 96</span><i><b style="width:'+100*x.peer/96+'%"></b></i></article>';
+ };
+ const [value,plus,minus,lo,hi]=f.delta[k+'.'+r+'.gap'];
+ put('direction',d.words[h]+' → '+d.words[3-h]+'　·　'+gap+' 점수 차이가 양수면 '+c+'가 앞섭니다.');
+ put('cards',card(k==='via'?'38층 고정':'뒤쪽 두 곳만 교체',b)+card(k==='via'?'38층 반응 허용':'다섯 곳 모두 교체',a)+'<article><span>두 번째 − 첫 번째</span><strong>'+fmt(value)+'</strong><span>점수 차이 '+flag(vote(k,'gap'))+'　·　짝 1위 '+flag(vote(k,'peer'))+'</span></article>');
+ put('meaning',k==='via'?'앞쪽 세 곳의 교체는 같습니다. 38층이 원래 더한 값을 고정했을 때와 새로 계산했을 때를 비교합니다.':'38층에서 모두 다른 문구의 값을 더합니다. 앞쪽 세 곳까지 함께 바꿨을 때 추가 효과를 봅니다.');
+ put('threshold','점수 차이 변화의 95% 재표집 구간은 '+fmt(lo)+' ~ '+fmt(hi)+'입니다. 두 회전 대조의 평균은 '+fmt(plus)+', '+fmt(minus)+'입니다. 재현 판정에는 문항별 부호 검정을 사용합니다.');
+ put('caption',gap+' 평균과 96개 문항의 전체 어휘 1위');
+ const base=o[r==='live'?'host':r==='joint'?'joint':'PT'];
+ const terms=['early','cut','am','all','31a','34m','36a','a','m'];
+ put('changes',tr('교체 전',[fmt(base.gap),base.peer,base.strict,'기준'])+terms.map(s=>{
+    const x=z(s);
+    return tr(names[s],[fmt(x.gap),x.peer,x.strict,f.ok[s]?flag(vote(s,'gap')):'조건 미달'],[a,b].includes(s));
+ }).join(''));
+ put('signals',terms.map(s=>{
+    const yes=['P','T'].filter(j=>v[s+'.signal.'+j]>0);
+    return tr(names[s],[...f.toward[s].map(x=>(100*x).toFixed(1)+'%'),f.ok[s]?yes.join(' · ')||'미확인':'조건 미달'],[a,b].includes(s));
+ }).join(''));
+ put('geometry',[b,a].map(s=>{
+    const rows=Object.entries(f.geo).filter(([j])=>j.startsWith(s+'.')).map(x=>x[1]);
+    const vals=rows.every(x=>x.low>0)?[Math.min(...rows.map(x=>x.low)),Math.max(...rows.map(x=>x.high)),Math.max(...rows.map(x=>x.cos))].map(x=>x.toFixed(4)):['영벡터','보류','보류'];
+    return tr(names[s],vals);
+ }).join(''));
+ put('reader',[['peer',peer+' 단독 1위'],['partner',peer+' 점수'],['target',c+' 점수'],['rival','고정 경쟁자']].map(([s,title])=>tr(title,[...['PT','joint'].map(j=>s==='peer'?o[j][s]:fmt(o[j][s])),flag(both['m1.'+s])])).join(''));
+}
+for(const id of ['letter','cue','group','host','route','contrast'])el(id).addEventListener('change',render);
+render();
+</script>
+</html>

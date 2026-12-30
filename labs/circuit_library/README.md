@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 549–552](experiments/cale/PIVOT_BASIL.md) · [Reproduction](REPRODUCE.md#matched-path-controls). All 352 control geometries passed. Clamping layer 38 preserved the earlier projected score effect. Transplanting the paired signals from five exchanged sites raised strict A wins from 23/192 to 123/192. Live downstream computation without the paired transplant yielded 0/192.
+
 [Studies 545–548](experiments/cale/PIVOT_THYME.md) · [Local replay](REPRODUCE.md#live-paired-writes). Attention writes at layers 36 and 38 affected pair scores through distinct transferred signals. Changing the layer 39 MLP write after transfer raised strict A wins from 31/192 to 165/192 in the C-ending report Answer condition. Simultaneous interventions failed the matched-dose requirement.
 
 [Studies 541–544](experiments/cale/PIVOT_SORREL.md) · [Local replay](REPRODUCE.md#crossed-wording-sources). Changing only the source wording of two paired signals raised strict A wins from 34/192 to 122/192 on C-ending prompts. Each source shifted the pair score in both panels and directions. With both signals fixed, no sustained positive host effect survived. Removing the unique stream 0/2 output direction also changed 873 native winners.

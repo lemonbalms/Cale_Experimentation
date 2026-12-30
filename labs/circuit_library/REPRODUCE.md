@@ -2,6 +2,53 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Matched path controls
+
+[Studies 549–552](experiments/cale/PIVOT_BASIL.md) intervene on paired native writes and run the downstream layers again. Run in the private disposable environment of study 541 from the root of `labs/circuit_library`. Use the same packed experts PACKED and original checkpoint SOURCE. The 414 calibration is fixed. Keep the historical screen from 545 and the definitions in pivot_thyme.py. Run the 406 lattice reference as for 545. The raw 545 scores are unnecessary. Use a fresh OUT. The local per-item outputs are private.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_basil.py tests/test_cale_pivot_thyme_report.py
+```
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-549" "$OUT/private"
+python -m pytest -q tests/test_cale_pivot_basil_gpu.py tests/test_cale_pivot_thyme_gpu.py
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_basil_gpu "$OUT/pivot-549" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-basil.json"
+test ! -e "$dest/pivot-basil.html"
+mkdir -p "$dest/pivot-549"
+for j in 0 1 2; do
+  file="pivot-549/basil-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_basil_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-basil.json"
+python -m experiments.cale.pivot_basil_view > "$dest/pivot-basil.html"
+python -m pytest -q tests/test_cale_pivot_basil*.py
+node tests/test_cale_pivot_basil_view.cjs
+```
+
+[Study 549](experiments/cale/pivot_basil.py) adds a distractor from the other ending pair to positions 2–5 with balanced identities in every set of 24. Use two new 96-stem panels per ending pair. The words, cue switches, donor positions, readouts, exact tests and family thresholds follow [545](#live-paired-writes).
+
+At each exchange record the treatment change after rounding. Within each of four streams, sort by absolute value of the current treatment origin, take adjacent coordinates, rotate them through 90 degrees and undo the sort. Reuse the same displacement with opposite signs at the two controls' respective live origins. Recompute downstream layers for every branch. Inspect realized length ratios and cosines after rounding at every step. The cut clamps the net contributions of both layer 38 branches to the original values in all three variants.
+
+Compare early versus cut to test sensitivity to recomputing 38 after an upstream exchange. Compare all versus am to test the conditional effect of upstream changes with the late contributions fixed to donor values. Require both constituent paths to meet all gates. [The audit](tests/test_cale_pivot_basil_audit.py) verifies shared prefixes, recomputes each contribution and tests all 94,848 tails from unsorted worker rows. Node checks all 320 settings of the offline viewer.
+
 ## Live paired writes
 
 [Studies 545–548](experiments/cale/PIVOT_THYME.md) intervene on paired native writes and run the downstream layers again. Run in the private disposable environment of study 541 from the root of `labs/circuit_library`. Use the same packed experts PACKED and original checkpoint SOURCE. The 414 calibration is fixed. The registered trial uses the included aggregate screen and needs no 541 worker scores. Use a fresh OUT. The local per-item outputs are private.

@@ -190,16 +190,16 @@ def normalized(align):
     return out
 
 
-def main(root=p.ROOT):
-    jobs, meta = data.load(root)
-    weights = draws(p.SEED)
+def main(root=p.ROOT, *, plan=p, key="thyme", number=545, tokens=data.TOKENS):
+    jobs, meta = data.load(root, plan=plan, key=key, number=number, tokens=tokens)
+    weights = draws(plan.SEED)
     traces = {}
     checks = {}
     frames = {}
     count = 0
     for i in range(32):
         group = p.PANELS[i // 8]
-        baseline, geometry, sides, align = data.frame(jobs, i)
+        baseline, geometry, sides, align = data.frame(jobs, i, plan=plan)
         gates = gate(baseline, geometry)
         checks[i] = {
             "baseline": baseline,

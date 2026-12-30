@@ -73,7 +73,9 @@ def writes(trail, i, device):
     return {"a": increment(a, b), "m": increment(b, c)}
 
 
-def drive(layer, batch, state, depth, mode, variant, native, donor, log):
+def drive(
+    layer, batch, state, depth, mode, variant, native, donor, log, *, transform=None
+):
     """A write can be clamped, exchanged, or left open to recomputation."""
 
     def change(suffix, before, after):
@@ -82,8 +84,12 @@ def drive(layer, batch, state, depth, mode, variant, native, donor, log):
             return (before.double() + native[suffix]).to(after.dtype)
         if site not in p.PATHS[mode]:
             return after
-        changed = replace(before, after, donor[suffix], variant)
-        log.setdefault(site, {})[variant] = increment(after, changed)
+        moves = log.setdefault(site, {})
+        if transform is None:
+            changed = replace(before, after, donor[suffix], variant)
+        else:
+            changed = transform(before, after, donor[suffix], variant, moves)
+        moves[variant] = increment(after, changed)
         return changed
 
     last = []
@@ -102,7 +108,7 @@ def drive(layer, batch, state, depth, mode, variant, native, donor, log):
     return out, change("m", last[0], out[:, -1])
 
 
-def replay(layer, depth, slot, peer, pair):
+def replay(layer, depth, slot, peer, pair, *, transform=None):
     saved = layer.mlp.experts
     layer.mlp.experts = prior.w.prior.ReusePrefix(saved)
     try:
@@ -126,7 +132,16 @@ def replay(layer, depth, slot, peer, pair):
                 if key in slot["active"]:
                     x[:, -1] = slot["active"][key]
                 out, y = drive(
-                    layer, batch, x, depth, mode, variant, native, donor, local
+                    layer,
+                    batch,
+                    x,
+                    depth,
+                    mode,
+                    variant,
+                    native,
+                    donor,
+                    local,
+                    transform=transform,
                 )
                 check(out[:, :-1].equal(clean[:, :-1]), "unchanged prefix")
                 updated[key] = y.contiguous().cpu()
@@ -301,12 +316,23 @@ def finish(layer, lm, head, slot, peer, h, pair, vector):
 
 
 @torch.inference_mode()
-def run(dest, packed, source, folder, job):
-    path = dest / f"thyme-{job}.json"
+def run(
+    dest,
+    packed,
+    source,
+    folder,
+    job,
+    *,
+    plan=p,
+    name="thyme",
+    number=545,
+    transform=None,
+):
+    path = dest / f"{name}-{job}.json"
     check(
-        dest.name == "pivot-545"
+        dest.name == f"pivot-{number}"
         and not path.exists()
-        and p.spec() == preflight.read(p.ROOT / "pivot-thyme-inputs.json"),
+        and plan.spec() == preflight.read(plan.ROOT / f"pivot-{name}-inputs.json"),
         "frozen split",
     )
     counters = [[0, 0, 0] for _ in range(39)]
@@ -338,7 +364,7 @@ def run(dest, packed, source, folder, job):
         )
         if 31 <= i < 39:
             for j in (0, 1, 6, 7):
-                replay(layer, i, chunk[j], chunk[j ^ 6], pair)
+                replay(layer, i, chunk[j], chunk[j ^ 6], pair, transform=transform)
             if i == 38:
                 base.verify(layer)
         elif i == 39:
@@ -355,12 +381,12 @@ def run(dest, packed, source, folder, job):
             print("verified", n + 1, flush=True)
 
     def prompts(tok):
-        return base.encode(tok, job, p.pairs(), groups=4)
+        return base.encode(tok, job, plan.pairs(), groups=4)
 
     out = port.compute(packed, source, job, step, prompts=prompts)
     check(len(out["rows"]) == 32 and len(totals) == 8, "all panels")
     out.update(
-        spec=p.spec(), prior=p.PRIOR, fold=counters, events=totals, undo_layers=9
+        spec=plan.spec(), prior=plan.PRIOR, fold=counters, events=totals, undo_layers=9
     )
     full.atomic(path, json.dumps(out, separators=(",", ":"), allow_nan=False) + "\n")
     print("done", job, flush=True)

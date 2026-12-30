@@ -12,7 +12,7 @@ from experiments.cale.causal_stats import check
 h, g, base = prev.h, prev.g, prev.base
 
 
-def rotate(native, changed, ordered=True):
+def quarter_turn(native, changed, ordered=True):
     displacement = changed.float() - native.float()
     order = native.abs().argsort(dim=-1, stable=True) if ordered else None
     stacked = displacement.gather(-1, order) if ordered else displacement
@@ -21,6 +21,11 @@ def rotate(native, changed, ordered=True):
     if ordered:
         turns = torch.empty_like(turns).scatter_(-1, order, turns)
     check(torch.isfinite(turns).all(), "finite changes")
+    return turns
+
+
+def rotate(native, changed, ordered=True):
+    turns = quarter_turn(native, changed, ordered)
     return {
         "plus": (native.float() + turns).to(native.dtype),
         "minus": (native.float() - turns).to(native.dtype),

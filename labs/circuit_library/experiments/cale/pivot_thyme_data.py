@@ -71,7 +71,7 @@ def validate(s, first, pair):
         )
 
 
-def load(root):
+def load(root, *, plan=p, key="thyme", number=545, tokens=TOKENS):
     hashes = {}
 
     def read(name):
@@ -81,21 +81,21 @@ def load(root):
 
     ref = read("pivot-lattice.json")
     check(
-        hashes["pivot-lattice.json"] == p.PRIOR
-        and read("pivot-thyme-inputs.json") == p.spec(),
+        hashes["pivot-lattice.json"] == plan.PRIOR
+        and read(f"pivot-{key}-inputs.json") == plan.spec(),
         "fixed plan",
     )
     jobs = []
     for j in range(3):
         src = f"pivot-406/lattice-{j}.json"
         old = read(src)
-        data = read(f"pivot-545/thyme-{j}.json")
+        data = read(f"pivot-{number}/{key}-{j}.json")
         check(
             hashes[src] == ref["hashes"][src]
             and data["job"] == j
-            and data["spec"] == p.spec()
-            and data["prior"] == p.PRIOR
-            and data["tokens"] == TOKENS[j]
+            and data["spec"] == plan.spec()
+            and data["prior"] == plan.PRIOR
+            and data["tokens"] == tokens[j]
             and data["source"] == old["source"]
             and data["weights"] == old["weights"]
             and data["undo_layers"] == 9
@@ -125,7 +125,7 @@ def load(root):
         for i, row in enumerate(data["rows"]):
             offset = i // 8 * 96
             words = [
-                w for pair in p.pairs()[offset + j : offset + 96 : 3] for w in pair
+                w for pair in plan.pairs()[offset + j : offset + 96 : 3] for w in pair
             ]
             first = np.asarray([ord(x[0]) - 33 for x in words])
             h = i % 8 // 2
@@ -161,8 +161,8 @@ def load(root):
         jobs.append(data)
     return jobs, {
         "hashes": hashes,
-        "spec": p.spec(),
-        "tokens": TOKENS,
+        "spec": plan.spec(),
+        "tokens": tokens,
         "fold": [job["fold"] for job in jobs],
     }
 
@@ -203,20 +203,20 @@ def measure(y, truth, end):
     )
 
 
-def frame(jobs, i):
+def frame(jobs, i, *, plan=p):
     rows = [j["rows"] for j in jobs]
     offset = i // 8 * 96
     truth = np.array(
         [
             [ord(w[-1 if i % 2 else 0]) - 33 for w in sorted(pair)]
-            for pair in p.pairs()[offset : offset + 96]
+            for pair in plan.pairs()[offset : offset + 96]
         ]
     )
     pair = p.PANELS[i // 8][:2]
     h = i % 8 // 2
     sides = [{}, {}]
     for k in sorted(inventory(h)):
-        raw = prev.prior.read(rows, i, "scores", k, plan=p)
+        raw = prev.prior.read(rows, i, "scores", k, plan=plan)
         for j, c in enumerate(pair):
             sides[j][k] = measure(raw[:, j], truth[:, j], ord(c) - 33)
     baseline = eligibility({"lead": np.stack([s["host"][:, 1] for s in sides], 1)})

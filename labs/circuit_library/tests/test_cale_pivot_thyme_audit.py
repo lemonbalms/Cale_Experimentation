@@ -10,10 +10,10 @@ from test_cale_pivot_lime_audit import blocks, rotation_passes, tail
 from experiments.cale import pivot_thyme as p
 
 
-def fetch(jobs, i, c):
+def fetch(jobs, i, c, *, plan=p):
     rows = []
     offset = i // 8 * 96
-    for j, pair in enumerate(p.pairs()[offset : offset + 96]):
+    for j, pair in enumerate(plan.pairs()[offset : offset + 96]):
         idx = 2 * (j // 3) + int(pair[0][-1] != c)
         assert pair[idx % 2][-1] == c
         rows.append((jobs[j % 3][i], idx, ord(c if i % 2 else pair[0][0]) - 33))
@@ -200,13 +200,17 @@ def audit_verdict(d):
     reason="requires measured outcomes",
 )
 def test_all_paired_interventions_against_unsorted_worker_outputs():
-    d = json.loads((p.ROOT / "pivot-thyme.json").read_bytes())
-    assert d["spec"] == p.spec()
+    verify(p, "thyme", 545)
+
+
+def verify(plan, key, number):
+    d = json.loads((plan.ROOT / f"pivot-{key}.json").read_bytes())
+    assert d["spec"] == plan.spec()
     jobs = []
     batches = []
     for j in range(3):
-        k = f"pivot-545/thyme-{j}.json"
-        buf = (p.ROOT / k).read_bytes()
+        k = f"pivot-{number}/{key}-{j}.json"
+        buf = (plan.ROOT / k).read_bytes()
         assert hashlib.sha256(buf).hexdigest() == d["hashes"][k]
         raw = json.loads(buf)
         assert raw["tokens"] == d["tokens"][j] and raw["spec"] == d["spec"]
@@ -223,7 +227,7 @@ def test_all_paired_interventions_against_unsorted_worker_outputs():
     for i in range(32):
         pair = "AC" if i < 16 else "BD"
         check = d["checks"][str(i)]
-        both = [fetch(jobs, i, c) for c in pair]
+        both = [fetch(jobs, i, c, plan=plan) for c in pair]
         eligible = blocks(
             [
                 [
