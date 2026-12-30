@@ -1,5 +1,9 @@
 # Circuit library · Qwen4
 
+[Studies 401–402](experiments/cale/PIVOT_TWIN.md) · [Explore 64 combinations](experiments/cale/pivot-twin.html) · [Reproduce](REPRODUCE.md#six-wording-paths-and-independent-pairs)
+
+Across two independent sets of 192 pairs, layer 38 head 5 contributed most to the wording effect on the score lost when swapping that head between list endings. On fresh pairs, transferring the length of the difference signal had a larger effect than transferring its direction in all eight comparisons. None established equivalence to transferring the full difference within ±0.05 logits. The full head transfer between wordings gained and lost three strict wins each.
+
 [Studies 399–400](experiments/cale/PIVOT_LEXEME.md) · [Explore the word and signal swaps](experiments/cale/pivot-lexeme.html) · [Reproduce](REPRODUCE.md#two-instruction-tokens-and-a-live-rerun)
 
 Crossing two instruction tokens separated a reply cue from the verb. On a fresh set of lists, a single direction in the first input block reproduced the block’s mean effect on the layer 38 gain gap within ±0.03. With subsequent computations rerun, transferring that direction changed strict correctness in zero of 768 last-item trials ending in J. These trials repeat the same 192 lists across four phrasings.

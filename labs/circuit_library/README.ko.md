@@ -1,5 +1,9 @@
 # 회로 도서관 실험
 
+[401~402번 실험](experiments/cale/PIVOT_TWIN.md) · [64가지 조합 비교](experiments/cale/pivot-twin.html) · [재현 절차](REPRODUCE.md#six-wording-paths-and-independent-pairs)
+
+두 문구에서 5번 헤드를 짝 목록과 바꿀 때 잃는 글자 간 점수를 비교했다. 192쌍씩 두 실험에서 문구에 따른 차이에 38층 5번 헤드의 값이 가장 크게 기여했다. 독립 문항의 여덟 비교에서 차이 신호의 길이를 옮긴 효과가 방향을 옮긴 효과보다 컸다. 길이만으로 차이 전체의 효과를 재현한다는 검정은 통과하지 못했다. 문구 사이에서 헤드를 옮겨 얻은 단독 정답과 잃은 단독 정답은 각 3회였다.
+
 [399~400번 실험](experiments/cale/PIVOT_LEXEME.md) · [단어와 신호 교체 비교](experiments/cale/pivot-lexeme.html) · [재현 절차](REPRODUCE.md#two-instruction-tokens-and-a-live-rerun)
 
 두 영어 단어를 각각 바꿔 38층 배율 차이의 원인을 추적했다. 새 목록에서 입력 첫 묶음의 한 방향만 옮겨도 그 묶음 전체가 미치는 평균 배율 효과를 ±0.03 안에서 재현했다. 이후 층을 다시 실행하자 J로 끝나는 마지막 글자 문항 768회에서 단독 정답 여부가 바뀐 사례는 없었다.
