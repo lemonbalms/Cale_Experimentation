@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[545~548번 서로 다른 두 신호의 작동 경로](experiments/cale/PIVOT_THYME.md) · [재현 절차](REPRODUCE.md#live-paired-writes). 36층과 38층 어텐션이 서로 다른 신호를 통해 점수 차이를 바꿨다. 39층 MLP의 출력을 바꾸자 어려웠던 C → A 조건에서 A 단독 1위가 31/192에서 165/192로 늘었다. 여러 곳을 함께 바꾼 비교는 대조 크기 불일치로 보류했다.
+
 [541~544번 문구 차이가 전달되는 경로](experiments/cale/PIVOT_SORREL.md) · [재현 절차](REPRODUCE.md#crossed-wording-sources). C → A에서 질문은 그대로 두고 두 신호의 출처만 바꾸면 A 단독 1위가 34/192에서 122/192로 늘었다. 두 신호의 출처가 각각 점수 차이를 바꿨다. 원래 문맥의 직접 영향은 마지막까지 재현되지 않았다. 0·2번 고유 출력 방향을 지우면 원본 1위도 873건 바뀌었다.
 
 [537~540번 끝 글자 선택과 3번 갈래](experiments/cale/PIVOT_WALNUT.md) · [재현 절차](REPRODUCE.md#conditional-residual-exchanges). 0·2번의 한 방향에 3번을 더하자 C → A의 네 조합 일치가 7/768에서 462/768로 증가했다. 점수 효과는 추가와 제거에서 재현됐다. report / Answer에서는 두 집단 모두 A 단독 선택이 15/96에 머물렀다. 3번의 예측 출력 방향을 제거하자 원본의 1위도 한 번 바뀌었다.

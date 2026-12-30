@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 545–548](experiments/cale/PIVOT_THYME.md) · [Local replay](REPRODUCE.md#live-paired-writes). Attention writes at layers 36 and 38 affected pair scores through distinct transferred signals. Changing the layer 39 MLP write after transfer raised strict A wins from 31/192 to 165/192 in the C-ending report Answer condition. Simultaneous interventions failed the matched-dose requirement.
+
 [Studies 541–544](experiments/cale/PIVOT_SORREL.md) · [Local replay](REPRODUCE.md#crossed-wording-sources). Changing only the source wording of two paired signals raised strict A wins from 34/192 to 122/192 on C-ending prompts. Each source shifted the pair score in both panels and directions. With both signals fixed, no sustained positive host effect survived. Removing the unique stream 0/2 output direction also changed 873 native winners.
 
 [Studies 537–540](experiments/cale/PIVOT_WALNUT.md) · [Local replay](REPRODUCE.md#conditional-residual-exchanges). Adding stream 3 to the 02 projection raised strict C-to-A four-way matches from 7 to 462 of 768. Score changes replicated in both directions. In the report / Answer wording only 15 of 96 skip-only prompts in each panel chose A. Removing the predicted stream 3 component of the output rows also changed one unshifted top token.

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cale 545–548 · 마지막 글자의 신호 경로</title>
+<style>
+:root{color-scheme:light;--ink:#122f37;--muted:#526267;--ok:#00614f;--neg:#9a3a25;--rule:#d5dcd9}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:var(--ink);font:16px/1.55 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:30px clamp(12px,4vw,42px) 48px}
+header{border-top:4px solid;padding:10px 0}small,th,label{font-size:14px;font-weight:600;color:var(--muted)}
+h1{font-size:clamp(29px,4vw,46px);letter-spacing:-.044em;line-height:1.23;margin:24px 0 8px}h2{font-size:21px;letter-spacing:-.03em;margin:25px 0 8px}
+p{margin:6px 0 12px;color:var(--muted)}.tools,.summary{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0}
+select{display:block;width:100%;padding:9px;margin-top:4px;background:white;border-radius:6px;border:1px solid #94a6a5;color:var(--ink);font:inherit}
+article{padding:14px;background:white;border-top:3px solid var(--ok)}
+article strong{display:block;font-size:23px}span{display:block;font-size:13px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+th:first-child{text-align:left}thead th{background:#e7eeea}tr.active{background:#fff}td b{font-size:17px}td .zero{color:var(--muted)}td .pos{color:var(--ok)}td .neg{color:var(--neg)}
+
+small{letter-spacing:.06em}
+tbody tr.focus{background:#e0efea}
+td{vertical-align:top}td b{display:block;line-height:1.3}
+i{display:flex;height:6px;background:#d9e1e0;margin:7px 0;border-radius:2px;overflow:hidden}
+i em{height:100%;background:#147d68}i em+em{background:#b95c36}
+.legend{font-size:13px;color:var(--muted)}.partner{color:var(--neg)}.answer{color:var(--ok)}
+h3{font-size:17px;margin:16px 0 6px}
+caption{text-align:left;font-size:14px;color:var(--muted);margin:.4em auto}
+@media(max-width:640px){.tools,.summary{grid-template-columns:1fr 1fr}.tools label:last-child,.summary article:first-child{grid-column:1/-1}td,th{padding:8px 3px;font-size:13px}span{font-size:12px}td b{font-size:14px}h2{font-size:19px}article strong{font-size:19px}body{font-size:15px}}
+
+
+.tools{grid-template-columns:1fr 1fr 1fr 1.5fr}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.flow article{padding:9px;min-width:0;border-color:#31576c}
+.flow article:nth-child(n+4){border-color:var(--neg)}
+.flow strong{font-size:19px}.flow span{font-size:12px}
+.flow b{display:block;font-size:14px}
+th:first-child{width:26%}td b{font-size:16px}
+summary{cursor:pointer;padding:12px 0;font-weight:600}
+section{padding:16px 0;border-top:1px solid var(--rule);margin-top:20px}
+section h2{margin:2px 0 10px}
+svg{width:100%;display:block}
+.plot{border:1px solid var(--rule);background:white}
+.panel{background:#17353f;color:white;padding:18px;border-radius:5px}
+.panel strong{display:block;font-size:25px;margin:6px auto}
+.panel span{color:#cee2e5;font-size:15px}
+.panel b{color:#9ee4cc}
+.legend{padding-top:8px}.measure{display:grid;grid-template-columns:1fr 2fr;gap:12px}
+@media(max-width:650px){.tools{grid-template-columns:1fr 1fr}.tools label:last-child{grid-column:auto}.flow{grid-template-columns:repeat(3,1fr)}.flow b{font-size:13px}.flow article{padding:7px}.panel strong{font-size:20px}td b{font-size:14px}.measure{grid-template-columns:1fr}.summary article:first-child{grid-column:1/-1}.panel span{font-size:13px}th:first-child{width:23%}}
+</style>
+<main>
+<header><small>CALE　/　545–548　·　QWEN4</small>
+<h1>문구가 달라지면<br>어디서 답이 바뀔까?</h1>
+<p>끝 글자만 다른 두 목록을 같은 문구로 묻습니다. 마지막 위치에서 두 목록의 상태 차이를 측정하고, 다른 문구의 계산을 한 단계씩 옮겨 봅니다.</p></header>
+<div class="tools">
+<label>원래 끝 → 짝 글자<select id="letter"><option value="C">C → A</option><option value="A">A → C</option><option value="B">B → D</option><option value="D">D → B</option></select></label>
+<label>묻는 위치<select id="cue"><option value="last">마지막</option><option value="first">첫 글자</option></select></label>
+<label>독립 목록<select id="group"><option value="1">묶음 1</option><option value="2">묶음 2</option></select></label>
+<label>원래 문구<select id="host"><option value="3">report Answer</option><option value="0">copy Reply</option></select></label>
+</div>
+<div id="headline" class="panel" aria-live="polite"></div>
+<section>
+<h2>1　문구 차이가 쌓이는 위치</h2>
+<p>0·2번 갈래의 한 방향(P)과 3번 갈래 전체(T)에서 문구가 만든 차이를 측정했습니다. 가로축은 층 번호, 세로축은 각 단계가 최종 차이에 더한 비율입니다.</p>
+<label>관측할 문구 조합<select id="edge"><option value="03">copy Reply ↔ report Answer</option><option value="01">copy Reply ↔ copy Answer</option><option value="02">copy Reply ↔ report Reply</option><option value="12">copy Answer ↔ report Reply</option><option value="13">copy Answer ↔ report Answer</option><option value="23">report Reply ↔ report Answer</option></select></label>
+<p class="legend"><b class="answer">━ P · 0번과 2번 방향</b>　<b class="partner">━ T · 3번 전체</b></p>
+<div class="plot" id="plot"></div>
+<div id="trace" class="flow"></div>
+<p class="legend">관측만 한 값입니다. 각 신호의 78단계를 더하면 100%입니다. 음수는 다른 단계가 만든 차이를 줄였다는 뜻입니다. 위의 문구 조합은 이 그래프와 표에만 적용됩니다.</p>
+<details><summary>78단계 모두 보기</summary><table><thead><tr><th>층 번호</th><th>단계</th><th>P</th><th>T</th></tr></thead><tbody id="all"></tbody></table></details>
+</section>
+<section>
+<h2>2　해당 단계의 계산을 바꾸면</h2>
+<p id="direction"></p>
+<div class="measure">
+<label>어디서 답을 읽나<select id="route">
+<option value="PT">P와 T만 옮김</option><option value="P">P만 변경</option><option value="T">T만 변경</option>
+<option value="joint">P·T와 MLP 재계산</option><option value="live">모든 뒷층 재계산</option>
+</select></label>
+<p class="legend">어텐션과 후속 연산이 마지막 위치에 더하는 값을 양쪽 목록에서 같이 교체합니다. 앞쪽은 31·34·36층 세 지점, 뒤쪽은 38층 두 지점입니다. 층 번호는 0부터 시작합니다.</p>
+</div>
+<table><caption id="scores"></caption><thead><tr><th>바꾼 위치</th><th>점수 차이</th><th>짝 1위</th><th>정답 1위</th><th>차이 재현</th></tr></thead><tbody id="changes"></tbody></table>
+<p class="legend">1위는 96개 중 동점을 제외한 횟수입니다. 마지막 열은 두 독립 목록에서 회전 대조를 넘고 반대로 바꿨을 때도 방향이 뒤집힌 점수 효과입니다. 미확인은 효과가 없다는 뜻이 아닙니다.</p>
+<p class="legend">여러 곳을 함께 바꾼 행은 회전 대조의 변화량이 기준을 벗어났습니다. 이 행의 숫자는 참고용입니다.</p>
+<h3>신호는 목표에 가까워졌나?</h3>
+<table><caption>각 칸은 목표 방향 이동률과 남은 거리입니다. 출발점에서 거리는 1, 목표에 정확히 도달하면 0입니다.</caption><thead><tr><th>바꾼 위치</th><th>P</th><th>T</th><th>방향 재현</th></tr></thead><tbody id="signals"></tbody></table>
+<p class="legend">이동률이 100%여도 다른 방향의 변화가 크면 거리가 남습니다. 방향 재현은 양방향 모두 목표 쪽으로 이동한 경우입니다.</p>
+</section>
+<section>
+<h2>3　마지막 MLP는 어떤 점수를 바꿨나?</h2>
+<p>원래 문구의 신호를 사용해 39층에서 어텐션은 고정했습니다. P와 T를 옮긴 상태에서 MLP가 더하는 값만 교체하기 전후를 비교합니다.</p>
+<table><thead><tr><th>평균 점수</th><th>교체 전</th><th>교체 후</th><th>변화</th><th>두 묶음</th></tr></thead><tbody id="reader"></tbody></table>
+<p class="legend">고정 경쟁자는 교체 전에 두 끝 글자를 제외하고 가장 앞선 토큰입니다. 실제 1위는 전체 어휘에서 판정합니다. 이 화면은 다음 한 토큰까지 측정합니다.</p>
+</section>
+</main>
+<script>
+const d=__RESULTS__;
+const el=k=>document.getElementById(k);
+const show=(k,s)=>el(k).innerHTML=s;
+const fmt=x=>(x>0?'+':'')+x.toFixed(2);
+const pct=x=>(x*100).toFixed(1)+'%';
+const tr=(k,values)=>'<tr><th scope="row">'+k+'</th>'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+const flag=z=>z>0?'증가':z<0?'감소':'미확인';
+const site=k=>k.endsWith('a')?'어텐션':'후속 연산';
+const point=k=>k.slice(0,-1)+'층 '+site(k);
+const sites=['31a','34m','36a','38a','38m'];
+const terms=[['31a',point('31a')],['34m',point('34m')],['36a',point('36a')],['a',point('38a')],['m',point('38m')],['early','앞쪽 세 곳'],['am','뒤쪽 두 곳'],['cut','앞쪽 교체<br>38층 고정'],['all','다섯 곳']];
+function graph(name,edge){
+ const z=d.traces[name][edge],max=Math.max(.12,...z.P.map(Math.abs),...z.T.map(Math.abs));
+ const line=(points,color)=>'<polyline stroke="'+color+'" fill="none" stroke-width="3" points="'+points.map((y,i)=>(73+8*i)+','+(164-y/max*128)).join(' ')+'"/>';
+ const txt=(x,y,s)=>'<text fill="#38525b" x="'+x+'" y="'+y+'" font-size="20">'+s+'</text>';
+ let svg='<svg role="img" aria-label="층별 기여율. 아래 표에 단계별 수치가 있습니다." viewBox="0 0 714 342">';
+ for(const i of [-1,0,1]){
+  let y=164-i*128;
+  svg+='<path stroke="#bccccc" d="M70 '+y+'h625"/>'+txt(4,y+6,(max*100*i).toFixed(0)+'%');
+ }
+ for(const i of [0,10,20,30,38])svg+=txt(60+i*16,328,i+'층');
+ show('plot',svg+line(z.P,'#147d68')+line(z.T,'#b95c36')+'</svg>');
+ show('trace',sites.map(k=>{
+  const j=d.steps.indexOf(k);
+  return '<article><strong>'+k.slice(0,-1)+'층</strong><span>'+site(k)+'</span><b class="answer">P　'+pct(z.P[j])+'</b><b class="partner">T　'+pct(z.T[j])+'</b></article>';
+ }).join(''));
+ show('all',d.steps.map((k,j)=>tr(k.slice(0,-1),[site(k),pct(z.P[j]),pct(z.T[j])])).join(''));
+}
+
+function render(){
+ const [c,cue,group,w,edge,route]=['letter','cue','group','host','edge','route'].map(id=>el(id).value);
+ const h=Number(w),pair='AC'.includes(c)?'AC':'BD',partner={A:'C',C:'A',B:'D',D:'B'}[c];
+ const i=(pair==='AC'?0:16)+8*(Number(group)-1)+2*h+(cue==='last'?1:0);
+ const frame=d.frames[i+'.'+c],v=frame.scores;
+ const result=d.paired[c+'.'+cue],both=d.panels[c+'.'+cue+'.'+h];
+ const before=v[route==='live'?'host':route==='joint'?'joint':'PT'],after=v['a.actual.'+route];
+ const dir=d.words[h]+' → '+d.words[3-h];
+ const gap=c+' − '+partner;
+ show('headline','<span>'+dir+'　·　38층 어텐션 교체</span><strong>'+partner+' 단독 1위　'+before.peer+' → '+after.peer+' / 96</strong><span>'+gap+'　'+fmt(before.gap)+' → '+fmt(after.gap)+'　·　'+el('route').value+'</span><span>위 숫자는 관측 횟수입니다. 점수 효과의 재현 여부는 2번 표에 표시합니다.</span>');
+ graph(pair+group+'.'+cue,edge);
+ show('direction','교체 방향은 '+dir+'입니다. 표의 점수 차이가 양수면 '+c+'가 '+partner+'보다 앞섭니다.');
+ show('scores',gap+'의 평균 변화와 전체 어휘에서의 단독 1위 횟수');
+ show('changes',tr('교체 전',[fmt(before.gap),before.peer,before.strict,'기준'])+terms.map(([key,title])=>{
+   const z=v[key+'.actual.'+route];
+   const change=result[key+'.'+route+'.gap']*(h===0?1:-1);
+   return tr(title,['<b>'+fmt(z.gap)+'</b><span>Δ '+fmt(z.gap-before.gap)+'</span>',z.peer,z.strict,frame.ok[key]?flag(change):'대조 미달']);
+ }).join(''));
+ show('signals',terms.map(([key,title])=>{
+   const part=k=>pct(frame.signals[key][k].toward[0])+'<span>거리 '+frame.signals[key][k].distance[0].toFixed(2)+'</span>';
+   const good=['P','T'].filter(k=>result[key+'.signal.'+k]>0);
+   return tr(title,[part('P'),part('T'),frame.ok[key]?(good.join(' · ')||'미확인'):'대조 미달']);
+ }).join(''));
+ show('reader',[['partner','짝 '+partner],['target','원래 끝 '+c],['rival','고정 경쟁자'],['other','짝 − 다른 최고점'],['gap',gap]].map(([key,title])=>{
+   return tr(title,[fmt(v.PT[key]),fmt(v.joint[key]),fmt(v.joint[key]-v.PT[key]),flag(both['m1.'+key])]);
+ }).join(''));
+}
+for(const key of ['letter','cue','group','host','edge','route'])el(key).addEventListener('change',render);
+render();
+</script>
+</html>

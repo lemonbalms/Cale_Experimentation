@@ -2,6 +2,64 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Live paired writes
+
+[Studies 545–548](experiments/cale/PIVOT_THYME.md) intervene on paired native writes and run the downstream layers again. Run in the private disposable environment of study 541 from the root of `labs/circuit_library`. Use the same packed experts PACKED and original checkpoint SOURCE. The 414 calibration is fixed. The registered trial uses the included aggregate screen and needs no 541 worker scores. Use a fresh OUT. The local per-item outputs are private.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_thyme.py tests/test_cale_pivot_thyme_report.py
+```
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-545" "$OUT/private"
+python -m pytest -q tests/test_cale_pivot_thyme_gpu.py
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_thyme_gpu "$OUT/pivot-545" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-thyme.json"
+test ! -e "$dest/pivot-thyme.html"
+mkdir -p "$dest/pivot-545"
+for j in 0 1 2; do
+  file="pivot-545/thyme-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_thyme_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-thyme.json"
+python -m experiments.cale.pivot_thyme_view > "$dest/pivot-thyme.html"
+python -m pytest -q tests/test_cale_pivot_thyme*.py
+node tests/test_cale_pivot_thyme_view.cjs
+```
+
+The [registered plan](experiments/cale/pivot_thyme.py) and [selection](experiments/cale/pivot-thyme-screen.json) pin the sites and item hashes. To regenerate the screen, use an empty private directory as SCREEN and run the three workers once on the old 541 AC1 split. Run these commands from the same code directory. Retain the included selection for the registered test, and compare the recomputed sites and the per-worker native digests.
+
+```sh
+SCREEN=$(mktemp -d)
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=0 python -um experiments.cale.pivot_thyme_screen_gpu "$SCREEN" "$PACKED" "$SOURCE" "$SCREEN" "$j"
+done
+python -m experiments.cale.pivot_thyme_screen "$SCREEN" > "$SCREEN/screen.json"
+diff experiments/cale/pivot-thyme-screen.json "$SCREEN/screen.json"
+```
+
+For each native word pair, subtract the last-position states and project on the 414 axis restricted to 0 and 2 (P) or retain all of stream 3 (T). Take the difference across wordings. Sum the dot product of each step increment with the final difference over stems, then divide by total squared final difference. Within each worker average the two shares. Maximize the weakest worker separately for attention and the post-attention branch. Both primary sites fell at layer 38. For the P-specific secondary analysis take the two leading attention sites and leading post-attention site by minimum worker P share. Freeze these decisions before the new prompts. The primary and secondary tests share one statistical budget.
+
+At the last position exchange the net contribution of each listed site between wordings 0 and 3. Apply the replacement to each member of the stem pair. Preserve the prefix, execute fresh attention and expert routing downstream and reinsert original increments to verify recovery. In the cut condition use native net increments for both branches at 38, leaving the upstream change in the residual. Compare early minus cut and all minus late within each item. Check the live answer, P and T separately with the other signal present, their joint bypass and the fresh MLP on top of that shifted bypass. For the two layer 39 write contrasts score the original ending, its partner, the best token outside the pair, the same fixed rival selected at PT, and full-vocabulary winners.
+
+Per ending and frame, compare each sign with zero and both absolute rotation effects by exact paired sign tests. Require p < 0.025 / 262144 and positive net votes in every consecutive 24 stems. Verify baseline and displacement gates as in study 541. Reject any path with a mismatched step and any derived effect with a rejected constituent. Require both panels and reversal across the two directions for a wording-dependent score effect. Positive movement toward the donor has the same sign in both directions. Paired movement is repeated across endings, so do not count them as independent. The 10,000 resamples retain entire stems. Check all 94,848 tails with the [independent audit](tests/test_cale_pivot_thyme_audit.py).
+
 ## Crossed wording sources
 
 [Studies 541–544](experiments/cale/PIVOT_SORREL.md) cross the host wording and the sources of two residual signals. Run in the private disposable environment of study 537 from the root of `labs/circuit_library`. Use the same packed experts PACKED and original checkpoint SOURCE. The 414 calibration is fixed. The registered trial needs no 537 worker scores. Use a fresh OUT. The paired output-row snapshots in OUT stay private and must be excluded from publication.
