@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404번에서 출력까지 · Cale 449–452</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5ef;color:#193637;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{width:min(1040px,100%);margin:auto;padding:24px 18px 54px}
+header,section,.filters{border-radius:16px;padding:20px 26px;margin-bottom:15px;background:white;border:1px solid #dde5dd}
+header{background:#113c3b;color:white;border:0;padding:28px}
+header small{color:#c3eecc;letter-spacing:1px}h1,h2,p{margin:0}h1{font-size:clamp(23px,4vw,35px);letter-spacing:-.03em;margin:6px 0}
+h2{font-size:21px;letter-spacing:-.02em;margin-bottom:6px}h2 span{font-size:15px;color:#087764;margin-right:10px}
+p{max-width:59em}header p{color:#d6e9e1}.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:15px 22px}
+label{font-size:14px;font-weight:650;min-width:0}select{display:block;width:100%;margin-top:3px;font:inherit;font-weight:500;border:1px solid #bbcec4;border-radius:7px;color:#123e39;background:#f6faf7;padding:9px 7px}
+select:focus-visible{outline:3px solid #c59335}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}table{border-collapse:collapse;text-align:right;width:100%;margin:14px 0;font-size:15px}
+th,td{padding:7px 8px;border-bottom:1px solid #e0e9e2}th{font-size:14px;color:#465f5d;background:#f5f8f5}th:first-child,td:first-child{text-align:left}
+.em{background:#e8f3ef}#chart svg{display:block;width:100%;max-height:265px}#chart{text-align:center;color:#446665;font-size:14px}
+.key{display:flex;gap:15px;justify-content:center}.green{color:#006959}.rust{color:#a34419}
+.note,footer{color:#486261;font-size:14px;margin:10px 0 0}.box{padding:12px 15px;background:#edf5ee;border-radius:9px;margin:10px 0;font-weight:560}
+.bars{margin-top:12px}.bar{display:grid;grid-template-columns:115px 1fr 72px;align-items:center;gap:10px;font-size:15px;line-height:2}
+.track{height:14px;border-radius:3px;background:linear-gradient(to right,#edf1ef 49.7%,#9daea9 49.7% 50.3%,#edf1ef 50.3%);position:relative}
+.track i{position:absolute;height:100%;border-radius:2px}.bar b{text-align:right}
+.bar i.pos{background:#087866}.bar i.neg{background:#b4572a}
+h3{font-size:15px;margin:12px 0 4px}a{color:#006758}footer{padding:4px 6px}
+@media(max-width:730px){main{padding:10px}.filters{grid-template-columns:1fr 1fr;padding:12px}.layout{grid-template-columns:100%;gap:0}section,header{padding:15px}body{font-size:15px}h2{font-size:18px}.bar{grid-template-columns:94px 1fr 55px;gap:6px;font-size:13px}th,td{font-size:13px;padding:6px 3px}#chart svg{max-height:220px}.note{font-size:13px}}
+
+#metric{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.card{background:#edf5ee;border-radius:10px;padding:12px 16px;font-size:15px}.card b{display:block;font-size:28px}
+.card small{color:#345d55;font-size:13px}
+#streams .bar{grid-template-columns:100px 1fr 76px}
+#pairs td,#decoder td{font-variant-numeric:tabular-nums}
+.keyline{display:flex;gap:16px;margin:8px 0;font-size:14px}
+@media(max-width:730px){.card{padding:9px 6px;font-size:12px}.card b{font-size:19px}.card small{font-size:11px}#metric{gap:5px}.keyline{font-size:12px}#streams .bar{grid-template-columns:80px 1fr 58px}#pairs td,#pairs th{font-size:12px}#pairs th{white-space:nowrap}select{font-size:13px;padding-left:5px}}
+</style>
+<main>
+<header><small>CALE　 /　 QWEN4-35B-A3B　 /　 449–452</small>
+<h1>404번은 어느 글자의 점수를 바꿀까?</h1>
+<p>마지막 글자만 다른 목록에서 38층 신호를 교환합니다. 404번 채널을 거친 신호가 네 갈래로 흐르고, 최종 혼합기를 통과해 글자별 점수에 반영되는 과정을 비교합니다.</p></header>
+<div class="filters">
+<label>끝 글자<select id="ending"><option value="C">C　일반</option><option value="A">A　일반</option><option value="C*">C　B·D 시작</option><option value="A*">A　B·D 시작</option><option>B</option><option>D</option></select></label>
+<label>404번 개입<select id="mode"><option value="natural">고정 → 반응</option><option value="fixed">+10 → −10</option></select></label>
+<label>질문 문구<select id="phrase"><option value="all">네 문구 전체</option><option>copy.Reply</option><option>copy.Answer</option><option>report.Reply</option><option>report.Answer</option></select></label>
+<label>경로별 비교 기준<select id="metricId"><option value="2">C−A 점수 차</option><option value="0">A 억제</option><option value="1">C 상승</option></select></label>
+</div>
+<div aria-live="polite">
+<section><h2><span>01</span>어느 점수가 변했나</h2><p id="caption"></p>
+<div id="metric"></div><p id="center" class="note"></p>
+<h3>신호를 가져올 목록의 끝 글자를 바꾸면</h3>
+<table><thead><tr><th>출처</th><th>ΔA</th><th>ΔB</th><th>ΔC</th><th>ΔD</th><th>정답 전 → 후</th></tr></thead><tbody id="pairs"></tbody></table>
+<p class="note" id="scope"></p></section>
+<section><h2><span>02</span>어느 갈래로 전달됐나</h2>
+<p id="setup"></p>
+<div class="layout"><div><h3>혼합기 전체를 다시 계산</h3><div class="bars" id="streams"></div>
+<p class="note">잔차의 네 갈래를 차례로 교체할 때마다 정규화와 게이트를 새로 계산합니다. 순서 24가지의 평균입니다.</p></div>
+<div><h3>정규화와 게이트까지 따로 교체</h3><div class="bars" id="parts"></div>
+<p class="note">네 갈래의 값과 정규화 계수, 게이트를 별개의 신호로 바꿉니다. 순서 720가지의 평균입니다.</p></div></div>
+<p class="box" id="recovery"></p>
+<p class="note">두 그래프는 같은 변화를 다르게 분해합니다. 각 막대의 길이는 두 그래프에서 같은 눈금입니다. 초록은 선택한 지표를 키우고 갈색은 줄입니다.</p></section>
+<section><h2><span>03</span>출력 가중치에서 이 방향을 제거하면</h2>
+<p>38층 404번의 출력 방향에 최종 혼합기의 학습된 정규화 배율을 적용했습니다. A와 C를 읽는 가중치에서 이 방향을 빼거나, 같은 거리만큼 직교 방향으로 옮겼습니다.</p>
+<table><thead><tr><th>개입한 출력 행</th><th>전체 경로</th><th>직접 전달</th></tr></thead><tbody id="decoder"></tbody></table>
+<p class="box" id="verdict"></p>
+<p class="note" id="retention"></p>
+<p class="note">표의 각 숫자는 같은 가중치 상태에서 404번 개입 후와 전의 차이입니다. 제거 판정은 원래 효과의 감소가 두 직교 대조보다 크고 가중치와 정답 보존 기준을 만족할 때 통과합니다.</p>
+</section></div>
+<footer>모든 점수 단위는 로짓입니다. 문구 네 개는 같은 96개 배경을 공유합니다. <a href="PIVOT_ASPEN.md">보고서와 한계</a> · <a href="pivot-aspen.json">전체 검정</a></footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const el=id=>document.getElementById(id),data=JSON.parse(el("data").textContent);
+const fmt=n=>n.toFixed(3).replace("-0.000","0.000").replace("-","−");
+const put=(id,v)=>{el(id).textContent=v};
+const titles=["A 억제","C 상승","C−A 점수 차"];
+const names={s0:"갈래 0",s1:"갈래 1",s2:"갈래 2",s3:"갈래 3",rms:"정규화",gate:"게이트"};
+const table=(row,on=false)=>'<tr'+(on?' class="em"':'')+'>'+row.map(v=>'<td>'+v+'</td>').join("")+'</tr>';
+function render(){
+ const end=el("ending").value,mode=el("mode").value,phrase=el("phrase").value,i=+el("metricId").value;
+ const rows=Object.values(data).filter(x=>x.truth===end&&(phrase==="all"||x.phrase===phrase));
+ const x=end[0],donor={A:"C",B:"D",C:"A",D:"B"}[x],n=rows.length;
+ const sum=f=>rows.reduce((a,x)=>a+Number(f(x[mode])),0),avg=f=>sum(f)/n,score=f=>fmt(avg(f));
+ const fraction=f=>sum(f)+"/"+n;
+ put("caption","끝이 "+x+"인 문항에 "+donor+"로 끝나는 목록의 신호를 옮겼습니다. "+(mode==="natural"?"404번 값을 교환 전으로 고정했다가 다시 반응하게 했습니다.":"404번 값을 +10에서 −10으로 바꿨습니다."));
+ const a=q=>q.pairs[donor][0];
+ const vs=[score(q=>a(q)[0]),score(q=>a(q)[2]),score(q=>q.pairs[donor][1])];
+ el("metric").innerHTML=["A 점수 변화","C 점수 변화","C−A 차이 변화"].map((label,j)=>'<div class="card">'+label+'<b>'+vs[j]+'</b><small>'+titles[j]+' '+fraction(q=>q.qual[j])+'</small></div>').join("");
+ put("center","E부터 Z까지 22개 글자의 평균 변화를 뺀 값은 A "+score(q=>-q.centered[0])+", C "+score(q=>q.centered[1])+"입니다. 분수는 방향과 대조 조건을 통과한 문구 수입니다.");
+ el("pairs").innerHTML=Object.keys(rows[0][mode].pairs).map(key=>table([key,...[0,1,2,3].map(j=>score(q=>q.pairs[key][0][j])),sum(q=>q.pairs[key][2])+" → "+sum(q=>q.pairs[key][3])],key===donor)).join("");
+ put("scope","표의 점수는 총 "+(96*n)+"회 평균입니다. 정답은 신호를 옮기기 전 "+x+"를 맞힌 "+rows.reduce((s,r)=>s+r.original,0)+"회 중의 횟수입니다. 강조한 행은 다른 두 구역에서 추적한 조건입니다. 다른 출처는 같은 방향을 적용한 범위 비교입니다.");
+ put("setup","선택한 지표는 "+titles[i]+"입니다. 39층이 더하는 신호는 404번을 바꾸기 전 값으로 고정하고, 직접 전달되는 잔차만 교체했습니다.");
+ const values=key=>Object.keys(rows[0][mode][key].values).map(k=>[k,avg(q=>q[key].values[k][i])]);
+ const max=Math.max(.001,...[...values("full"),...values("parts")].map(p=>Math.abs(p[1])));
+ function bars(id,label){
+ el(id).innerHTML=values(label).map(([k,v])=>{
+ const w=50*Math.abs(v)/max;return '<div class="bar"><span>'+names[k]+'</span><div class="track"><i class="'+(v<0?"neg":"pos")+'" style="left:'+(v<0?50-w:50)+'%;width:'+w+'%"></i></div><b>'+fmt(v)+'</b></div>'}).join("");
+ }
+ bars("streams","full");bars("parts","parts");
+ const risk=sum(q=>q.full.risk);
+ put("recovery",risk?"원래 "+x+"를 맞힌 뒤 개입 직전에 "+donor+"가 1위였던 "+risk+"회 중, 직접 경로만 바꿔 "+sum(q=>q.full.recovery)+"회가 "+x+"로 돌아왔습니다.":"원래 정답이 개입 직전에 "+donor+"로 바뀐 사례가 없어 복원 여부를 판단할 수 없습니다.");
+ el("decoder").innerHTML=Object.entries({untouched:"원래 가중치",A:"A 행 성분",C:"C 행 성분",joint:"두 행의 성분",plus:"직교 정방향",minus:"직교 역방향"}).map(([k,label])=>table([label,...["live","direct"].map(s=>score(q=>q[s].changes[k][i]))],k==="joint")).join("");
+ const kept=k=>rows.reduce((s,r)=>s+r.retained[k],0);
+ put("retention","신호 교환 전 "+x+"를 맞힌 "+rows.reduce((s,r)=>s+r.original,0)+"회 중 A 행만 편집하면 "+kept("A")+"회, C 행만 편집하면 "+kept("C")+"회, 두 행 모두 편집하면 "+kept("joint")+"회가 정답으로 남았습니다. 문구별 보존 기준은 95%입니다.");
+ put("verdict",titles[i]+" 효과의 감소 판정을 통과한 문구 수는 전체 경로 "+fraction(q=>q.live.qual[i])+", 직접 전달 "+fraction(q=>q.direct.qual[i])+"입니다.");
+}
+for(const id of ["ending","mode","phrase","metricId"])el(id).addEventListener("change",render);
+render();
+</script></html>
