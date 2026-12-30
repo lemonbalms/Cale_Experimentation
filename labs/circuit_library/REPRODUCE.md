@@ -2,6 +2,59 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Readout transport
+
+[Studies 509–512](experiments/cale/PIVOT_KIWI.md) ask how a change of one shared channel at layer 39 reaches a fixed letter contrast. Run these commands from `labs/circuit_library` with Python 3.12, NumPy, pytest, and Node for the optional viewer. The real forward runs additionally require PyTorch and the model environment from 505. The CPU fixtures inject large baseline offsets, a failed rotation on one wording and an interaction of three factors. The accelerator fixtures check the ideal forward write, reverse transfer and weights after reversal.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_kiwi.py tests/test_cale_pivot_kiwi_report.py tests/test_cale_pivot_kiwi_pipeline.py tests/test_cale_pivot_kiwi_balance.py tests/test_cale_pivot_kiwi_donors.py
+```
+
+Start with the same original SOURCE, packed experts PACKED, tokenizer and 406 reference used for 505. Rerun in a private disposable checkout. Keep individual measurements local. The offline viewer has no external assets.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-509" "$OUT/private"
+python -m pytest -q tests/test_cale_pivot_kiwi_gpu.py
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_kiwi_gpu "$OUT/pivot-509" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-kiwi.json"
+test ! -e "$dest/pivot-kiwi.html"
+mkdir -p "$dest/pivot-509"
+for j in 0 1 2; do
+  file="pivot-509/kiwi-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_kiwi_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-kiwi.json"
+python -m experiments.cale.pivot_kiwi_view > "$dest/pivot-kiwi.html"
+python -m pytest -q tests/test_cale_pivot_kiwi*.py
+node tests/test_cale_pivot_kiwi_view.cjs
+python -m experiments.cale.pivot_kiwi_balance > "$OUT/balance.json"
+python -m experiments.cale.pivot_kiwi_donors > "$OUT/donors.json"
+```
+
+Use the input manifest and readout plan frozen before the runs. The four panels have 96 stems each and two endings per stem. Require new middle, prefix and full unordered sets under the exclusions from 505 extended through 508. Suffixes can overlap older studies. Use all eight wording and cue settings per list. Exchange only incoming streams 0, 2 and 3 at the last token of layer 39, keeping attention fixed. On the host background replace just one shared product by its switched value, then restore the original. Test channels 129 and 116 separately on every prompt.
+
+For each arm read the full shared down-projection column and the matching C−A or D−B decoder row difference. At its own switched source, multiply the row difference elementwise by the four-stream mean of normalization weight (1 + parameter), inverse RMS times write gain, and final sigmoid gate multiplied together. Include the shared scalar gate. Check the inner product with the column times the product change against a direct FP64 write. Compare it to the actual frozen BF16 response including all rounding. On the raw-axis cut and last cue, require relative RMS error at most 0.20 and sign agreement at least 0.85 in both endings and both panels for 116. Score 129 in parallel. Use the eight partial products to allocate predicted changes over all six introduction orders. These are arithmetic summaries.
+
+Separately remove each component along the raw row difference, its correction by normalization alone or gate alone, the full direction, and the full direction borrowed from the next stem within worker at the same ending. Derive axes once on the unmodified switched source. Keep both endpoints on one detached weight matrix. Recompute a source for every change, including both orthogonal changes and both rotations of the residual displacement. Verify full column blocking, reversal and native logits. Compare original minus each cut and the five specified paired differences with their corresponding rotated-weight differences. Score the live, fixed and live minus fixed responses. Require all four wordings on both panels and all four blocks within each wording, as in 505. The independent test reconstructs all 184,320 one-sided comparisons and recalculates the raw prediction errors and allocations.
+
+The optional descriptive split keeps both endings and all phrasings of each stem together. The foreign condition links consecutive stems within a worker. Its intervals and sign counts are descriptive because adjacent examples share direction inputs. For an extra sensitivity check defined during computation before any interventions were read, split the cycle into alternating recipient positions. This keeps the 48 directed pairs in each pass disjoint. Require both passes separately, four blocks of 12, with the same thresholds on each channel’s matching letter contrast. The 4,608 extra one-sided checks fit within the original budget. The offline viewer tests 120 settings against the computed report.
+
 ## Bounded channel replay
 
 [Studies 505–508](experiments/cale/PIVOT_PEAR.md) test two layer 39 channel outputs at known positions on held-out AC and BD lists. Use Python 3.12, NumPy and pytest from `labs/circuit_library`. The CPU fixtures check both answer orientations, a deliberate single-wording failure, large baseline changes between weight variants and the separation of a letter preference from a response to the target.

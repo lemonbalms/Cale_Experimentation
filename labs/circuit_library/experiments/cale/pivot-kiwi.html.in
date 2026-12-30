@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>마지막 혼합기는 어떤 신호를 읽을까 · Cale 509–512</title>
+<style>
+:root{color-scheme:light;--ink:#112e36;--sub:#465d64;--rule:#cedbd8;--pos:#006f5f;--neg:#a0452b;--paper:#f5f6f1}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1100px;padding:32px clamp(14px,4vw,46px) 60px;margin:auto}
+header{border-top:4px solid;padding-top:12px}
+small,label,th{color:var(--sub);font-size:14px;font-weight:600}
+.top{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.045em;line-height:1.2;margin:24px 0 10px}
+h2{font-size:22px;letter-spacing:-.03em;margin:24px 0 8px}
+p{margin:7px 0 13px;color:var(--sub);max-width:850px}
+section{margin:26px 0;padding-top:1px;border-top:1px solid var(--rule)}
+.controls,.stats{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+select{display:block;width:100%;margin-top:4px;padding:10px;color:var(--ink);border-radius:6px;border:1px solid #9daead;font:inherit;background:white}
+:focus-visible{outline:3px solid #ce7026;outline-offset:3px}
+.stats{grid-template-columns:repeat(3,1fr);margin:12px 0}
+article{background:white;padding:13px 17px;border-top:3px solid #718789}
+article.exact{border-color:var(--pos)}
+article strong{display:block;font-size:clamp(20px,3vw,30px);letter-spacing:-.03em}
+article span{display:block;color:var(--sub);font-size:14px}
+#ids{color:var(--pos);font-weight:650;overflow-wrap:anywhere}
+table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:left;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}
+th:first-child{width:23%}
+th:last-child{width:17%}
+tbody th{color:var(--ink)}
+td span{display:block;font-size:12px;color:var(--sub)}
+b{color:var(--pos)}
+b.neg{color:var(--neg)}
+.track{position:relative;height:13px;background:linear-gradient(to right,#e1e8e5 49.7%,#849792 49.7%,#849792 50.3%,#e1e8e5 50.3%);margin:4px 0}
+.track i{position:absolute;top:2px;height:9px;background:var(--pos)}
+.track i.neg{background:var(--neg)}
+#note{border-left:3px solid var(--pos);padding-left:14px}
+details{margin-top:16px;color:var(--sub)}
+summary{cursor:pointer;color:var(--ink);font-weight:650}
+footer{font-size:14px;border-top:1px solid var(--rule);padding-top:14px;color:var(--sub)}
+@media(max-width:650px){
+ main{padding-top:16px}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats{grid-template-columns:1fr;gap:6px}article{padding:9px 12px}article strong{float:right;font-size:18px}article span{clear:both}
+ table,th,td,td span{font-size:12px}td,th{padding:7px 3px;overflow-wrap:anywhere}
+ th:first-child{width:19%}th:last-child{width:19%}h2{font-size:19px}p{font-size:14px}
+}
+
+
+.controls{grid-template-columns:repeat(5,minmax(0,1fr))}
+.intro{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:8px 0 16px}
+.intro span{padding:6px 10px;background:#e3ece7;border-radius:3px;font-size:14px;font-weight:550}
+.stats{grid-template-columns:1fr 1fr}
+@media(max-width:650px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:1fr}.intro span{font-size:12px}.intro{gap:4px}}
+</style>
+<main>
+<header><div class="top"><small>CALE　 /　 509 – 512</small><small>Qwen4-35B-A3B　·　39층 공유 전문가</small></div>
+<h1>혼합기가 읽는 방향을 바꾸면?</h1>
+<p>끝 글자만 다른 두 목록에서 채널 값 하나를 서로 바꾼 뒤 원래 값으로 되돌립니다. 이때 출력 가중치에서 어느 방향을 빼면 글자 사이의 점수 변화가 줄어드는지 살펴보세요.</p>
+<div class="intro"><span>채널 값 복원</span> → <span>출력 열</span> → <span>네 갈래 혼합</span> → <span>글자 점수</span></div></header>
+<div class="controls">
+<label>목록 끝 글자<select id="letter"><option value="BD">B와 D</option><option value="AC">A와 C</option></select></label>
+<label>공유 채널<select id="group"><option value="c116">116번</option><option value="c129">129번</option></select></label>
+<label>질문 위치<select id="cue"><option value="last">마지막 글자</option><option value="first">첫 글자</option></select></label>
+<label>혼합 방식<select id="stage"><option value="live">실제 응답</option><option value="frozen">배율·게이트 고정</option><option value="update">실제 − 고정</option></select></label>
+<label>측정값<select id="metric"><option value="db">D − B</option><option value="ca">C − A</option><option value="margin">정답 여유</option><option value="fixed">경쟁 글자 고정</option><option value="win">단독 정답률</option></select></label>
+</div>
+<p id="note" aria-live="polite"></p>
+<h2>방향을 제거한 뒤 남은 반응</h2>
+<p>왼쪽과 오른쪽 수치는 각각 독립 집단 1과 2의 평균입니다. 막대는 두 평균의 중간값이며 가운데가 0입니다. 각 집단은 96개 목록을 네 가지로 질문했습니다.</p>
+<table><thead id="head"></thead><tbody id="rows"></tbody></table>
+<details><summary>각 방향의 의미와 판정 기준</summary><p>어휘 방향은 출력 글자 두 개의 가중치 차이입니다. 정적 보정은 학습된 정규화 가중치를, 게이트 보정은 입력에 따라 달라지는 마지막 게이트만 반영합니다. 전체 보정은 네 갈래별 쓰기 배율과 역 RMS도 반영합니다. 다른 목록은 같은 끝 글자와 같은 질문에서 가져온 전체 보정입니다.</p><p>재현 표시는 각 끝 글자에서 두 집단의 모든 질문이 0과 양쪽 회전 대조를 넘고 보정 기준을 만족했음을 뜻합니다. ‘미통과’에는 대조가 적합하지 않았던 경우도 포함됩니다. 미통과만으로 차이가 없다고 결론 내릴 수 없습니다.</p></details>
+<section><h2>두 조건을 직접 빼면</h2>
+<p>같은 목록에서 앞 조건의 반응에서 뒤 조건의 반응을 뺐습니다. 여기서는 가중치를 같은 길이로 돌린 두 대조와 비교합니다.</p>
+<table><thead id="compare"></thead><tbody id="terms"></tbody></table></section>
+<section><h2>어휘 방향 제거 뒤의 예측 검산</h2><p id="focus"></p><div class="stats" id="stats"></div>
+<p>각 카드에서 집단 1과 2를 따로 판정합니다. 측정값 대비 오차의 RMS 비율이 20% 이하이고 방향 일치율이 85% 이상이어야 통과합니다. 측정값이 모두 0이면 판정하지 않습니다.</p></section>
+<footer>한 채널의 출력 개입으로 확인한 범위입니다. 모델이 정답 위치를 찾는 방식이나 일반적인 지능의 위치는 아직 더 검증해야 합니다.</footer>
+</main>
+<script>
+const data=__DATA__;
+const $=k=>document.getElementById(k);
+const direct={original:"제거 전",raw:"어휘 방향",static:"정적 보정",gate:"게이트 보정",local:"전체 보정",foreign:"다른 목록"};
+const pairs={original_vs_raw:"제거 전 − 어휘",raw_vs_static:"어휘 − 정적",raw_vs_gate:"어휘 − 게이트",static_vs_local:"정적 − 전체",gate_vs_local:"게이트 − 전체",foreign_vs_local:"다른 목록 − 전체"};
+const settings=["letter","group","cue","stage","metric"];
+const pct=n=>n===null?"측정 불가":(n*100).toFixed(1)+"%";
+function draw(){
+ const [pair,g,cue,stage,m]=settings.map(k=>$(k).value);
+ const tag=c=>[c,cue,g].join(".");
+ const panels=(c,fn)=>[1,2].map(n=>fn(pair+n+"."+tag(c)));
+ const metric=g==="c116"?"D − B":"C − A";
+ const fmt=x=>Math.abs(x)<.0005?"0.000":(x>0?"+":"")+x.toFixed(3);
+ const nums=(c,k)=>panels(c,t=>data.intervals[t][k+"_"+stage+"."+m][0]*(m==="win"?100:1));
+ const keys=[...Object.keys(direct),...Object.keys(pairs)];
+ const max=Math.max(.001,...[...pair].flatMap(c=>keys.flatMap(k=>nums(c,k).map(Math.abs))));
+ $("note").textContent=(cue==="last"?"끝 글자가 정답입니다. ":"첫 글자가 정답이고 끝 글자만 다릅니다. ")+(m==="win"?"단위는 %p입니다. ":m==="db"?"양수면 D 쪽, 음수면 B 쪽으로 이동합니다. ":m==="ca"?"양수면 C 쪽, 음수면 A 쪽으로 이동합니다. ":"양수면 정답에 유리합니다. ")+"이 채널에서 제거할 방향의 기준은 "+metric+"입니다.";
+ const head=title=>"<tr><th>"+title+"</th>"+[...pair].map(c=>"<th>끝 "+c+"</th>").join("")+"<th>재현</th></tr>";
+ $("head").innerHTML=head("제거 방향");
+ $("compare").innerHTML=head("차이");
+ function row([k,name]){
+   const signs=[];
+   const cells=[...pair].map(c=>{
+     const key=k+"_"+stage, rep=data.repeated[tag(c)][m], a=nums(c,k);
+     if(rep.pos.includes(key))signs.push(c+" +");
+     if(rep.neg.includes(key))signs.push(c+" −");
+     const dx=25*(a[0]+a[1])/max;
+     return '<td>'+a.map(fmt).join(" / ")+'<div class="track"><i class="'+(dx<0?"neg":"")+'" style="left:'+(50+Math.min(0,dx))+'%;width:'+Math.abs(dx)+'%"></i></div><span>대조 적합 '+data.valid[tag(c)][key]+'/8</span></td>';
+   }).join("");
+   return '<tr><th scope="row">'+name+'</th>'+cells+'<td>'+(signs.length?'<b>'+signs.join("<br>")+"</b>":"미통과")+'</td></tr>';
+ }
+ $("rows").innerHTML=Object.entries(direct).map(row).join("");
+ $("terms").innerHTML=Object.entries(pairs).map(row).join("");
+ $("focus").textContent="아래는 "+g.slice(1)+"번의 "+metric+" 점수 차이와 고정 혼합 조건만 사용합니다. 현재 선택한 목록과 질문에 대해 예측과 실제 측정을 비교합니다.";
+ $("stats").innerHTML=[...pair].map(c=>{
+   const values=panels(c,t=>data.predictions[t].raw.frozen);
+   const view=f=>values.map(f).join(" / ");
+   return '<article class="'+(values.every(v=>v.pass)?"exact":"")+'"><small>끝 '+c+'　·　'+view(v=>v.relative===null?"판정 보류":v.pass?"통과":"미통과")+'</small><strong>'+view(v=>fmt(v.mean))+'</strong><span>예측 '+view(v=>fmt(v.estimate))+'</span><span>상대 오차 '+view(v=>pct(v.relative))+'</span><span>방향 일치 '+view(v=>pct(v.sign))+'</span></article>';
+ }).join("");
+}
+settings.forEach(k=>$(k).addEventListener("change",draw));
+draw();
+</script>
+</html>
