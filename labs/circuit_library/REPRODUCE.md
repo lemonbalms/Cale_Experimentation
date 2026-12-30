@@ -2,6 +2,68 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## From attention to the final gate
+
+[Studies 384–387](experiments/cale/PIVOT_FERRY.md) follow the activated gate at input 241 of the last shared expert. Study 384 tests a specific head pair. The survey in 385 uses the same prompts. Study 386 tests the selected site on new stems. Its source control misses the angle criterion. Study 387 tests alternative controls on exactly the same items. Start in `labs/circuit_library` with the [CPU requirements](README.md) and Node.js. The first block reconstructs the results from the scores and scalar summaries. It does not check the hidden-state equalities that require the model.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+for name in ferry ledger port turn; do
+  python -m "experiments.cale.pivot_${name}" > "$OUT/pivot-$name-inputs.json"
+  python -m "experiments.cale.pivot_${name}_report" > "$OUT/pivot-$name.json"
+  for suffix in -inputs.json .json; do
+    cmp "$OUT/pivot-$name$suffix" "experiments/cale/pivot-$name$suffix"
+  done
+done
+for name in ferry port; do
+  python -m "experiments.cale.pivot_${name}_view" > "$OUT/pivot-$name.html"
+  cmp "$OUT/pivot-$name.html" "experiments/cale/pivot-$name.html"
+  node "tests/test_cale_pivot_${name}_view.cjs"
+done
+python -m pytest -q tests/test_cale_pivot_ferry*.py tests/test_cale_pivot_ledger*.py tests/test_cale_pivot_port*.py tests/test_cale_pivot_turn*.py tests/test_cale_trio.py
+```
+
+For a new GPU run use a separate clean checkout with the same packed model, original source checkpoint and one visible CUDA device as in 383. The following procedure isolates all generated scores in a new directory. Use the complete checkpoint for the routed experts. The PLE write at zero-based layer 1 must be included. The 386 code checks that the prespecified rule still selects layer 38 attention. Stop and investigate any change in that selection.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/unused"
+for name in ferry ledger port turn; do
+  cp "experiments/cale/pivot-$name-inputs.json" "$OUT/"
+done
+python - "$OUT" "$PACKED" "$SOURCE" <<'PY'
+import json, subprocess, sys
+from pathlib import Path
+from importlib import import_module
+root, packed, source = map(Path, sys.argv[1:])
+for i, name in enumerate(("ferry","ledger","port","turn"),384):
+    ident = "experiments.cale.pivot_" + name
+    dest = root / f"pivot-{i}"
+    dest.mkdir()
+    for j in range(3):
+        code = """
+import importlib, sys, torch
+from pathlib import Path
+module = importlib.import_module(sys.argv[1])
+module.p.ROOT = Path(sys.argv[2])
+if sys.argv[1].endswith('turn_gpu'):
+    module.p.port.ROOT = module.p.ROOT
+torch.set_num_threads(2)
+module.run(*map(Path,sys.argv[3:7]),int(sys.argv[7]))
+"""
+        subprocess.run([sys.executable,"-c",code,ident+"_gpu",root,dest,packed,source,root/"unused",str(j)],check=True)
+    out = root / f"pivot-{name}.json"
+    report = import_module(ident+"_report").main(root)
+    with out.open("x") as fp:
+        print(json.dumps(report, indent=2, allow_nan=False), file=fp)
+    print(name, "published match", out.read_bytes()==(Path("experiments/cale")/out.name).read_bytes())
+PY
+```
+
 ## A prospective test of channel 241
 
 [Study 383](experiments/cale/PIVOT_QUILL.md) follows up the concentration of errors on J in study 381. Use the independent J/K sets only. Keep all losses, ties and gains separate. The sign comparisons test transitions. The margin tests evaluate score differences.

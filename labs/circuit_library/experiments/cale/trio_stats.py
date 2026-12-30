@@ -13,7 +13,7 @@ DENOM = 40 * p.FAMILY
 def exact_lower(values, *, denom=DENOM, strata=4):
     """Convolve each stratum's empirical integer support 24 times."""
     check(
-        strata in (1, 4)
+        strata in (1, 3, 4)
         and len(values) == 24 * strata
         and np.array_equal(values, np.rint(values)),
         "discrete units",
@@ -39,7 +39,9 @@ def exact_lower(values, *, denom=DENOM, strata=4):
 
 def continuous_lower(a, seed, n=p.DRAWS, *, denom=DENOM, strata=4):
     units = 24 * strata
-    check(strata in (1, 4) and a.shape[0] == units and n >= denom, "continuous draws")
+    check(
+        strata in (1, 3, 4) and a.shape[0] == units and n >= denom, "continuous draws"
+    )
     rng = np.random.default_rng(seed)
     # Order statistic ceil(q*n), with no interpolation. Keep only the bottom tail.
     count = (n + denom - 1) // denom
@@ -57,7 +59,7 @@ def continuous_lower(a, seed, n=p.DRAWS, *, denom=DENOM, strata=4):
 
 
 def evaluate(terms, *, family=p.FAMILY, strata=4):
-    check(type(strata) is int and strata in (1, 4), "strata")
+    check(type(strata) is int and strata in (1, 3, 4), "strata")
     units = 24 * strata
     check(
         type(family) is int and family >= p.FAMILY and 0 < len(terms) <= family // 2,

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>두 헤드에서 한 게이트까지 · Cale</title>
+<style>@@STYLE@@
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;margin-top:20px}
+.flow article{border:1px solid var(--line);padding:16px;border-radius:9px;background:#f6f8f5}
+.flow article:nth-child(3){color:white;background:var(--blue)}
+.flow b{font-size:22px;display:block;font-variant-numeric:tabular-nums}
+.flow span{font-size:13px}
+.rail{border-radius:3px}
+#message{background:var(--paper);padding:12px;font-size:15px;border-radius:6px}
+@media(max-width:650px){.flow{grid-template-columns:1fr;gap:3px}.flow article{padding:10px 16px}.flow i{transform:rotate(90deg);justify-self:center}.flow b{font-size:19px}}
+</style>
+<main>
+<header>
+<div class="cap">CALE &nbsp; / &nbsp; QWEN4 &nbsp; / &nbsp; 384</div>
+<h1>두 헤드에서 한 게이트까지</h1>
+<p>앞의 네 글자가 같고 끝만 다른 두 목록입니다. 34층에서 짝 문항의 두 헤드를 가져오면 39층의 241번 게이트를 통해 답이 얼마나 달라질까요?</p>
+<nav><a href="pivot-port.html">38층 경로와 80개 출력 지도</a><a href="PIVOT_FERRY.md">검증 보고서</a><a href="pivot-duet.html">앞선 J·K 실험</a></nav>
+</header>
+<section>
+<div class="cap">01 &nbsp; / &nbsp; 한 문항에서 확인하기</div>
+<h2 id="title"></h2>
+<div class="pickers">
+<label>두 목록<select id="stem"></select></label>
+<label>대상<select id="side"><option value="0">J로 끝남</option><option value="1">짝 글자로 끝남</option></select></label>
+<label>지시문<select id="cue"><option value="last">마지막 · 기본</option><option value="paraphrase" selected>마지막 · 다른 표현</option><option value="first">처음</option></select></label>
+<label>34층 헤드<select id="source"><option value="pair">18·19번</option><option value="other">28·29번 대조</option></select></label>
+</div>
+<div class="flow" id="flow"></div>
+<p class="hint">각 칸은 단독 1위와 정답 여유입니다. 정답에서 가장 강한 경쟁자의 점수를 뺀 값이 양수이면 정답입니다. 동점은 제외합니다.</p>
+<div class="cols">
+<div>
+<h3>원래 계산에 변화만 옮기기</h3>
+<p class="hint">34층은 그대로 두고 교환 뒤 얻은 값을 39층에 넣습니다.</p>
+<table><thead><tr><th>가져온 값</th><th>1위</th><th>여유</th><th>원본 대비</th></tr></thead><tbody id="insert"></tbody></table>
+</div>
+<div>
+<h3>교환 후 한 부분만 복원하기</h3>
+<p class="hint">34층을 바꾼 채 39층에서 원래 값만 돌려놓습니다.</p>
+<table><thead><tr><th>돌려놓은 값</th><th>1위</th><th>여유</th><th>교환 대비</th></tr></thead><tbody id="repair"></tbody></table>
+</div>
+</div>
+<p class="hint">상향 값은 게이트와 곱해지는 입력입니다. 방향 대조는 게이트가 바꾼 공유 출력의 이동 길이를 유지하고 일부 성분의 부호를 반전합니다.</p>
+</section>
+<section>
+<div class="cap">02 &nbsp; / &nbsp; 같은 조건의 목록 96개</div>
+<h2 id="group"></h2>
+<div class="cols">
+<div><h3>평균 정답 여유의 변화</h3>
+<div id="bars"></div>
+<p class="hint">왼쪽은 감소, 오른쪽은 증가입니다. 복원은 헤드 교환 직후와 비교하고 나머지는 원본과 비교합니다. 막대의 축은 선택할 때마다 달라집니다.</p></div>
+<div><h3>단독 정답 수와 전환</h3>
+<table><thead><tr><th>개입</th><th>정답</th><th>잃음</th><th>얻음</th></tr></thead><tbody id="totals"></tbody></table></div>
+</div>
+<p id="message"></p>
+</section>
+<footer>짝 목록 192쌍 · 지시문 3종 · 첫 응답 토큰 1,152개 · 오프라인 검산</footer>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+const $=id=>document.getElementById(id),d=JSON.parse($("data").textContent);
+const stems=Object.keys(d.rows).sort();
+$("stem").innerHTML=stems.map(s=>'<option value="'+s+'">'+s+'J · '+s+d.rows[s].panel[1]+'</option>').join("");
+$("stem").value=stems[0];
+const fmt=x=>(x>0?"+":"")+x.toFixed(3),winner=n=>n<0?"동점":n>=32&&n<58?String.fromCharCode(n+33):"#"+n;
+const types={gate:"241 게이트",up:"241 상향 값",both:"241 두 값",gate186:"186 게이트",mirror:"방향 대조"};
+function draw(){
+ const s=$("stem").value,b=d.rows[s],f=$("cue").value,a=$("source").value,j=+$("side").value,l=b.panel[j],w=s+l;
+ const m=d.summary.groups[b.panel][f],o=m.endings[l].outcomes;
+ const read=k=>b[f+l][d.arms.indexOf(k)],insert=a+".insert.",repair=a+".repair.";
+ $("title").textContent=w+"  ←  "+s+b.panel[1-j]+"　정답 "+(f==="first"?w[0]:l);
+ const card=(k,label)=>'<article><span>'+label+'</span><b>'+winner(read(k)[0])+'　'+fmt(read(k)[1])+'</b></article>';
+ $("flow").innerHTML=[card("clean","원본"),card(a,"34층 헤드 교환"),card(repair+"gate","39층 게이트만 복원")].join('<i aria-hidden="true">→</i>');
+ for(const mode of ["insert","repair"]){
+  const base=read(mode==="insert"?"clean":a)[1];
+  $(mode).innerHTML=Object.keys(types).map(k=>{
+   const [t,v]=read(a+"."+mode+"."+k);
+   return '<tr'+(k==="gate"?' class="highlight"':'')+'><td>'+types[k]+'</td><td>'+winner(t)+'</td><td>'+fmt(v)+'</td><td>'+fmt(v-base)+'</td></tr>';
+  }).join("");
+ }
+ $("group").textContent=b.panel[0]+" · "+b.panel[1]+" 묶음에서 "+l+"로 끝나는 경우";
+ const arms=[["헤드 교환",a],["게이트 이식",insert+"gate"],["상향 값 이식",insert+"up"],["두 값 이식",insert+"both"],["게이트 복원",repair+"gate"],["상향 값 복원",repair+"up"],["두 값 복원",repair+"both"]];
+ const scale=Math.max(.001,...arms.map(([,k])=>Math.abs(o[k].lead_shift)));
+ $("bars").innerHTML=arms.map(([name,k])=>{
+  const x=o[k].lead_shift,t=50*Math.abs(x)/scale;
+  return '<div class="row"><span>'+name+'</span><div class="rail"><i style="background:var('+(x<0?"--red":"--teal")+');width:'+t+'%;left:'+(x<0?50-t:50)+'%"></i></div><b>'+fmt(x)+'</b></div>';
+ }).join("");
+ $("totals").innerHTML=[["원본","clean"],...arms,["교환 취소","undo"]].map(([name,k])=>'<tr><td>'+name+'</td><td>'+o[k].wins+'</td><td>'+o[k].lost+'</td><td>'+o[k].gained+'</td></tr>').join("");
+ $("message").textContent=(f==="first"||j||a==="other")?"이 선택은 지시문·짝 글자·다른 헤드의 영향을 살펴보는 대조입니다.":("이 묶음과 지시문에서 점수 경로 기준 "+(m.verdict.path?"통과":"미통과")+" · 단독 정답의 게이트 복원 기준 "+(m.verdict.strict_repair?"통과":"미통과")+". 전체 재현 여부는 두 묶음과 두 표현을 함께 판정합니다.");
+}
+for(const id of ["stem","cue","side","source"])$(id).onchange=draw;
+draw();
+</script>
+</html>

@@ -1,0 +1,13 @@
+{
+  "plan": "f995daf3d6bfe95b5e6c890ed28f9c1c37e0d8a2e9ec3f3c5740189c1d996bf8",
+  "prior": {
+    "plan": "2a4de5bda5eb8ed5a0ac5f54a22701d96ee1bd129b2ef5e25c4683844f66f17c",
+    "index": "0e83dee470bca51ebfd44394ac57cd7136e3ce497660af7c47c171348242e947",
+    "rows": "8ccdd7608c0fcb2e5ad180d1743462c264d7546a2a9b503be67c51521836d9bb",
+    "layouts": [
+      "8d9084c2d2deac824e7e55d3bcb3acdcf29402dcb1422459bc4b48c0c08ce89c",
+      "3e5c8cbc7f6ad5ab16d3cc059f99292ccd07474de30906e9f0d19c57c41c0b8f",
+      "9d44adb8e5b5525bac02407c9489c6d496da342017c12e9ebfa3f9b9a18fb27e"
+    ]
+  }
+}

@@ -1,0 +1,6353 @@
+{
+  "spec": {
+    "plan": "9b76854a00b656270f5ed741c46f2bd2ee14191d61503d4c79958f1f0fae7f4f",
+    "pairs": "703caede7ac4512d3f806d60db4720db24b7169492c57fb07254d07b69b0f6d1",
+    "index": "0e83dee470bca51ebfd44394ac57cd7136e3ce497660af7c47c171348242e947"
+  },
+  "hashes": {
+    "pivot-384/ferry-0.json": "6ca9b6f9389ab552e7a95f4f86522317f9bbec8661c024fd072abb97231954f2",
+    "pivot-384/ferry-1.json": "86716ffb6e6dbb3a8a11498b0977b7bcf14501b66bd04daae47cea2e165ff43b",
+    "pivot-384/ferry-2.json": "2bdc71c51b15b9aaacf4e927d3293718e648c8627589a0f393c3236bc9d86708"
+  },
+  "weights": {
+    "out_proj": "804ede4e6a63144e1f848a01cd15d3da1834b07a3cc996100afdf4ae5a32c0a8",
+    "gate_proj": "df21d75bb74423a332c8a011a270dce7075f0d462b691320a354800ed6a46981",
+    "up_proj": "e72fad78c9f143e633d484abad795c1237ce4cc6b01409946fee405d10217e45",
+    "down_proj": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8"
+  },
+  "groups": {
+    "JL": {
+      "last": {
+        "endings": {
+          "J": {
+            "eligible": true,
+            "blocks": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "lead": [
+              10.244791666666666,
+              9.703125,
+              9.427083333333334,
+              9.057291666666666
+            ],
+            "outcomes": {
+              "clean": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.608072916666666,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.490885416666666,
+                "lead_shift": -0.1171875,
+                "diff_shift": -0.8463541666666666
+              },
+              "other": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.64453125,
+                "lead_shift": 0.036458333333333336,
+                "diff_shift": 0.10286458333333333
+              },
+              "h18": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.470052083333334,
+                "lead_shift": -0.13802083333333334,
+                "diff_shift": -0.8515625
+              },
+              "h19": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.619791666666666,
+                "lead_shift": 0.01171875,
+                "diff_shift": 0.015625
+              },
+              "undo": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.608072916666666,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair.insert.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.653645833333334,
+                "lead_shift": 0.045572916666666664,
+                "diff_shift": 0.041666666666666664
+              },
+              "pair.insert.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.6875,
+                "lead_shift": 0.07942708333333333,
+                "diff_shift": 0.07552083333333333
+              },
+              "pair.insert.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.735677083333334,
+                "lead_shift": 0.12760416666666666,
+                "diff_shift": 0.12760416666666666
+              },
+              "pair.insert.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.60546875,
+                "lead_shift": -0.0026041666666666665,
+                "diff_shift": 0.0
+              },
+              "pair.insert.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.609375,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": -0.00390625
+              },
+              "pair.repair.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.442708333333334,
+                "lead_shift": -0.048177083333333336,
+                "diff_shift": -0.046875
+              },
+              "pair.repair.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.415364583333334,
+                "lead_shift": -0.07552083333333333,
+                "diff_shift": -0.07552083333333333
+              },
+              "pair.repair.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.37109375,
+                "lead_shift": -0.11979166666666667,
+                "diff_shift": -0.12109375
+              },
+              "pair.repair.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.494791666666666,
+                "lead_shift": 0.00390625,
+                "diff_shift": 0.00390625
+              },
+              "pair.repair.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.490885416666666,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0026041666666666665
+              },
+              "other.insert.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.602864583333334,
+                "lead_shift": -0.005208333333333333,
+                "diff_shift": -0.005208333333333333
+              },
+              "other.insert.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.62890625,
+                "lead_shift": 0.020833333333333332,
+                "diff_shift": 0.020833333333333332
+              },
+              "other.insert.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.630208333333334,
+                "lead_shift": 0.022135416666666668,
+                "diff_shift": 0.020833333333333332
+              },
+              "other.insert.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.611979166666666,
+                "lead_shift": 0.00390625,
+                "diff_shift": 0.0013020833333333333
+              },
+              "other.insert.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.61328125,
+                "lead_shift": 0.005208333333333333,
+                "diff_shift": 0.0026041666666666665
+              },
+              "other.repair.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.647135416666666,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": -0.0026041666666666665
+              },
+              "other.repair.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.63671875,
+                "lead_shift": -0.0078125,
+                "diff_shift": -0.015625
+              },
+              "other.repair.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.63671875,
+                "lead_shift": -0.0078125,
+                "diff_shift": -0.013020833333333334
+              },
+              "other.repair.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.6484375,
+                "lead_shift": 0.00390625,
+                "diff_shift": -0.0026041666666666665
+              },
+              "other.repair.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.64453125,
+                "lead_shift": 0.0,
+                "diff_shift": -0.0013020833333333333
+              }
+            },
+            "movement": {
+              "clean": 0.0,
+              "pair": -0.033780185728431666,
+              "other": 0.0031453571106687087,
+              "h18": -0.03326569054144919,
+              "h19": -0.0008867001225866586,
+              "undo": 0.0
+            },
+            "controls": {
+              "pair.insert": {
+                "cosine": -0.019793240102203503,
+                "stationary": 2,
+                "norm": 0.30033369106297314
+              },
+              "pair.repair": {
+                "cosine": -0.022649323195176582,
+                "stationary": 2,
+                "norm": 0.3106575006818885
+              },
+              "other.insert": {
+                "cosine": -0.055888148197222216,
+                "stationary": 26,
+                "norm": 0.0916028401103303
+              },
+              "other.repair": {
+                "cosine": -0.062420190217517726,
+                "stationary": 25,
+                "norm": 0.09411281409790125
+              }
+            }
+          },
+          "L": {
+            "eligible": true,
+            "blocks": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "lead": [
+              12.302083333333334,
+              11.885416666666666,
+              11.833333333333334,
+              11.338541666666666
+            ],
+            "outcomes": {
+              "clean": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.83984375,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.578125,
+                "lead_shift": -0.26171875,
+                "diff_shift": 1.193359375
+              },
+              "other": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.833333333333334,
+                "lead_shift": -0.006510416666666667,
+                "diff_shift": 0.037109375
+              },
+              "h18": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.602864583333334,
+                "lead_shift": -0.23697916666666666,
+                "diff_shift": 1.171875
+              },
+              "h19": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.828125,
+                "lead_shift": -0.01171875,
+                "diff_shift": -0.0026041666666666665
+              },
+              "undo": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.83984375,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair.insert.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.841145833333334,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": 0.22981770833333334
+              },
+              "pair.insert.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.833333333333334,
+                "lead_shift": -0.006510416666666667,
+                "diff_shift": 0.010416666666666666
+              },
+              "pair.insert.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.838541666666666,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": 0.22981770833333334
+              },
+              "pair.insert.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.841145833333334,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": 0.001953125
+              },
+              "pair.insert.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.838541666666666,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": 0.01171875
+              },
+              "pair.repair.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.579427083333334,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": -0.228515625
+              },
+              "pair.repair.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.576822916666666,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": 0.007161458333333333
+              },
+              "pair.repair.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.580729166666666,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": -0.23372395833333334
+              },
+              "pair.repair.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.571614583333334,
+                "lead_shift": -0.006510416666666667,
+                "diff_shift": 0.0026041666666666665
+              },
+              "pair.repair.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.576822916666666,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": -0.026041666666666668
+              },
+              "other.insert.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.83984375,
+                "lead_shift": 0.0,
+                "diff_shift": -0.00390625
+              },
+              "other.insert.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.83984375,
+                "lead_shift": 0.0,
+                "diff_shift": 0.001953125
+              },
+              "other.insert.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.842447916666666,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": -0.0013020833333333333
+              },
+              "other.insert.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.84765625,
+                "lead_shift": 0.0078125,
+                "diff_shift": -0.00390625
+              },
+              "other.insert.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.83984375,
+                "lead_shift": 0.0,
+                "diff_shift": -0.0013020833333333333
+              },
+              "other.repair.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.8359375,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": 0.0013020833333333333
+              },
+              "other.repair.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.829427083333334,
+                "lead_shift": -0.00390625,
+                "diff_shift": 0.0006510416666666666
+              },
+              "other.repair.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.83984375,
+                "lead_shift": 0.006510416666666667,
+                "diff_shift": -0.007161458333333333
+              },
+              "other.repair.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.83203125,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": 0.001953125
+              },
+              "other.repair.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.8359375,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": -0.0013020833333333333
+              }
+            },
+            "movement": {
+              "clean": 0.0,
+              "pair": 0.033963340966434385,
+              "other": -0.0001356599756147287,
+              "h18": 0.03379849108274128,
+              "h19": -0.00017933991286938735,
+              "undo": 0.0
+            },
+            "controls": {
+              "pair.insert": {
+                "cosine": 0.0616753538197003,
+                "stationary": 0,
+                "norm": 1.2160311801208155
+              },
+              "pair.repair": {
+                "cosine": 0.07870051030005329,
+                "stationary": 0,
+                "norm": 1.1476215541662065
+              },
+              "other.insert": {
+                "cosine": -0.05388511803601319,
+                "stationary": 5,
+                "norm": 0.10352233215857824
+              },
+              "other.repair": {
+                "cosine": -0.04997358687996969,
+                "stationary": 6,
+                "norm": 0.10274869210338322
+              }
+            }
+          }
+        },
+        "max_error": 0.0012609755539914058,
+        "excess": 0,
+        "tests": {
+          "direction.raw.margin": {
+            "mean": -1.701887786,
+            "threshold": 0,
+            "panels": [
+              -1.649854024,
+              -1.783067147,
+              -1.568402608,
+              -1.806227366
+            ],
+            "lower": [
+              -2.131054978,
+              -2.13211298
+            ],
+            "pass": false
+          },
+          "direction.control.margin": {
+            "mean": -1.860354791,
+            "threshold": 0,
+            "panels": [
+              -1.914506912,
+              -1.845991969,
+              -1.642220815,
+              -2.038699468
+            ],
+            "lower": [
+              -2.312807182,
+              -2.313723803
+            ],
+            "pass": false
+          },
+          "total.lead.margin": {
+            "mean": 0.1171875,
+            "threshold": 0,
+            "panels": [
+              -0.015625,
+              0.197916667,
+              0.114583333,
+              0.171875
+            ],
+            "lower": [
+              -0.109375,
+              -0.109375
+            ],
+            "pass": false
+          },
+          "total.lead_other.margin": {
+            "mean": 0.153645833,
+            "threshold": 0,
+            "panels": [
+              0.015625,
+              0.25,
+              0.119791667,
+              0.229166667
+            ],
+            "lower": [
+              -0.072916667,
+              -0.07421875
+            ],
+            "pass": false
+          },
+          "total.diff.margin": {
+            "mean": 0.846354167,
+            "threshold": 0,
+            "panels": [
+              0.661458333,
+              0.895833333,
+              0.963541667,
+              0.864583333
+            ],
+            "lower": [
+              0.669270833,
+              0.669270833
+            ],
+            "pass": true
+          },
+          "total.diff_other.margin": {
+            "mean": 0.94921875,
+            "threshold": 0,
+            "panels": [
+              0.770833333,
+              1.010416667,
+              1.010416667,
+              1.005208333
+            ],
+            "lower": [
+              0.770833333,
+              0.7734375
+            ],
+            "pass": true
+          },
+          "cue_total.diff.margin": {
+            "mean": 0.803385417,
+            "threshold": 0,
+            "panels": [
+              0.5703125,
+              0.877604167,
+              0.9375,
+              0.828125
+            ],
+            "lower": [
+              0.611328125,
+              0.609375
+            ],
+            "pass": true
+          },
+          "cue_total.diff_control.margin": {
+            "mean": 0.903645833,
+            "threshold": 0,
+            "panels": [
+              0.651041667,
+              0.984375,
+              0.9765625,
+              1.002604167
+            ],
+            "lower": [
+              0.709635417,
+              0.711588542
+            ],
+            "pass": true
+          },
+          "insert_gate.lead.margin": {
+            "mean": -0.045572917,
+            "threshold": 0,
+            "panels": [
+              -0.052083333,
+              -0.015625,
+              -0.041666667,
+              -0.072916667
+            ],
+            "lower": [
+              -0.076822917,
+              -0.076822917
+            ],
+            "pass": false
+          },
+          "insert_gate.lead_other.margin": {
+            "mean": -0.05078125,
+            "threshold": 0,
+            "panels": [
+              -0.0625,
+              -0.03125,
+              -0.03125,
+              -0.078125
+            ],
+            "lower": [
+              -0.08203125,
+              -0.080729167
+            ],
+            "pass": false
+          },
+          "insert_gate.lead_gate186.margin": {
+            "mean": -0.048177083,
+            "threshold": 0,
+            "panels": [
+              -0.052083333,
+              -0.026041667,
+              -0.041666667,
+              -0.072916667
+            ],
+            "lower": [
+              -0.080729167,
+              -0.080729167
+            ],
+            "pass": false
+          },
+          "insert_gate.lead_mirror.margin": {
+            "mean": -0.044270833,
+            "threshold": 0,
+            "panels": [
+              -0.057291667,
+              -0.020833333,
+              -0.036458333,
+              -0.0625
+            ],
+            "lower": [
+              -0.075520833,
+              -0.075520833
+            ],
+            "pass": false
+          },
+          "insert_gate.diff.margin": {
+            "mean": -0.041666667,
+            "threshold": 0,
+            "panels": [
+              -0.041666667,
+              -0.015625,
+              -0.041666667,
+              -0.067708333
+            ],
+            "lower": [
+              -0.07421875,
+              -0.07421875
+            ],
+            "pass": false
+          },
+          "insert_gate.diff_other.margin": {
+            "mean": -0.046875,
+            "threshold": 0,
+            "panels": [
+              -0.052083333,
+              -0.026041667,
+              -0.036458333,
+              -0.072916667
+            ],
+            "lower": [
+              -0.078125,
+              -0.078125
+            ],
+            "pass": false
+          },
+          "insert_gate.diff_gate186.margin": {
+            "mean": -0.041666667,
+            "threshold": 0,
+            "panels": [
+              -0.041666667,
+              -0.020833333,
+              -0.041666667,
+              -0.0625
+            ],
+            "lower": [
+              -0.07421875,
+              -0.07421875
+            ],
+            "pass": false
+          },
+          "insert_gate.diff_mirror.margin": {
+            "mean": -0.045572917,
+            "threshold": 0,
+            "panels": [
+              -0.046875,
+              -0.026041667,
+              -0.052083333,
+              -0.057291667
+            ],
+            "lower": [
+              -0.076822917,
+              -0.076822917
+            ],
+            "pass": false
+          },
+          "cue_insert.diff.margin": {
+            "mean": -0.043619792,
+            "threshold": 0,
+            "panels": [
+              -0.046875,
+              -0.020833333,
+              -0.036458333,
+              -0.0703125
+            ],
+            "lower": [
+              -0.089192708,
+              -0.089192708
+            ],
+            "pass": false
+          },
+          "cue_insert.diff_control.margin": {
+            "mean": -0.048828125,
+            "threshold": 0,
+            "panels": [
+              -0.0625,
+              -0.03125,
+              -0.033854167,
+              -0.067708333
+            ],
+            "lower": [
+              -0.091796875,
+              -0.092447917
+            ],
+            "pass": false
+          },
+          "insert_up.lead.margin": {
+            "mean": -0.079427083,
+            "threshold": 0,
+            "panels": [
+              -0.109375,
+              -0.03125,
+              -0.088541667,
+              -0.088541667
+            ],
+            "lower": [
+              -0.145833333,
+              -0.14453125
+            ],
+            "pass": false
+          },
+          "insert_up.lead_other.margin": {
+            "mean": -0.05859375,
+            "threshold": 0,
+            "panels": [
+              -0.083333333,
+              -0.036458333,
+              -0.067708333,
+              -0.046875
+            ],
+            "lower": [
+              -0.125,
+              -0.123697917
+            ],
+            "pass": false
+          },
+          "insert_up.diff.margin": {
+            "mean": -0.075520833,
+            "threshold": 0,
+            "panels": [
+              -0.104166667,
+              -0.036458333,
+              -0.072916667,
+              -0.088541667
+            ],
+            "lower": [
+              -0.138020833,
+              -0.13671875
+            ],
+            "pass": false
+          },
+          "insert_up.diff_other.margin": {
+            "mean": -0.0546875,
+            "threshold": 0,
+            "panels": [
+              -0.078125,
+              -0.036458333,
+              -0.052083333,
+              -0.052083333
+            ],
+            "lower": [
+              -0.119791667,
+              -0.118489583
+            ],
+            "pass": false
+          },
+          "insert_both.lead.margin": {
+            "mean": -0.127604167,
+            "threshold": 0,
+            "panels": [
+              -0.140625,
+              -0.067708333,
+              -0.145833333,
+              -0.15625
+            ],
+            "lower": [
+              -0.188802083,
+              -0.1875
+            ],
+            "pass": false
+          },
+          "insert_both.lead_other.margin": {
+            "mean": -0.10546875,
+            "threshold": 0,
+            "panels": [
+              -0.114583333,
+              -0.0625,
+              -0.130208333,
+              -0.114583333
+            ],
+            "lower": [
+              -0.162760417,
+              -0.162760417
+            ],
+            "pass": false
+          },
+          "insert_both.diff.margin": {
+            "mean": -0.127604167,
+            "threshold": 0,
+            "panels": [
+              -0.135416667,
+              -0.078125,
+              -0.140625,
+              -0.15625
+            ],
+            "lower": [
+              -0.186197917,
+              -0.186197917
+            ],
+            "pass": false
+          },
+          "insert_both.diff_other.margin": {
+            "mean": -0.106770833,
+            "threshold": 0,
+            "panels": [
+              -0.109375,
+              -0.072916667,
+              -0.130208333,
+              -0.114583333
+            ],
+            "lower": [
+              -0.166666667,
+              -0.165364583
+            ],
+            "pass": false
+          },
+          "repair_gate.lead.margin": {
+            "mean": -0.048177083,
+            "threshold": 0,
+            "panels": [
+              -0.057291667,
+              -0.052083333,
+              -0.036458333,
+              -0.046875
+            ],
+            "lower": [
+              -0.080729167,
+              -0.080729167
+            ],
+            "pass": false
+          },
+          "repair_gate.lead_other.margin": {
+            "mean": -0.05078125,
+            "threshold": 0,
+            "panels": [
+              -0.067708333,
+              -0.057291667,
+              -0.041666667,
+              -0.036458333
+            ],
+            "lower": [
+              -0.087239583,
+              -0.087239583
+            ],
+            "pass": false
+          },
+          "repair_gate.lead_gate186.margin": {
+            "mean": -0.052083333,
+            "threshold": 0,
+            "panels": [
+              -0.057291667,
+              -0.046875,
+              -0.041666667,
+              -0.0625
+            ],
+            "lower": [
+              -0.084635417,
+              -0.084635417
+            ],
+            "pass": false
+          },
+          "repair_gate.lead_mirror.margin": {
+            "mean": -0.048177083,
+            "threshold": 0,
+            "panels": [
+              -0.057291667,
+              -0.052083333,
+              -0.03125,
+              -0.052083333
+            ],
+            "lower": [
+              -0.079427083,
+              -0.079427083
+            ],
+            "pass": false
+          },
+          "repair_gate.diff.margin": {
+            "mean": -0.046875,
+            "threshold": 0,
+            "panels": [
+              -0.057291667,
+              -0.052083333,
+              -0.036458333,
+              -0.041666667
+            ],
+            "lower": [
+              -0.079427083,
+              -0.079427083
+            ],
+            "pass": false
+          },
+          "repair_gate.diff_other.margin": {
+            "mean": -0.044270833,
+            "threshold": 0,
+            "panels": [
+              -0.057291667,
+              -0.046875,
+              -0.041666667,
+              -0.03125
+            ],
+            "lower": [
+              -0.080729167,
+              -0.080729167
+            ],
+            "pass": false
+          },
+          "repair_gate.diff_gate186.margin": {
+            "mean": -0.05078125,
+            "threshold": 0,
+            "panels": [
+              -0.057291667,
+              -0.046875,
+              -0.041666667,
+              -0.057291667
+            ],
+            "lower": [
+              -0.083333333,
+              -0.083333333
+            ],
+            "pass": false
+          },
+          "repair_gate.diff_mirror.margin": {
+            "mean": -0.049479167,
+            "threshold": 0,
+            "panels": [
+              -0.057291667,
+              -0.052083333,
+              -0.036458333,
+              -0.052083333
+            ],
+            "lower": [
+              -0.08203125,
+              -0.080729167
+            ],
+            "pass": false
+          },
+          "cue_repair.diff.margin": {
+            "mean": -0.040364583,
+            "threshold": 0,
+            "panels": [
+              -0.0546875,
+              -0.052083333,
+              -0.013020833,
+              -0.041666667
+            ],
+            "lower": [
+              -0.080078125,
+              -0.080078125
+            ],
+            "pass": false
+          },
+          "cue_repair.diff_control.margin": {
+            "mean": -0.03125,
+            "threshold": 0,
+            "panels": [
+              -0.049479167,
+              -0.041666667,
+              -0.013020833,
+              -0.020833333
+            ],
+            "lower": [
+              -0.077473958,
+              -0.077473958
+            ],
+            "pass": false
+          },
+          "repair_up.lead.margin": {
+            "mean": -0.075520833,
+            "threshold": 0,
+            "panels": [
+              -0.083333333,
+              -0.052083333,
+              -0.098958333,
+              -0.067708333
+            ],
+            "lower": [
+              -0.134114583,
+              -0.134114583
+            ],
+            "pass": false
+          },
+          "repair_up.lead_other.margin": {
+            "mean": -0.067708333,
+            "threshold": 0,
+            "panels": [
+              -0.09375,
+              -0.052083333,
+              -0.09375,
+              -0.03125
+            ],
+            "lower": [
+              -0.138020833,
+              -0.138020833
+            ],
+            "pass": false
+          },
+          "repair_up.diff.margin": {
+            "mean": -0.075520833,
+            "threshold": 0,
+            "panels": [
+              -0.083333333,
+              -0.052083333,
+              -0.098958333,
+              -0.067708333
+            ],
+            "lower": [
+              -0.134114583,
+              -0.134114583
+            ],
+            "pass": false
+          },
+          "repair_up.diff_other.margin": {
+            "mean": -0.059895833,
+            "threshold": 0,
+            "panels": [
+              -0.078125,
+              -0.036458333,
+              -0.098958333,
+              -0.026041667
+            ],
+            "lower": [
+              -0.130208333,
+              -0.130208333
+            ],
+            "pass": false
+          },
+          "repair_both.lead.margin": {
+            "mean": -0.119791667,
+            "threshold": 0,
+            "panels": [
+              -0.114583333,
+              -0.104166667,
+              -0.135416667,
+              -0.125
+            ],
+            "lower": [
+              -0.16796875,
+              -0.16796875
+            ],
+            "pass": false
+          },
+          "repair_both.lead_other.margin": {
+            "mean": -0.111979167,
+            "threshold": 0,
+            "panels": [
+              -0.130208333,
+              -0.09375,
+              -0.119791667,
+              -0.104166667
+            ],
+            "lower": [
+              -0.171875,
+              -0.173177083
+            ],
+            "pass": false
+          },
+          "repair_both.diff.margin": {
+            "mean": -0.12109375,
+            "threshold": 0,
+            "panels": [
+              -0.114583333,
+              -0.104166667,
+              -0.140625,
+              -0.125
+            ],
+            "lower": [
+              -0.170572917,
+              -0.169270833
+            ],
+            "pass": false
+          },
+          "repair_both.diff_other.margin": {
+            "mean": -0.108072917,
+            "threshold": 0,
+            "panels": [
+              -0.119791667,
+              -0.083333333,
+              -0.130208333,
+              -0.098958333
+            ],
+            "lower": [
+              -0.169270833,
+              -0.170572917
+            ],
+            "pass": false
+          }
+        },
+        "exact": {
+          "total": {
+            "own": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "matched": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "usable": 96
+          },
+          "insert": {
+            "own": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "matched": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "usable": 96
+          },
+          "repair": {
+            "own": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "matched": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "usable": 0
+          }
+        },
+        "verdict": {
+          "cue_insert": false,
+          "cue_repair": false,
+          "cue_total": true,
+          "direction": false,
+          "insert_both": false,
+          "insert_gate": false,
+          "insert_up": false,
+          "repair_both": false,
+          "repair_gate": false,
+          "repair_up": false,
+          "total": false,
+          "strict_total": false,
+          "strict_insert": false,
+          "strict_repair": false,
+          "path": false
+        }
+      },
+      "paraphrase": {
+        "endings": {
+          "J": {
+            "eligible": true,
+            "blocks": [
+              21,
+              23,
+              20,
+              18
+            ],
+            "lead": [
+              2.4010416666666665,
+              2.6197916666666665,
+              1.8645833333333333,
+              1.8020833333333333
+            ],
+            "outcomes": {
+              "clean": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.171875,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 1.9348958333333333,
+                "lead_shift": -0.23697916666666666,
+                "diff_shift": -0.5833333333333334
+              },
+              "other": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.2018229166666665,
+                "lead_shift": 0.029947916666666668,
+                "diff_shift": 0.006510416666666667
+              },
+              "h18": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 1.9192708333333333,
+                "lead_shift": -0.2526041666666667,
+                "diff_shift": -0.5924479166666666
+              },
+              "h19": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.1875,
+                "lead_shift": 0.015625,
+                "diff_shift": 0.0013020833333333333
+              },
+              "undo": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.171875,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair.insert.gate": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.1822916666666665,
+                "lead_shift": 0.010416666666666666,
+                "diff_shift": 0.013020833333333334
+              },
+              "pair.insert.up": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.1744791666666665,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": 0.0026041666666666665
+              },
+              "pair.insert.both": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.1796875,
+                "lead_shift": 0.0078125,
+                "diff_shift": 0.010416666666666666
+              },
+              "pair.insert.gate186": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.1692708333333335,
+                "lead_shift": -0.0026041666666666665,
+                "diff_shift": -0.0026041666666666665
+              },
+              "pair.insert.mirror": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.1705729166666665,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": -0.0026041666666666665
+              },
+              "pair.repair.gate": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 1.9166666666666667,
+                "lead_shift": -0.018229166666666668,
+                "diff_shift": -0.015625
+              },
+              "pair.repair.up": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 1.93359375,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": 0.0
+              },
+              "pair.repair.both": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 1.9244791666666667,
+                "lead_shift": -0.010416666666666666,
+                "diff_shift": -0.009114583333333334
+              },
+              "pair.repair.gate186": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 1.9309895833333333,
+                "lead_shift": -0.00390625,
+                "diff_shift": -0.005208333333333333
+              },
+              "pair.repair.mirror": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 1.9322916666666667,
+                "lead_shift": -0.0026041666666666665,
+                "diff_shift": -0.005208333333333333
+              },
+              "other.insert.gate": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.171875,
+                "lead_shift": 0.0,
+                "diff_shift": 0.00390625
+              },
+              "other.insert.up": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.1653645833333335,
+                "lead_shift": -0.006510416666666667,
+                "diff_shift": -0.0078125
+              },
+              "other.insert.both": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.1653645833333335,
+                "lead_shift": -0.006510416666666667,
+                "diff_shift": -0.00390625
+              },
+              "other.insert.gate186": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.1705729166666665,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": 0.0013020833333333333
+              },
+              "other.insert.mirror": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.171875,
+                "lead_shift": 0.0,
+                "diff_shift": -0.00390625
+              },
+              "other.repair.gate": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.1966145833333335,
+                "lead_shift": -0.005208333333333333,
+                "diff_shift": -0.005208333333333333
+              },
+              "other.repair.up": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.2044270833333335,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": 0.00390625
+              },
+              "other.repair.both": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.2057291666666665,
+                "lead_shift": 0.00390625,
+                "diff_shift": 0.0026041666666666665
+              },
+              "other.repair.gate186": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.2005208333333335,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": 0.0
+              },
+              "other.repair.mirror": {
+                "wins": 82,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.19921875,
+                "lead_shift": -0.0026041666666666665,
+                "diff_shift": 0.0
+              }
+            },
+            "movement": {
+              "clean": 0.0,
+              "pair": -0.014243375906135869,
+              "other": -0.00338143009421755,
+              "h18": -0.016894738862640413,
+              "h19": 0.0014524300044019692,
+              "undo": 0.0
+            },
+            "controls": {
+              "pair.insert": {
+                "cosine": -0.04996666809015549,
+                "stationary": 16,
+                "norm": 0.13379475920389636
+              },
+              "pair.repair": {
+                "cosine": -0.020923358145320665,
+                "stationary": 16,
+                "norm": 0.133613775271435
+              },
+              "other.insert": {
+                "cosine": -0.07190797640575275,
+                "stationary": 18,
+                "norm": 0.1050690243384436
+              },
+              "other.repair": {
+                "cosine": -0.03178568299452185,
+                "stationary": 20,
+                "norm": 0.10332534719554991
+              }
+            }
+          },
+          "L": {
+            "eligible": true,
+            "blocks": [
+              22,
+              22,
+              23,
+              21
+            ],
+            "lead": [
+              4.572916666666667,
+              4.40625,
+              4.223958333333333,
+              3.328125
+            ],
+            "outcomes": {
+              "clean": {
+                "wins": 88,
+                "ties": 2,
+                "lost": 0,
+                "gained": 0,
+                "gap": 4.1328125,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair": {
+                "wins": 88,
+                "ties": 2,
+                "lost": 1,
+                "gained": 1,
+                "gap": 3.9908854166666665,
+                "lead_shift": -0.14192708333333334,
+                "diff_shift": 0.974609375
+              },
+              "other": {
+                "wins": 89,
+                "ties": 0,
+                "lost": 0,
+                "gained": 1,
+                "gap": 4.138020833333333,
+                "lead_shift": 0.005208333333333333,
+                "diff_shift": 0.006510416666666667
+              },
+              "h18": {
+                "wins": 88,
+                "ties": 2,
+                "lost": 1,
+                "gained": 1,
+                "gap": 4.013020833333333,
+                "lead_shift": -0.11979166666666667,
+                "diff_shift": 0.9661458333333334
+              },
+              "h19": {
+                "wins": 87,
+                "ties": 2,
+                "lost": 1,
+                "gained": 0,
+                "gap": 4.11328125,
+                "lead_shift": -0.01953125,
+                "diff_shift": 0.021484375
+              },
+              "undo": {
+                "wins": 88,
+                "ties": 2,
+                "lost": 0,
+                "gained": 0,
+                "gap": 4.1328125,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair.insert.gate": {
+                "wins": 88,
+                "ties": 2,
+                "lost": 0,
+                "gained": 0,
+                "gap": 4.134114583333333,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": 0.3059895833333333
+              },
+              "pair.insert.up": {
+                "wins": 89,
+                "ties": 1,
+                "lost": 0,
+                "gained": 1,
+                "gap": 4.134114583333333,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": -0.013020833333333334
+              },
+              "pair.insert.both": {
+                "wins": 88,
+                "ties": 2,
+                "lost": 0,
+                "gained": 0,
+                "gap": 4.135416666666667,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": 0.2552083333333333
+              },
+              "pair.insert.gate186": {
+                "wins": 88,
+                "ties": 2,
+                "lost": 0,
+                "gained": 0,
+                "gap": 4.134114583333333,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": 0.0013020833333333333
+              },
+              "pair.insert.mirror": {
+                "wins": 89,
+                "ties": 0,
+                "lost": 0,
+                "gained": 1,
+                "gap": 4.138020833333333,
+                "lead_shift": 0.005208333333333333,
+                "diff_shift": 0.053385416666666664
+              },
+              "pair.repair.gate": {
+                "wins": 88,
+                "ties": 2,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.9856770833333335,
+                "lead_shift": -0.005208333333333333,
+                "diff_shift": -0.2740885416666667
+              },
+              "pair.repair.up": {
+                "wins": 88,
+                "ties": 2,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.9908854166666665,
+                "lead_shift": 0.0,
+                "diff_shift": 0.05078125
+              },
+              "pair.repair.both": {
+                "wins": 87,
+                "ties": 3,
+                "lost": 1,
+                "gained": 0,
+                "gap": 3.9856770833333335,
+                "lead_shift": -0.005208333333333333,
+                "diff_shift": -0.24934895833333334
+              },
+              "pair.repair.gate186": {
+                "wins": 88,
+                "ties": 2,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.9921875,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": -0.0026041666666666665
+              },
+              "pair.repair.mirror": {
+                "wins": 87,
+                "ties": 3,
+                "lost": 1,
+                "gained": 0,
+                "gap": 3.9765625,
+                "lead_shift": -0.014322916666666666,
+                "diff_shift": -0.022135416666666668
+              },
+              "other.insert.gate": {
+                "wins": 89,
+                "ties": 1,
+                "lost": 0,
+                "gained": 1,
+                "gap": 4.134114583333333,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": 0.0013020833333333333
+              },
+              "other.insert.up": {
+                "wins": 88,
+                "ties": 2,
+                "lost": 0,
+                "gained": 0,
+                "gap": 4.1328125,
+                "lead_shift": 0.0,
+                "diff_shift": -0.0026041666666666665
+              },
+              "other.insert.both": {
+                "wins": 88,
+                "ties": 2,
+                "lost": 0,
+                "gained": 0,
+                "gap": 4.134114583333333,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": 0.0
+              },
+              "other.insert.gate186": {
+                "wins": 88,
+                "ties": 2,
+                "lost": 0,
+                "gained": 0,
+                "gap": 4.134114583333333,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": -0.0013020833333333333
+              },
+              "other.insert.mirror": {
+                "wins": 88,
+                "ties": 2,
+                "lost": 0,
+                "gained": 0,
+                "gap": 4.134114583333333,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": 0.0
+              },
+              "other.repair.gate": {
+                "wins": 89,
+                "ties": 1,
+                "lost": 0,
+                "gained": 0,
+                "gap": 4.139322916666667,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": -0.0013020833333333333
+              },
+              "other.repair.up": {
+                "wins": 89,
+                "ties": 1,
+                "lost": 0,
+                "gained": 0,
+                "gap": 4.140625,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": 0.0013020833333333333
+              },
+              "other.repair.both": {
+                "wins": 89,
+                "ties": 1,
+                "lost": 0,
+                "gained": 0,
+                "gap": 4.140625,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": 0.0
+              },
+              "other.repair.gate186": {
+                "wins": 89,
+                "ties": 1,
+                "lost": 0,
+                "gained": 0,
+                "gap": 4.138020833333333,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "other.repair.mirror": {
+                "wins": 89,
+                "ties": 1,
+                "lost": 0,
+                "gained": 0,
+                "gap": 4.139322916666667,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": -0.0032552083333333335
+              }
+            },
+            "movement": {
+              "clean": 0.0,
+              "pair": 0.09232073697311427,
+              "other": -0.0004811919368091318,
+              "h18": 0.09083482695991119,
+              "h19": 0.001892817616110023,
+              "undo": 0.0
+            },
+            "controls": {
+              "pair.insert": {
+                "cosine": 0.12284476991241822,
+                "stationary": 0,
+                "norm": 1.495778630753426
+              },
+              "pair.repair": {
+                "cosine": 0.09654829822613867,
+                "stationary": 0,
+                "norm": 1.3601904777541407
+              },
+              "other.insert": {
+                "cosine": -0.04882390522916219,
+                "stationary": 1,
+                "norm": 0.12982640442033744
+              },
+              "other.repair": {
+                "cosine": -0.055214004309509436,
+                "stationary": 1,
+                "norm": 0.12959026880180108
+              }
+            }
+          }
+        },
+        "max_error": 0.0012849211664008875,
+        "excess": 0,
+        "tests": {
+          "direction.raw.margin": {
+            "mean": -0.284743617,
+            "threshold": 0,
+            "panels": [
+              -0.436161439,
+              -0.307191412,
+              -0.188899994,
+              -0.206721624
+            ],
+            "lower": [
+              -0.488810281,
+              -0.488541434
+            ],
+            "pass": false
+          },
+          "direction.control.margin": {
+            "mean": -0.21714443,
+            "threshold": 0,
+            "panels": [
+              -0.354693015,
+              -0.168698152,
+              -0.132694562,
+              -0.212491989
+            ],
+            "lower": [
+              -0.435098529,
+              -0.439662019
+            ],
+            "pass": false
+          },
+          "total.lead.margin": {
+            "mean": 0.236979167,
+            "threshold": 0,
+            "panels": [
+              0.223958333,
+              0.239583333,
+              0.260416667,
+              0.223958333
+            ],
+            "lower": [
+              0.13671875,
+              0.13671875
+            ],
+            "pass": true
+          },
+          "total.lead_other.margin": {
+            "mean": 0.266927083,
+            "threshold": 0,
+            "panels": [
+              0.260416667,
+              0.234375,
+              0.322916667,
+              0.25
+            ],
+            "lower": [
+              0.158854167,
+              0.158854167
+            ],
+            "pass": true
+          },
+          "total.diff.margin": {
+            "mean": 0.583333333,
+            "threshold": 0,
+            "panels": [
+              0.552083333,
+              0.630208333,
+              0.5625,
+              0.588541667
+            ],
+            "lower": [
+              0.427083333,
+              0.427083333
+            ],
+            "pass": true
+          },
+          "total.diff_other.margin": {
+            "mean": 0.58984375,
+            "threshold": 0,
+            "panels": [
+              0.567708333,
+              0.609375,
+              0.604166667,
+              0.578125
+            ],
+            "lower": [
+              0.438802083,
+              0.436197917
+            ],
+            "pass": true
+          },
+          "cue_total.diff.margin": {
+            "mean": 0.540364583,
+            "threshold": 0,
+            "panels": [
+              0.4609375,
+              0.611979167,
+              0.536458333,
+              0.552083333
+            ],
+            "lower": [
+              0.376953125,
+              0.374348958
+            ],
+            "pass": true
+          },
+          "cue_total.diff_control.margin": {
+            "mean": 0.544270833,
+            "threshold": 0,
+            "panels": [
+              0.447916667,
+              0.583333333,
+              0.5703125,
+              0.575520833
+            ],
+            "lower": [
+              0.374348958,
+              0.373697917
+            ],
+            "pass": true
+          },
+          "insert_gate.lead.margin": {
+            "mean": -0.010416667,
+            "threshold": 0,
+            "panels": [
+              -0.03125,
+              0.0,
+              -0.010416667,
+              0.0
+            ],
+            "lower": [
+              -0.033854167,
+              -0.032552083
+            ],
+            "pass": false
+          },
+          "insert_gate.lead_other.margin": {
+            "mean": -0.010416667,
+            "threshold": 0,
+            "panels": [
+              -0.036458333,
+              0.005208333,
+              0.0,
+              -0.010416667
+            ],
+            "lower": [
+              -0.03515625,
+              -0.03515625
+            ],
+            "pass": false
+          },
+          "insert_gate.lead_gate186.margin": {
+            "mean": -0.013020833,
+            "threshold": 0,
+            "panels": [
+              -0.03125,
+              -0.005208333,
+              -0.010416667,
+              -0.005208333
+            ],
+            "lower": [
+              -0.033854167,
+              -0.033854167
+            ],
+            "pass": false
+          },
+          "insert_gate.lead_mirror.margin": {
+            "mean": -0.01171875,
+            "threshold": 0,
+            "panels": [
+              -0.026041667,
+              0.0,
+              -0.010416667,
+              -0.010416667
+            ],
+            "lower": [
+              -0.03515625,
+              -0.03515625
+            ],
+            "pass": false
+          },
+          "insert_gate.diff.margin": {
+            "mean": -0.013020833,
+            "threshold": 0,
+            "panels": [
+              -0.015625,
+              -0.015625,
+              -0.015625,
+              -0.005208333
+            ],
+            "lower": [
+              -0.033854167,
+              -0.033854167
+            ],
+            "pass": false
+          },
+          "insert_gate.diff_other.margin": {
+            "mean": -0.009114583,
+            "threshold": 0,
+            "panels": [
+              -0.020833333,
+              0.0,
+              -0.005208333,
+              -0.010416667
+            ],
+            "lower": [
+              -0.03125,
+              -0.03125
+            ],
+            "pass": false
+          },
+          "insert_gate.diff_gate186.margin": {
+            "mean": -0.015625,
+            "threshold": 0,
+            "panels": [
+              -0.020833333,
+              -0.020833333,
+              -0.015625,
+              -0.005208333
+            ],
+            "lower": [
+              -0.036458333,
+              -0.037760417
+            ],
+            "pass": false
+          },
+          "insert_gate.diff_mirror.margin": {
+            "mean": -0.015625,
+            "threshold": 0,
+            "panels": [
+              -0.026041667,
+              -0.020833333,
+              -0.010416667,
+              -0.005208333
+            ],
+            "lower": [
+              -0.037760417,
+              -0.037760417
+            ],
+            "pass": false
+          },
+          "cue_insert.diff.margin": {
+            "mean": -0.014973958,
+            "threshold": 0,
+            "panels": [
+              -0.020833333,
+              -0.020833333,
+              -0.010416667,
+              -0.0078125
+            ],
+            "lower": [
+              -0.052734375,
+              -0.052083333
+            ],
+            "pass": false
+          },
+          "cue_insert.diff_control.margin": {
+            "mean": -0.011067708,
+            "threshold": 0,
+            "panels": [
+              -0.03125,
+              -0.005208333,
+              -0.002604167,
+              -0.005208333
+            ],
+            "lower": [
+              -0.044921875,
+              -0.045572917
+            ],
+            "pass": false
+          },
+          "insert_up.lead.margin": {
+            "mean": -0.002604167,
+            "threshold": 0,
+            "panels": [
+              0.020833333,
+              0.0,
+              -0.026041667,
+              -0.005208333
+            ],
+            "lower": [
+              -0.03125,
+              -0.03125
+            ],
+            "pass": false
+          },
+          "insert_up.lead_other.margin": {
+            "mean": -0.009114583,
+            "threshold": 0,
+            "panels": [
+              0.020833333,
+              -0.026041667,
+              -0.026041667,
+              -0.005208333
+            ],
+            "lower": [
+              -0.040364583,
+              -0.040364583
+            ],
+            "pass": false
+          },
+          "insert_up.diff.margin": {
+            "mean": -0.002604167,
+            "threshold": 0,
+            "panels": [
+              0.03125,
+              -0.005208333,
+              -0.03125,
+              -0.005208333
+            ],
+            "lower": [
+              -0.03515625,
+              -0.03515625
+            ],
+            "pass": false
+          },
+          "insert_up.diff_other.margin": {
+            "mean": -0.010416667,
+            "threshold": 0,
+            "panels": [
+              0.026041667,
+              -0.03125,
+              -0.036458333,
+              0.0
+            ],
+            "lower": [
+              -0.045572917,
+              -0.045572917
+            ],
+            "pass": false
+          },
+          "insert_both.lead.margin": {
+            "mean": -0.0078125,
+            "threshold": 0,
+            "panels": [
+              0.005208333,
+              -0.005208333,
+              -0.026041667,
+              -0.005208333
+            ],
+            "lower": [
+              -0.036458333,
+              -0.036458333
+            ],
+            "pass": false
+          },
+          "insert_both.lead_other.margin": {
+            "mean": -0.014322917,
+            "threshold": 0,
+            "panels": [
+              -0.005208333,
+              -0.020833333,
+              -0.026041667,
+              -0.005208333
+            ],
+            "lower": [
+              -0.046875,
+              -0.046875
+            ],
+            "pass": false
+          },
+          "insert_both.diff.margin": {
+            "mean": -0.010416667,
+            "threshold": 0,
+            "panels": [
+              0.010416667,
+              -0.010416667,
+              -0.03125,
+              -0.010416667
+            ],
+            "lower": [
+              -0.04296875,
+              -0.044270833
+            ],
+            "pass": false
+          },
+          "insert_both.diff_other.margin": {
+            "mean": -0.014322917,
+            "threshold": 0,
+            "panels": [
+              0.0,
+              -0.026041667,
+              -0.03125,
+              0.0
+            ],
+            "lower": [
+              -0.048177083,
+              -0.048177083
+            ],
+            "pass": false
+          },
+          "repair_gate.lead.margin": {
+            "mean": -0.018229167,
+            "threshold": 0,
+            "panels": [
+              -0.041666667,
+              -0.010416667,
+              -0.010416667,
+              -0.010416667
+            ],
+            "lower": [
+              -0.0390625,
+              -0.037760417
+            ],
+            "pass": false
+          },
+          "repair_gate.lead_other.margin": {
+            "mean": -0.013020833,
+            "threshold": 0,
+            "panels": [
+              -0.041666667,
+              0.0,
+              -0.005208333,
+              -0.005208333
+            ],
+            "lower": [
+              -0.040364583,
+              -0.040364583
+            ],
+            "pass": false
+          },
+          "repair_gate.lead_gate186.margin": {
+            "mean": -0.014322917,
+            "threshold": 0,
+            "panels": [
+              -0.020833333,
+              -0.010416667,
+              -0.015625,
+              -0.010416667
+            ],
+            "lower": [
+              -0.033854167,
+              -0.033854167
+            ],
+            "pass": false
+          },
+          "repair_gate.lead_mirror.margin": {
+            "mean": -0.015625,
+            "threshold": 0,
+            "panels": [
+              -0.026041667,
+              -0.010416667,
+              -0.015625,
+              -0.010416667
+            ],
+            "lower": [
+              -0.03515625,
+              -0.036458333
+            ],
+            "pass": false
+          },
+          "repair_gate.diff.margin": {
+            "mean": -0.015625,
+            "threshold": 0,
+            "panels": [
+              -0.036458333,
+              -0.005208333,
+              -0.010416667,
+              -0.010416667
+            ],
+            "lower": [
+              -0.03515625,
+              -0.03515625
+            ],
+            "pass": false
+          },
+          "repair_gate.diff_other.margin": {
+            "mean": -0.010416667,
+            "threshold": 0,
+            "panels": [
+              -0.036458333,
+              0.005208333,
+              -0.005208333,
+              -0.005208333
+            ],
+            "lower": [
+              -0.033854167,
+              -0.033854167
+            ],
+            "pass": false
+          },
+          "repair_gate.diff_gate186.margin": {
+            "mean": -0.010416667,
+            "threshold": 0,
+            "panels": [
+              -0.015625,
+              -0.005208333,
+              -0.010416667,
+              -0.010416667
+            ],
+            "lower": [
+              -0.028645833,
+              -0.028645833
+            ],
+            "pass": false
+          },
+          "repair_gate.diff_mirror.margin": {
+            "mean": -0.010416667,
+            "threshold": 0,
+            "panels": [
+              -0.020833333,
+              -0.005208333,
+              -0.005208333,
+              -0.010416667
+            ],
+            "lower": [
+              -0.029947917,
+              -0.029947917
+            ],
+            "pass": false
+          },
+          "cue_repair.diff.margin": {
+            "mean": -0.009114583,
+            "threshold": 0,
+            "panels": [
+              -0.033854167,
+              -0.005208333,
+              0.013020833,
+              -0.010416667
+            ],
+            "lower": [
+              -0.040364583,
+              -0.040364583
+            ],
+            "pass": false
+          },
+          "cue_repair.diff_control.margin": {
+            "mean": 0.002604167,
+            "threshold": 0,
+            "panels": [
+              -0.028645833,
+              0.010416667,
+              0.0234375,
+              0.005208333
+            ],
+            "lower": [
+              -0.031901042,
+              -0.031901042
+            ],
+            "pass": false
+          },
+          "repair_up.lead.margin": {
+            "mean": -0.001302083,
+            "threshold": 0,
+            "panels": [
+              0.020833333,
+              0.0,
+              -0.020833333,
+              -0.005208333
+            ],
+            "lower": [
+              -0.03125,
+              -0.032552083
+            ],
+            "pass": false
+          },
+          "repair_up.lead_other.margin": {
+            "mean": -0.00390625,
+            "threshold": 0,
+            "panels": [
+              0.005208333,
+              -0.020833333,
+              -0.015625,
+              0.015625
+            ],
+            "lower": [
+              -0.041666667,
+              -0.041666667
+            ],
+            "pass": false
+          },
+          "repair_up.diff.margin": {
+            "mean": 0.0,
+            "threshold": 0,
+            "panels": [
+              0.020833333,
+              0.010416667,
+              -0.020833333,
+              -0.010416667
+            ],
+            "lower": [
+              -0.033854167,
+              -0.033854167
+            ],
+            "pass": false
+          },
+          "repair_up.diff_other.margin": {
+            "mean": -0.00390625,
+            "threshold": 0,
+            "panels": [
+              0.005208333,
+              -0.010416667,
+              -0.015625,
+              0.005208333
+            ],
+            "lower": [
+              -0.044270833,
+              -0.044270833
+            ],
+            "pass": false
+          },
+          "repair_both.lead.margin": {
+            "mean": -0.010416667,
+            "threshold": 0,
+            "panels": [
+              0.005208333,
+              -0.015625,
+              -0.020833333,
+              -0.010416667
+            ],
+            "lower": [
+              -0.044270833,
+              -0.044270833
+            ],
+            "pass": false
+          },
+          "repair_both.lead_other.margin": {
+            "mean": -0.014322917,
+            "threshold": 0,
+            "panels": [
+              -0.005208333,
+              -0.036458333,
+              -0.020833333,
+              0.005208333
+            ],
+            "lower": [
+              -0.055989583,
+              -0.055989583
+            ],
+            "pass": false
+          },
+          "repair_both.diff.margin": {
+            "mean": -0.009114583,
+            "threshold": 0,
+            "panels": [
+              0.005208333,
+              -0.005208333,
+              -0.020833333,
+              -0.015625
+            ],
+            "lower": [
+              -0.045572917,
+              -0.045572917
+            ],
+            "pass": false
+          },
+          "repair_both.diff_other.margin": {
+            "mean": -0.01171875,
+            "threshold": 0,
+            "panels": [
+              -0.005208333,
+              -0.020833333,
+              -0.020833333,
+              0.0
+            ],
+            "lower": [
+              -0.0546875,
+              -0.0546875
+            ],
+            "pass": false
+          }
+        },
+        "exact": {
+          "total": {
+            "own": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "matched": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "usable": 82
+          },
+          "insert": {
+            "own": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "matched": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "usable": 82
+          },
+          "repair": {
+            "own": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "matched": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "usable": 14
+          }
+        },
+        "verdict": {
+          "cue_insert": false,
+          "cue_repair": false,
+          "cue_total": true,
+          "direction": false,
+          "insert_both": false,
+          "insert_gate": false,
+          "insert_up": false,
+          "repair_both": false,
+          "repair_gate": false,
+          "repair_up": false,
+          "total": true,
+          "strict_total": false,
+          "strict_insert": false,
+          "strict_repair": false,
+          "path": false
+        }
+      },
+      "first": {
+        "endings": {
+          "J": {
+            "eligible": true,
+            "blocks": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "lead": [
+              6.125,
+              6.671875,
+              6.067708333333333,
+              5.666666666666667
+            ],
+            "outcomes": {
+              "clean": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.1328125,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.102864583333333,
+                "lead_shift": -0.029947916666666668,
+                "diff_shift": -0.04296875
+              },
+              "other": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.127604166666667,
+                "lead_shift": -0.005208333333333333,
+                "diff_shift": 0.0026041666666666665
+              },
+              "h18": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.140625,
+                "lead_shift": 0.0078125,
+                "diff_shift": -0.06901041666666667
+              },
+              "h19": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.110677083333333,
+                "lead_shift": -0.022135416666666668,
+                "diff_shift": -0.008463541666666666
+              },
+              "undo": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.1328125,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair.insert.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.127604166666667,
+                "lead_shift": -0.005208333333333333,
+                "diff_shift": -0.001953125
+              },
+              "pair.insert.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.134114583333333,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": 0.005208333333333333
+              },
+              "pair.insert.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.12890625,
+                "lead_shift": -0.00390625,
+                "diff_shift": 0.00390625
+              },
+              "pair.insert.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.12890625,
+                "lead_shift": -0.00390625,
+                "diff_shift": -0.005859375
+              },
+              "pair.insert.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.131510416666667,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": -0.005859375
+              },
+              "pair.repair.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.108072916666667,
+                "lead_shift": 0.005208333333333333,
+                "diff_shift": -0.006510416666666667
+              },
+              "pair.repair.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.108072916666667,
+                "lead_shift": 0.005208333333333333,
+                "diff_shift": 0.0032552083333333335
+              },
+              "pair.repair.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.108072916666667,
+                "lead_shift": 0.005208333333333333,
+                "diff_shift": -0.004557291666666667
+              },
+              "pair.repair.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.10546875,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": 0.0
+              },
+              "pair.repair.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.108072916666667,
+                "lead_shift": 0.005208333333333333,
+                "diff_shift": 0.0026041666666666665
+              },
+              "other.insert.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.130208333333333,
+                "lead_shift": -0.0026041666666666665,
+                "diff_shift": 0.0
+              },
+              "other.insert.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.131510416666667,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": -0.001953125
+              },
+              "other.insert.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.127604166666667,
+                "lead_shift": -0.005208333333333333,
+                "diff_shift": -0.005859375
+              },
+              "other.insert.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.1328125,
+                "lead_shift": 0.0,
+                "diff_shift": -0.00390625
+              },
+              "other.insert.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.134114583333333,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": -0.004557291666666667
+              },
+              "other.repair.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.12890625,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": 0.006510416666666667
+              },
+              "other.repair.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.123697916666667,
+                "lead_shift": -0.00390625,
+                "diff_shift": 0.0026041666666666665
+              },
+              "other.repair.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.127604166666667,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0026041666666666665
+              },
+              "other.repair.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.12109375,
+                "lead_shift": -0.006510416666666667,
+                "diff_shift": -0.0013020833333333333
+              },
+              "other.repair.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.12890625,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": -0.0013020833333333333
+              }
+            },
+            "movement": {
+              "clean": 0.0,
+              "pair": 0.0032291649584870828,
+              "other": -0.0003511160001359341,
+              "h18": 0.016191524077233222,
+              "h19": -0.0036928406956612684,
+              "undo": 0.0
+            },
+            "controls": {
+              "pair.insert": {
+                "cosine": -0.035700311291381945,
+                "stationary": 10,
+                "norm": 0.17347832108443886
+              },
+              "pair.repair": {
+                "cosine": -0.035840103943826855,
+                "stationary": 10,
+                "norm": 0.16767816992183734
+              },
+              "other.insert": {
+                "cosine": -0.043482734145604746,
+                "stationary": 18,
+                "norm": 0.13594317015697788
+              },
+              "other.repair": {
+                "cosine": -0.02081039132820455,
+                "stationary": 16,
+                "norm": 0.13430793635936214
+              }
+            }
+          },
+          "L": {
+            "eligible": true,
+            "blocks": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "lead": [
+              6.052083333333333,
+              6.46875,
+              6.145833333333333,
+              6.036458333333333
+            ],
+            "outcomes": {
+              "clean": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.17578125,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.1953125,
+                "lead_shift": 0.01953125,
+                "diff_shift": 0.011067708333333334
+              },
+              "other": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.1875,
+                "lead_shift": 0.01171875,
+                "diff_shift": -0.015625
+              },
+              "h18": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.184895833333333,
+                "lead_shift": 0.009114583333333334,
+                "diff_shift": 0.011067708333333334
+              },
+              "h19": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.178385416666667,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": -0.026041666666666668
+              },
+              "undo": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.17578125,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair.insert.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.174479166666667,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": 0.0013020833333333333
+              },
+              "pair.insert.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.177083333333333,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": -0.005208333333333333
+              },
+              "pair.insert.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.173177083333333,
+                "lead_shift": -0.0026041666666666665,
+                "diff_shift": -0.0026041666666666665
+              },
+              "pair.insert.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.171875,
+                "lead_shift": -0.00390625,
+                "diff_shift": -0.0013020833333333333
+              },
+              "pair.insert.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.174479166666667,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": -0.001953125
+              },
+              "pair.repair.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.194010416666667,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": 0.0026041666666666665
+              },
+              "pair.repair.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.196614583333333,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": -0.0013020833333333333
+              },
+              "pair.repair.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.192708333333333,
+                "lead_shift": -0.0026041666666666665,
+                "diff_shift": 0.0013020833333333333
+              },
+              "pair.repair.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.1953125,
+                "lead_shift": 0.0,
+                "diff_shift": -0.00390625
+              },
+              "pair.repair.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.194010416666667,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": 0.0013020833333333333
+              },
+              "other.insert.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.17578125,
+                "lead_shift": 0.0,
+                "diff_shift": -0.005859375
+              },
+              "other.insert.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.177083333333333,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": -0.0006510416666666666
+              },
+              "other.insert.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.177083333333333,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": -0.004557291666666667
+              },
+              "other.insert.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.173177083333333,
+                "lead_shift": -0.0026041666666666665,
+                "diff_shift": -0.005208333333333333
+              },
+              "other.insert.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.171875,
+                "lead_shift": -0.00390625,
+                "diff_shift": -0.005208333333333333
+              },
+              "other.repair.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.190104166666667,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": 0.005208333333333333
+              },
+              "other.repair.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.1875,
+                "lead_shift": 0.0,
+                "diff_shift": -0.0013020833333333333
+              },
+              "other.repair.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.190104166666667,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": 0.005208333333333333
+              },
+              "other.repair.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.188802083333333,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": -0.0006510416666666666
+              },
+              "other.repair.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.190104166666667,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": 0.0032552083333333335
+              }
+            },
+            "movement": {
+              "clean": 0.0,
+              "pair": 0.008221715539138679,
+              "other": -0.0032075240378104893,
+              "h18": 0.0052015214240295595,
+              "h19": 0.0017105743023380516,
+              "undo": 0.0
+            },
+            "controls": {
+              "pair.insert": {
+                "cosine": -0.03307052813671626,
+                "stationary": 9,
+                "norm": 0.16267364735285514
+              },
+              "pair.repair": {
+                "cosine": -0.019431428669334474,
+                "stationary": 9,
+                "norm": 0.16025488288886605
+              },
+              "other.insert": {
+                "cosine": -0.039437200446606556,
+                "stationary": 6,
+                "norm": 0.1397325153908638
+              },
+              "other.repair": {
+                "cosine": -0.03250265181067553,
+                "stationary": 6,
+                "norm": 0.14113593720061032
+              }
+            }
+          }
+        },
+        "max_error": 0.0017356983605791854,
+        "excess": 0
+      }
+    },
+    "JM": {
+      "last": {
+        "endings": {
+          "J": {
+            "eligible": true,
+            "blocks": [
+              24,
+              23,
+              24,
+              24
+            ],
+            "lead": [
+              9.822916666666666,
+              8.130208333333334,
+              10.114583333333334,
+              9.796875
+            ],
+            "outcomes": {
+              "clean": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.466145833333334,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.376302083333334,
+                "lead_shift": -0.08984375,
+                "diff_shift": -0.43359375
+              },
+              "other": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.545572916666666,
+                "lead_shift": 0.07942708333333333,
+                "diff_shift": 0.06315104166666667
+              },
+              "h18": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.40234375,
+                "lead_shift": -0.06380208333333333,
+                "diff_shift": -0.4401041666666667
+              },
+              "h19": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.427083333333334,
+                "lead_shift": -0.0390625,
+                "diff_shift": -0.009765625
+              },
+              "undo": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.466145833333334,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair.insert.gate": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.515625,
+                "lead_shift": 0.049479166666666664,
+                "diff_shift": 0.052083333333333336
+              },
+              "pair.insert.up": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.388020833333334,
+                "lead_shift": -0.078125,
+                "diff_shift": -0.07552083333333333
+              },
+              "pair.insert.both": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.440104166666666,
+                "lead_shift": -0.026041666666666668,
+                "diff_shift": -0.0234375
+              },
+              "pair.insert.gate186": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.467447916666666,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": 0.00390625
+              },
+              "pair.insert.mirror": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.463541666666666,
+                "lead_shift": -0.0026041666666666665,
+                "diff_shift": -0.0013020833333333333
+              },
+              "pair.repair.gate": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.334635416666666,
+                "lead_shift": -0.041666666666666664,
+                "diff_shift": -0.0390625
+              },
+              "pair.repair.up": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.459635416666666,
+                "lead_shift": 0.08333333333333333,
+                "diff_shift": 0.08203125
+              },
+              "pair.repair.both": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.404947916666666,
+                "lead_shift": 0.028645833333333332,
+                "diff_shift": 0.026041666666666668
+              },
+              "pair.repair.gate186": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.37890625,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": 0.0026041666666666665
+              },
+              "pair.repair.mirror": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.376302083333334,
+                "lead_shift": 0.0,
+                "diff_shift": 0.005208333333333333
+              },
+              "other.insert.gate": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.46875,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": 0.0026041666666666665
+              },
+              "other.insert.up": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.48046875,
+                "lead_shift": 0.014322916666666666,
+                "diff_shift": 0.013020833333333334
+              },
+              "other.insert.both": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.481770833333334,
+                "lead_shift": 0.015625,
+                "diff_shift": 0.014322916666666666
+              },
+              "other.insert.gate186": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.467447916666666,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": 0.0
+              },
+              "other.insert.mirror": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.467447916666666,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": 0.0026041666666666665
+              },
+              "other.repair.gate": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.544270833333334,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": -0.00390625
+              },
+              "other.repair.up": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.52734375,
+                "lead_shift": -0.018229166666666668,
+                "diff_shift": -0.013020833333333334
+              },
+              "other.repair.both": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.524739583333334,
+                "lead_shift": -0.020833333333333332,
+                "diff_shift": -0.020833333333333332
+              },
+              "other.repair.gate186": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.54296875,
+                "lead_shift": -0.0026041666666666665,
+                "diff_shift": -0.0026041666666666665
+              },
+              "other.repair.mirror": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 9.545572916666666,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0013020833333333333
+              }
+            },
+            "movement": {
+              "clean": 0.0,
+              "pair": -0.0366702081582139,
+              "other": -0.0013856463212394365,
+              "h18": -0.036422315396599445,
+              "h19": 0.001984754530238271,
+              "undo": 0.0
+            },
+            "controls": {
+              "pair.insert": {
+                "cosine": -0.04059271938701565,
+                "stationary": 0,
+                "norm": 0.30118164308117557
+              },
+              "pair.repair": {
+                "cosine": -0.0281211054268921,
+                "stationary": 1,
+                "norm": 0.29159233149040914
+              },
+              "other.insert": {
+                "cosine": -0.05221920571956551,
+                "stationary": 25,
+                "norm": 0.09448384080023901
+              },
+              "other.repair": {
+                "cosine": -0.032525411444565,
+                "stationary": 28,
+                "norm": 0.09213946364975774
+              }
+            }
+          },
+          "M": {
+            "eligible": true,
+            "blocks": [
+              24,
+              23,
+              24,
+              24
+            ],
+            "lead": [
+              11.848958333333334,
+              10.307291666666666,
+              11.635416666666666,
+              11.947916666666666
+            ],
+            "outcomes": {
+              "clean": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.434895833333334,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.3046875,
+                "lead_shift": -0.13020833333333334,
+                "diff_shift": 0.9993489583333334
+              },
+              "other": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.38671875,
+                "lead_shift": -0.048177083333333336,
+                "diff_shift": 0.0234375
+              },
+              "h18": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.33984375,
+                "lead_shift": -0.09505208333333333,
+                "diff_shift": 1.0084635416666667
+              },
+              "h19": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.427083333333334,
+                "lead_shift": -0.0078125,
+                "diff_shift": -0.040364583333333336
+              },
+              "undo": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.434895833333334,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair.insert.gate": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.432291666666666,
+                "lead_shift": -0.0026041666666666665,
+                "diff_shift": 0.19010416666666666
+              },
+              "pair.insert.up": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.428385416666666,
+                "lead_shift": -0.006510416666666667,
+                "diff_shift": 0.016276041666666668
+              },
+              "pair.insert.both": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.4296875,
+                "lead_shift": -0.005208333333333333,
+                "diff_shift": 0.19075520833333334
+              },
+              "pair.insert.gate186": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.432291666666666,
+                "lead_shift": -0.0026041666666666665,
+                "diff_shift": -0.0013020833333333333
+              },
+              "pair.insert.mirror": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.440104166666666,
+                "lead_shift": 0.005208333333333333,
+                "diff_shift": 0.011067708333333334
+              },
+              "pair.repair.gate": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.303385416666666,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": -0.1796875
+              },
+              "pair.repair.up": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.302083333333334,
+                "lead_shift": -0.0026041666666666665,
+                "diff_shift": -0.001953125
+              },
+              "pair.repair.both": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.303385416666666,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": -0.18684895833333334
+              },
+              "pair.repair.gate186": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.3046875,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0013020833333333333
+              },
+              "pair.repair.mirror": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.299479166666666,
+                "lead_shift": -0.005208333333333333,
+                "diff_shift": -0.007161458333333333
+              },
+              "other.insert.gate": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.434895833333334,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "other.insert.up": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.43359375,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": -0.0006510416666666666
+              },
+              "other.insert.both": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.434895833333334,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "other.insert.gate186": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.4375,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": -0.0013020833333333333
+              },
+              "other.insert.mirror": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.4375,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": -0.0013020833333333333
+              },
+              "other.repair.gate": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.38671875,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0032552083333333335
+              },
+              "other.repair.up": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.38671875,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0006510416666666666
+              },
+              "other.repair.both": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.385416666666666,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": 0.0026041666666666665
+              },
+              "other.repair.gate186": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.385416666666666,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": 0.0026041666666666665
+              },
+              "other.repair.mirror": {
+                "wins": 95,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 11.384114583333334,
+                "lead_shift": -0.0026041666666666665,
+                "diff_shift": 0.0013020833333333333
+              }
+            },
+            "movement": {
+              "clean": 0.0,
+              "pair": 0.026422743460738796,
+              "other": -7.410410351277316e-05,
+              "h18": 0.0283625017480662,
+              "h19": -0.0010400302729023294,
+              "undo": 0.0
+            },
+            "controls": {
+              "pair.insert": {
+                "cosine": 0.028383992610006344,
+                "stationary": 0,
+                "norm": 0.9547232436364531
+              },
+              "pair.repair": {
+                "cosine": 0.020143263987623408,
+                "stationary": 0,
+                "norm": 0.9109723572036903
+              },
+              "other.insert": {
+                "cosine": -0.04523232743565516,
+                "stationary": 9,
+                "norm": 0.09903965127715779
+              },
+              "other.repair": {
+                "cosine": -0.07995910317021152,
+                "stationary": 10,
+                "norm": 0.09691533844759785
+              }
+            }
+          }
+        },
+        "max_error": 0.0012383684103758341,
+        "excess": 0,
+        "tests": {
+          "direction.raw.margin": {
+            "mean": -1.851660391,
+            "threshold": 0,
+            "panels": [
+              -2.12220939,
+              -1.833818436,
+              -1.653336207,
+              -1.79727753
+            ],
+            "lower": [
+              -2.146381577,
+              -2.143867075
+            ],
+            "pass": false
+          },
+          "direction.control.margin": {
+            "mean": -1.781692247,
+            "threshold": 0,
+            "panels": [
+              -1.863197962,
+              -1.751717885,
+              -1.645886103,
+              -1.865967035
+            ],
+            "lower": [
+              -2.113184194,
+              -2.114189704
+            ],
+            "pass": false
+          },
+          "total.lead.margin": {
+            "mean": 0.08984375,
+            "threshold": 0,
+            "panels": [
+              0.161458333,
+              0.057291667,
+              0.072916667,
+              0.067708333
+            ],
+            "lower": [
+              -0.046875,
+              -0.045572917
+            ],
+            "pass": false
+          },
+          "total.lead_other.margin": {
+            "mean": 0.169270833,
+            "threshold": 0,
+            "panels": [
+              0.21875,
+              0.125,
+              0.192708333,
+              0.140625
+            ],
+            "lower": [
+              0.03125,
+              0.028645833
+            ],
+            "pass": true
+          },
+          "total.diff.margin": {
+            "mean": 0.43359375,
+            "threshold": 0,
+            "panels": [
+              0.473958333,
+              0.338541667,
+              0.479166667,
+              0.442708333
+            ],
+            "lower": [
+              0.299479167,
+              0.299479167
+            ],
+            "pass": true
+          },
+          "total.diff_other.margin": {
+            "mean": 0.496744792,
+            "threshold": 0,
+            "panels": [
+              0.53125,
+              0.4140625,
+              0.578125,
+              0.463541667
+            ],
+            "lower": [
+              0.364583333,
+              0.36328125
+            ],
+            "pass": true
+          },
+          "cue_total.diff.margin": {
+            "mean": 0.397786458,
+            "threshold": 0,
+            "panels": [
+              0.421875,
+              0.322916667,
+              0.3984375,
+              0.447916667
+            ],
+            "lower": [
+              0.248697917,
+              0.248697917
+            ],
+            "pass": true
+          },
+          "cue_total.diff_control.margin": {
+            "mean": 0.451822917,
+            "threshold": 0,
+            "panels": [
+              0.4609375,
+              0.364583333,
+              0.5390625,
+              0.442708333
+            ],
+            "lower": [
+              0.298177083,
+              0.299479167
+            ],
+            "pass": true
+          },
+          "insert_gate.lead.margin": {
+            "mean": -0.049479167,
+            "threshold": 0,
+            "panels": [
+              -0.0625,
+              -0.0625,
+              -0.041666667,
+              -0.03125
+            ],
+            "lower": [
+              -0.076822917,
+              -0.076822917
+            ],
+            "pass": false
+          },
+          "insert_gate.lead_other.margin": {
+            "mean": -0.046875,
+            "threshold": 0,
+            "panels": [
+              -0.057291667,
+              -0.0625,
+              -0.041666667,
+              -0.026041667
+            ],
+            "lower": [
+              -0.075520833,
+              -0.076822917
+            ],
+            "pass": false
+          },
+          "insert_gate.lead_gate186.margin": {
+            "mean": -0.048177083,
+            "threshold": 0,
+            "panels": [
+              -0.072916667,
+              -0.0625,
+              -0.03125,
+              -0.026041667
+            ],
+            "lower": [
+              -0.07421875,
+              -0.07421875
+            ],
+            "pass": false
+          },
+          "insert_gate.lead_mirror.margin": {
+            "mean": -0.052083333,
+            "threshold": 0,
+            "panels": [
+              -0.067708333,
+              -0.067708333,
+              -0.041666667,
+              -0.03125
+            ],
+            "lower": [
+              -0.079427083,
+              -0.079427083
+            ],
+            "pass": false
+          },
+          "insert_gate.diff.margin": {
+            "mean": -0.052083333,
+            "threshold": 0,
+            "panels": [
+              -0.067708333,
+              -0.067708333,
+              -0.046875,
+              -0.026041667
+            ],
+            "lower": [
+              -0.08203125,
+              -0.08203125
+            ],
+            "pass": false
+          },
+          "insert_gate.diff_other.margin": {
+            "mean": -0.049479167,
+            "threshold": 0,
+            "panels": [
+              -0.0625,
+              -0.0625,
+              -0.046875,
+              -0.026041667
+            ],
+            "lower": [
+              -0.080729167,
+              -0.080729167
+            ],
+            "pass": false
+          },
+          "insert_gate.diff_gate186.margin": {
+            "mean": -0.048177083,
+            "threshold": 0,
+            "panels": [
+              -0.067708333,
+              -0.067708333,
+              -0.03125,
+              -0.026041667
+            ],
+            "lower": [
+              -0.079427083,
+              -0.079427083
+            ],
+            "pass": false
+          },
+          "insert_gate.diff_mirror.margin": {
+            "mean": -0.053385417,
+            "threshold": 0,
+            "panels": [
+              -0.067708333,
+              -0.072916667,
+              -0.041666667,
+              -0.03125
+            ],
+            "lower": [
+              -0.08203125,
+              -0.08203125
+            ],
+            "pass": false
+          },
+          "cue_insert.diff.margin": {
+            "mean": -0.051432292,
+            "threshold": 0,
+            "panels": [
+              -0.049479167,
+              -0.059895833,
+              -0.059895833,
+              -0.036458333
+            ],
+            "lower": [
+              -0.087890625,
+              -0.087890625
+            ],
+            "pass": false
+          },
+          "cue_insert.diff_control.margin": {
+            "mean": -0.05078125,
+            "threshold": 0,
+            "panels": [
+              -0.059895833,
+              -0.046875,
+              -0.049479167,
+              -0.046875
+            ],
+            "lower": [
+              -0.088541667,
+              -0.088541667
+            ],
+            "pass": false
+          },
+          "insert_up.lead.margin": {
+            "mean": 0.078125,
+            "threshold": 0,
+            "panels": [
+              0.083333333,
+              0.09375,
+              0.046875,
+              0.088541667
+            ],
+            "lower": [
+              0.03515625,
+              0.03515625
+            ],
+            "pass": true
+          },
+          "insert_up.lead_other.margin": {
+            "mean": 0.092447917,
+            "threshold": 0,
+            "panels": [
+              0.072916667,
+              0.119791667,
+              0.072916667,
+              0.104166667
+            ],
+            "lower": [
+              0.045572917,
+              0.046875
+            ],
+            "pass": true
+          },
+          "insert_up.diff.margin": {
+            "mean": 0.075520833,
+            "threshold": 0,
+            "panels": [
+              0.078125,
+              0.09375,
+              0.046875,
+              0.083333333
+            ],
+            "lower": [
+              0.029947917,
+              0.029947917
+            ],
+            "pass": true
+          },
+          "insert_up.diff_other.margin": {
+            "mean": 0.088541667,
+            "threshold": 0,
+            "panels": [
+              0.078125,
+              0.109375,
+              0.072916667,
+              0.09375
+            ],
+            "lower": [
+              0.044270833,
+              0.044270833
+            ],
+            "pass": true
+          },
+          "insert_both.lead.margin": {
+            "mean": 0.026041667,
+            "threshold": 0,
+            "panels": [
+              0.020833333,
+              0.026041667,
+              0.015625,
+              0.041666667
+            ],
+            "lower": [
+              -0.020833333,
+              -0.020833333
+            ],
+            "pass": false
+          },
+          "insert_both.lead_other.margin": {
+            "mean": 0.041666667,
+            "threshold": 0,
+            "panels": [
+              0.03125,
+              0.046875,
+              0.036458333,
+              0.052083333
+            ],
+            "lower": [
+              -0.002604167,
+              -0.002604167
+            ],
+            "pass": false
+          },
+          "insert_both.diff.margin": {
+            "mean": 0.0234375,
+            "threshold": 0,
+            "panels": [
+              0.005208333,
+              0.020833333,
+              0.020833333,
+              0.046875
+            ],
+            "lower": [
+              -0.022135417,
+              -0.022135417
+            ],
+            "pass": false
+          },
+          "insert_both.diff_other.margin": {
+            "mean": 0.037760417,
+            "threshold": 0,
+            "panels": [
+              0.020833333,
+              0.036458333,
+              0.041666667,
+              0.052083333
+            ],
+            "lower": [
+              -0.006510417,
+              -0.006510417
+            ],
+            "pass": false
+          },
+          "repair_gate.lead.margin": {
+            "mean": -0.041666667,
+            "threshold": 0,
+            "panels": [
+              -0.057291667,
+              -0.03125,
+              -0.036458333,
+              -0.041666667
+            ],
+            "lower": [
+              -0.067708333,
+              -0.067708333
+            ],
+            "pass": false
+          },
+          "repair_gate.lead_other.margin": {
+            "mean": -0.040364583,
+            "threshold": 0,
+            "panels": [
+              -0.046875,
+              -0.041666667,
+              -0.036458333,
+              -0.036458333
+            ],
+            "lower": [
+              -0.071614583,
+              -0.071614583
+            ],
+            "pass": false
+          },
+          "repair_gate.lead_gate186.margin": {
+            "mean": -0.044270833,
+            "threshold": 0,
+            "panels": [
+              -0.057291667,
+              -0.036458333,
+              -0.03125,
+              -0.052083333
+            ],
+            "lower": [
+              -0.071614583,
+              -0.071614583
+            ],
+            "pass": false
+          },
+          "repair_gate.lead_mirror.margin": {
+            "mean": -0.041666667,
+            "threshold": 0,
+            "panels": [
+              -0.0625,
+              -0.036458333,
+              -0.026041667,
+              -0.041666667
+            ],
+            "lower": [
+              -0.069010417,
+              -0.069010417
+            ],
+            "pass": false
+          },
+          "repair_gate.diff.margin": {
+            "mean": -0.0390625,
+            "threshold": 0,
+            "panels": [
+              -0.0625,
+              -0.020833333,
+              -0.03125,
+              -0.041666667
+            ],
+            "lower": [
+              -0.065104167,
+              -0.065104167
+            ],
+            "pass": false
+          },
+          "repair_gate.diff_other.margin": {
+            "mean": -0.03515625,
+            "threshold": 0,
+            "panels": [
+              -0.046875,
+              -0.036458333,
+              -0.026041667,
+              -0.03125
+            ],
+            "lower": [
+              -0.063802083,
+              -0.063802083
+            ],
+            "pass": false
+          },
+          "repair_gate.diff_gate186.margin": {
+            "mean": -0.041666667,
+            "threshold": 0,
+            "panels": [
+              -0.0625,
+              -0.026041667,
+              -0.026041667,
+              -0.052083333
+            ],
+            "lower": [
+              -0.0703125,
+              -0.0703125
+            ],
+            "pass": false
+          },
+          "repair_gate.diff_mirror.margin": {
+            "mean": -0.044270833,
+            "threshold": 0,
+            "panels": [
+              -0.067708333,
+              -0.026041667,
+              -0.036458333,
+              -0.046875
+            ],
+            "lower": [
+              -0.0703125,
+              -0.0703125
+            ],
+            "pass": false
+          },
+          "cue_repair.diff.margin": {
+            "mean": -0.053385417,
+            "threshold": 0,
+            "panels": [
+              -0.072916667,
+              -0.033854167,
+              -0.049479167,
+              -0.057291667
+            ],
+            "lower": [
+              -0.089192708,
+              -0.08984375
+            ],
+            "pass": false
+          },
+          "cue_repair.diff_control.margin": {
+            "mean": -0.051432292,
+            "threshold": 0,
+            "panels": [
+              -0.080729167,
+              -0.046875,
+              -0.03125,
+              -0.046875
+            ],
+            "lower": [
+              -0.093098958,
+              -0.093098958
+            ],
+            "pass": false
+          },
+          "repair_up.lead.margin": {
+            "mean": 0.083333333,
+            "threshold": 0,
+            "panels": [
+              0.114583333,
+              0.098958333,
+              0.052083333,
+              0.067708333
+            ],
+            "lower": [
+              0.041666667,
+              0.040364583
+            ],
+            "pass": true
+          },
+          "repair_up.lead_other.margin": {
+            "mean": 0.1015625,
+            "threshold": 0,
+            "panels": [
+              0.130208333,
+              0.109375,
+              0.0625,
+              0.104166667
+            ],
+            "lower": [
+              0.048177083,
+              0.046875
+            ],
+            "pass": true
+          },
+          "repair_up.diff.margin": {
+            "mean": 0.08203125,
+            "threshold": 0,
+            "panels": [
+              0.098958333,
+              0.098958333,
+              0.067708333,
+              0.0625
+            ],
+            "lower": [
+              0.041666667,
+              0.040364583
+            ],
+            "pass": true
+          },
+          "repair_up.diff_other.margin": {
+            "mean": 0.095052083,
+            "threshold": 0,
+            "panels": [
+              0.104166667,
+              0.09375,
+              0.083333333,
+              0.098958333
+            ],
+            "lower": [
+              0.04296875,
+              0.04296875
+            ],
+            "pass": true
+          },
+          "repair_both.lead.margin": {
+            "mean": 0.028645833,
+            "threshold": 0,
+            "panels": [
+              0.03125,
+              0.046875,
+              0.015625,
+              0.020833333
+            ],
+            "lower": [
+              -0.013020833,
+              -0.013020833
+            ],
+            "pass": false
+          },
+          "repair_both.lead_other.margin": {
+            "mean": 0.049479167,
+            "threshold": 0,
+            "panels": [
+              0.046875,
+              0.0625,
+              0.03125,
+              0.057291667
+            ],
+            "lower": [
+              -0.00390625,
+              -0.00390625
+            ],
+            "pass": false
+          },
+          "repair_both.diff.margin": {
+            "mean": 0.026041667,
+            "threshold": 0,
+            "panels": [
+              0.026041667,
+              0.052083333,
+              0.015625,
+              0.010416667
+            ],
+            "lower": [
+              -0.015625,
+              -0.015625
+            ],
+            "pass": false
+          },
+          "repair_both.diff_other.margin": {
+            "mean": 0.046875,
+            "threshold": 0,
+            "panels": [
+              0.03125,
+              0.0625,
+              0.036458333,
+              0.057291667
+            ],
+            "lower": [
+              -0.00390625,
+              -0.00390625
+            ],
+            "pass": false
+          }
+        },
+        "exact": {
+          "total": {
+            "own": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "matched": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "usable": 95
+          },
+          "insert": {
+            "own": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "matched": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "usable": 95
+          },
+          "repair": {
+            "own": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "matched": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "usable": 1
+          }
+        },
+        "verdict": {
+          "cue_insert": false,
+          "cue_repair": false,
+          "cue_total": true,
+          "direction": false,
+          "insert_both": false,
+          "insert_gate": false,
+          "insert_up": true,
+          "repair_both": false,
+          "repair_gate": false,
+          "repair_up": true,
+          "total": false,
+          "strict_total": false,
+          "strict_insert": false,
+          "strict_repair": false,
+          "path": false
+        }
+      },
+      "paraphrase": {
+        "endings": {
+          "J": {
+            "eligible": true,
+            "blocks": [
+              20,
+              20,
+              23,
+              24
+            ],
+            "lead": [
+              1.7395833333333333,
+              1.875,
+              2.46875,
+              2.9114583333333335
+            ],
+            "outcomes": {
+              "clean": {
+                "wins": 87,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.2486979166666665,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair": {
+                "wins": 87,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.1067708333333335,
+                "lead_shift": -0.14192708333333334,
+                "diff_shift": -0.7591145833333334
+              },
+              "other": {
+                "wins": 87,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.2513020833333335,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": 0.0234375
+              },
+              "h18": {
+                "wins": 87,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.1106770833333335,
+                "lead_shift": -0.13802083333333334,
+                "diff_shift": -0.7734375
+              },
+              "h19": {
+                "wins": 87,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.2369791666666665,
+                "lead_shift": -0.01171875,
+                "diff_shift": 0.0234375
+              },
+              "undo": {
+                "wins": 87,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.2486979166666665,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair.insert.gate": {
+                "wins": 87,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.2604166666666665,
+                "lead_shift": 0.01171875,
+                "diff_shift": 0.014322916666666666
+              },
+              "pair.insert.up": {
+                "wins": 87,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.2356770833333335,
+                "lead_shift": -0.013020833333333334,
+                "diff_shift": -0.014322916666666666
+              },
+              "pair.insert.both": {
+                "wins": 87,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.2526041666666665,
+                "lead_shift": 0.00390625,
+                "diff_shift": 0.0026041666666666665
+              },
+              "pair.insert.gate186": {
+                "wins": 87,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.2473958333333335,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": 0.00390625
+              },
+              "pair.insert.mirror": {
+                "wins": 87,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.2473958333333335,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": -0.0026041666666666665
+              },
+              "pair.repair.gate": {
+                "wins": 87,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.0846354166666665,
+                "lead_shift": -0.022135416666666668,
+                "diff_shift": -0.018229166666666668
+              },
+              "pair.repair.up": {
+                "wins": 87,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.109375,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": 0.005208333333333333
+              },
+              "pair.repair.both": {
+                "wins": 86,
+                "ties": 1,
+                "lost": 1,
+                "gained": 0,
+                "gap": 2.0911458333333335,
+                "lead_shift": -0.015625,
+                "diff_shift": -0.013020833333333334
+              },
+              "pair.repair.gate186": {
+                "wins": 87,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.1041666666666665,
+                "lead_shift": -0.0026041666666666665,
+                "diff_shift": -0.00390625
+              },
+              "pair.repair.mirror": {
+                "wins": 87,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.1015625,
+                "lead_shift": -0.005208333333333333,
+                "diff_shift": -0.00390625
+              },
+              "other.insert.gate": {
+                "wins": 87,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.2421875,
+                "lead_shift": -0.006510416666666667,
+                "diff_shift": -0.00390625
+              },
+              "other.insert.up": {
+                "wins": 87,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.2526041666666665,
+                "lead_shift": 0.00390625,
+                "diff_shift": 0.0026041666666666665
+              },
+              "other.insert.both": {
+                "wins": 87,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.2552083333333335,
+                "lead_shift": 0.006510416666666667,
+                "diff_shift": 0.010416666666666666
+              },
+              "other.insert.gate186": {
+                "wins": 87,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.2486979166666665,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0013020833333333333
+              },
+              "other.insert.mirror": {
+                "wins": 87,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.2447916666666665,
+                "lead_shift": -0.00390625,
+                "diff_shift": -0.0013020833333333333
+              },
+              "other.repair.gate": {
+                "wins": 87,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.2447916666666665,
+                "lead_shift": -0.006510416666666667,
+                "diff_shift": -0.009114583333333334
+              },
+              "other.repair.up": {
+                "wins": 86,
+                "ties": 1,
+                "lost": 1,
+                "gained": 0,
+                "gap": 2.2447916666666665,
+                "lead_shift": -0.006510416666666667,
+                "diff_shift": -0.010416666666666666
+              },
+              "other.repair.both": {
+                "wins": 86,
+                "ties": 1,
+                "lost": 1,
+                "gained": 0,
+                "gap": 2.2473958333333335,
+                "lead_shift": -0.00390625,
+                "diff_shift": -0.006510416666666667
+              },
+              "other.repair.gate186": {
+                "wins": 87,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.2526041666666665,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": -0.00390625
+              },
+              "other.repair.mirror": {
+                "wins": 87,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 2.25,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": -0.0013020833333333333
+              }
+            },
+            "movement": {
+              "clean": 0.0,
+              "pair": -0.020299002526139823,
+              "other": -0.0004922199151332692,
+              "h18": -0.02058916073105315,
+              "h19": -0.0011330616872014872,
+              "undo": 0.0
+            },
+            "controls": {
+              "pair.insert": {
+                "cosine": -0.02573687639062894,
+                "stationary": 12,
+                "norm": 0.15060452359872803
+              },
+              "pair.repair": {
+                "cosine": -0.0447759189193258,
+                "stationary": 12,
+                "norm": 0.15091381600030784
+              },
+              "other.insert": {
+                "cosine": -0.009072642919538784,
+                "stationary": 25,
+                "norm": 0.08197276495355506
+              },
+              "other.repair": {
+                "cosine": -0.07798095953135194,
+                "stationary": 27,
+                "norm": 0.07926364662257149
+              }
+            }
+          },
+          "M": {
+            "eligible": true,
+            "blocks": [
+              23,
+              23,
+              24,
+              23
+            ],
+            "lead": [
+              3.640625,
+              3.2239583333333335,
+              3.6770833333333335,
+              3.7135416666666665
+            ],
+            "outcomes": {
+              "clean": {
+                "wins": 93,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.5638020833333335,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair": {
+                "wins": 92,
+                "ties": 1,
+                "lost": 1,
+                "gained": 0,
+                "gap": 3.46875,
+                "lead_shift": -0.09505208333333333,
+                "diff_shift": 0.9954427083333334
+              },
+              "other": {
+                "wins": 93,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.5611979166666665,
+                "lead_shift": -0.0026041666666666665,
+                "diff_shift": 0.006510416666666667
+              },
+              "h18": {
+                "wins": 92,
+                "ties": 1,
+                "lost": 1,
+                "gained": 0,
+                "gap": 3.4583333333333335,
+                "lead_shift": -0.10546875,
+                "diff_shift": 0.994140625
+              },
+              "h19": {
+                "wins": 93,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.5598958333333335,
+                "lead_shift": -0.00390625,
+                "diff_shift": 0.0026041666666666665
+              },
+              "undo": {
+                "wins": 93,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.5638020833333335,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair.insert.gate": {
+                "wins": 93,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.5572916666666665,
+                "lead_shift": -0.006510416666666667,
+                "diff_shift": 0.2942708333333333
+              },
+              "pair.insert.up": {
+                "wins": 93,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.5651041666666665,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": -0.015625
+              },
+              "pair.insert.both": {
+                "wins": 93,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.5625,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": 0.248046875
+              },
+              "pair.insert.gate186": {
+                "wins": 93,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.56640625,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": -0.001953125
+              },
+              "pair.insert.mirror": {
+                "wins": 93,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.5638020833333335,
+                "lead_shift": 0.0,
+                "diff_shift": 0.041666666666666664
+              },
+              "pair.repair.gate": {
+                "wins": 92,
+                "ties": 1,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.47265625,
+                "lead_shift": 0.00390625,
+                "diff_shift": -0.2721354166666667
+              },
+              "pair.repair.up": {
+                "wins": 92,
+                "ties": 1,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.46484375,
+                "lead_shift": -0.00390625,
+                "diff_shift": 0.026041666666666668
+              },
+              "pair.repair.both": {
+                "wins": 92,
+                "ties": 1,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.46875,
+                "lead_shift": 0.0,
+                "diff_shift": -0.2565104166666667
+              },
+              "pair.repair.gate186": {
+                "wins": 92,
+                "ties": 1,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.46875,
+                "lead_shift": 0.0,
+                "diff_shift": -0.0026041666666666665
+              },
+              "pair.repair.mirror": {
+                "wins": 92,
+                "ties": 1,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.4453125,
+                "lead_shift": -0.0234375,
+                "diff_shift": -0.015625
+              },
+              "other.insert.gate": {
+                "wins": 93,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.5611979166666665,
+                "lead_shift": -0.0026041666666666665,
+                "diff_shift": -0.006510416666666667
+              },
+              "other.insert.up": {
+                "wins": 93,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.5651041666666665,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": -0.0006510416666666666
+              },
+              "other.insert.both": {
+                "wins": 93,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.5625,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": -0.005208333333333333
+              },
+              "other.insert.gate186": {
+                "wins": 93,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.56640625,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": 0.0013020833333333333
+              },
+              "other.insert.mirror": {
+                "wins": 93,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.5638020833333335,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0026041666666666665
+              },
+              "other.repair.gate": {
+                "wins": 93,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.5559895833333335,
+                "lead_shift": -0.005208333333333333,
+                "diff_shift": 0.013020833333333334
+              },
+              "other.repair.up": {
+                "wins": 93,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.5611979166666665,
+                "lead_shift": 0.0,
+                "diff_shift": -0.0026041666666666665
+              },
+              "other.repair.both": {
+                "wins": 93,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.5559895833333335,
+                "lead_shift": -0.005208333333333333,
+                "diff_shift": 0.0078125
+              },
+              "other.repair.gate186": {
+                "wins": 93,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.5611979166666665,
+                "lead_shift": 0.0,
+                "diff_shift": -0.0026041666666666665
+              },
+              "other.repair.mirror": {
+                "wins": 93,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 3.5598958333333335,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": 0.0013020833333333333
+              }
+            },
+            "movement": {
+              "clean": 0.0,
+              "pair": 0.08427889326362382,
+              "other": -0.0011448182256784485,
+              "h18": 0.08403458278914853,
+              "h19": -0.0004214082612135985,
+              "undo": 0.0
+            },
+            "controls": {
+              "pair.insert": {
+                "cosine": 0.10775782657852172,
+                "stationary": 0,
+                "norm": 1.3667719110016152
+              },
+              "pair.repair": {
+                "cosine": 0.07462366554756478,
+                "stationary": 0,
+                "norm": 1.2646958338899308
+              },
+              "other.insert": {
+                "cosine": -0.0370579237605628,
+                "stationary": 1,
+                "norm": 0.13740716618436563
+              },
+              "other.repair": {
+                "cosine": -0.053923262119359515,
+                "stationary": 1,
+                "norm": 0.13904764446880358
+              }
+            }
+          }
+        },
+        "max_error": 0.0010407115075162787,
+        "excess": 0,
+        "tests": {
+          "direction.raw.margin": {
+            "mean": -0.426897645,
+            "threshold": 0,
+            "panels": [
+              -0.339370569,
+              -0.511143684,
+              -0.423762957,
+              -0.43331337
+            ],
+            "lower": [
+              -0.636726499,
+              -0.633507093
+            ],
+            "pass": false
+          },
+          "direction.control.margin": {
+            "mean": -0.416546027,
+            "threshold": 0,
+            "panels": [
+              -0.274031162,
+              -0.52589194,
+              -0.416725636,
+              -0.44953537
+            ],
+            "lower": [
+              -0.632831017,
+              -0.631264726
+            ],
+            "pass": false
+          },
+          "total.lead.margin": {
+            "mean": 0.141927083,
+            "threshold": 0,
+            "panels": [
+              0.072916667,
+              0.088541667,
+              0.171875,
+              0.234375
+            ],
+            "lower": [
+              0.0703125,
+              0.069010417
+            ],
+            "pass": true
+          },
+          "total.lead_other.margin": {
+            "mean": 0.14453125,
+            "threshold": 0,
+            "panels": [
+              0.0625,
+              0.083333333,
+              0.192708333,
+              0.239583333
+            ],
+            "lower": [
+              0.0625,
+              0.061197917
+            ],
+            "pass": true
+          },
+          "total.diff.margin": {
+            "mean": 0.759114583,
+            "threshold": 0,
+            "panels": [
+              0.6875,
+              0.802083333,
+              0.729166667,
+              0.817708333
+            ],
+            "lower": [
+              0.635416667,
+              0.634114583
+            ],
+            "pass": true
+          },
+          "total.diff_other.margin": {
+            "mean": 0.782552083,
+            "threshold": 0,
+            "panels": [
+              0.697916667,
+              0.796875,
+              0.776041667,
+              0.859375
+            ],
+            "lower": [
+              0.65234375,
+              0.651041667
+            ],
+            "pass": true
+          },
+          "cue_total.diff.margin": {
+            "mean": 0.723307292,
+            "threshold": 0,
+            "panels": [
+              0.635416667,
+              0.786458333,
+              0.6484375,
+              0.822916667
+            ],
+            "lower": [
+              0.580078125,
+              0.577473958
+            ],
+            "pass": true
+          },
+          "cue_total.diff_control.margin": {
+            "mean": 0.737630208,
+            "threshold": 0,
+            "panels": [
+              0.627604167,
+              0.747395833,
+              0.736979167,
+              0.838541667
+            ],
+            "lower": [
+              0.586588542,
+              0.5859375
+            ],
+            "pass": true
+          },
+          "insert_gate.lead.margin": {
+            "mean": -0.01171875,
+            "threshold": 0,
+            "panels": [
+              -0.010416667,
+              -0.015625,
+              -0.005208333,
+              -0.015625
+            ],
+            "lower": [
+              -0.033854167,
+              -0.033854167
+            ],
+            "pass": false
+          },
+          "insert_gate.lead_other.margin": {
+            "mean": -0.018229167,
+            "threshold": 0,
+            "panels": [
+              -0.005208333,
+              -0.015625,
+              -0.026041667,
+              -0.026041667
+            ],
+            "lower": [
+              -0.040364583,
+              -0.040364583
+            ],
+            "pass": false
+          },
+          "insert_gate.lead_gate186.margin": {
+            "mean": -0.013020833,
+            "threshold": 0,
+            "panels": [
+              -0.015625,
+              -0.015625,
+              -0.010416667,
+              -0.010416667
+            ],
+            "lower": [
+              -0.037760417,
+              -0.037760417
+            ],
+            "pass": false
+          },
+          "insert_gate.lead_mirror.margin": {
+            "mean": -0.013020833,
+            "threshold": 0,
+            "panels": [
+              -0.005208333,
+              -0.020833333,
+              -0.010416667,
+              -0.015625
+            ],
+            "lower": [
+              -0.033854167,
+              -0.03515625
+            ],
+            "pass": false
+          },
+          "insert_gate.diff.margin": {
+            "mean": -0.014322917,
+            "threshold": 0,
+            "panels": [
+              -0.005208333,
+              -0.020833333,
+              -0.010416667,
+              -0.020833333
+            ],
+            "lower": [
+              -0.037760417,
+              -0.037760417
+            ],
+            "pass": false
+          },
+          "insert_gate.diff_other.margin": {
+            "mean": -0.018229167,
+            "threshold": 0,
+            "panels": [
+              0.0,
+              -0.026041667,
+              -0.026041667,
+              -0.020833333
+            ],
+            "lower": [
+              -0.0390625,
+              -0.0390625
+            ],
+            "pass": false
+          },
+          "insert_gate.diff_gate186.margin": {
+            "mean": -0.010416667,
+            "threshold": 0,
+            "panels": [
+              -0.005208333,
+              -0.020833333,
+              -0.010416667,
+              -0.005208333
+            ],
+            "lower": [
+              -0.03515625,
+              -0.033854167
+            ],
+            "pass": false
+          },
+          "insert_gate.diff_mirror.margin": {
+            "mean": -0.016927083,
+            "threshold": 0,
+            "panels": [
+              0.0,
+              -0.036458333,
+              -0.010416667,
+              -0.020833333
+            ],
+            "lower": [
+              -0.04296875,
+              -0.04296875
+            ],
+            "pass": false
+          },
+          "cue_insert.diff.margin": {
+            "mean": -0.013671875,
+            "threshold": 0,
+            "panels": [
+              0.013020833,
+              -0.013020833,
+              -0.0234375,
+              -0.03125
+            ],
+            "lower": [
+              -0.045572917,
+              -0.045572917
+            ],
+            "pass": false
+          },
+          "cue_insert.diff_control.margin": {
+            "mean": -0.01953125,
+            "threshold": 0,
+            "panels": [
+              0.002604167,
+              -0.010416667,
+              -0.028645833,
+              -0.041666667
+            ],
+            "lower": [
+              -0.052734375,
+              -0.052734375
+            ],
+            "pass": false
+          },
+          "insert_up.lead.margin": {
+            "mean": 0.013020833,
+            "threshold": 0,
+            "panels": [
+              0.0,
+              0.005208333,
+              0.03125,
+              0.015625
+            ],
+            "lower": [
+              -0.018229167,
+              -0.018229167
+            ],
+            "pass": false
+          },
+          "insert_up.lead_other.margin": {
+            "mean": 0.016927083,
+            "threshold": 0,
+            "panels": [
+              0.026041667,
+              0.015625,
+              0.020833333,
+              0.005208333
+            ],
+            "lower": [
+              -0.014322917,
+              -0.014322917
+            ],
+            "pass": false
+          },
+          "insert_up.diff.margin": {
+            "mean": 0.014322917,
+            "threshold": 0,
+            "panels": [
+              0.015625,
+              0.010416667,
+              0.020833333,
+              0.010416667
+            ],
+            "lower": [
+              -0.018229167,
+              -0.018229167
+            ],
+            "pass": false
+          },
+          "insert_up.diff_other.margin": {
+            "mean": 0.016927083,
+            "threshold": 0,
+            "panels": [
+              0.036458333,
+              0.015625,
+              0.010416667,
+              0.005208333
+            ],
+            "lower": [
+              -0.013020833,
+              -0.013020833
+            ],
+            "pass": false
+          },
+          "insert_both.lead.margin": {
+            "mean": -0.00390625,
+            "threshold": 0,
+            "panels": [
+              -0.005208333,
+              -0.015625,
+              0.0,
+              0.005208333
+            ],
+            "lower": [
+              -0.0390625,
+              -0.0390625
+            ],
+            "pass": false
+          },
+          "insert_both.lead_other.margin": {
+            "mean": 0.002604167,
+            "threshold": 0,
+            "panels": [
+              0.020833333,
+              0.0,
+              -0.005208333,
+              -0.005208333
+            ],
+            "lower": [
+              -0.029947917,
+              -0.029947917
+            ],
+            "pass": false
+          },
+          "insert_both.diff.margin": {
+            "mean": -0.002604167,
+            "threshold": 0,
+            "panels": [
+              0.0,
+              0.0,
+              -0.005208333,
+              -0.005208333
+            ],
+            "lower": [
+              -0.0390625,
+              -0.0390625
+            ],
+            "pass": false
+          },
+          "insert_both.diff_other.margin": {
+            "mean": 0.0078125,
+            "threshold": 0,
+            "panels": [
+              0.026041667,
+              0.010416667,
+              0.0,
+              -0.005208333
+            ],
+            "lower": [
+              -0.0234375,
+              -0.024739583
+            ],
+            "pass": false
+          },
+          "repair_gate.lead.margin": {
+            "mean": -0.022135417,
+            "threshold": 0,
+            "panels": [
+              -0.015625,
+              -0.026041667,
+              -0.026041667,
+              -0.020833333
+            ],
+            "lower": [
+              -0.045572917,
+              -0.045572917
+            ],
+            "pass": false
+          },
+          "repair_gate.lead_other.margin": {
+            "mean": -0.015625,
+            "threshold": 0,
+            "panels": [
+              -0.005208333,
+              -0.026041667,
+              -0.010416667,
+              -0.020833333
+            ],
+            "lower": [
+              -0.044270833,
+              -0.04296875
+            ],
+            "pass": false
+          },
+          "repair_gate.lead_gate186.margin": {
+            "mean": -0.01953125,
+            "threshold": 0,
+            "panels": [
+              -0.015625,
+              -0.020833333,
+              -0.03125,
+              -0.010416667
+            ],
+            "lower": [
+              -0.044270833,
+              -0.04296875
+            ],
+            "pass": false
+          },
+          "repair_gate.lead_mirror.margin": {
+            "mean": -0.016927083,
+            "threshold": 0,
+            "panels": [
+              -0.015625,
+              -0.015625,
+              -0.020833333,
+              -0.015625
+            ],
+            "lower": [
+              -0.037760417,
+              -0.037760417
+            ],
+            "pass": false
+          },
+          "repair_gate.diff.margin": {
+            "mean": -0.018229167,
+            "threshold": 0,
+            "panels": [
+              -0.015625,
+              -0.026041667,
+              -0.020833333,
+              -0.010416667
+            ],
+            "lower": [
+              -0.041666667,
+              -0.04296875
+            ],
+            "pass": false
+          },
+          "repair_gate.diff_other.margin": {
+            "mean": -0.009114583,
+            "threshold": 0,
+            "panels": [
+              0.005208333,
+              -0.026041667,
+              -0.005208333,
+              -0.010416667
+            ],
+            "lower": [
+              -0.036458333,
+              -0.036458333
+            ],
+            "pass": false
+          },
+          "repair_gate.diff_gate186.margin": {
+            "mean": -0.014322917,
+            "threshold": 0,
+            "panels": [
+              -0.015625,
+              -0.015625,
+              -0.020833333,
+              -0.005208333
+            ],
+            "lower": [
+              -0.03515625,
+              -0.03515625
+            ],
+            "pass": false
+          },
+          "repair_gate.diff_mirror.margin": {
+            "mean": -0.014322917,
+            "threshold": 0,
+            "panels": [
+              -0.015625,
+              -0.015625,
+              -0.020833333,
+              -0.005208333
+            ],
+            "lower": [
+              -0.03515625,
+              -0.03515625
+            ],
+            "pass": false
+          },
+          "cue_repair.diff.margin": {
+            "mean": -0.032552083,
+            "threshold": 0,
+            "panels": [
+              -0.026041667,
+              -0.0390625,
+              -0.0390625,
+              -0.026041667
+            ],
+            "lower": [
+              -0.065755208,
+              -0.06640625
+            ],
+            "pass": false
+          },
+          "cue_repair.diff_control.margin": {
+            "mean": -0.025390625,
+            "threshold": 0,
+            "panels": [
+              -0.028645833,
+              -0.036458333,
+              -0.010416667,
+              -0.026041667
+            ],
+            "lower": [
+              -0.063151042,
+              -0.063802083
+            ],
+            "pass": false
+          },
+          "repair_up.lead.margin": {
+            "mean": 0.002604167,
+            "threshold": 0,
+            "panels": [
+              0.0,
+              0.005208333,
+              0.005208333,
+              0.0
+            ],
+            "lower": [
+              -0.03125,
+              -0.03125
+            ],
+            "pass": false
+          },
+          "repair_up.lead_other.margin": {
+            "mean": 0.009114583,
+            "threshold": 0,
+            "panels": [
+              0.03125,
+              -0.015625,
+              0.020833333,
+              0.0
+            ],
+            "lower": [
+              -0.028645833,
+              -0.028645833
+            ],
+            "pass": false
+          },
+          "repair_up.diff.margin": {
+            "mean": 0.005208333,
+            "threshold": 0,
+            "panels": [
+              0.0,
+              0.010416667,
+              0.005208333,
+              0.005208333
+            ],
+            "lower": [
+              -0.028645833,
+              -0.028645833
+            ],
+            "pass": false
+          },
+          "repair_up.diff_other.margin": {
+            "mean": 0.015625,
+            "threshold": 0,
+            "panels": [
+              0.036458333,
+              0.010416667,
+              0.010416667,
+              0.005208333
+            ],
+            "lower": [
+              -0.022135417,
+              -0.022135417
+            ],
+            "pass": false
+          },
+          "repair_both.lead.margin": {
+            "mean": -0.015625,
+            "threshold": 0,
+            "panels": [
+              -0.020833333,
+              -0.010416667,
+              -0.015625,
+              -0.015625
+            ],
+            "lower": [
+              -0.046875,
+              -0.046875
+            ],
+            "pass": false
+          },
+          "repair_both.lead_other.margin": {
+            "mean": -0.01171875,
+            "threshold": 0,
+            "panels": [
+              0.010416667,
+              -0.026041667,
+              -0.010416667,
+              -0.020833333
+            ],
+            "lower": [
+              -0.048177083,
+              -0.048177083
+            ],
+            "pass": false
+          },
+          "repair_both.diff.margin": {
+            "mean": -0.013020833,
+            "threshold": 0,
+            "panels": [
+              -0.020833333,
+              -0.010416667,
+              -0.015625,
+              -0.005208333
+            ],
+            "lower": [
+              -0.045572917,
+              -0.045572917
+            ],
+            "pass": false
+          },
+          "repair_both.diff_other.margin": {
+            "mean": -0.006510417,
+            "threshold": 0,
+            "panels": [
+              0.015625,
+              -0.015625,
+              -0.015625,
+              -0.010416667
+            ],
+            "lower": [
+              -0.04296875,
+              -0.041666667
+            ],
+            "pass": false
+          }
+        },
+        "exact": {
+          "total": {
+            "own": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "matched": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "usable": 87
+          },
+          "insert": {
+            "own": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "matched": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "usable": 87
+          },
+          "repair": {
+            "own": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "matched": {
+              "for": 0,
+              "against": 0,
+              "p": 1.0,
+              "pass": false
+            },
+            "usable": 9
+          }
+        },
+        "verdict": {
+          "cue_insert": false,
+          "cue_repair": false,
+          "cue_total": true,
+          "direction": false,
+          "insert_both": false,
+          "insert_gate": false,
+          "insert_up": false,
+          "repair_both": false,
+          "repair_gate": false,
+          "repair_up": false,
+          "total": true,
+          "strict_total": false,
+          "strict_insert": false,
+          "strict_repair": false,
+          "path": false
+        }
+      },
+      "first": {
+        "endings": {
+          "J": {
+            "eligible": true,
+            "blocks": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "lead": [
+              6.192708333333333,
+              6.4375,
+              5.671875,
+              6.770833333333333
+            ],
+            "outcomes": {
+              "clean": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.268229166666667,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.259114583333333,
+                "lead_shift": -0.009114583333333334,
+                "diff_shift": -0.035807291666666664
+              },
+              "other": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.26171875,
+                "lead_shift": -0.006510416666666667,
+                "diff_shift": 0.009114583333333334
+              },
+              "h18": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.27734375,
+                "lead_shift": 0.009114583333333334,
+                "diff_shift": -0.024088541666666668
+              },
+              "h19": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.25,
+                "lead_shift": -0.018229166666666668,
+                "diff_shift": 0.005208333333333333
+              },
+              "undo": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.268229166666667,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair.insert.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.266927083333333,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": 0.0006510416666666666
+              },
+              "pair.insert.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.266927083333333,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": 0.004557291666666667
+              },
+              "pair.insert.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.270833333333333,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": 0.00390625
+              },
+              "pair.insert.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.270833333333333,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": 0.0026041666666666665
+              },
+              "pair.insert.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.265625,
+                "lead_shift": -0.0026041666666666665,
+                "diff_shift": -0.0013020833333333333
+              },
+              "pair.repair.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.260416666666667,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": 0.014322916666666666
+              },
+              "pair.repair.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.259114583333333,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0026041666666666665
+              },
+              "pair.repair.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.256510416666667,
+                "lead_shift": -0.0026041666666666665,
+                "diff_shift": 0.004557291666666667
+              },
+              "pair.repair.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.2578125,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": 0.0013020833333333333
+              },
+              "pair.repair.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.251302083333333,
+                "lead_shift": -0.0078125,
+                "diff_shift": 0.0013020833333333333
+              },
+              "other.insert.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.270833333333333,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": 0.001953125
+              },
+              "other.insert.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.266927083333333,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": 0.005859375
+              },
+              "other.insert.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.26953125,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": 0.006510416666666667
+              },
+              "other.insert.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.2734375,
+                "lead_shift": 0.005208333333333333,
+                "diff_shift": 0.00390625
+              },
+              "other.insert.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.26953125,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": 0.0006510416666666666
+              },
+              "other.repair.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.260416666666667,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": -0.001953125
+              },
+              "other.repair.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.263020833333333,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": 0.0006510416666666666
+              },
+              "other.repair.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.26171875,
+                "lead_shift": 0.0,
+                "diff_shift": -0.006510416666666667
+              },
+              "other.repair.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.26171875,
+                "lead_shift": 0.0,
+                "diff_shift": 0.001953125
+              },
+              "other.repair.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 6.260416666666667,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": 0.0013020833333333333
+              }
+            },
+            "movement": {
+              "clean": 0.0,
+              "pair": 0.004259483019736764,
+              "other": -0.005695095990510161,
+              "h18": 0.002078562282934686,
+              "h19": -0.001431062812639744,
+              "undo": 0.0
+            },
+            "controls": {
+              "pair.insert": {
+                "cosine": -0.020288571799083877,
+                "stationary": 9,
+                "norm": 0.1593645471736327
+              },
+              "pair.repair": {
+                "cosine": -0.022231571969901137,
+                "stationary": 10,
+                "norm": 0.16176008563221572
+              },
+              "other.insert": {
+                "cosine": -0.042485096759982605,
+                "stationary": 16,
+                "norm": 0.14496477916736344
+              },
+              "other.repair": {
+                "cosine": -0.037379269725558106,
+                "stationary": 16,
+                "norm": 0.1484370100142864
+              }
+            }
+          },
+          "M": {
+            "eligible": true,
+            "blocks": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "lead": [
+              5.541666666666667,
+              5.994791666666667,
+              4.96875,
+              6.0625
+            ],
+            "outcomes": {
+              "clean": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.641927083333333,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.63671875,
+                "lead_shift": -0.005208333333333333,
+                "diff_shift": 0.044270833333333336
+              },
+              "other": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.6484375,
+                "lead_shift": 0.006510416666666667,
+                "diff_shift": -0.0013020833333333333
+              },
+              "h18": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.6484375,
+                "lead_shift": 0.006510416666666667,
+                "diff_shift": 0.050130208333333336
+              },
+              "h19": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.62109375,
+                "lead_shift": -0.020833333333333332,
+                "diff_shift": -0.022135416666666668
+              },
+              "undo": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.641927083333333,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0
+              },
+              "pair.insert.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.64453125,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": 0.01171875
+              },
+              "pair.insert.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.643229166666667,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": 0.0006510416666666666
+              },
+              "pair.insert.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.64453125,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": 0.010416666666666666
+              },
+              "pair.insert.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.643229166666667,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": 0.0006510416666666666
+              },
+              "pair.insert.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.64453125,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": 0.005208333333333333
+              },
+              "pair.repair.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.638020833333333,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": -0.01171875
+              },
+              "pair.repair.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.635416666666667,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": 0.001953125
+              },
+              "pair.repair.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.638020833333333,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": -0.008463541666666666
+              },
+              "pair.repair.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.640625,
+                "lead_shift": 0.00390625,
+                "diff_shift": -0.0006510416666666666
+              },
+              "pair.repair.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.639322916666667,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": -0.0032552083333333335
+              },
+              "other.insert.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.64453125,
+                "lead_shift": 0.0026041666666666665,
+                "diff_shift": -0.0013020833333333333
+              },
+              "other.insert.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.645833333333333,
+                "lead_shift": 0.00390625,
+                "diff_shift": 0.006510416666666667
+              },
+              "other.insert.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.643229166666667,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": 0.0
+              },
+              "other.insert.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.641927083333333,
+                "lead_shift": 0.0,
+                "diff_shift": 0.001953125
+              },
+              "other.insert.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.645833333333333,
+                "lead_shift": 0.00390625,
+                "diff_shift": 0.0026041666666666665
+              },
+              "other.repair.gate": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.647135416666667,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": -0.0006510416666666666
+              },
+              "other.repair.up": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.649739583333333,
+                "lead_shift": 0.0013020833333333333,
+                "diff_shift": 0.0
+              },
+              "other.repair.both": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.647135416666667,
+                "lead_shift": -0.0013020833333333333,
+                "diff_shift": 0.001953125
+              },
+              "other.repair.gate186": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.6484375,
+                "lead_shift": 0.0,
+                "diff_shift": 0.0013020833333333333
+              },
+              "other.repair.mirror": {
+                "wins": 96,
+                "ties": 0,
+                "lost": 0,
+                "gained": 0,
+                "gap": 5.64453125,
+                "lead_shift": -0.00390625,
+                "diff_shift": 0.00390625
+              }
+            },
+            "movement": {
+              "clean": 0.0,
+              "pair": 0.013256232884804755,
+              "other": 0.0014414383374506856,
+              "h18": 0.011208129386256474,
+              "h19": 0.002696001165701058,
+              "undo": 0.0
+            },
+            "controls": {
+              "pair.insert": {
+                "cosine": -0.015181182174883576,
+                "stationary": 1,
+                "norm": 0.1885370912158565
+              },
+              "pair.repair": {
+                "cosine": -0.03297419915695524,
+                "stationary": 1,
+                "norm": 0.19101042306789814
+              },
+              "other.insert": {
+                "cosine": -0.03396225909015927,
+                "stationary": 8,
+                "norm": 0.12753018802579427
+              },
+              "other.repair": {
+                "cosine": -0.03131342589941579,
+                "stationary": 10,
+                "norm": 0.12551044616464183
+              }
+            }
+          }
+        },
+        "max_error": 0.0036422215621997323,
+        "excess": 0
+      }
+    }
+  },
+  "replicated": {
+    "cue_insert": false,
+    "cue_repair": false,
+    "cue_total": true,
+    "direction": false,
+    "insert_both": false,
+    "insert_gate": false,
+    "insert_up": false,
+    "repair_both": false,
+    "repair_gate": false,
+    "repair_up": false,
+    "total": false,
+    "strict_total": false,
+    "strict_insert": false,
+    "strict_repair": false,
+    "path": false
+  }
+}
