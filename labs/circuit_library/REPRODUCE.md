@@ -2,6 +2,82 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Reciprocal residual interventions
+
+[Studies 477–480](experiments/cale/PIVOT_PINE.md) reuse all three 96-stem panels of 473. These are paired interventions on the same prompts. Do not count mirror endpoints as independent runs. Run from `labs/circuit_library` with Python 3.12, NumPy and pytest.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_pine.py tests/test_cale_pivot_pine_effects.py tests/test_cale_pivot_pine_joint.py
+```
+
+The fixed AC direction comes from the earlier frozen calibration. At the last position decompose the difference entering layer 39 into its projection, the component of the MLP 38 write change orthogonal to that projection, and the remainder. Try all seven nonempty subsets. The imposed pulse additionally tests a constant 36 along the direction. Replay with native attention for insertion and changed attention for removal. Score the original target throughout, keeping strict wins and margins separate. Each signed effect must exceed zero and both rotations at both sites in every wording. The two leading panels must both pass. The third panel is diagnostic.
+
+### Rerun the 477 measurements
+
+Use a disposable checkout with the same packed model in PACKED and verified source in SOURCE as for 473. The shared CLI still takes a folder argument. This experiment uses no extra private decoder files. Run the three workers sequentially on a single GPU by setting the same device and removing the background launch and wait loop, or use three visible GPUs as below. The prior-match test additionally requires the local 473 results in this checkout. For portability, run the tokenizer checks with the model environment.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-477" "$OUT/private"
+python -m pytest -q tests/test_cale_pivot_pine_gpu.py
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_pine_gpu "$OUT/pivot-477" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-pine.json"
+test ! -e "$dest/pivot-pine.html"
+mkdir -p "$dest/pivot-477"
+for j in 0 1 2; do
+  file="pivot-477/pine-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_pine_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-pine.json"
+python -m experiments.cale.pivot_pine_view > "$dest/pivot-pine.html"
+python -m pytest -q tests/test_cale_pivot_pine*.py
+python -m experiments.cale.pivot_pine_joint
+node tests/test_cale_pivot_pine_view.cjs
+python - "$PACKED" <<'PY'
+import json,sys
+from experiments.cale import pivot_alder as al
+from pathlib import Path
+from experiments.cale import preflight,lab_plan,pivot_pine as p
+t=preflight.check_tokenizer(Path(sys.argv[1]))
+encode=al.fit.r.arrow.ruler.phrase.anchor.prev.prev.prev.p.task.encode
+tasks=tuple((al.fit.r.arrow.ruler.phrase.anchor.TASKS[0][0].replace("copy",v).replace("Reply",r),("first","last")) for v,r,c in p.FRAMES[::2])
+all_hashes=[]
+for b in range(1):
+    rows=p.pairs()
+    digests=[]
+    for j in range(3):
+        sets=[]
+        for group in range(3):
+            batch=[encode(t,w,tasks) for pair in rows[96*group+j:96*(group+1):3] for w in pair]
+            assert len(batch)==64 and all(len(item)==8 for item in batch)
+            for a,word in zip(batch,(w for pair in rows[96*group+j:96*(group+1):3] for w in pair),strict=True):
+                assert all(len(q)==64 and q[40:56:3]==[ord(x)-33 for x in word] for q in a)
+            sets.extend([list(x)for x in zip(*batch,strict=True)])
+        digests.append(lab_plan.digest(sets))
+    all_hashes.append(digests)
+    print("block",b,digests)
+assert len(set(all_hashes[0]))==3
+assert all_hashes[0]==json.loads((p.ROOT/"pivot-pine.json").read_bytes())["tokens"]
+PY
+```
+
+The joint-only counts are a post hoc diagnostic on the same rows. They require that a win was originally present, disappeared in the paired state, and returned only when both branches received the projected change. This adds no signed tests. The GPU helper tests use PyTorch. The initial helper fixture had sixteen features and stopped before inference. The corrected fixture uses the model's four streams of 2,048 features. Checking all 63,360 sign comparisons and all 792 viewer settings requires locally generated measurements. Keep worker files, the derived JSON and HTML local.
+
 ## Pre-product crossings and live repairs
 
 [Studies 473–476](experiments/cale/PIVOT_FIR.md) use two fresh 96-stem AC panels and replay the first 96 stems of 469 to check matched endpoints. Never count the replay as independent evidence. Every stem has four versions of the first and last query, with C and A endings in randomized order. All comparisons here use C endings.

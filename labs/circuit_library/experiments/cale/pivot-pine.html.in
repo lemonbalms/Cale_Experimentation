@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>한 방향이 정답을 바꿀까 · Cale 477–480</title>
+<style>
+:root{--ink:#142d39;--dim:#456170;--line:#d6dfdf;--neg:#9c3e22;--pos:#006658;--tint:#e1f2ee}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:var(--ink);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:32px 24px 70px}
+header{display:flex;justify-content:space-between;gap:18px;align-items:center;padding-bottom:15px;border-bottom:2px solid var(--ink)}
+header span,.k{font:600 12px/1.3 ui-monospace,monospace;letter-spacing:1.5px;color:var(--pos)}
+header span:last-child{color:var(--dim)}
+h1,h2,h3{margin:0;letter-spacing:-.04em;line-height:1.28}
+h1{font-size:clamp(30px,4vw,50px);margin:30px 0 14px}
+h2{font-size:25px;margin:7px 0 12px}h3{font-size:17px;margin:16px 0 6px}
+p{margin:6px 0 15px;max-width:880px;color:var(--dim)}
+label{display:flex;flex-direction:column;gap:4px;flex:1;min-width:120px;color:var(--dim);font-size:13px}
+select,button{font:inherit;color:var(--ink);border:1px solid #bacbcb;border-radius:7px;background:white;padding:10px;cursor:pointer}
+select{width:100%;font-size:15px;font-weight:600}select:focus-visible,button:focus-visible{outline:3px solid #3d85c6;outline-offset:1px}
+.tools,.cards,.split{display:flex;flex-wrap:wrap;gap:12px;margin:15px 0}
+.cards{background:var(--ink);color:white;gap:0;padding:18px 0;border-radius:12px}
+.cards div{flex:1;min-width:120px;padding:0 18px;border-left:1px solid #426070}
+.cards div:first-child{border:0}
+.cards b{display:block;font-size:31px;font-weight:600;line-height:1.25}
+.cards span{font-size:13px;color:#d7eded}
+section{margin-top:22px;border:1px solid var(--line);border-radius:15px;background:white;padding:24px}
+.split>div{flex:1;min-width:280px}
+small,.hint{font-size:13px;color:var(--dim)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:right;padding:8px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:500;font-size:13px}
+td:first-child,th:first-child{text-align:left}
+td strong{font-size:16px}.pos{color:var(--pos)}.neg{color:var(--neg)}
+.mark{font-weight:600;font-size:12px;color:var(--pos)}
+
+
+
+
+
+.bar{display:grid;grid-template-columns:105px 1fr 62px;align-items:center;gap:7px;font-size:14px;margin:9px 0}
+.track{background:#eef2f3;position:relative;height:16px;border-radius:4px}
+.track:after{content:"";position:absolute;left:50%;width:1px;height:100%;background:#748b8f}
+.track i{position:absolute;height:100%;background:var(--pos);border-radius:3px}
+.track i.minus{background:var(--neg)}.bar b{text-align:right}
+.note{padding:12px 15px;background:#edf3f5;border-radius:8px;font-size:14px;color:var(--ink)}
+a{color:var(--pos);text-underline-offset:4px}
+footer{margin:18px 0;color:var(--dim);font-size:14px}
+@media(max-width:650px){
+main{padding:18px 12px 40px}section{padding:16px 12px}h2{font-size:21px}.cards div{flex-basis:50%;padding:6px 14px}.cards div:nth-child(3){border:0}
+.cards b{font-size:26px}td,th{padding:7px 2px;font-size:12px}td strong{font-size:14px}
+.tools{gap:10px}.tools label{flex-basis:43%}.split>div{min-width:0;flex-basis:100%}
+
+}
+
+.bar{grid-template-columns:115px 1fr 68px}
+.bar button{font-size:13px;padding:5px 0}
+.bar button[aria-pressed=true]{border-color:var(--pos);background:var(--tint);font-weight:600}
+.bar b{font-weight:600}
+strong{font-variant-numeric:tabular-nums}
+@media(max-width:650px){.bar{grid-template-columns:100px 1fr 56px;font-size:13px}.bar button{font-size:12px}}
+</style></head>
+<body><main>
+<header><span>CALE &nbsp; / &nbsp; 477–480</span><span>QWEN4 · L38 → L39</span></header>
+<h1>한 방향만 옮겨도 정답이 바뀔까?</h1>
+<p>여섯 글자 목록에서 처음 또는 끝 글자를 묻습니다. 39층으로 들어가는 8,192개 숫자의 변화에서 A와 C를 구분하는 한 방향을 분리해, 정답을 잃거나 되찾는 경로를 비교합니다.</p>
+<div class="tools">
+<label>문항 집단<select id="panel"><option value="primary">첫 집단</option><option value="repeat">둘째 집단</option><option value="replay">이전 집단</option></select></label>
+<label>변화의 출처<select id="source"><option value="natural.C">끝 C → A</option><option value="natural.A">끝 A → C</option><option value="pulse.C">끝 C에 +36</option></select></label>
+<label>질문<select id="cue"><option value="last">끝 글자</option><option value="first">처음 글자</option></select></label>
+<label>개입 방향<select id="mode"><option value="restore">변화 제거</option><option value="insert">변화 삽입</option></select></label>
+<label>39층 경로<select id="path"><option value="both">두 경로 함께</option><option value="sum">최종 합만</option><option value="mlp">MLP만</option></select></label>
+</div>
+<div class="cards" id="cards" aria-live="polite"></div>
+<p id="base"></p>
+<section>
+<div class="k">01 &nbsp; / &nbsp; 변화량</div>
+<h2>어떤 성분을 옮겼을 때 효과가 클까?</h2>
+<p>가로 막대는 정답 점수에서 가장 강한 오답 점수를 뺀 값이 얼마나 달라졌는지 보여 줍니다. 오른쪽은 개선, 왼쪽은 악화입니다. 성분 이름을 눌러 아래 결과를 바꿀 수 있습니다.</p>
+<div class="split"><div id="bars"></div>
+<div><h3 id="selected"></h3>
+<div class="note" id="composition"></div>
+<table><thead><tr><th>지표</th><th>평균 변화</th><th>95% 구간</th></tr></thead><tbody id="effects"></tbody></table>
+<p id="events"></p><small>96개 목록을 다시 뽑는 부트스트랩 구간입니다. 목록별 네 표현을 묶었고 다중 비교 보정을 적용하기 전의 범위입니다.</small>
+</div></div>
+</section>
+<section>
+<div class="k">02 &nbsp; / &nbsp; 대조 검증</div>
+<h2>크기가 같은 다른 방향보다 강했을까?</h2>
+<p id="quality"></p>
+<table><thead><tr><th>지표</th><th>선택한 집단·방향</th><th>두 집단·양방향</th></tr></thead><tbody id="tests"></tbody></table>
+<p class="hint">선택한 집단에서는 네 표현 모두 삽입 시 감소 또는 제거 시 증가가 필요합니다. 오른쪽 열은 첫째·둘째 집단에서 삽입과 제거가 전부 통과해야 합니다. 이전 집단은 판정에 쓰지 않습니다. 입력과 출력에서 각각 두 회전 대조와 0을 비교하고, 96개 목록을 24개씩 나눈 네 구간과 보정된 부호 검정을 함께 확인합니다.</p>
+</section>
+<section>
+<div class="k">03 &nbsp; / &nbsp; 읽는 법</div>
+<h2>점수와 정답은 따로 봅니다</h2>
+<p>정답이 다른 모든 토큰을 이겨야 한 건으로 셉니다. 동점은 오답입니다. 끝 글자를 바꾼 뒤에도 원래 질문의 정답을 기준으로 채점하므로, 달라진 글자를 잘 따라가면 원래 정답 수가 줄 수 있습니다.</p>
+<p>축은 미리 정한 한 방향이고, 쓰기는 그 방향과 겹치지 않는 38층 MLP 출력 변화입니다. 나머지는 두 성분을 뺀 차이입니다. 쓰기와 나머지는 서로 직교할 필요가 없습니다. 39층 어텐션은 각 개입 시작 상태에 고정했습니다.</p>
+<p>목록은 앞 실험에서 재사용했습니다. 자연 변화에서는 반대쪽 글자의 삽입과 이쪽의 제거가 같은 상태에 이를 수 있습니다. 각각을 독립적인 증거로 더하지 않습니다.</p>
+</section>
+<footer>로컬 집계 · 집단당 96개 목록 × 질문 표현 4개 · 전체 어휘 기준</footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const by=id=>document.getElementById(id),data=JSON.parse(by("data").textContent);
+const names={axis:"A·C 축",write:"쓰기",axis_write:"축 + 쓰기",remainder:"나머지",axis_remainder:"축 + 나머지",off_axis:"쓰기 + 나머지",all:"전체",constant:"고정 36"};
+const fmt=x=>x.toFixed(3).replace("-0.000","0.000").replace("-","−");
+const pct=x=>(100*x).toFixed(2)+"%";
+const status=yes=>yes?'<strong class="pos">통과</strong>':"미통과";
+let selected="axis";
+function draw(){
+ const [panel,source,cue,mode,role]=["panel","source","cue","mode","path"].map(id=>by(id).value);
+ const sub=source+"."+cue, tag=panel+"."+sub, B=data.behavior[tag], I=data.intervals[tag];
+ const arm=k=>[mode,k,role].join(".");
+ if(!B.arms[arm(selected)])selected="axis";
+ const k=arm(selected),r=B.arms[k],adding=mode==="insert";
+ by("cards").innerHTML=[["원래 정답",r.clean],["개입 직전",r.live],["개입 후",r.after],["정답 순변화",(r.after>r.live?"+":"")+(r.after-r.live)]].map(([s,n])=>"<div><span>"+s+"</span><b>"+n+"</b></div>").join("");
+ by("base").textContent="384회 중 원래 정답은 "+B.initial_wins+"회, 전체 변화 후 "+B.damaged_wins+"회입니다. "+(source==="pulse.C"?"38층의 고정된 방향으로 +36만큼 밀었습니다.":"끝 글자만 바꾼 실제 짝의 상태를 사용했습니다.");
+ const keys=Object.keys(names).filter(key=>B.arms[arm(key)]);
+ const margin=key=>I[arm(key)+".margin"][0],scale=Math.max(.001,...keys.map(key=>Math.abs(margin(key))));
+ by("bars").innerHTML=keys.map(key=>{
+   const x=margin(key),w=50*Math.abs(x)/scale;
+   return '<div class="bar"><button aria-pressed="'+(key===selected)+'" data-key="'+key+'">'+names[key]+'</button><div class="track"><i class="'+(x<0?"minus":"")+'" style="width:'+w+'%;left:'+(x<0?50-w:50)+'%"></i></div><b>'+fmt(x)+'</b></div>';
+ }).join("");
+ by("selected").textContent=names[selected]+" · "+(adding?"삽입":"제거");
+ by("composition").textContent="전체 변화에서 축 방향의 평균 제곱 길이 비율은 "+pct(I.energy[0])+"입니다. 축 좌표의 평균 변화는 "+fmt(I.coordinate[0])+"입니다.";
+ by("events").textContent=(adding?"":"새로 잃은 정답 "+r.induced+"회 중 "+r.recovered+"회를 복구했습니다. ")+"개입 직전과 비교하면 정답으로 바뀐 경우는 "+r.new_wins+"회, 오답으로 바뀐 경우는 "+r.new_losses+"회입니다. 개입 후 1위 동점은 "+r.ties+"회입니다.";
+ const labels={margin:"정답 여유",win:"정답률"};
+ by("effects").innerHTML=Object.keys(labels).map(metric=>{
+  const win=metric==="win",f=x=>win?(x*100).toFixed(2):fmt(x),[avg,lo,hi]=I[k+"."+metric];
+  return "<tr><th>"+labels[metric]+(win?" (%p)":"")+"</th><td><strong>"+f(avg)+"</strong></td><td>"+f(lo)+" ~ "+f(hi)+"</td></tr>";
+ }).join("");
+ by("quality").textContent="개입 오차와 회전 대조의 사전 조건을 통과한 표현은 4개 중 "+data.valid[tag][k]+"개입니다.";
+ by("tests").innerHTML=Object.keys(labels).map(metric=>{
+  const pass=data.passed[tag][k][metric][adding?"neg":"pos"],both=data.recurrent[sub][metric][role].includes(selected);
+  return "<tr><th>"+labels[metric]+"</th><td>"+status(pass)+"</td><td>"+status(both)+"</td></tr>";
+ }).join("");
+}
+for(const id of ["panel","source","cue","mode","path"])by(id).addEventListener("change",draw);
+by("bars").addEventListener("click",e=>{
+ const key=e.target.dataset.key;
+ if(!key)return;
+ selected=key;draw();by("bars").querySelector('[data-key="'+selected+'"]').focus();
+});
+draw();
+</script></body></html>

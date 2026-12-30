@@ -34,7 +34,7 @@ def transitions(clean, live, after):
     }
 
 
-def opportunity(clean, live):
+def opportunity(clean, live, *, family=p.FAMILY):
     """Diagnostic bound only. Each new strict win requires an existing error."""
 
     def bound(errors):
@@ -44,7 +44,7 @@ def opportunity(clean, live):
             "errors": count,
             "blocks": blocks,
             "best_p": 2.0**-count,
-            "possible": bool(2.0**-count < 0.025 / p.FAMILY and min(blocks) > 0),
+            "possible": bool(2.0**-count < 0.025 / family and min(blocks) > 0),
         }
 
     return {"any": bound(live <= 0), "induced": bound((clean > 0) & (live <= 0))}

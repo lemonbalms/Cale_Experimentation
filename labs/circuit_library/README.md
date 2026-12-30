@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 477–480](experiments/cale/PIVOT_PINE.md) · [Local replay](REPRODUCE.md#reciprocal-residual-interventions). On two reused panels, restoring one projection to both the layer 39 residual sum and MLP after an actual final-letter change recovered 348/379 and 360/381 C wins, versus 216/366 and 212/377 A wins. Insertion and removal cleared the controls for strict wins and margins in all four wordings. The coefficient requires both states. Fresh replication remains open.
+
 [Studies 473–476](experiments/cale/PIVOT_FIR.md) · [Local replay](REPRODUCE.md#pre-product-crossings-and-live-repairs). Channel 82’s response switched sign with its starting operands. Restoring the complete direct input to the layer 39 residual sum and MLP recovered 83/83 and 87/87 lost last-letter wins across four wordings of two new 96-stem panels. Correct margins cleared the controls. Win counts did not clear them in every wording. One previous-panel error persisted. The minimal sufficient signal is still unknown.
 
 [Studies 469–472](experiments/cale/PIVOT_BEECH.md) · [Local replay](REPRODUCE.md#matched-changes-across-question-cues). Under a fixed +36 perturbation, transferring product changes in channels 58 and 82 between first and last questions transferred the sign of sensitivity to a frozen C-row edit. The donor contrast was 0.773 and 0.780 logits in two independent groups of 96 stems. The unedited model showed no consistent gain in strict wins after restoring these two products.
