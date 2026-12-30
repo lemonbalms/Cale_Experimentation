@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 589–592](experiments/cale/PIVOT_CARAWAY.md) · [Reproduce](REPRODUCE.md#shared-reader-transfer). A single up row of shared channel 140 at layer 39 with a previously calibrated threshold classified 4,587 of 4,608 B versus other targets. A standalone 4,240-byte readout reproduced every classification from host states. Positive B score effects did not replicate across both instructions. No accuracy gain was established.
+
 [Studies 585–588](experiments/cale/PIVOT_CHERVIL.md) · [Reproduction](REPRODUCE.md#shared-channel-responses). A frozen 8,360-byte reader of the layer 39 shared input distinguished B from non-B targets on 3,072/3,072 new prompts. Joint B-logit sign prediction missed the per-slice criterion. Exchanging both pre-product baselines reversed modulation at both D placements.
 
 [Studies 581–584](experiments/cale/PIVOT_CAPER.md) · [Reproduction](REPRODUCE.md#shared-context-paths). The layer 38 post-attention residual carried most of the projected change on D-requesting BD and DB prompts. Swapping both factors of two shared channels reversed the B-logit contrast. Strict accuracy gains remain unconfirmed.

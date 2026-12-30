@@ -2,6 +2,52 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Shared reader transfer
+
+[Studies 589–592](experiments/cale/PIVOT_CARAWAY.md) test the previously extracted B reader with no changes on new instructions, positions and sets of letters. Complete [585–588](#shared-channel-responses) first. Keep OUT set to that run. Run these commands in the same Linux Bash environment with three GPUs. Keep previous and current state files, measurements, extracted weights and generated views private.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_caraway*.py
+PREVIOUS=$OUT
+OUT=$(mktemp -d)
+dest=experiments/cale
+data=$dest/pivot-589
+mkdir "$OUT/private" "$data"
+PAIR_DIR="$PREVIOUS/private"
+cp "$PAIR_DIR"/path-[012].safetensors "$PAIR_DIR"/bank.safetensors "$PAIR_DIR"/library.json "$PAIR_DIR"/reader-0.safetensors "$OUT/private/"
+OO="$OUT/private"
+mkdir "$OO/previous"
+cp "$PAIR_DIR"/bounds-*.safetensors "$OO/previous/"
+python -m experiments.cale.pivot_caraway_calibrate "$PAIR_DIR" "$OO"
+run_stage() {
+  pids=""
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_caraway_$1" "$data" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+    pids="$pids $!"
+  done
+  rc=0
+  for pid in $pids; do wait "$pid" || rc=1; done
+  test "$rc" = 0
+}
+sha256sum "$OO"/{bank.safetensors,library.json,reader-0.safetensors,controls.json} > "$OUT/before.sha256"
+run_stage gpu
+sha256sum -c "$OUT/before.sha256"
+run_stage replay
+sha256sum -c "$OUT/before.sha256"
+python -m experiments.cale.pivot_caraway_report > "$dest/pivot-caraway.json"
+python -m pytest -q tests/test_cale_pivot_caraway*.py
+python -m experiments.cale.pivot_caraway_single "$OO" > "$data/single.json"
+python -m experiments.cale.pivot_caraway_view > "$dest/pivot-caraway.html"
+node tests/test_cale_pivot_caraway_view.cjs
+```
+
+Inspect the [frozen design](experiments/cale/pivot_caraway.py) before running. The thresholds for the two single-row controls use the preceding 3,072 inputs only. Both the reader and the calibration file have fixed hashes. Compare the 48 slices, including failed native questions. Each must also pass on both 48-item halves. HH changes both channel responses, HZ only 223, ZH only 140. Compare all 16,128 one-sided tests with the independent audit. Inspect ties and sign errors on the D minus B contrast separately for both experiments. B64 recomputes only the last dot product at higher precision. All prior activations remain at native precision.
+
+After scoring, [extract and verify one row](experiments/cale/pivot_caraway_single.py). The verification step reads the sealed activations, compares each new classification to the predeclared control and counts disagreements with the model. To reuse this readout call `restore(path, digest)` with the recorded SHA-256 and pass the returned function a batch of unedited last-token shared-expert inputs. Positive means B, negative means another letter, zero means abstain. The threshold was calibrated on earlier labels. This verifier does not generate answers from text.
+
 ## Shared channel responses
 
 [Studies 585–588](experiments/cale/PIVOT_CHERVIL.md) separate two product changes with unedited host products fixed. Reproduce [581–584](#shared-context-paths) first. Keep OUT pointed at the preceding private run and SUMAC_PRIVATE at the directory containing the bounds from [569–572](#shared-channel-roles). Use the same Linux Bash working tree and environment. Do not publish the extracted rows or individual measurements.

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>B를 읽는 위치와 마지막 점수 · Cale 589–592</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#1a3037;font:16px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1050px;margin:auto;padding:32px 26px 68px}
+header{border-top:4px solid #15353b;padding-top:14px}
+small,.note{color:#506268;font-size:14px}header small{letter-spacing:.05em;font-weight:650}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4.7vw,40px);letter-spacing:-.05em;line-height:1.25;margin:15px 0 10px}h2{font-size:21px;margin-bottom:8px;letter-spacing:-.03em}
+section{margin-top:25px;padding:20px 22px;border-radius:14px;background:#fff;border:1px solid #d9dfdb}
+form{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+label{font-size:14px;font-weight:680;min-width:0}select{display:block;background:white;border:1px solid #95a5a6;border-radius:8px;padding:10px 8px;color:inherit;font:inherit;width:100%;margin-top:4px;min-height:44px}
+select:focus-visible,summary:focus-visible{outline:3px solid #176884;outline-offset:3px}
+.wide{grid-column:1/-1}#status{margin:13px 0 0;padding-left:11px;border-left:3px solid #127065}
+.chart{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin:15px 0 6px}.card{background:#f0f4f2;padding:13px;border-radius:9px}.card strong{display:block;font-size:26px;font-weight:650}
+.neg{color:#9e4619}.pos{color:#006758}.neg .bar{background:#bd5624}.pos .bar{background:#168375}
+.line{display:grid;grid-template-columns:155px minmax(40px,1fr) 87px 100px;align-items:center;gap:10px;margin-top:10px}
+.track{position:relative;background:#f0f4f3;height:16px;border-radius:3px}.track:after{content:"";position:absolute;left:50%;height:100%;width:1px;background:#536469}
+.bar{position:absolute;top:2px;bottom:2px;border-radius:2px}b{text-align:right}em{font-style:normal;text-align:right;font-size:13px}
+p.note{margin:10px 0 2px}summary{cursor:pointer;font-weight:bold;padding:10px 0}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}th,td{text-align:right;padding:9px 4px;border-bottom:1px solid #e0e5e3}th:first-child,td:first-child{text-align:left}thead{background:#eff4f3}footer{margin-top:28px;color:#415359;font-size:14px}strong{font-weight:660}.scroll{overflow:auto}
+@media(max-width:680px){main{padding:16px 13px 42px}body{font-size:15px}form{grid-template-columns:1fr 1fr}section{padding:15px 12px;margin-top:16px}.chart{gap:5px}.card{padding:8px}.card strong{font-size:18px}.card small{font-size:12px}.line{grid-template-columns:100px 1fr 61px;gap:5px;font-size:13px;margin-top:11px}.line em{grid-column:1/-1;font-size:12px;line-height:1.1}td,th{font-size:12px;padding:9px 2px}h2{font-size:19px}}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.bin{padding:13px;background:#f5f6f4;border-radius:10px}
+.current{background:#e5f0ef;box-shadow:inset 0 0 0 1px #8cb7b0}
+.arrow{color:#47646b;font-size:17px;padding:0 3px}
+legend{font-size:14px}h3{font-size:16px;margin:0}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.arrow{font-size:13px}.bin{padding:10px}.line{grid-template-columns:109px 1fr 60px}.card strong{font-size:16px}}
+
+.pipeline{display:grid;grid-template-columns:1fr auto 1.2fr auto 1fr;align-items:center;gap:16px;margin-top:22px}
+.step{padding:15px;background:#e7efeb;border-radius:10px;min-height:132px}
+.step.mid{background:#193e46;color:white}.step.mid small{color:#bfd7d6}
+.step b{display:block;text-align:left;font-size:24px;line-height:1.2;margin:8px 0}
+.step strong{font-size:15px}
+.dot{color:#846040}
+#verdict{border-left:3px solid #196e63;padding-left:14px;margin-top:14px}
+summary{margin-top:18px}
+@media(max-width:680px){.pipeline{grid-template-columns:1fr;gap:4px}.step{padding:10px;min-height:0}.step b{display:inline-block;margin:0 14px;font-size:19px}.pipeline .arrow{transform:rotate(90deg);justify-self:center}}
+
+.matrix{table-layout:fixed} .matrix td{font-weight:700;font-size:clamp(16px,2vw,22px);background:#eef3f0;border:2px solid white;text-align:center}.matrix th{text-align:center;background:#eef0ec;font-size:14px}.matrix td.pos{background:#d5eee7}.matrix td.neg{background:#f9e5d6}.matrix td small{display:block;font-size:12px;font-weight:500}
+</style></head><body><main>
+<header><small>CALE　/　589–592　　QWEN4　·　39층 판독기</small>
+<h1>B가 보이면, B를 답해야 할까?</h1>
+<p>같은 여섯 글자에서 B의 자리와 질문이 가리키는 자리를 바꿉니다. 140번 채널에서 꺼낸 판독기가 정답의 B 여부를 구별하는지 확인하세요.</p></header>
+<form>
+<label>B 위치<select id="code"><option value="M">가운데</option><option value="F">첫째</option><option value="L">마지막</option><option value="N">없음</option></select></label>
+<label>묻는 위치<select id="cue"><option value="inner">셋째 또는 넷째</option><option value="first">첫째</option><option value="last">마지막</option></select></label>
+<label>지시 문구<select id="word"><option value="state">목록 · state</option><option value="print">순서 · print</option></select></label>
+<label>문항 묶음<select id="panel"><option value="1">1 · 96개</option><option value="2">2 · 96개</option></select></label>
+<label>측정값<select id="metric"><option value="B">B 점수</option><option value="B64">B 점수 · FP64</option><option value="strict">단독 정답률</option><option value="margin">정답 여유</option></select></label>
+<label>대조 조건<select id="family"><option value="rot">방향 회전</option><option value="peer">다른 채널 쌍</option></select></label>
+</form>
+<p id="status" role="status"></p>
+<section><h2>정답이 B인지 구별한 횟수</h2>
+<label>표에서 비교할 판독기<select id="method"><option value="up">up 한 행</option><option value="reader">게이트와 up 두 행</option><option value="gate">게이트 한 행</option></select></label>
+<p id="overall" class="note" role="status"></p>
+<table class="matrix"><thead><tr><th>B ↓ 질문 →</th><th>첫째</th><th>가운데</th><th>마지막</th></tr></thead><tbody id="matrix"></tbody></table>
+<p class="note">각 칸은 96개 중 적중 수입니다. 48개씩 두 그룹을 가르는 기준은 가운데 자리를 셋째로 정했는지 넷째로 정했는지입니다. 각 그룹에서 44개 이상, 합계 87개 이상을 요구합니다. 아래 결과는 테두리로 표시된 한 칸입니다.</p>
+<div class="scroll"><table><thead><tr><th>판독 방법</th><th>셋째 기준</th><th>넷째 기준</th><th>합계</th></tr></thead><tbody id="pairs"></tbody></table></div>
+<p class="note">두 행 판독기는 이전 파일을 그대로 사용했습니다. 게이트와 up 한 행의 경계는 이전 3,072개에서 따로 정했습니다. ‘보이면 B’는 글자 목록에 B가 있기만 하면 B로 예측합니다.</p></section>
+<section><h2>원본 모델은 어떤 답을 골랐나?</h2><div class="chart" id="shares"></div><p class="note" id="angle"></p></section>
+<section><h2>39층의 신호를 바꾸면?</h2>
+<p class="note" id="explain"></p>
+<div id="bars"></div>
+<p class="note">각 효과는 고정된 D 신호를 넣은 결과에서 B 신호를 넣은 결과를 뺀 값입니다. 한 채널만 남기면 다른 채널의 신호 반응은 0으로 고정됩니다. ‘양쪽 통과’는 대조 방식 두 가지, 문구 두 가지와 두 묶음에서 같은 방향으로 통과한 경우입니다.</p>
+<p class="note">판정 보류에는 원본 성적이나 대조 조건이 기준에 미달한 경우도 포함됩니다. 판독 성적은 보류와 관계없이 모두 표시합니다.</p></section>
+<section>
+<h2>원래 B 점수 차이가 0이었을 때</h2>
+<p class="note">이 표는 위 선택과 관계없이 이전 실험과 이번 실험을 각각 전부 집계합니다. 마지막 내적만 FP64로 바꾸거나 223번 반응을 차단한 뒤, 두 행 판독기가 예측한 방향과 일치한 수입니다.</p>
+<div class="scroll"><table><thead><tr><th>입력</th><th>동점</th><th>FP64</th><th>223 차단</th><th>둘 다</th></tr></thead><tbody id="precision"></tbody></table></div>
+</section>
+<details><summary>단독 정답이 달라진 문항 수</summary>
+<div class="scroll"><table><thead><tr><th>개입 · 신호</th><th>상실</th><th>획득</th><th>대조 1 상실 / 획득</th><th>대조 2 상실 / 획득</th></tr></thead><tbody id="edits"></tbody></table></div>
+<p class="note">각 개입을 신호가 없는 원본과 비교했습니다. 동점은 단독 정답에 포함하지 않습니다.</p></details>
+<details><summary>평균 효과의 95% 구간과 대조군</summary>
+<div class="scroll"><table><thead><tr><th>비교</th><th>하한</th><th>상한</th><th>대조 1</th><th>대조 2</th></tr></thead><tbody id="effects"></tbody></table></div>
+<p class="note">96개를 짝지어 10,000회 재표집했습니다. 판정에는 별도 단측 검정을 사용했습니다. 한쪽만 통과하면 선택한 방식에서만 재현됐다는 뜻입니다. 평균 부호만으로 결론을 내릴 수 없습니다.</p></details>
+<footer>새 입력 4,608개 · 이전 입력 재계산 3,072개 · 단측 검정 16,128개</footer>
+</main>
+<script>
+"use strict";
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const ids=["code","cue","word","panel","metric","family","method"];
+const fmt=x=>(x>0?"+":"")+x.toFixed(3);
+const color=x=>x<0?"neg":x>0?"pos":"";
+const base=[["HH","두 채널"],["HZ","223만"],["ZH","140만"],["full","512개 전체"]];
+const paths=[...base,["off223","두 채널 − 140만"],["off140","두 채널 − 223만"],["other","전체 − 두 채널"]];
+function show(){
+ const [code,cue,w,panel,m,f,method]=ids.map(k=>$(k).value);
+ const key=panel+"."+cue+"."+w, row=data.frames[key][code];
+ const tag=(k,family=f)=>[code,family,k].join("_");
+ const get=(k,family=f)=>data.cells[key][tag(k,family)+"."+m];
+ const mark=k=>{
+   const a=get(k)[5],b=get(k,f==="rot"?"peer":"rot")[5];
+   return !row.gates[tag(k)]?"조건 미달":a&&b===a?"양쪽 통과":a?"한쪽 통과":"미확인";
+ };
+ const sum=x=>x.reduce((a,b)=>a+b,0);
+ const hits=row.reader.hits;
+ const totals=Object.values(data.frames).flatMap(g=>Object.values(g).map(t=>t.reader.hits[method]));
+ const passed=totals.filter(v=>Math.min(...v)>=44&&sum(v)>=87).length;
+ $("overall").textContent="전체 "+sum(totals.map(sum)).toLocaleString("ko-KR")+" / 4,608　·　48개 묶음 중 "+passed+"개 통과";
+ $("status").textContent="정답 "+(row.reader.targetB?"B":"B 이외")+"　·　원본 단독 정답 "+sum(row.wins)+" / 96";
+ $("matrix").innerHTML=["F","M","L","N"].map((c,i)=>"<tr><th>"+["첫째","가운데","마지막","없음"][i]+"</th>"+["first","inner","last"].map(q=>{
+    const r=data.frames[panel+"."+q+"."+w][c].reader.hits[method];
+    return '<td class="'+(Math.min(...r)>=44?"pos":"neg")+'"'+(c===code&&q===cue?' style="outline:3px solid #143e4a;outline-offset:-4px"':'')+'>'+sum(r)+'<small>'+r.join(" + ")+'</small></td>';
+ }).join("")+"</tr>").join("");
+ $("shares").innerHTML=[["단독 B",row.reader.topB],["1위 동점",row.reader.ties],["B 여부 다름",row.reader.incorrectClass]].map(([t,v])=>'<div class="card"><small>'+t+'</small><strong>'+v+'</strong></div>').join("");
+ $("angle").textContent="모델의 단독 1위와 문제의 정답이 B 여부에서 다른 "+row.reader.incorrectClass+"개 중 두 행 판독기는 정답과 "+row.reader.followTask+"개, 모델의 선택과 "+row.reader.followTop+"개 일치했습니다.";
+ $("explain").textContent=({B:"원래 정밀도로 계산한 B 점수입니다.",B64:"같은 최종 입력에서 B의 내적만 64비트로 다시 계산했습니다.",strict:"단독 정답률 차이입니다. 1은 100%p입니다.",margin:"정답 점수에서 가장 높은 오답 점수를 뺀 값의 변화입니다."})[m];
+ const max=Math.max(1e-8,...paths.map(([k])=>Math.abs(get(k)[0][0])));
+ $("bars").innerHTML=paths.map(([k,title])=>{
+   const v=get(k)[0][0],pct=50*v/max;
+   return '<div class="line '+color(v)+'"><span>'+title+'</span><div class="track"><span class="bar" style="left:'+(50+Math.min(pct,0))+'%;width:'+Math.abs(pct)+'%"></span></div><b>'+fmt(v)+'</b><em>'+mark(k)+'</em></div>';
+ }).join("");
+ const tr=items=>"<tr>"+items.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+ $("effects").innerHTML=paths.map(([k,title])=>{
+   const [v,lo,hi]=get(k);return tr([title,...[lo,hi,...v.slice(1)].map(fmt)]);
+ }).join("");
+ $("pairs").innerHTML=[["reader","두 행"],["gate","게이트만"],["up","up만"],["present","보이면 B"],["always","항상 B 이외"]].map(([k,t])=>tr([t,...hits[k],sum(hits[k])])).join("");
+ $("precision").innerHTML=["prior","current"].map((k,i)=>{const q=data.precision[k].tie;return tr([i?"이번":"이전",q.n,q.correct[1],q.correct[2],q.correct[3]])}).join("");
+ const edits=base.flatMap(([k,title])=>["D","B"].map(l=>[k+l,title+" "+l]));
+ $("edits").innerHTML=edits.map(([k,title])=>{
+  const v=row.moves[k];
+  return tr([title,...v[0],v[f==="rot"?1:3].join(" / "),v[f==="rot"?2:4].join(" / ")]);
+ }).join("");
+}
+for(const k of ids)$(k).addEventListener("change",show);
+show();
+</script></body></html>
