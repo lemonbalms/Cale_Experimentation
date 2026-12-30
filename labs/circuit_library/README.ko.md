@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[569~572번 두 채널과 질문 위치](experiments/cale/PIVOT_SUMAC.md) · [재현 절차](REPRODUCE.md#shared-channel-roles). D가 답이면 첫 글자와 끝 글자 모두에서 223번과 140번이 B 점수를 낮췄다. 140번은 B가 정답일 때도 B 점수를 낮췄다. 4,608개 입력에서 두 열을 지워도 단독 정답 판정은 바뀌지 않았다.
+
 [565~568번 두 출력 채널의 이식과 복원](experiments/cale/PIVOT_FENNEL.md) · [재현 절차](REPRODUCE.md#shared-channel-replay). D가 답일 때 39층 223번과 140번을 함께 옮기면 공유 전문가 경로가 만든 B 점수 하락의 96.8~101.2%를 재현했다. 두 출력 열만 복원해 9,216개 상태에서 원래 어휘 점수를 회복했다. 삭제해도 정답은 유지됐다.
 
 [561~564번 공유 전문가 출력과 게이트](experiments/cale/PIVOT_CUMIN.md) · [재현 절차](REPRODUCE.md#shared-expert-crossings). D가 답일 때 38층 5번 헤드의 B·D 방향을 복구하면 39층 공유 전문가의 출력 변화만으로 D의 점수 우위가 0.264~0.324 커졌다. B의 점수가 더 크게 내려갔다. 단일 채널의 필요성은 미확인이다.

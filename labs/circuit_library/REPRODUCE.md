@@ -2,6 +2,42 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Shared channel roles
+
+[Studies 569–572](experiments/cale/PIVOT_SUMAC.md) separate the two channels on 192 fresh stems with six boundary layouts. Complete [565–568](#shared-channel-replay), including the pair archive. Keep its private output directory as PREVIOUS. Run from the same disposable checkout and use the same checkpoint. Keep all private assets and item-level outputs local.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_sumac*.py
+PREVIOUS=$OUT
+OUT=$(mktemp -d)
+dest=experiments/cale
+data=$dest/pivot-569
+mkdir "$OUT/private" "$data"
+PAIR_DIR="$PREVIOUS/private"
+cp "$PAIR_DIR/shared-223-140.safetensors" "$OUT/private/"
+run_stage() {
+  pids=""
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_sumac_$1" "$data" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+    pids="$pids $!"
+  done
+  rc=0
+  for pid in $pids; do wait "$pid" || rc=1; done
+  test "$rc" = 0
+}
+run_stage gpu
+run_stage replay
+python -m experiments.cale.pivot_sumac_report > "$dest/pivot-sumac.json"
+python -m pytest -q tests/test_cale_pivot_sumac*.py
+python -m experiments.cale.pivot_sumac_view > "$dest/pivot-sumac.html"
+node tests/test_cale_pivot_sumac_view.cjs
+```
+
+Check the [locked design](experiments/cale/pivot_sumac.py) before analysis. Each worker holds both endings for every third stem. Restore stem order before computing paired differences. The audit reconstructs each endpoint separately from worker indices. Require 120,000 one-sided checks, complete restoration of logits and agreement across both panels and both wordings. In `words`, require matching nonzero signs for `rot` and `peer` on pathway measures. Letters a and b in effect names are channels 223 and 140. The `gap` is always D minus B. For example, `last.ND_rot_a.B` inside `words` refers to the first channel under the two rotated controls. Read `diff` for last minus first comparisons. Inspect weight displacement ratios before interpreting native edits. The full exchange can differ due to arithmetic order even when reloading the original matrices is exact.
+
 ## Shared channel replay
 
 [Studies 565–568](experiments/cale/PIVOT_FENNEL.md) screen 512 intermediate channels on the prior BD1 panel. Use a disposable private checkout with the study 561 prerequisites, the three regenerated 561 score files and their matching report. Run from `labs/circuit_library` with PACKED and SOURCE set as in 553. Use three free GPUs, adjusting device mapping for your host. Keep the activation files, weight slices and request-level data private.

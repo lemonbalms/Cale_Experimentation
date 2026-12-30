@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>두 채널과 글자 위치 · Cale 569–572</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#1a3037;font:16px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1050px;margin:auto;padding:32px 26px 68px}
+header{border-top:4px solid #15353b;padding-top:14px}
+small,.note{color:#506268;font-size:14px}header small{letter-spacing:.05em;font-weight:650}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4.7vw,40px);letter-spacing:-.05em;line-height:1.25;margin:15px 0 10px}h2{font-size:21px;margin-bottom:8px;letter-spacing:-.03em}
+section{margin-top:25px;padding:20px 22px;border-radius:14px;background:#fff;border:1px solid #d9dfdb}
+form{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+label{font-size:14px;font-weight:680;min-width:0}select{display:block;background:white;border:1px solid #95a5a6;border-radius:8px;padding:10px 8px;color:inherit;font:inherit;width:100%;margin-top:4px;min-height:44px}
+select:focus-visible,summary:focus-visible{outline:3px solid #176884;outline-offset:3px}
+.wide{grid-column:1/-1}#status{margin:13px 0 0;padding-left:11px;border-left:3px solid #127065}
+.chart{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin:15px 0 6px}.card{background:#f0f4f2;padding:13px;border-radius:9px}.card strong{display:block;font-size:26px;font-weight:650}
+.neg{color:#9e4619}.pos{color:#006758}.neg .bar{background:#bd5624}.pos .bar{background:#168375}
+.line{display:grid;grid-template-columns:155px minmax(40px,1fr) 87px 100px;align-items:center;gap:10px;margin-top:10px}
+.track{position:relative;background:#f0f4f3;height:16px;border-radius:3px}.track:after{content:"";position:absolute;left:50%;height:100%;width:1px;background:#536469}
+.bar{position:absolute;top:2px;bottom:2px;border-radius:2px}b{text-align:right}em{font-style:normal;text-align:right;font-size:13px}
+p.note{margin:10px 0 2px}summary{cursor:pointer;font-weight:bold;padding:10px 0}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}th,td{text-align:right;padding:9px 4px;border-bottom:1px solid #e0e5e3}th:first-child,td:first-child{text-align:left}thead{background:#eff4f3}footer{margin-top:28px;color:#415359;font-size:14px}strong{font-weight:660}.scroll{overflow:auto}
+@media(max-width:680px){main{padding:16px 13px 42px}body{font-size:15px}form{grid-template-columns:1fr 1fr}section{padding:15px 12px;margin-top:16px}.chart{gap:5px}.card{padding:8px}.card strong{font-size:18px}.card small{font-size:12px}.line{grid-template-columns:100px 1fr 61px;gap:5px;font-size:13px;margin-top:11px}.line em{grid-column:1/-1;font-size:12px;line-height:1.1}td,th{font-size:12px;padding:9px 2px}h2{font-size:19px}}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.bin{padding:13px;background:#f5f6f4;border-radius:10px}
+.current{background:#e5f0ef;box-shadow:inset 0 0 0 1px #8cb7b0}
+.arrow{color:#47646b;font-size:17px;padding:0 3px}
+legend{font-size:14px}h3{font-size:16px;margin:0}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.arrow{font-size:13px}.bin{padding:10px}.line{grid-template-columns:109px 1fr 60px}.card strong{font-size:16px}}
+</style></head>
+<body><main>
+<header>
+<small>CALE　/　569–572　　QWEN4　·　39층 공유 전문가</small>
+<h1>글자를 바꿔도 같은 채널이 작동할까?</h1>
+<p>첫 글자와 끝 글자를 바꿔가며 223번과 140번 채널이 다음 토큰의 점수를 어떻게 바꾸는지 살펴봅니다. N은 문항마다 달라지는 대문자입니다.</p>
+</header>
+<form>
+<label>첫 글자 · 끝 글자<select id="code"><option>ND</option><option>NB</option><option>BN</option><option>BD</option><option>DN</option><option>DB</option></select></label>
+<label>질문<select id="cue"><option value="last">끝 글자</option><option value="first">첫 글자</option></select></label>
+<label>지시 문구<select id="word"><option value="copy">copy · Reply</option><option value="report">report · Answer</option></select></label>
+<label>문항 묶음<select id="panel"><option value="1">1 · 96개</option><option value="2">2 · 96개</option></select></label>
+<label>측정값<select id="metric"><option value="B">B 점수</option><option value="gap">D − B</option></select></label>
+<label>대조 조건<select id="family"><option value="rot">38층 방향 회전</option><option value="peer">다른 채널 쌍</option></select></label>
+</form>
+<p id="status" role="status"></p>
+<section>
+<h2>두 채널의 기여</h2>
+<p class="note">38층에서 제거한 성분을 복원했을 때 생긴 중간값의 변화만 39층으로 옮깁니다. 막대는 선택한 문항 묶음의 평균입니다. 두 대조군은 아래 표에서 확인할 수 있습니다.</p>
+<div id="bars"></div>
+<p class="note">왼쪽은 점수 하락, 오른쪽은 상승입니다. ‘양쪽 통과’는 두 대조 방식에서 모두 같은 방향으로 두 묶음과 두 지시 문구를 통과한 경우입니다. ‘미확인’은 효과가 없다는 뜻이 아닙니다.</p>
+</section>
+<section>
+<h2>어떤 가중치가 영향을 주나?</h2>
+<p class="note">두 채널의 입력이나 출력을 맞바꿉니다. 표에는 각 교환으로 사라진 경로 효과를 표시합니다. 값이 음수라면 원래 경로가 점수를 낮추는 쪽으로 더 작용했습니다.</p>
+<div class="scroll"><table><thead><tr><th>교환 부위</th><th>효과 차이</th><th>대조 1</th><th>대조 2</th><th>판정</th></tr></thead><tbody id="edits"></tbody></table></div>
+<p class="note" id="ratios"></p>
+</section>
+<section>
+<h2>질문을 바꾸면 얼마나 달라지나?</h2>
+<p class="note">같은 문자열에서 끝 글자를 물을 때의 효과에서 첫 글자를 물을 때의 효과를 뺐습니다. 배치별 차이도 같은 96개 문항끼리 직접 비교했습니다.</p>
+<div class="scroll"><table><thead><tr><th>조건</th><th>223번</th><th>140번</th><th>두 채널</th><th>공동 판정¹</th></tr></thead><tbody id="pairs"></tbody></table></div>
+<p class="note">¹ 두 채널을 함께 옮긴 경우의 판정입니다. 앞뒤 배치를 바꾼 비교에는 두 끝점이 동시에 달라지는 경우도 있습니다.</p>
+</section>
+<details open><summary>대조 조건과 95% 구간</summary>
+<div class="scroll"><table><thead><tr><th>개입</th><th>하한</th><th>상한</th><th>대조 1</th><th>대조 2</th></tr></thead><tbody id="effects"></tbody></table></div>
+<p class="note">문항을 짝지어 10,000회 재표집한 구간입니다. 다중비교 보정은 별도의 부호 검정에 적용했습니다. ‘한쪽 통과’는 선택한 대조 방식에서만 네 조건 모두 통과한 경우입니다. ‘조건 미달’은 원본 정답률 또는 회전 조건이 기준에 못 미친 경우입니다.</p></details>
+<footer>4,608개 입력 · 192개 문자열 집합 · 단측 검정 120,000개 · 효과는 다음 토큰의 점수 변화로, 정답률 변화와 구별해야 합니다.</footer>
+</main><script>
+"use strict";
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const ids=["code","cue","word","panel","metric","family"];
+const fmt=x=>(x>0?"+":"")+x.toFixed(3);
+const color=x=>x<0?"neg":x>0?"pos":"";
+const paths=[["a","223 이식"],["b","140 이식"],["ab","동시 이식"],["interact","상호작용"],["holdab","동시 차단"],["offa","223 열 제거 손실"],["offb","140 열 제거 손실"],["offab","두 열 제거 손실"],["ga","223 게이트"],["ua","223 입력값"],["gb","140 게이트"],["ub","140 입력값"]];
+const swaps=[["gate","게이트"],["up","입력값"],["inputs","두 입력"],["output","출력"],["all","입력과 출력"]];
+const comparisons=["ND-NB","BN-DN","BD-DB","ND-BD","DB-NB","BN-BD","DN-DB"];
+function show(){
+ const [code,cue,w,panel,m,f]=ids.map(k=>$(k).value);
+ const key=c=>panel+"."+c+"."+w;
+ const get=(op,b=code,c=cue,h=f)=>data.cells[key(c)][b+"_"+h+"_"+op+"."+m];
+ const mark=(op,b=code,c=cue)=>{
+   const valid=b.split("-").every(n=>(c==="diff"?["last","first"]:[c]).every(v=>data.frames[key(v)][n].slice(0,2).every(Boolean)));
+   if(!valid)return "조건 미달";
+   const a=get(op,b,c)[5],d=get(op,b,c,f==="rot"?"peer":"rot")[5];
+   return a&&d===a?"양쪽 통과":a?"한쪽 통과":"미확인";
+ };
+ const frame=data.frames[key(cue)][code];
+ $("status").textContent="정답 "+code[cue==="last"?1:0]+"　·　원본 "+frame[2]+" / 96　·　"+(frame[0]&&frame[1]?"비교 조건 통과":"조건 미달");
+ const max=Math.max(1e-8,...paths.map(([k])=>Math.abs(get(k)[0][0])));
+ $("bars").innerHTML=paths.map(([k,title])=>{
+   const v=get(k)[0][0],pct=50*v/max;
+   return '<div class="line '+color(v)+'"><span>'+title+'</span><div class="track"><span class="bar" style="left:'+(50+Math.min(pct,0))+'%;width:'+Math.abs(pct)+'%"></span></div><b>'+fmt(v)+'</b><em>'+mark(k)+'</em></div>';
+ }).join("");
+ const tr=items=>"<tr>"+items.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+ $("effects").innerHTML=paths.map(([k,title])=>{
+   const [v,lo,hi]=get(k);return tr([title,...[lo,hi,...v.slice(1)].map(fmt)]);
+ }).join("");
+ $("edits").innerHTML=swaps.map(([k,title])=>tr([title,...get(k)[0].map(fmt),mark(k)])).join("");
+ const bad=swaps.filter(([op])=>data.ratios[op].some(v=>v<.95||v>1.05));
+ $("ratios").textContent=bad.length?"다른 채널 쌍에서 가중치 변화량이 ±5%를 벗어난 교환은 "+bad.map(x=>x[1]).join(", ")+"입니다. 원본 상태의 직접 효과를 같은 크기의 교환으로 해석할 수 없습니다.":"두 대조 쌍 모두 교환량 차이가 ±5% 이내입니다.";
+ const compare=(b,c,name)=>tr([name,...["a","b","ab"].map(k=>fmt(get(k,b,c)[0][0])),mark("ab",b,c)]);
+ $("pairs").innerHTML=compare(code,"diff","끝 − 첫")+comparisons.map(b=>compare(b,cue,b.replace("-"," − "))).join("");
+}
+for(const k of ids)$(k).addEventListener("change",show);
+show();
+</script></body></html>
