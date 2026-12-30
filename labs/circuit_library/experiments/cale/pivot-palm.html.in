@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>39층의 신호 전달 · Cale 485–488</title>
+<style>
+:root{--ink:#142d39;--dim:#456170;--line:#d6dfdf;--neg:#9c3e22;--pos:#006658;--tint:#e1f2ee}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:var(--ink);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:32px 24px 70px}
+header{display:flex;justify-content:space-between;gap:18px;align-items:center;padding-bottom:15px;border-bottom:2px solid var(--ink)}
+header span,.k{font:600 12px/1.3 ui-monospace,monospace;letter-spacing:1.5px;color:var(--pos)}
+header span:last-child{color:var(--dim)}
+h1,h2,h3{margin:0;letter-spacing:-.04em;line-height:1.28}
+h1{font-size:clamp(30px,4vw,50px);margin:30px 0 14px}
+h2{font-size:25px;margin:7px 0 12px}h3{font-size:17px;margin:16px 0 6px}
+p{margin:6px 0 15px;max-width:880px;color:var(--dim)}
+label{display:flex;flex-direction:column;gap:4px;flex:1;min-width:120px;color:var(--dim);font-size:13px}
+select,button{font:inherit;color:var(--ink);border:1px solid #bacbcb;border-radius:7px;background:white;padding:10px;cursor:pointer}
+select{width:100%;font-size:15px;font-weight:600}select:focus-visible,button:focus-visible{outline:3px solid #3d85c6;outline-offset:1px}
+.tools,.cards,.split{display:flex;flex-wrap:wrap;gap:12px;margin:15px 0}
+.cards{background:var(--ink);color:white;gap:0;padding:18px 0;border-radius:12px}
+.cards div{flex:1;min-width:120px;padding:0 18px;border-left:1px solid #426070}
+.cards div:first-child{border:0}
+.cards b{display:block;font-size:31px;font-weight:600;line-height:1.25}
+.cards span{font-size:13px;color:#d7eded}
+section{margin-top:22px;border:1px solid var(--line);border-radius:15px;background:white;padding:24px}
+.split>div{flex:1;min-width:280px}
+small,.hint{font-size:13px;color:var(--dim)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:right;padding:8px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:500;font-size:13px}
+td:first-child,th:first-child{text-align:left}
+td strong{font-size:16px}.pos{color:var(--pos)}.neg{color:var(--neg)}
+.mark{font-weight:600;font-size:12px;color:var(--pos)}
+.bar{display:grid;grid-template-columns:105px 1fr 62px;align-items:center;gap:7px;font-size:14px;margin:9px 0}
+.track{background:#eef2f3;position:relative;height:16px;border-radius:4px}
+.track:after{content:"";position:absolute;left:50%;width:1px;height:100%;background:#748b8f}
+.track i{position:absolute;height:100%;background:var(--pos);border-radius:3px}
+.track i.minus{background:var(--neg)}.bar b{text-align:right}
+.note{padding:12px 15px;background:#edf3f5;border-radius:8px;font-size:14px;color:var(--ink)}
+a{color:var(--pos);text-underline-offset:4px}
+footer{margin:18px 0;color:var(--dim);font-size:14px}
+@media(max-width:650px){
+main{padding:18px 12px 40px}section{padding:16px 12px}h2{font-size:21px}.cards div{flex-basis:50%;padding:6px 14px}.cards div:nth-child(3){border:0}
+.cards b{font-size:26px}td,th{padding:7px 2px;font-size:12px}td strong{font-size:14px}
+.tools{gap:10px}.tools label{flex-basis:43%}.split>div{min-width:0;flex-basis:100%}
+
+}
+
+
+.bar{grid-template-columns:minmax(85px,113px) 1fr 70px}
+td:first-child{font-weight:600}
+thead th{vertical-align:bottom}
+#bars{margin-top:18px}
+#banks .active{background:var(--tint)}
+td small{display:block;font-size:12px}
+@media(max-width:650px){.bar{grid-template-columns:90px 1fr 58px}.cards b{font-size:22px}td small{font-size:10px}}
+</style></head>
+<body><main>
+<header><span>CALE / QWEN4</span><span>485 — 488 · MLP 39</span></header>
+<h1>끝 글자의 신호는 어디서 커질까?</h1>
+<p>같은 목록에서 끝 글자만 A와 C로 바꿨습니다. 상대 목록의 신호를 한 방향으로 옮긴 뒤, 마지막 층에서 어떤 연산이 점수와 정답을 바꾸는지 비교합니다. 각 집단은 새 목록 96개와 네 가지 질문으로 구성됩니다.</p>
+<div class="tools">
+<label>독립 문항<select id="panel"><option value="new1">첫 집단</option><option value="new2">둘째 집단</option></select></label>
+<label>옮길 신호<select id="letter"><option value="A">C → A</option><option value="C">A → C</option></select></label>
+<label>묻는 위치<select id="cue"><option value="last">끝 글자</option><option value="first">첫 글자</option></select></label>
+<label>직접 경로<select id="direct"><option value="moved">함께 이동</option><option value="held">원래대로 고정</option></select></label>
+<label>비교 지표<select id="metric"><option value="margin">정답 여유</option><option value="pair">A·C 점수 차</option><option value="win">정답률</option></select></label>
+</div>
+<div id="status" aria-live="polite"></div>
+<p class="note" id="quality" hidden></p>
+<section>
+<div class="k">01 / ACTIVATIONS</div><h2>다섯 연산이 보탠 몫</h2>
+<p>직접 경로를 선택한 상태로 고정하고 MLP 입력만 바꿉니다. 막대는 다섯 연산을 켜는 순서 120가지에서 각 연산의 기여를 평균한 값입니다. 다섯 값을 더하면 MLP 전체 효과가 됩니다.</p>
+<div id="bars"></div>
+<h3>하나만 옮길 때와 하나만 뺄 때</h3>
+<p class="hint">두 번째 열은 해당 요소만 옮긴 효과, 세 번째 열은 해당 요소만 뺀 상태에서 다시 넣은 효과입니다. 아래 판정은 두 집단의 네 표현에서 두 비교가 모두 같은 방향으로 대조를 넘었는지 보여 줍니다.</p>
+<table><thead><tr><th>연산</th><th>단독 이동</th><th>다시 넣기</th><th>재현</th></tr></thead><tbody id="factors"></tbody></table>
+</section>
+<section>
+<div class="k">02 / WEIGHTS</div><h2>출력 가중치의 A·C 방향을 지우면</h2>
+<p id="scope"></p>
+<p>값은 원본에서 제거 후 결과를 뺀 차이입니다. <b>전달 감소</b>는 MLP가 보탠 몫의 감소, <b>도착점 손실</b>은 옮긴 뒤 점수의 하락, <b>원답 손실</b>은 아무 신호도 옮기지 않은 원래 문항에서의 하락입니다.</p>
+<table><thead><tr><th>제거 범위</th><th>전달 감소</th><th>도착점 손실</th><th>원답 손실</th></tr></thead><tbody id="banks"></tbody></table>
+<p class="hint">각 값 아래에 두 집단의 네 표현에서 대조를 모두 넘은 방향을 표시합니다. 미통과는 효과가 없다는 증명이 아닙니다.</p>
+<div class="ref"><label>범위별 상세 비교<select id="bank"><option value="routed">선택 전문가 전체</option><option value="eight">후보 8개</option><option value="others">나머지 248개</option><option value="shared">공유 전문가</option><option value="all">양쪽 전체</option></select></label></div>
+<h3>가중치를 지우면 어느 쪽이 움직일까?</h3>
+<p class="hint">출발점은 MLP 신호를 옮기기 전, 도착점은 옮긴 뒤입니다. 아래 변화량은 제거 후 값에서 원본 값을 뺍니다. 출발점이 더 크게 오르면 도착점의 점수가 올라도 전달량은 줄어듭니다.</p>
+<div class="note" id="shift"></div>
+<p class="hint" id="detail"></p>
+</section>
+<footer>목록 단위 10,000회 재표집 구간은 기술 통계입니다. 각 방향은 동률을 뺀 부호검정으로 0과 두 회전 대조를 각각 비교합니다. 문자 두 개와 마지막 위치에서 측정한 결과입니다. <a href="PIVOT_PALM.md">실험 기록</a></footer>
+</main>
+<script>
+"use strict";
+const data=__RECORDS__;
+const $=id=>document.getElementById(id);
+const factors={content:'전문가 입력',routing:'선택과 비율',shared:'공유 출력',gate:'공유 게이트',gain:'출력 배율'};
+const banks={shared:'공유',routed:'선택 전체',eight:'후보 8개',others:'나머지',all:'양쪽 전체'};
+function render(){
+ const [panel,letter,cue,direct,m,bank]=['panel','letter','cue','direct','metric','bank'].map(k=>$(k).value);
+ const group=panel+'.'+letter+'.'+cue, y=data.intervals[group], b=data.behavior[group], r=data.repeated[letter+'.'+cue][m];
+ const unit=m==='win'?'%p':'로짓', mul=m==='win'?100:1;
+ const val=key=>y[key+'.'+m][0]*mul;
+ const fmt=x=>(x>=.005?'+':'')+(Math.abs(x)<.005?0:x).toFixed(2).replace('-','−');
+ const interval=key=>y[key+'.'+m].slice(1).map(a=>fmt(mul*a)).join(' ~ ');
+ const ok=data.eligible[cue];
+ $('quality').hidden=ok;
+ $('quality').textContent=ok?'':'개입 오차가 기준 5%를 넘은 질문이 있습니다. 이 조건은 관찰값만 표시하며, 효과가 없다고 결론 내릴 수 없습니다.';
+ const dir=keys=>!ok?'판정 보류':keys.every(k=>r.pos.includes(k))?'양의 효과':keys.every(k=>r.neg.includes(k))?'음의 효과':'미통과';
+ const score=direct+'.open.full', c=b[direct];
+ const cueLabel=m==='pair'?'목표 글자에서 반대 글자 점수를 뺍니다. 첫 글자 질문에서는 정답과 별개의 신호입니다.':m==='margin'?'정답 점수에서 가장 강한 다른 토큰의 점수를 뺍니다.':'동률은 오답으로 처리합니다. 정답률 변화의 단위는 퍼센트포인트입니다.';
+ $('status').innerHTML='<div class="cards">'+[['MLP 이동 전 정답',c.before+' / 384'],['이동 후 정답',c.after+' / 384'],['MLP 전체 효과 · '+unit,fmt(val(score))],['두 집단 재현',dir([score])]].map(x=>'<div><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('')+'</div><p>'+cueLabel+' MLP 효과의 95% 구간은 '+interval(score)+' '+unit+'입니다.</p>';
+ const vals=Object.keys(factors).map(k=>val(direct+'.share.'+k)), max=Math.max(.001,...vals.map(Math.abs));
+ $('bars').innerHTML=Object.values(factors).map((k,i)=>{
+  const x=vals[i],w=50*Math.abs(x)/max;
+  return '<div class="bar"><span>'+k+'</span><div class="track"><i class="'+(x<0?'minus':'')+'" style="left:'+(x<0?50-w:50)+'%;width:'+w+'%"></i></div><b>'+fmt(x)+'</b></div>'
+ }).join('');
+ $('factors').innerHTML=Object.entries(factors).map(([k,name])=>{
+  let a=direct+'.open.'+k,z=direct+'.block.'+k;
+  return '<tr><td>'+name+'</td><td>'+fmt(val(a))+'</td><td>'+fmt(val(z))+'</td><td>'+dir([a,z])+'</td></tr>'
+ }).join('');
+ $('scope').textContent='기존 목록에서 고른 전문가 번호는 '+data.selected.join(', ')+'입니다. 화면의 두 집단은 후보 선정에 쓰지 않았습니다.';
+ const names=k=>[direct+'.change.'+k,direct+'.level.'+k,'native.'+k];
+ $('banks').innerHTML=Object.entries(banks).map(([k,name])=>'<tr class="'+(bank===k?'active':'')+'"><td>'+name+'</td>'+names(k).map(q=>'<td>'+fmt(val(q))+'<small>'+dir([q])+'</small></td>').join('')+'</tr>').join('');
+ const [change,level,native]=names(bank), lost=b[level],base=b[native];
+ $('shift').textContent='출발점 '+fmt(val(change)-val(level))+' '+unit+' · 도착점 '+fmt(-val(level))+' '+unit+' · 전달량 '+fmt(-val(change))+' '+unit;
+ $('detail').textContent=banks[bank]+'의 전달 감소 95% 구간은 '+interval(change)+' '+unit+'입니다. 가중치를 지우면 도착점에서 정답 '+lost.lost+'개를 잃고 '+lost.gained+'개를 얻습니다. 원래 문항에서는 정답 '+base.lost+'개를 잃고 '+base.gained+'개를 얻습니다.';
+}
+for(const id of ['panel','letter','cue','direct','metric','bank'])$(id).addEventListener('change',render);
+render();
+</script>
+</body></html>

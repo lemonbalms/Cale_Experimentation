@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[485~488번 전문가와 출력 가중치](experiments/cale/PIVOT_PALM.md) · [재현 절차](REPRODUCE.md#expert-contributions-and-output-weights). 새 목록 192개에서 공유 전문가의 출력이 39층 MLP가 보탠 정답 여유의 약 70%(A)와 97%(C)를 설명했다. 선택 전문가 8개의 출력 가중치에서 A·C 성분을 지우자 전달량은 줄었지만 도착점의 정답 수 감소까지는 재현되지 않았다. 첫 글자 질문은 개입 오차로 판정을 보류했다.
+
 [481~484번 독립 검증](experiments/cale/PIVOT_YEW.md) · [재현 절차](REPRODUCE.md#held-out-additive-readout). 새 목록 288개에서 39층 최종 합과 MLP에 한 방향의 신호를 함께 전달하면 A와 C의 정답 수와 점수 변화가 세 집단 모두에서 재현됐다. 두 경로를 함께 바꿔야 돌아온 정답 1,125회 중 1,109회는 각 경로의 점수 변화를 더해도 1위가 됐다. 고정 크기 36에서는 C만 정답 수 기준을 넘었다.
 
 [477~480번 한 방향과 두 경로](experiments/cale/PIVOT_PINE.md) · [재현 절차](REPRODUCE.md#reciprocal-residual-interventions). 기존 두 집단에서 실제로 끝 글자를 바꾼 뒤 한 방향만 39층의 최종 합과 MLP에 되돌렸다. C 348/379회와 360/381회, A 216/366회와 212/377회가 돌아왔다. 양방향 정답 수와 점수 변화가 네 표현에서 대조를 넘었다. 이 좌표를 구하려면 두 입력 상태가 모두 필요하다.

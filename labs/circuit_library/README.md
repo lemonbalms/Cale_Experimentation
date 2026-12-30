@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 485–488](experiments/cale/PIVOT_PALM.md) · [Local replay](REPRODUCE.md#expert-contributions-and-output-weights). On 192 held-out lists, the layer 39 shared expert contributed about 70% of the MLP margin gain toward A and 97% toward C under order averaging. Removing the A–C component from eight routed output matrices reduced transfer. The starting margin rose more than the final margin. Weight edits did not reliably reduce strict wins. First-letter probes exceeded the movement error threshold.
+
 [Studies 481–484](experiments/cale/PIVOT_YEW.md) · [Local replay](REPRODUCE.md#held-out-additive-readout). In three fresh panels of 96 lists, one projection transferred through both the layer 39 direct sum and MLP passed the bidirectional strict-win and margin controls for A and C. Of 1,125 recoveries missed by each path alone, 1,109 were also predicted by adding their per-token logit changes. A fixed signed displacement passed the strict-win criterion for C only.
 
 [Studies 477–480](experiments/cale/PIVOT_PINE.md) · [Local replay](REPRODUCE.md#reciprocal-residual-interventions). On two reused panels, restoring one projection to both the layer 39 residual sum and MLP after an actual final-letter change recovered 348/379 and 360/381 C wins, versus 216/366 and 212/377 A wins. Insertion and removal cleared the controls for strict wins and margins in all four wordings. The coefficient requires both states. Fresh replication remains open.

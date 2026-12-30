@@ -2,6 +2,53 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Expert contributions and output weights
+
+[Studies 485–488](experiments/cale/PIVOT_PALM.md) reuse the first 96 lists of study 481 for selection only. Confirmation uses two disjoint sets of 96 previously unused lists from the same capacity search. From `labs/circuit_library`, run Python 3.12 with NumPy and pytest.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_palm.py tests/test_cale_pivot_palm_effects.py
+```
+
+The selection ranks the signed sum of routed output changes on the normalized A minus C readout direction. Each worker emits one screening record via atomic rename. Run all three workers concurrently with a fresh common output directory. Their barrier times out after 300 seconds of skew. Do not reuse a directory after a failure. Set PACKED and SOURCE as in study 473. Use the same verified model, dtype and GPU arithmetic. The four original endpoints on the screen must match stored digests from study 481 exactly. The model environment needs PyTorch and the report view test needs Node.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-485" "$OUT/private"
+python -m pytest -q tests/test_cale_pivot_palm_gpu.py
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_palm_gpu "$OUT/pivot-485" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-palm.json"
+test ! -e "$dest/pivot-palm.html"
+mkdir -p "$dest/pivot-485"
+for j in 0 1 2; do
+  file="pivot-485/palm-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_palm_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-palm.json"
+python -m experiments.cale.pivot_palm_view > "$dest/pivot-palm.html"
+python -m pytest -q tests/test_cale_pivot_palm*.py
+node tests/test_cale_pivot_palm_view.cjs
+```
+
+The input and output geometry checks pool across stems within each worker and ending separately. All 32 MLP combinations are evaluated at two direct inputs. For an edge, compare the realized change to both 90-degree rotations of equal length at the same start. For the five weight subsets, change only detached final-position BF16 output projections. Subtract each edited transfer from its unedited counterpart. Separately test endpoint losses and native behavior. Test wins, full-vocabulary margins and signed pair gaps, one vote per list. Do not treat the two directions or the four wordings as independent samples.
+
+The independent audit checks 31,680 one-sided tests and explicitly enumerates 120 orders for the last-letter attribution. The view test exercises 240 settings. Those tests require locally generated measurements. Keep all worker rows, detailed report JSON and generated HTML local.
+
 ## Held-out additive readout
 
 [Studies 481–484](experiments/cale/PIVOT_YEW.md) take the first 288 unused pairs from the 476 capacity draw. Only pair order is randomized. The input manifest commits to all three disjoint panels, the fixed 36-unit alternative and the registered comparisons. Run the CPU checks from `labs/circuit_library` with Python 3.12, NumPy and pytest.
