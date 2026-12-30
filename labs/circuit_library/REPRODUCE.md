@@ -2,6 +2,59 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Conditional residual exchanges
+
+[Studies 537–540](experiments/cale/PIVOT_WALNUT.md) compare both directions of three conditional interventions. Run in the private disposable environment of study 533 from the root of `labs/circuit_library`. Use the same packed experts PACKED and original checkpoint SOURCE. The 414 calibration is fixed. The registered trial needs no 533 worker scores. Use a fresh OUT. The paired output-row snapshots in OUT stay private and must be excluded from publication.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_walnut.py tests/test_cale_pivot_walnut_report.py
+```
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-537" "$OUT/private"
+python -m pytest -q tests/test_cale_pivot_walnut_gpu.py
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_walnut_gpu "$OUT/pivot-537" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-walnut.json"
+test ! -e "$dest/pivot-walnut.html"
+mkdir -p "$dest/pivot-537"
+for j in 0 1 2; do
+  file="pivot-537/walnut-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_walnut_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-walnut.json"
+python -m experiments.cale.pivot_walnut_view > "$dest/pivot-walnut.html"
+python -m pytest -q tests/test_cale_pivot_walnut*.py
+node tests/test_cale_pivot_walnut_view.cjs
+```
+
+The [input plan](experiments/cale/pivot_walnut.py) uses 384 new pairs, four wordings and both cues. Keep the original order and both endings in the same worker. The three workers can also run in sequence on one visible device. Verify token digests, attention, prefix, restoration and the complete original logits. Use the original attention content and gain at the last position of layer 39. P is the projection of the paired difference on the 414 direction restricted to streams 0 and 2. R is the orthogonal remainder before rounding. T is the exchange of stream 3. Split T into its separate 414 projection S and the remainder U.
+
+Cross P, T and R. Test every edge in both directions from its own origin and both signed quarter turns. Insert S or U alone on top of P and PR and remove each from PT and PTR. Compare matched contrasts and six fixed differences, including the conditional effect of T in the presence of P. Record both native maxima, the strict true and paired winners, the paired score gap and the four-configuration conjunction. On the last cue the conjunction requires the original answer on host and write-only and the paired answer on skip-only and joint. For first it requires the original answer throughout.
+
+On the skip branch hold the shifted value and toggle the direct inverse RMS and gate separately, using both rotations of the mixed output displacement paired by magnitude. Partition actual peer disagreements between value alone and full mixing. Project the difference of the two original output rows on the stream 3 direction, remove only that component before rounding and compare both rotated row edits. Restore from disk. Check host winners before considering selectivity.
+
+For each ending and frame use paired exact sign tests against zero and both absolute rotation effects, eligible original performance as in study 533, matched geometry, positive net votes per group of 24 and p < 0.025 / 524288. Require all four wordings and both panels in the same direction. Report pair-wide claims only for both endings. Use opposite directions of addition and removal for a conditional attribution. The 370,560 reserved test slots include tied placeholders for inapplicable metrics. Resample stems as units, retaining wordings and endings in 10,000 draws. Verify the measurements using [the independent audit](tests/test_cale_pivot_walnut_audit.py).
+
+For the separate descriptive comparison run `python -m experiments.cale.pivot_walnut_overlap` after reproducing both 533 and 537 in the same checkout. This uses the two aggregate JSON reports, 414 vectors and the three 537 measurement files. It measures the cosine between two predicted vocabulary directions, the coefficient left after orthogonalization, and pooled squared input displacements at native precision. These checks do not change the statistical family or establish an effect of the orthogonal part by itself.
+
+Run `python -m experiments.cale.pivot_walnut_cases` after 537 to inspect the C-to-A gap for each wording and the few host ties after editing. These are descriptive follow-ups on the same items.
+
 ## Residual transfer and output rows
 
 [Studies 533–536](experiments/cale/PIVOT_PECAN.md) test the four residual and write combinations on new stems, then intervene on a calibrated input direction, three mixer inputs and two native vocabulary rows. Start from the environment of study 529 in a disposable private checkout of `labs/circuit_library`. Set SOURCE and PACKED to the same original and packed checkpoints. Keep OUT private. It will hold a local copy of the original output rows for each pair and worker. Do not publish weights. Run each worker once per fresh directory.
