@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[577~580번 신호의 방향과 재사용](experiments/cale/PIVOT_DILL.md) · [재현 절차](REPRODUCE.md#shared-direction-library). D를 물은 BD·DB에서 길이가 같아도 방향을 바꾸면 B 점수 변화가 반전됐다. 이전 문항에서 추출한 네 숫자씩 두 신호를 독립 어댑터로 재적용했다. 받는 문맥에 따라 부호가 달라지며 단독 정답 판정은 바뀌지 않았다.
+
 [573~576번 네 입력 방향의 역할](experiments/cale/PIVOT_ANISE.md) · [재현 절차](REPRODUCE.md#shared-input-coordinates). D가 답일 때 39층의 네 입력 방향만 옮겨 공유 전문가 경로의 B 점수 하락 중 86.7~94.7%를 재현했다. 받는 쪽을 고정하고 반대 질문의 신호를 옮기면 BD·DB에서는 평균 부호도 바뀌었다. 정답률 개선은 확인되지 않았다.
 
 [569~572번 두 채널과 질문 위치](experiments/cale/PIVOT_SUMAC.md) · [재현 절차](REPRODUCE.md#shared-channel-roles). D가 답이면 첫 글자와 끝 글자 모두에서 223번과 140번이 B 점수를 낮췄다. 140번은 B가 정답일 때도 B 점수를 낮췄다. 4,608개 입력에서 두 열을 지워도 단독 정답 판정은 바뀌지 않았다.

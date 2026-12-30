@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>신호의 방향과 길이 · Cale 577–580</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#1a3037;font:16px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1050px;margin:auto;padding:32px 26px 68px}
+header{border-top:4px solid #15353b;padding-top:14px}
+small,.note{color:#506268;font-size:14px}header small{letter-spacing:.05em;font-weight:650}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4.7vw,40px);letter-spacing:-.05em;line-height:1.25;margin:15px 0 10px}h2{font-size:21px;margin-bottom:8px;letter-spacing:-.03em}
+section{margin-top:25px;padding:20px 22px;border-radius:14px;background:#fff;border:1px solid #d9dfdb}
+form{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+label{font-size:14px;font-weight:680;min-width:0}select{display:block;background:white;border:1px solid #95a5a6;border-radius:8px;padding:10px 8px;color:inherit;font:inherit;width:100%;margin-top:4px;min-height:44px}
+select:focus-visible,summary:focus-visible{outline:3px solid #176884;outline-offset:3px}
+.wide{grid-column:1/-1}#status{margin:13px 0 0;padding-left:11px;border-left:3px solid #127065}
+.chart{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin:15px 0 6px}.card{background:#f0f4f2;padding:13px;border-radius:9px}.card strong{display:block;font-size:26px;font-weight:650}
+.neg{color:#9e4619}.pos{color:#006758}.neg .bar{background:#bd5624}.pos .bar{background:#168375}
+.line{display:grid;grid-template-columns:155px minmax(40px,1fr) 87px 100px;align-items:center;gap:10px;margin-top:10px}
+.track{position:relative;background:#f0f4f3;height:16px;border-radius:3px}.track:after{content:"";position:absolute;left:50%;height:100%;width:1px;background:#536469}
+.bar{position:absolute;top:2px;bottom:2px;border-radius:2px}b{text-align:right}em{font-style:normal;text-align:right;font-size:13px}
+p.note{margin:10px 0 2px}summary{cursor:pointer;font-weight:bold;padding:10px 0}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}th,td{text-align:right;padding:9px 4px;border-bottom:1px solid #e0e5e3}th:first-child,td:first-child{text-align:left}thead{background:#eff4f3}footer{margin-top:28px;color:#415359;font-size:14px}strong{font-weight:660}.scroll{overflow:auto}
+@media(max-width:680px){main{padding:16px 13px 42px}body{font-size:15px}form{grid-template-columns:1fr 1fr}section{padding:15px 12px;margin-top:16px}.chart{gap:5px}.card{padding:8px}.card strong{font-size:18px}.card small{font-size:12px}.line{grid-template-columns:100px 1fr 61px;gap:5px;font-size:13px;margin-top:11px}.line em{grid-column:1/-1;font-size:12px;line-height:1.1}td,th{font-size:12px;padding:9px 2px}h2{font-size:19px}}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.bin{padding:13px;background:#f5f6f4;border-radius:10px}
+.current{background:#e5f0ef;box-shadow:inset 0 0 0 1px #8cb7b0}
+.arrow{color:#47646b;font-size:17px;padding:0 3px}
+legend{font-size:14px}h3{font-size:16px;margin:0}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.arrow{font-size:13px}.bin{padding:10px}.line{grid-template-columns:109px 1fr 60px}.card strong{font-size:16px}}
+
+.pipeline{display:grid;grid-template-columns:1fr auto 1.2fr auto 1fr;align-items:center;gap:16px;margin-top:22px}
+.step{padding:15px;background:#e7efeb;border-radius:10px;min-height:132px}
+.step.mid{background:#193e46;color:white}.step.mid small{color:#bfd7d6}
+.step b{display:block;text-align:left;font-size:24px;line-height:1.2;margin:8px 0}
+.step strong{font-size:15px}
+.dot{color:#846040}
+#verdict{border-left:3px solid #196e63;padding-left:14px;margin-top:14px}
+summary{margin-top:18px}
+@media(max-width:680px){.pipeline{grid-template-columns:1fr;gap:4px}.step{padding:10px;min-height:0}.step b{display:inline-block;margin:0 14px;font-size:19px}.pipeline .arrow{transform:rotate(90deg);justify-self:center}}
+
+.matrix{table-layout:fixed} .matrix td{font-weight:700;font-size:clamp(16px,2vw,22px);background:#eef3f0;border:2px solid white;text-align:center}.matrix th{text-align:center;background:#eef0ec;font-size:14px}.matrix td.pos{background:#d5eee7}.matrix td.neg{background:#f9e5d6}.matrix td small{display:block;font-size:12px;font-weight:500}
+</style></head><body><main>
+<header><small>CALE　/　577–580　　QWEN4　·　신호 재사용 시험</small>
+<h1>방향과 길이 중 무엇이 점수를 바꿀까?</h1>
+<p>한 글자열을 두고 첫 글자와 끝 글자를 물었습니다. 두 질문에서 얻은 신호를 교차하고, 이전 문항에서 뽑아 둔 신호도 같은 자리에 옮겨 봅니다.</p></header>
+<form>
+<label>첫 글자 · 끝 글자<select id="code"><option>BD</option><option>DB</option><option>BN</option><option>DN</option></select></label>
+<label>질문<select id="cue"><option value="last">끝 글자</option><option value="first">첫 글자</option></select></label>
+<label>지시 문구<select id="word"><option value="copy">copy · Reply</option><option value="report">report · Answer</option></select></label>
+<label>문항 묶음<select id="panel"><option value="1">1 · 96개</option><option value="2">2 · 96개</option></select></label>
+<label>측정값<select id="metric"><option value="B">B 점수</option><option value="gap">D − B</option></select></label>
+<label>대조 조건<select id="family"><option value="rot">39층 방향 회전</option><option value="peer">다른 채널 쌍</option></select></label>
+
+<label>개입<select id="op"><option value="add">R에 더하기</option><option value="cut">원본에서 빼기</option><option value="native">원본에 더하기</option></select></label>
+</form><p id="status" role="status"></p>
+<section>
+<h2>질문은 같게, 신호만 바꾸기</h2>
+<p class="note" id="explain"></p>
+<table class="matrix"><thead><tr><th>방향 ↓　길이 →</th><th>현재 질문</th><th>반대 질문</th></tr></thead><tbody id="matrix"></tbody></table>
+<p class="note" id="angle"></p>
+<h3>한 요인만 바꾼 점수 차이</h3>
+<div id="bars"></div>
+<p class="note">‘방향 차이’는 길이를 고정하고 현재 방향에서 반대 방향의 효과를 뺀 값입니다. 길이 차이도 같은 방식으로 구합니다. ‘양쪽 통과’는 두 문구와 두 묶음, 두 대조 방식 모두 같은 방향으로 통과한 경우입니다.</p>
+</section>
+<section><h2>다른 문항에서도 재사용되나?</h2>
+<p class="note">각 행은 이전 실험의 D 신호와 B 신호를 같은 입력에 각각 더하거나 빼서 측정한 효과입니다. 대표 신호는 여덟 숫자로 고정했습니다. ‘두 채널 경유’는 두 채널의 출력을 고정할 때 사라진 차이입니다.</p>
+<div class="scroll"><table><thead><tr><th>신호 출처</th><th>D 신호</th><th>B 신호</th><th>D − B 효과</th><th>판정</th></tr></thead><tbody id="pairs"></tbody></table></div>
+<p class="note">여기서 D − B 효과는 두 신호를 바꿔 넣은 결과의 차이입니다. 위에서 선택한 측정값은 그대로 유지됩니다.</p></section>
+<section><h2>단독 정답이 달라진 문항 수</h2>
+<div class="scroll"><table><thead><tr><th>신호</th><th>상실</th><th>획득</th><th>대조 1 상실 / 획득</th><th>대조 2 상실 / 획득</th></tr></thead><tbody id="edits"></tbody></table></div>
+<p class="note">모든 상태를 개입 전 원본과 비교합니다. 동점은 단독 정답에 포함하지 않습니다.</p></section>
+<details><summary>평균 효과의 95% 구간과 대조군</summary>
+<div class="scroll"><table><thead><tr><th>비교</th><th>하한</th><th>상한</th><th>대조 1</th><th>대조 2</th></tr></thead><tbody id="effects"></tbody></table></div>
+<p class="note">96개를 짝지어 10,000회 재표집했습니다. 판정에는 별도 단측 검정을 사용했습니다. 한쪽만 통과하면 선택한 방식에서만 재현됐다는 뜻입니다. 평균 부호만으로 결론을 내릴 수 없습니다.</p></details>
+<footer>새 입력 3,072개 · 추출에 쓴 이전 입력 1,536개 · 단측 검정 99,072개 · N은 문항별로 다른 대문자입니다.</footer>
+</main><script>
+"use strict";
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const ids=["code","cue","word","panel","metric","family","op"];
+const fmt=x=>(x>0?"+":"")+x.toFixed(3);
+const color=x=>x<0?"neg":x>0?"pos":"";
+const paths=[["dirX","방향 · 현재 길이"],["dirY","방향 · 반대 길이"],["lenX","길이 · 현재 방향"],["lenY","길이 · 반대 방향"],["interaction","상호작용"],["diag","두 질문의 차이"]];
+const routes=[["first","이전 첫 글자","Dfirst","Bfirst"],["last","이전 끝 글자","Dlast","Blast"],["bank","대표 신호","libD","libB"],["through","두 채널 경유"],["bypass","나머지 경로"]];
+function show(){
+ const [code,cue,w,panel,m,f,op]=ids.map(k=>$(k).value);
+ const key=panel+"."+cue+"."+w, row=data.frames[key][code];
+ const tag=(k,family=f)=>[code,family,op,k].join("_");
+ const get=(k,family=f)=>data.cells[key][tag(k,family)+"."+m];
+ const mark=k=>{
+   const a=get(k)[5],b=get(k,f==="rot"?"peer":"rot")[5];
+   return !row.gates[tag(k)]?"조건 미달":a&&b===a?"양쪽 통과":a?"한쪽 통과":"미확인";
+ };
+ const q=m==="B"?0:1;
+ $("status").textContent="정답 "+code[cue==="last"?1:0]+"　·　원본 "+row.wins.reduce((a,b)=>a+b,0)+" / 96　·　"+(m==="B"?"B 점수":"D − B 점수");
+ $("explain").textContent=({add:"38층에서 U를 뺀 상태 R의 39층 입력에 신호를 더해 점수 변화를 계산했습니다.",cut:"원본 입력에서 신호를 뺀 뒤, 원본에서 개입 후 점수를 빼서 사라진 효과를 표시합니다.",native:"원본 입력에 신호를 더했을 때의 점수 변화입니다."})[op];
+ const cell=k=>'<td class="'+color(get(k)[0][0])+'">'+fmt(get(k)[0][0])+'<small>'+mark(k)+'</small></td>';
+ $("matrix").innerHTML='<tr><th>현재 질문</th>'+cell("xx")+cell("xy")+'</tr><tr><th>반대 질문</th>'+cell("yx")+cell("yy")+'</tr>';
+ $("angle").textContent="평균 길이　현재 "+fmt(row.vectors[0])+" · 반대 "+fmt(row.vectors[1])+"　/　평균 코사인 "+fmt(row.vectors[2]);
+ const max=Math.max(1e-8,...paths.map(([k])=>Math.abs(get(k)[0][0])));
+ $("bars").innerHTML=paths.map(([k,title])=>{
+   const v=get(k)[0][0],pct=50*v/max;
+   return '<div class="line '+color(v)+'"><span>'+title+'</span><div class="track"><span class="bar" style="left:'+(50+Math.min(pct,0))+'%;width:'+Math.abs(pct)+'%"></span></div><b>'+fmt(v)+'</b><em>'+mark(k)+'</em></div>';
+ }).join("");
+ const tr=items=>"<tr>"+items.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+ $("effects").innerHTML=[...paths,...routes].map(([k,title])=>{
+   const [v,lo,hi]=get(k);return tr([title,...[lo,hi,...v.slice(1)].map(fmt)]);
+ }).join("");
+ $("pairs").innerHTML=routes.map(([k,title,d,b])=>tr([title,d?fmt(get(d)[0][0]):"—",b?fmt(get(b)[0][0]):"—",fmt(get(k)[0][0]),mark(k)])).join("");
+ $("edits").innerHTML=[["xx","현재 질문"],["yy","반대 질문"],["libD","대표 D"],["libB","대표 B"]].map(([k,title])=>{
+  const v=row.moves[op+"_"+k];
+  return tr([title,...v[0],v[f==="rot"?1:3].join(" / "),v[f==="rot"?2:4].join(" / ")]);
+ }).join("");
+}
+for(const k of ids)$(k).addEventListener("change",show);
+show();
+</script></body></html>

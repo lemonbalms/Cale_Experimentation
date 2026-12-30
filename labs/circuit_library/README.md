@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 577–580](experiments/cale/PIVOT_DILL.md) · [Reproduction](REPRODUCE.md#shared-direction-library). Orientation reversed B-logit modulation at both fixed lengths on D-requesting BD and DB prompts. Two frozen four-number codes transferred to new stems in the same checkpoint. Their effects depended on the receiving context. Adding either to the original input left strict correctness unchanged.
+
 [Studies 573–576](experiments/cale/PIVOT_ANISE.md) · [Reproduction](REPRODUCE.md#shared-input-coordinates). On D answers, four incoming directions reproduced 86.7–94.7% of the B-logit drop through the shared expert. Swapping the donor question reversed the mean sign on BD and DB. Strict accuracy gains remain unconfirmed.
 
 [Studies 569–572](experiments/cale/PIVOT_SUMAC.md) · [Reproduction](REPRODUCE.md#shared-channel-roles). Both channels lower the B logit when the requested endpoint is D. Channel 140 also lowers it when B is correct. Deleting either or both output columns left strict correctness unchanged on 4,608 inputs.

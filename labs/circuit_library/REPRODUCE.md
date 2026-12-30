@@ -2,6 +2,49 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Shared direction library
+
+[Studies 577–580](experiments/cale/PIVOT_DILL.md) cross the direction and magnitude on 3,072 unseen inputs. In a disposable checkout, first complete [573–576](#shared-input-coordinates). Keep OUT set to that prior private run directory. Use the same checkpoint, tokenizer, environment and working directory. Run in Bash on Linux. Keep the two codes and the per-item database private alongside the checkpoint.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_dill*.py
+PREVIOUS=$OUT
+OUT=$(mktemp -d)
+dest=experiments/cale
+data=$dest/pivot-577
+mkdir "$OUT/private" "$data"
+PAIR_DIR="$PREVIOUS/private"
+cp "$PAIR_DIR"/path-[012].safetensors "$OUT/private/"
+run_stage() {
+  pids=""
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_dill_$1" "$data" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+    pids="$pids $!"
+  done
+  rc=0
+  for pid in $pids; do wait "$pid" || rc=1; done
+  test "$rc" = 0
+}
+python -m experiments.cale.pivot_dill_library "$PAIR_DIR" "$OUT/private"
+sha256sum "$OUT/private"/{bank,codes}.safetensors "$OUT/private"/library.json > "$OUT/before.sha256"
+run_stage gpu
+sha256sum -c "$OUT/before.sha256"
+run_stage replay
+sha256sum -c "$OUT/before.sha256"
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -m experiments.cale.pivot_dill_adapter "$data" "$PACKED" "$OUT/private" "$j"
+done
+python -m experiments.cale.pivot_dill_report > "$dest/pivot-dill.json"
+python -m pytest -q tests/test_cale_pivot_dill*.py
+python -m experiments.cale.pivot_dill_view > "$dest/pivot-dill.html"
+node tests/test_cale_pivot_dill_view.cjs
+```
+
+Build the two codes only from prior unedited and U-removed states. The [protocol](experiments/cale/pivot_dill.py) defines 99,072 one-sided tests. For each question x denotes its own signal and y the opposite question. In `xy` the first letter selects direction and the second selects magnitude. Check direction at both lengths, both lengths at fixed direction, the interaction and direct direction-vs-length tests. Require all specified signs in both panels and both wordings. Reproduce the output with [the adapter](experiments/cale/pivot_dill_adapter.py) and all trials with the independent audit. The adapter reads only the native shared input and the fixed bank for intervention. The verifier separately reads native recipient state and saved scores to check agreement. The model, matched weights and 39th layer binding (zero-based) are required.
+
 ## Shared input coordinates
 
 [Studies 573–576](experiments/cale/PIVOT_ANISE.md) test the four incoming directions on new strings. In a disposable checkout complete [569–572](#shared-channel-roles) first and keep its private OUT directory. Use the same environment, checkpoint and working directory. Keep all weights, activations, per-item scores, membership lists and generated reports private.
