@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 525–528](experiments/cale/PIVOT_COCOA.md) · [Local replay](REPRODUCE.md#within-stream-alignment). A dot term in stream 3 mediated part of the cue effect at layer 39, channel 129. Omitting it left last-cue top tokens unchanged. A 6 KiB source projection passed the total score-change criteria with both scalar inputs supplied. All tested formats missed some intermediate changes.
+
 [Studies 521–524](experiments/cale/PIVOT_GUAVA.md) · [Local replay](REPRODUCE.md#four-inverse-rms-paths). At fixed channel 129 inputs on lists ending in C, introducing and withholding stream 3 normalization reproduced a cue-context effect across all eight cells. A separate intervention implicated the pooled dot term. With a cached FP64 source projection, the full pair-score forecast met both panel criteria in 64 conditions and 96 paired differences.
 
 [Studies 517–520](experiments/cale/PIVOT_PEACH.md) · [Local replay](REPRODUCE.md#mixer-paths). With the same two channel 129 values from a last-letter cue, the direct inverse RMS path attenuated the C−A response more in the last-letter context than in the first-letter context on lists ending in C. This held across both panels and four wordings with the original and edited columns. The context contrast for the total response fell short of the replication rule.

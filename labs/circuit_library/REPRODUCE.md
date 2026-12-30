@@ -2,6 +2,61 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Within-stream alignment
+
+[Studies 525–528](experiments/cale/PIVOT_COCOA.md) ask whether a specific term of the normalization within a particular stream mediates a change in score, then test how much precision downstream replay needs. Run from `labs/circuit_library` using the Python 3.12, NumPy, pytest, Node, PyTorch and Qwen4 environment of study 521. The independent audit needs all three private worker measurements.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_cocoa.py tests/test_cale_pivot_cocoa_report.py tests/test_cale_pivot_cocoa_pipeline.py tests/test_cale_pivot_cocoa_summary.py
+```
+
+Start with the same original SOURCE, packed experts PACKED, tokenizer and 406 reference used for 521. Rerun in a private disposable checkout. Keep individual measurements local. The offline viewer has no external assets.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-525" "$OUT/private"
+python -m pytest -q tests/test_cale_pivot_cocoa_gpu.py
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_cocoa_gpu "$OUT/pivot-525" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-cocoa.json"
+test ! -e "$dest/pivot-cocoa.html"
+mkdir -p "$dest/pivot-525"
+for j in 0 1 2; do
+  file="pivot-525/cocoa-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_cocoa_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-cocoa.json"
+python -m experiments.cale.pivot_cocoa_view > "$dest/pivot-cocoa.html"
+python -m pytest -q tests/test_cale_pivot_cocoa*.py
+node tests/test_cale_pivot_cocoa_view.cjs
+python -m experiments.cale.pivot_cocoa_summary > "$OUT/summary.json"
+python -m experiments.cale.pivot_cocoa_diagnostics > "$OUT/diagnostics.json"
+```
+
+The [frozen plan](experiments/cale/pivot_cocoa.py) excludes prior stems through 524 using the 521 rules. Record the overlap of final five letters separately. Repeat the 521 stream switches at the last token of layer 39 and exchange the shared scalar pair in both directions between first and last instructions on the same list. At channel 129 measure C−A and at 116 measure D−B, with both the original output column and a copy with the raw pair direction removed. Verify zero displacement when the full column is blocked and exact restoration of the host vocabulary scores.
+
+For each stream use q, c, e from study 521. The [interventions](experiments/cale/pivot_cocoa_path.py) hold the switched gate fixed and vary c and e independently for stream 0, stream 3 and both together. Compare adding each term in isolation with removing it from the full update. Evaluate the joint change minus the sum of single changes separately. Then omit c in 3 or 0+3 in both the direct path and gate inputs and recompute the gate. Record full-vocabulary top tokens and native margins separately for the same-cue endpoints. The primary tests use only two vocabulary rows in FP64.
+
+For the [precision comparison](experiments/cale/pivot_cocoa_cache.py) compute the switched projection in FP32 with TF32 disabled. Keep it unrounded or convert it to BF16 alone or with 2, 4 or 8 packed residual bits per coordinate using the local spacing. Include an independently computed FP64 projection. Add the scalar change times the column in FP64 before rounding and replaying the downstream path. Supply both scalar inputs, upstream state and weights. Never supply a measured target residual. Use the 521 sign and relative error criteria on each panel, for each of three score changes and all four inverse scales, including the paired cue contrasts.
+
+Apply the rotation checks to pooled displacement and to each stream separately, within each worker and ending. For the 37 signed effects require the same direction against zero and both rotated controls. Form the matched contrast before taking magnitudes. Compare absolute prediction errors for all 15 pairs of formats directly against zero in both directions. Require positive net votes in all four blocks of 24 stems and exact p < 0.025 / 524288 in all eight wording and panel cells. There are 399,360 one-sided tests. Use 10,000 bootstrap draws over stems retaining the four wordings together.
+
+The separate diagnostics are post hoc. They compare each native top token before and after term omissions and quantify squared error concentration in the two failed endpoint panels. They never filter cases or change the thresholds.
+
 ## Four inverse RMS paths
 
 [Studies 521–524](experiments/cale/PIVOT_GUAVA.md) test which of four normalization factors mediate a single shared product and whether its downstream effect is predictable before restoration. Use the Python 3.12, NumPy, pytest, Node, PyTorch and model environment of study 517. Run from `labs/circuit_library`. The worker audit requires the private measurements produced below. Run the small tensor tests in the PyTorch environment.
