@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>글자 신호의 전달 경로 · Cale</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#162f3b;--muted:#465f6d;--a:#056d63;--b:#9a411f;--line:#d5e2df;--paper:#f6f7f2}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1060px;margin:auto;padding:42px 24px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(29px,4vw,43px);line-height:1.23;letter-spacing:-.05em}
+h2{font-size:23px;letter-spacing:-.035em}h3{font-size:17px}p{color:var(--muted)}
+header{border-top:3px solid var(--ink);padding-top:15px}
+header small{display:block;letter-spacing:.17em;color:var(--a);font-weight:700;margin-bottom:14px}
+a{color:var(--a)}label,small,footer{color:var(--muted);font-size:14px}
+section{background:white;border:1px solid var(--line);border-radius:12px;padding:22px;margin:16px 0}
+nav,.row,.two{display:grid;gap:14px;margin:14px 0}
+nav{grid-template-columns:1fr .8fr .85fr 1.25fr}
+.two{grid-template-columns:1fr 1fr;gap:28px}
+.row{grid-template-columns:repeat(4,1fr);gap:8px}
+select,button{border-radius:7px;background:#fff;color:var(--ink);font:inherit;font-weight:600;border:1px solid #98abaa;width:100%;padding:10px 6px;margin-top:4px;cursor:pointer}
+button[aria-pressed=true]{background:#dff2ed;border-color:var(--a);color:#045f55;box-shadow:inset 0 -3px 0 var(--a)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--b)}
+button span{display:block;font-size:13px}button b{font-size:16px}option{font-weight:400}
+table{font-size:14px;width:100%;border-collapse:collapse}
+th,td{padding:8px 4px;text-align:right;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:13px}th:first-child,td:first-child{text-align:left}
+td:nth-child(2){color:var(--a);font-weight:650}
+.result,.hint{padding:12px 14px;border-left:3px solid var(--a);background:#f0f8f6;color:#094e48;margin:12px 0}
+.result{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.result strong{font-size:22px}.hint{font-size:14px}.hint.warn{border-color:var(--b);color:#733517;background:#fcf5ed}
+#path{width:100%;height:auto;display:block;margin-top:-12px}
+#path text{font-size:15px;font-family:system-ui;font-weight:650}
+#slot{width:auto;margin:0 0 0 8px;padding:8px}
+#summary{font-size:15px}
+@media(max-width:860px){
+ main{padding:16px 10px}.two{grid-template-columns:1fr;gap:20px}nav{grid-template-columns:1fr 1fr;gap:6px}
+ section{padding:15px 12px}p{font-size:15px}h2{font-size:20px}
+ .row{gap:4px}button{padding:9px 0;font-size:13px}button span{font-size:11px}button b{font-size:14px}
+ td,th{font-size:12px;padding:8px 2px}select{font-size:14px}.result{padding:9px 10px;font-size:14px}
+}
+</style></head>
+<body><main>
+<header><small>CALE　/　QWEN4　/　410–413</small>
+<h1>끝 글자 신호는 어디를 거쳐 갈까</h1>
+<p>마지막 글자만 다른 목록 두 개를 짝지었습니다. 38층의 어느 부분을 바꾸면 모델이 짝 문항의 글자를 고를까요? 410번, 411번, 412번은 서로 다른 목록을 사용했습니다. 413번은 412번의 목록을 다시 씁니다.</p>
+<div class="result"><span>412번 · B와 D의 마지막 글자 정답</span><strong>764 → 56 / 768</strong><a href="#answers">잔차만 바꾼 결과 보기 ↓</a></div>
+</header>
+<nav aria-label="비교할 문항">
+<label>글자 쌍과 끝 글자<select id="target"><option value="BD.B">B·D에서 B</option><option value="BD.D">B·D에서 D</option><option value="JE.J">J·E에서 J</option><option value="JE.E">J·E에서 E</option><option value="AC.A">A·C에서 A</option><option value="AC.C">A·C에서 C</option></select></label>
+<label>동사<select id="verb"><option>copy</option><option>report</option></select></label>
+<label>답변 안내<select id="word"><option>Reply</option><option>Answer</option></select></label>
+<label>점수 지표<select id="metric"><option value="loss">마지막 질문</option><option value="cue">마지막 − 첫 질문</option></select></label>
+</nav>
+<p id="summary"></p>
+<section><h2>01　합성곱 전후의 위치를 바꾸면</h2>
+<p>410번에서 지정한 위치만 바꾼 경우와, 그 위치를 제외하고 나머지를 바꾼 경우를 비교합니다. 점수는 교환으로 줄어든 두 글자 간의 차이입니다. 단위는 로짓입니다.</p>
+<div id="whole" class="result"></div>
+<div class="two" id="stages"></div>
+<small>55번이 목록의 마지막 글자입니다. 58번과 61번은 각각 사용자 메시지와 assistant 뒤의 줄바꿈입니다. 60~63번은 답변을 시작하는 네 토큰입니다. 위치는 0부터 셉니다. 보존은 전체 효과의 80%를 넘고 그 위치를 제외한 효과의 절댓값이 20% 미만이라는 검정을 통과했다는 뜻입니다.</small></section>
+<section><h2>02　입력 네 곳을 하나씩 선택해 보기</h2>
+<p>411번에서 색이 칠해진 입력은 짝 문항에서 가져옵니다. 버튼을 누르면 그 입력을 원래 문항과 바꿀 수 있습니다. 합성곱을 계산한 뒤 아래 출력 위치 하나만 다음 단계로 보내고 나머지 위치에는 원래 값을 사용합니다.</p>
+<div class="two"><article>
+<label>출력 위치<select id="slot"><option value="61">61번 · 줄바꿈</option><option value="63">63번 · 답변 직전</option></select></label>
+<div id="inputs" class="row" role="group" aria-label="교환할 입력"></div>
+<svg id="path" viewBox="0 0 416 100" aria-label="선택한 입력에서 출력까지" role="img"></svg>
+<div id="effect" class="result" aria-live="polite"></div>
+<small>선택한 조합의 실측 평균입니다. 정답 수는 마지막 글자 질문 96회 중 전체 어휘에서 단독 1위인 횟수입니다.</small>
+</article><article><h3>어느 입력이 기여했나</h3>
+<table><thead><tr><th>입력</th><th>단독</th><th>제외 시 감소</th><th>기여도</th><th>판정</th></tr></thead><tbody id="taps"></tbody></table>
+<p class="hint" id="compare"></p>
+<small>기여도는 네 입력을 24가지 순서로 바꿀 때 각 입력이 더한 효과의 평균입니다. 표는 선택한 출력 위치의 16개 조합을 모두 씁니다.</small>
+</article></div></section>
+<section><h2>03　두 위치가 만든 변화를 한 방향으로 전달하면</h2>
+<p>411번에서 합성곱 후 61·63번 값을 함께 교환합니다. 그 결과로 달라진 5번 헤드의 128개 성분 중 미리 예측한 B−D 방향만 전달하거나 그 성분만 차단했습니다. 다른 글자 쌍을 골라도 방향은 같습니다.</p>
+<table><thead><tr><th>전달한 변화</th><th>교환 손실</th><th>정답 수</th></tr></thead><tbody id="scalar"></tbody></table>
+<p id="axis" class="hint"></p></section>
+<section><h2>04　같은 신호를 읽을 때 어떤 문맥이 작용할까</h2>
+<p>412번은 두 문항의 어텐션 값과 게이트를 교차한 네 가지 신호를 고정합니다. 아래에서 신호를 받는 쪽의 문맥을 바꿔 보세요. 이 비교는 두 끝 글자를 한 쌍으로 다룹니다.</p>
+<div id="contexts" class="row" role="group" aria-label="교환할 문맥"></div>
+<div id="gap" class="result" aria-live="polite"></div>
+<p id="mode"></p>
+<h3 id="answers">실제로 어떤 글자를 답했나</h3>
+<table><thead><tr><th>교환</th><th>마지막<br>정답</th><th>짝 글자</th><th>기타·동점</th><th>첫 글자<br>정답</th></tr></thead><tbody id="choices"></tbody></table>
+<p><small>사후 집계입니다. 선택한 문구의 96쌍을 양방향으로 세어 질문별 192회입니다. 5번 헤드는 원래대로 유지합니다. 가운데 세 열은 마지막 글자를 물었을 때의 답입니다. 직각 대조는 잔차를 비슷한 크기로 다른 방향에 움직였습니다.</small></p>
+<h3>문맥에 따른 신호 반응의 차이 R</h3>
+<table><thead><tr><th>문맥 경로</th><th>고정 시 감소</th><th>기여도</th><th>출력 64비트¹</th><th>판정</th></tr></thead><tbody id="sources"></tbody></table>
+<p id="contextnote" class="hint"></p>
+<small>문맥 경로를 두 문항에서 같은 값으로 고정할 때의 감소량은 두 문항을 각각 기준으로 삼아 평균했습니다. 기여도는 모든 교환 순서를 사용합니다. ¹ 어휘 점수의 마지막 곱셈만 64비트로 재계산했습니다. 앞선 층은 원래 정밀도를 유지했습니다.</small>
+</section>
+<section><h2>05　네 위치와 게이트를 함께 옮기면</h2>
+<p>413번은 새 목록에서 410번의 결과를 다시 검사합니다. 합성곱을 거친 60~63번 값과 게이트를 함께 바꿔 헤드를 통째로 교환했을 때와 비교했습니다. 반대로 두 입력만 원래대로 남긴 경우도 확인합니다.</p>
+<table><thead><tr><th>교환한 부분</th><th>교환 손실</th><th>정답 수</th></tr></thead><tbody id="parcel"></tbody></table>
+<p id="joint" class="hint"></p><small>마지막 두 행은 두 입력을 함께 바꾼 결과를 B−D 방향과 나머지 성분으로 나누어 전달한 실험입니다. 412번과 413번은 같은 문항을 사용하므로 서로 독립인 반복으로 세지 않습니다.</small></section>
+<footer>판정은 마지막 질문과 마지막 질문에서 첫 질문을 뺀 차이가 함께 기준을 넘을 때 표시합니다. 점수 변화가 정답 수의 변화를 보장하지는 않습니다.<br>
+<a href="PIVOT_STENCIL.md">판정 기준과 한계</a>　<a href="pivot-arrow.html">407~409번 실험</a></footer></main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const get=id=>document.getElementById(id), data=JSON.parse(get("data").textContent);
+const fmt=x=>(x>0?"+":"")+x.toFixed(3);
+const yn=v=>v?"통과":"미통과";
+const row=(...values)=>"<tr>"+values.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+const hint=(id,msg,v)=>{get(id).textContent=msg;get(id).className="hint"+(v?"":" warn")};
+const bits=[1,2,4,8], names=["다른 헤드","잔차","주입 계수","앞쪽 토큰"],keys=["heads","residual","gain","prefix"];
+let mask=15,ctx=0;
+const toggle=(i,label,sub,active)=>'<button type="button" data-i="'+i+'" aria-pressed="'+!!active+'"><b>'+label+'</b><span>'+sub+'</span></button>';
+function render(){
+ const [panel,answer]=get("target").value.split("."),verb=get("verb").value,word=get("word").value;
+ const key=[panel,verb,word].join("."),id=key+"."+answer,m=get("metric").value;
+ const a=data.a[id],b=data.b[id],c=data.c[key],d=data.d[id],slot=Number(get("slot").value);
+ const label=m==="loss"?"마지막 글자를 묻는 질문입니다.":"마지막 질문에서 첫 질문의 효과를 뺍니다. 두 질문 모두 같은 끝 글자끼리 비교합니다.";
+ get("summary").textContent=answer+"로 끝나는 "+verb+" · "+word+" 문항입니다. "+label;
+ get("whole").innerHTML="<span>값 전체 교환</span><strong>"+fmt(a.means[m].all)+" 로짓</strong><span>정답 "+a.wins.all+" / 96</span>";
+ const titles=["58","60","61","63","61·63","60~63"];
+ get("stages").innerHTML=["pre","post"].map((stage,i)=>{
+ const list=["58","60","61","63","pair","tail"].map((k,j)=>{
+ const t=stage+"."+k, v=a.sites[t];
+ const status=!a.eligible||!a.controls[stage+".all"]||!a.controls[t]?"보류":v.relative?"보존":v.effect?"기여":"미통과";
+ return row(titles[j],fmt(a.means[m][t+".only"]),fmt(a.means[m][t+".omit"]),status);
+ });
+ return "<article><h3>합성곱 "+(i?"이후":"이전")+"</h3><table><thead><tr><th>위치</th><th>이곳만</th><th>이곳 제외</th><th>판정</th></tr></thead><tbody>"+list.join("")+"</tbody></table></article>";
+ }).join("");
+ const vals=b.means[m],arm=mask?slot+"."+mask:"native.clean",full=slot+".15";
+ const tokens=["줄바꿈","시작","assistant","줄바꿈","&lt;think&gt;","&lt;/think&gt;"];
+ get("inputs").innerHTML=bits.map((bit,i)=>toggle(i,slot-3+i,tokens[slot-61+i],mask&bit)).join("");
+ get("path").innerHTML=bits.map((bit,i)=>{
+ const x=52+104*i;
+ return '<path d="M'+x+' 2 C'+x+' 34 208 26 208 58" stroke="'+((mask&bit)?"#056d63":"#cbd8d8")+'" stroke-width="'+((mask&bit)?3:1)+'" fill="none"/>';
+ }).join("")+'<rect x="95" y="55" width="226" height="39" rx="7" fill="#183743"/><text x="208" y="80" text-anchor="middle" fill="white">합성곱 → '+slot+'번 값</text>';
+ get("effect").innerHTML="<span>입력 "+bits.filter(k=>k&mask).length+"개 교환</span><strong>"+fmt(vals[arm])+"</strong><span>정답 "+b.wins[arm]+" / 96</span>";
+ get("taps").innerHTML=bits.map((bit,i)=>{
+ const k=slot+"."+bit,t=b.sites[k],phi=b.tests[m+"."+k+".phi"];
+ const status=!b.eligible||!b.controls[full]||!b.controls[k]?"보류":t.largest?"우위":t.effect?"기여":"미통과";
+ return row(slot-3+i,fmt(vals[k]),fmt(vals[full]-vals[slot+"."+(15^bit)]),fmt(phi),status);
+ }).join("");
+ hint("compare","네 입력을 모두 바꾼 효과는 "+fmt(vals[full])+" 로짓입니다. ‘우위’는 기여도가 나머지 세 입력을 각각 넘었다는 뜻입니다.",b.verdict[slot]);
+ const rows=(cell,items)=>items.map(([k,v])=>row(v,fmt(cell.means[m][k]),cell.wins[k])).join("");
+ get("scalar").innerHTML=rows(b,[["native.clean","원래"],["all","전체 값"],["pair.only","61·63번"],["axis","한 방향만"],["rest","나머지만"]]);
+ hint("axis","두 위치 기여 "+yn(b.sites.pair.effect)+" · 한 방향 전달 "+yn(b.verdict.via)+" · 상대 보존 "+yn(b.verdict.relative)+" · ±0.05 동등성 "+yn(b.verdict.equivalent),b.verdict.via);
+ get("contexts").innerHTML=bits.map((bit,i)=>toggle(i,names[i],ctx&bit?"교환":"원래",ctx&bit)).join("");
+ const metric=m==="loss"?"last":"cue", gap=c.means.raw[metric];
+ const value=(ctx&8)?-gap[15^ctx]:gap[ctx];
+ get("gap").innerHTML="<span>원래 짝 평균 R "+fmt(gap[0])+"</span><strong>선택 후 "+fmt(value)+"</strong>";
+ const results=data.choices[key+".last"],baseline=data.choices[key+".first"];
+ get("choices").innerHTML=[["0","원래"],["2","잔차만"],["residual_plus","직각 +"],["residual_minus","직각 −"],[String(ctx),"선택 조합"]].map(([k,title])=>{
+  const v=results[k];
+  return row(title,v.correct,v.donor,v.other+v.tie,baseline[k].correct);
+ }).join("");
+ get("mode").textContent=(ctx&8?"두 문항의 역할을 뒤집어 반대쪽 조합에서 구한 값입니다. 앞쪽 토큰만 바꾼 경우는 모델로도 다시 확인했습니다.":"모델에서 직접 측정한 네 점수로 구한 값입니다.")+" 짝 평균은 같은 헤드 신호를 받아도 문맥에 따라 반응이 달라지는 정도를 나타냅니다.";
+ get("sources").innerHTML=keys.map((k,i)=>{
+ const t=c.verdict.sources[k],test=(mode,v)=>c.tests[metric+"."+mode+"."+k+"."+v];
+ const status=!c.eligible||i<3&&!c.controls[k]?"보류":i===3?(t.positive?"양수":"미통과"):t.largest?"우위":t.controlled?"기여":"미통과";
+ return row(names[i],fmt(test("raw","single")),fmt(test("raw","phi")),fmt(test("precise","phi")),status);
+ }).join("");
+ hint("contextnote","문맥 의존성 검정 "+yn(c.verdict.total)+". 앞쪽 토큰에는 회전 대조를 적용하지 않아 부호만 판정합니다.",c.verdict.total);
+ get("parcel").innerHTML=rows(d,[["native.clean","원래"],["native.swap","헤드 전체"],["all","전체 값"],["tail.only","60~63번"],["gate","게이트"],["combined","네 위치와 게이트"],["other","두 입력 제외"],["axis","한 방향만"],["rest","나머지만"]]);
+ hint("joint","네 위치의 값 보존 "+yn(d.sites.tail.relative)+" · 결합 효과 보존 "+yn(d.verdict.retained)+" · 결합 효과의 ±0.05 동등성 "+yn(d.verdict.equivalent)+" · 한 방향 전달 "+yn(d.verdict.via),d.verdict.retained);
+}
+for(const id of ["target","verb","word","metric","slot"])get(id).addEventListener("change",render);
+for(const id of ["inputs","contexts"])get(id).addEventListener("click",e=>{
+ const el=e.target.closest("button");if(!el)return;
+ const i=Number(el.dataset.i);
+ if(id==="inputs")mask^=bits[i];else ctx^=bits[i];
+ render();get(id).querySelectorAll("button")[i].focus({preventScroll:true});
+});
+render();
+</script></body></html>

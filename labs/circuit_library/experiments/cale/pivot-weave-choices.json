@@ -1,0 +1,4470 @@
+{
+  "source": "77f58efb5e915133014c03ea62a08339a62cde9f03fee3c650cfe782a82d3c32",
+  "scope": "Exploratory top-choice counts after 412. Donor always means the opposite ending. On first questions it is a distractor. Each frame uses 96 stems in both directions. A tie is counted separately. Masks with bit 8 use reciprocal rows, not new trials.",
+  "frames": {
+    "BD.copy.Reply.first": {
+      "0": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "3": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "4": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "7": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "8": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "11": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "12": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "15": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    },
+    "BD.copy.Reply.last": {
+      "0": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 35,
+        "donor": 155,
+        "other": 0,
+        "tie": 2,
+        "correct_to_donor": 155,
+        "both_to_donor": 60
+      },
+      "3": {
+        "correct": 0,
+        "donor": 192,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 192,
+        "both_to_donor": 96
+      },
+      "4": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 33,
+        "donor": 157,
+        "other": 0,
+        "tie": 2,
+        "correct_to_donor": 157,
+        "both_to_donor": 62
+      },
+      "7": {
+        "correct": 0,
+        "donor": 192,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 192,
+        "both_to_donor": 96
+      },
+      "8": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 0,
+        "donor": 192,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 192,
+        "both_to_donor": 96
+      },
+      "11": {
+        "correct": 0,
+        "donor": 192,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 192,
+        "both_to_donor": 96
+      },
+      "12": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 0,
+        "donor": 192,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 192,
+        "both_to_donor": 96
+      },
+      "15": {
+        "correct": 0,
+        "donor": 192,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 192,
+        "both_to_donor": 96
+      },
+      "heads_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    },
+    "BD.copy.Answer.first": {
+      "0": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "3": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "4": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "7": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "8": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "11": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "12": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "15": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    },
+    "BD.copy.Answer.last": {
+      "0": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 21,
+        "donor": 165,
+        "other": 4,
+        "tie": 2,
+        "correct_to_donor": 165,
+        "both_to_donor": 72
+      },
+      "3": {
+        "correct": 0,
+        "donor": 191,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 191,
+        "both_to_donor": 95
+      },
+      "4": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 21,
+        "donor": 166,
+        "other": 4,
+        "tie": 1,
+        "correct_to_donor": 166,
+        "both_to_donor": 73
+      },
+      "7": {
+        "correct": 0,
+        "donor": 191,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 191,
+        "both_to_donor": 95
+      },
+      "8": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 189,
+        "donor": 0,
+        "other": 2,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 1,
+        "donor": 187,
+        "other": 4,
+        "tie": 0,
+        "correct_to_donor": 187,
+        "both_to_donor": 93
+      },
+      "11": {
+        "correct": 0,
+        "donor": 191,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 191,
+        "both_to_donor": 95
+      },
+      "12": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 189,
+        "donor": 1,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 1,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 0,
+        "donor": 187,
+        "other": 4,
+        "tie": 1,
+        "correct_to_donor": 187,
+        "both_to_donor": 93
+      },
+      "15": {
+        "correct": 0,
+        "donor": 191,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 191,
+        "both_to_donor": 95
+      },
+      "heads_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 191,
+        "donor": 0,
+        "other": 0,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 191,
+        "donor": 0,
+        "other": 0,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    },
+    "BD.report.Reply.first": {
+      "0": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "3": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "4": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "7": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "8": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "11": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "12": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "15": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    },
+    "BD.report.Reply.last": {
+      "0": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 0,
+        "donor": 190,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 189,
+        "both_to_donor": 94
+      },
+      "3": {
+        "correct": 0,
+        "donor": 190,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 188,
+        "both_to_donor": 94
+      },
+      "4": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 0,
+        "donor": 190,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 189,
+        "both_to_donor": 94
+      },
+      "7": {
+        "correct": 0,
+        "donor": 190,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 188,
+        "both_to_donor": 94
+      },
+      "8": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 0,
+        "donor": 190,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 188,
+        "both_to_donor": 94
+      },
+      "11": {
+        "correct": 0,
+        "donor": 190,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 188,
+        "both_to_donor": 94
+      },
+      "12": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 0,
+        "donor": 190,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 188,
+        "both_to_donor": 94
+      },
+      "15": {
+        "correct": 0,
+        "donor": 190,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 188,
+        "both_to_donor": 94
+      },
+      "heads_plus": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    },
+    "BD.report.Answer.first": {
+      "0": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "3": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "4": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "7": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "8": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "11": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "12": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "15": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    },
+    "BD.report.Answer.last": {
+      "0": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 0,
+        "donor": 188,
+        "other": 4,
+        "tie": 0,
+        "correct_to_donor": 188,
+        "both_to_donor": 93
+      },
+      "3": {
+        "correct": 0,
+        "donor": 189,
+        "other": 3,
+        "tie": 0,
+        "correct_to_donor": 188,
+        "both_to_donor": 94
+      },
+      "4": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 0,
+        "donor": 188,
+        "other": 4,
+        "tie": 0,
+        "correct_to_donor": 188,
+        "both_to_donor": 93
+      },
+      "7": {
+        "correct": 0,
+        "donor": 189,
+        "other": 3,
+        "tie": 0,
+        "correct_to_donor": 188,
+        "both_to_donor": 94
+      },
+      "8": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 0,
+        "donor": 189,
+        "other": 3,
+        "tie": 0,
+        "correct_to_donor": 188,
+        "both_to_donor": 94
+      },
+      "11": {
+        "correct": 0,
+        "donor": 190,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 188,
+        "both_to_donor": 94
+      },
+      "12": {
+        "correct": 189,
+        "donor": 0,
+        "other": 2,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 0,
+        "donor": 189,
+        "other": 3,
+        "tie": 0,
+        "correct_to_donor": 188,
+        "both_to_donor": 94
+      },
+      "15": {
+        "correct": 0,
+        "donor": 190,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 188,
+        "both_to_donor": 94
+      },
+      "heads_plus": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    },
+    "JE.copy.Reply.first": {
+      "0": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "3": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "4": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "7": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "8": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "11": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "12": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "15": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    },
+    "JE.copy.Reply.last": {
+      "0": {
+        "correct": 189,
+        "donor": 0,
+        "other": 3,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 187,
+        "donor": 0,
+        "other": 4,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 34,
+        "donor": 144,
+        "other": 11,
+        "tie": 3,
+        "correct_to_donor": 144,
+        "both_to_donor": 61
+      },
+      "3": {
+        "correct": 0,
+        "donor": 187,
+        "other": 5,
+        "tie": 0,
+        "correct_to_donor": 185,
+        "both_to_donor": 92
+      },
+      "4": {
+        "correct": 189,
+        "donor": 0,
+        "other": 3,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 188,
+        "donor": 0,
+        "other": 4,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 35,
+        "donor": 142,
+        "other": 11,
+        "tie": 4,
+        "correct_to_donor": 142,
+        "both_to_donor": 58
+      },
+      "7": {
+        "correct": 0,
+        "donor": 187,
+        "other": 5,
+        "tie": 0,
+        "correct_to_donor": 185,
+        "both_to_donor": 92
+      },
+      "8": {
+        "correct": 187,
+        "donor": 0,
+        "other": 5,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 187,
+        "donor": 0,
+        "other": 5,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 0,
+        "donor": 187,
+        "other": 5,
+        "tie": 0,
+        "correct_to_donor": 185,
+        "both_to_donor": 92
+      },
+      "11": {
+        "correct": 0,
+        "donor": 187,
+        "other": 5,
+        "tie": 0,
+        "correct_to_donor": 185,
+        "both_to_donor": 92
+      },
+      "12": {
+        "correct": 187,
+        "donor": 0,
+        "other": 5,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 187,
+        "donor": 0,
+        "other": 5,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 0,
+        "donor": 187,
+        "other": 5,
+        "tie": 0,
+        "correct_to_donor": 185,
+        "both_to_donor": 92
+      },
+      "15": {
+        "correct": 0,
+        "donor": 187,
+        "other": 5,
+        "tie": 0,
+        "correct_to_donor": 185,
+        "both_to_donor": 92
+      },
+      "heads_plus": {
+        "correct": 189,
+        "donor": 0,
+        "other": 3,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 188,
+        "donor": 0,
+        "other": 4,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 189,
+        "donor": 0,
+        "other": 3,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 188,
+        "donor": 0,
+        "other": 4,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 189,
+        "donor": 0,
+        "other": 3,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 189,
+        "donor": 0,
+        "other": 3,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 187,
+        "donor": 0,
+        "other": 5,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    },
+    "JE.copy.Answer.first": {
+      "0": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "3": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "4": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "7": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "8": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "11": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "12": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "15": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    },
+    "JE.copy.Answer.last": {
+      "0": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 188,
+        "donor": 0,
+        "other": 4,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 17,
+        "donor": 159,
+        "other": 13,
+        "tie": 3,
+        "correct_to_donor": 159,
+        "both_to_donor": 69
+      },
+      "3": {
+        "correct": 0,
+        "donor": 185,
+        "other": 6,
+        "tie": 1,
+        "correct_to_donor": 185,
+        "both_to_donor": 90
+      },
+      "4": {
+        "correct": 189,
+        "donor": 0,
+        "other": 2,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 188,
+        "donor": 0,
+        "other": 4,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 18,
+        "donor": 161,
+        "other": 13,
+        "tie": 0,
+        "correct_to_donor": 161,
+        "both_to_donor": 71
+      },
+      "7": {
+        "correct": 0,
+        "donor": 186,
+        "other": 6,
+        "tie": 0,
+        "correct_to_donor": 186,
+        "both_to_donor": 91
+      },
+      "8": {
+        "correct": 187,
+        "donor": 0,
+        "other": 5,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 182,
+        "donor": 0,
+        "other": 9,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 0,
+        "donor": 183,
+        "other": 9,
+        "tie": 0,
+        "correct_to_donor": 183,
+        "both_to_donor": 89
+      },
+      "11": {
+        "correct": 0,
+        "donor": 189,
+        "other": 3,
+        "tie": 0,
+        "correct_to_donor": 189,
+        "both_to_donor": 94
+      },
+      "12": {
+        "correct": 187,
+        "donor": 0,
+        "other": 5,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 182,
+        "donor": 0,
+        "other": 10,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 0,
+        "donor": 183,
+        "other": 9,
+        "tie": 0,
+        "correct_to_donor": 183,
+        "both_to_donor": 89
+      },
+      "15": {
+        "correct": 0,
+        "donor": 189,
+        "other": 3,
+        "tie": 0,
+        "correct_to_donor": 189,
+        "both_to_donor": 94
+      },
+      "heads_plus": {
+        "correct": 189,
+        "donor": 0,
+        "other": 3,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 189,
+        "donor": 0,
+        "other": 3,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 189,
+        "donor": 0,
+        "other": 3,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 189,
+        "donor": 0,
+        "other": 3,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    },
+    "JE.report.Reply.first": {
+      "0": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "3": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "4": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "7": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "8": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "11": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "12": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "15": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    },
+    "JE.report.Reply.last": {
+      "0": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 22,
+        "donor": 165,
+        "other": 4,
+        "tie": 1,
+        "correct_to_donor": 165,
+        "both_to_donor": 70
+      },
+      "3": {
+        "correct": 0,
+        "donor": 189,
+        "other": 3,
+        "tie": 0,
+        "correct_to_donor": 189,
+        "both_to_donor": 94
+      },
+      "4": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 21,
+        "donor": 165,
+        "other": 4,
+        "tie": 2,
+        "correct_to_donor": 165,
+        "both_to_donor": 70
+      },
+      "7": {
+        "correct": 0,
+        "donor": 190,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 190,
+        "both_to_donor": 95
+      },
+      "8": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 189,
+        "donor": 0,
+        "other": 3,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 0,
+        "donor": 190,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 190,
+        "both_to_donor": 95
+      },
+      "11": {
+        "correct": 0,
+        "donor": 190,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 190,
+        "both_to_donor": 95
+      },
+      "12": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 189,
+        "donor": 0,
+        "other": 3,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 0,
+        "donor": 190,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 190,
+        "both_to_donor": 95
+      },
+      "15": {
+        "correct": 0,
+        "donor": 190,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 190,
+        "both_to_donor": 95
+      },
+      "heads_plus": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    },
+    "JE.report.Answer.first": {
+      "0": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "3": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "4": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "7": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "8": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "11": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "12": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "15": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    },
+    "JE.report.Answer.last": {
+      "0": {
+        "correct": 188,
+        "donor": 0,
+        "other": 3,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 184,
+        "donor": 0,
+        "other": 7,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 13,
+        "donor": 149,
+        "other": 25,
+        "tie": 5,
+        "correct_to_donor": 149,
+        "both_to_donor": 58
+      },
+      "3": {
+        "correct": 0,
+        "donor": 184,
+        "other": 8,
+        "tie": 0,
+        "correct_to_donor": 184,
+        "both_to_donor": 91
+      },
+      "4": {
+        "correct": 187,
+        "donor": 0,
+        "other": 5,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 184,
+        "donor": 0,
+        "other": 8,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 14,
+        "donor": 148,
+        "other": 26,
+        "tie": 4,
+        "correct_to_donor": 148,
+        "both_to_donor": 58
+      },
+      "7": {
+        "correct": 0,
+        "donor": 184,
+        "other": 8,
+        "tie": 0,
+        "correct_to_donor": 184,
+        "both_to_donor": 91
+      },
+      "8": {
+        "correct": 185,
+        "donor": 0,
+        "other": 7,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 177,
+        "donor": 0,
+        "other": 13,
+        "tie": 2,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 0,
+        "donor": 178,
+        "other": 14,
+        "tie": 0,
+        "correct_to_donor": 178,
+        "both_to_donor": 85
+      },
+      "11": {
+        "correct": 0,
+        "donor": 186,
+        "other": 5,
+        "tie": 1,
+        "correct_to_donor": 184,
+        "both_to_donor": 91
+      },
+      "12": {
+        "correct": 185,
+        "donor": 0,
+        "other": 7,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 177,
+        "donor": 0,
+        "other": 13,
+        "tie": 2,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 0,
+        "donor": 178,
+        "other": 13,
+        "tie": 1,
+        "correct_to_donor": 178,
+        "both_to_donor": 85
+      },
+      "15": {
+        "correct": 0,
+        "donor": 186,
+        "other": 4,
+        "tie": 2,
+        "correct_to_donor": 184,
+        "both_to_donor": 91
+      },
+      "heads_plus": {
+        "correct": 188,
+        "donor": 0,
+        "other": 4,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 188,
+        "donor": 0,
+        "other": 3,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 186,
+        "donor": 0,
+        "other": 4,
+        "tie": 2,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 187,
+        "donor": 0,
+        "other": 5,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 188,
+        "donor": 0,
+        "other": 3,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 187,
+        "donor": 0,
+        "other": 3,
+        "tie": 2,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 186,
+        "donor": 0,
+        "other": 4,
+        "tie": 2,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    },
+    "AC.copy.Reply.first": {
+      "0": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "3": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "4": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "7": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "8": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "11": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "12": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "15": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    },
+    "AC.copy.Reply.last": {
+      "0": {
+        "correct": 185,
+        "donor": 0,
+        "other": 7,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 185,
+        "donor": 0,
+        "other": 6,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 74,
+        "donor": 101,
+        "other": 14,
+        "tie": 3,
+        "correct_to_donor": 99,
+        "both_to_donor": 12
+      },
+      "3": {
+        "correct": 0,
+        "donor": 178,
+        "other": 14,
+        "tie": 0,
+        "correct_to_donor": 175,
+        "both_to_donor": 86
+      },
+      "4": {
+        "correct": 185,
+        "donor": 0,
+        "other": 7,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 185,
+        "donor": 0,
+        "other": 6,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 77,
+        "donor": 100,
+        "other": 14,
+        "tie": 1,
+        "correct_to_donor": 98,
+        "both_to_donor": 11
+      },
+      "7": {
+        "correct": 0,
+        "donor": 178,
+        "other": 14,
+        "tie": 0,
+        "correct_to_donor": 175,
+        "both_to_donor": 86
+      },
+      "8": {
+        "correct": 182,
+        "donor": 0,
+        "other": 10,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 161,
+        "donor": 13,
+        "other": 15,
+        "tie": 3,
+        "correct_to_donor": 13,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 0,
+        "donor": 179,
+        "other": 12,
+        "tie": 1,
+        "correct_to_donor": 176,
+        "both_to_donor": 86
+      },
+      "11": {
+        "correct": 0,
+        "donor": 184,
+        "other": 8,
+        "tie": 0,
+        "correct_to_donor": 178,
+        "both_to_donor": 89
+      },
+      "12": {
+        "correct": 181,
+        "donor": 0,
+        "other": 10,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 161,
+        "donor": 14,
+        "other": 14,
+        "tie": 3,
+        "correct_to_donor": 14,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 0,
+        "donor": 180,
+        "other": 12,
+        "tie": 0,
+        "correct_to_donor": 177,
+        "both_to_donor": 86
+      },
+      "15": {
+        "correct": 0,
+        "donor": 184,
+        "other": 8,
+        "tie": 0,
+        "correct_to_donor": 178,
+        "both_to_donor": 89
+      },
+      "heads_plus": {
+        "correct": 185,
+        "donor": 0,
+        "other": 7,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 185,
+        "donor": 0,
+        "other": 7,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 185,
+        "donor": 0,
+        "other": 7,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 185,
+        "donor": 0,
+        "other": 7,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 185,
+        "donor": 0,
+        "other": 7,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 184,
+        "donor": 0,
+        "other": 7,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 184,
+        "donor": 0,
+        "other": 8,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    },
+    "AC.copy.Answer.first": {
+      "0": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "3": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "4": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "7": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "8": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "11": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "12": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "15": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    },
+    "AC.copy.Answer.last": {
+      "0": {
+        "correct": 183,
+        "donor": 0,
+        "other": 8,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 179,
+        "donor": 0,
+        "other": 13,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 77,
+        "donor": 94,
+        "other": 18,
+        "tie": 3,
+        "correct_to_donor": 92,
+        "both_to_donor": 5
+      },
+      "3": {
+        "correct": 0,
+        "donor": 177,
+        "other": 14,
+        "tie": 1,
+        "correct_to_donor": 173,
+        "both_to_donor": 85
+      },
+      "4": {
+        "correct": 184,
+        "donor": 0,
+        "other": 8,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 179,
+        "donor": 0,
+        "other": 13,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 78,
+        "donor": 96,
+        "other": 18,
+        "tie": 0,
+        "correct_to_donor": 93,
+        "both_to_donor": 6
+      },
+      "7": {
+        "correct": 0,
+        "donor": 177,
+        "other": 13,
+        "tie": 2,
+        "correct_to_donor": 173,
+        "both_to_donor": 85
+      },
+      "8": {
+        "correct": 180,
+        "donor": 0,
+        "other": 11,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 135,
+        "donor": 38,
+        "other": 17,
+        "tie": 2,
+        "correct_to_donor": 38,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 0,
+        "donor": 175,
+        "other": 15,
+        "tie": 2,
+        "correct_to_donor": 171,
+        "both_to_donor": 83
+      },
+      "11": {
+        "correct": 0,
+        "donor": 183,
+        "other": 9,
+        "tie": 0,
+        "correct_to_donor": 177,
+        "both_to_donor": 88
+      },
+      "12": {
+        "correct": 180,
+        "donor": 0,
+        "other": 11,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 135,
+        "donor": 38,
+        "other": 17,
+        "tie": 2,
+        "correct_to_donor": 38,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 0,
+        "donor": 175,
+        "other": 16,
+        "tie": 1,
+        "correct_to_donor": 171,
+        "both_to_donor": 83
+      },
+      "15": {
+        "correct": 0,
+        "donor": 183,
+        "other": 9,
+        "tie": 0,
+        "correct_to_donor": 177,
+        "both_to_donor": 88
+      },
+      "heads_plus": {
+        "correct": 184,
+        "donor": 0,
+        "other": 8,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 183,
+        "donor": 0,
+        "other": 9,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 184,
+        "donor": 0,
+        "other": 8,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 181,
+        "donor": 0,
+        "other": 11,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 183,
+        "donor": 0,
+        "other": 8,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 183,
+        "donor": 0,
+        "other": 8,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 183,
+        "donor": 0,
+        "other": 9,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    },
+    "AC.report.Reply.first": {
+      "0": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "3": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "4": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "7": {
+        "correct": 190,
+        "donor": 0,
+        "other": 1,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "8": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "11": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "12": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "15": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_plus": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 191,
+        "donor": 0,
+        "other": 1,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 190,
+        "donor": 0,
+        "other": 2,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    },
+    "AC.report.Reply.last": {
+      "0": {
+        "correct": 188,
+        "donor": 0,
+        "other": 4,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 187,
+        "donor": 0,
+        "other": 5,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 56,
+        "donor": 123,
+        "other": 11,
+        "tie": 2,
+        "correct_to_donor": 122,
+        "both_to_donor": 30
+      },
+      "3": {
+        "correct": 0,
+        "donor": 187,
+        "other": 5,
+        "tie": 0,
+        "correct_to_donor": 183,
+        "both_to_donor": 91
+      },
+      "4": {
+        "correct": 187,
+        "donor": 0,
+        "other": 3,
+        "tie": 2,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 186,
+        "donor": 0,
+        "other": 5,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 55,
+        "donor": 124,
+        "other": 11,
+        "tie": 2,
+        "correct_to_donor": 123,
+        "both_to_donor": 31
+      },
+      "7": {
+        "correct": 0,
+        "donor": 187,
+        "other": 5,
+        "tie": 0,
+        "correct_to_donor": 183,
+        "both_to_donor": 91
+      },
+      "8": {
+        "correct": 187,
+        "donor": 0,
+        "other": 5,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 177,
+        "donor": 5,
+        "other": 10,
+        "tie": 0,
+        "correct_to_donor": 5,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 0,
+        "donor": 185,
+        "other": 7,
+        "tie": 0,
+        "correct_to_donor": 182,
+        "both_to_donor": 90
+      },
+      "11": {
+        "correct": 0,
+        "donor": 187,
+        "other": 5,
+        "tie": 0,
+        "correct_to_donor": 183,
+        "both_to_donor": 91
+      },
+      "12": {
+        "correct": 187,
+        "donor": 0,
+        "other": 5,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 175,
+        "donor": 5,
+        "other": 10,
+        "tie": 2,
+        "correct_to_donor": 5,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 0,
+        "donor": 185,
+        "other": 7,
+        "tie": 0,
+        "correct_to_donor": 182,
+        "both_to_donor": 90
+      },
+      "15": {
+        "correct": 0,
+        "donor": 187,
+        "other": 5,
+        "tie": 0,
+        "correct_to_donor": 183,
+        "both_to_donor": 91
+      },
+      "heads_plus": {
+        "correct": 188,
+        "donor": 0,
+        "other": 4,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 188,
+        "donor": 0,
+        "other": 4,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 187,
+        "donor": 0,
+        "other": 4,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 188,
+        "donor": 0,
+        "other": 3,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 188,
+        "donor": 0,
+        "other": 4,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 188,
+        "donor": 0,
+        "other": 4,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 187,
+        "donor": 0,
+        "other": 5,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    },
+    "AC.report.Answer.first": {
+      "0": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "3": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "4": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "7": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "8": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "11": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "12": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "15": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 192,
+        "donor": 0,
+        "other": 0,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    },
+    "AC.report.Answer.last": {
+      "0": {
+        "correct": 183,
+        "donor": 0,
+        "other": 9,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "1": {
+        "correct": 181,
+        "donor": 0,
+        "other": 11,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "2": {
+        "correct": 60,
+        "donor": 116,
+        "other": 15,
+        "tie": 1,
+        "correct_to_donor": 112,
+        "both_to_donor": 23
+      },
+      "3": {
+        "correct": 0,
+        "donor": 181,
+        "other": 11,
+        "tie": 0,
+        "correct_to_donor": 177,
+        "both_to_donor": 88
+      },
+      "4": {
+        "correct": 183,
+        "donor": 0,
+        "other": 9,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "5": {
+        "correct": 181,
+        "donor": 0,
+        "other": 11,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "6": {
+        "correct": 61,
+        "donor": 116,
+        "other": 15,
+        "tie": 0,
+        "correct_to_donor": 112,
+        "both_to_donor": 23
+      },
+      "7": {
+        "correct": 0,
+        "donor": 181,
+        "other": 11,
+        "tie": 0,
+        "correct_to_donor": 177,
+        "both_to_donor": 88
+      },
+      "8": {
+        "correct": 182,
+        "donor": 0,
+        "other": 10,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "9": {
+        "correct": 148,
+        "donor": 24,
+        "other": 17,
+        "tie": 3,
+        "correct_to_donor": 24,
+        "both_to_donor": 0
+      },
+      "10": {
+        "correct": 0,
+        "donor": 179,
+        "other": 13,
+        "tie": 0,
+        "correct_to_donor": 175,
+        "both_to_donor": 86
+      },
+      "11": {
+        "correct": 0,
+        "donor": 183,
+        "other": 9,
+        "tie": 0,
+        "correct_to_donor": 178,
+        "both_to_donor": 89
+      },
+      "12": {
+        "correct": 182,
+        "donor": 0,
+        "other": 10,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "13": {
+        "correct": 148,
+        "donor": 24,
+        "other": 16,
+        "tie": 4,
+        "correct_to_donor": 24,
+        "both_to_donor": 0
+      },
+      "14": {
+        "correct": 0,
+        "donor": 179,
+        "other": 13,
+        "tie": 0,
+        "correct_to_donor": 175,
+        "both_to_donor": 86
+      },
+      "15": {
+        "correct": 0,
+        "donor": 183,
+        "other": 9,
+        "tie": 0,
+        "correct_to_donor": 178,
+        "both_to_donor": 89
+      },
+      "heads_plus": {
+        "correct": 182,
+        "donor": 0,
+        "other": 9,
+        "tie": 1,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "heads_minus": {
+        "correct": 183,
+        "donor": 0,
+        "other": 9,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_plus": {
+        "correct": 183,
+        "donor": 0,
+        "other": 9,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "residual_minus": {
+        "correct": 183,
+        "donor": 0,
+        "other": 9,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_plus": {
+        "correct": 183,
+        "donor": 0,
+        "other": 9,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "gain_minus": {
+        "correct": 183,
+        "donor": 0,
+        "other": 9,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      },
+      "swap": {
+        "correct": 183,
+        "donor": 0,
+        "other": 9,
+        "tie": 0,
+        "correct_to_donor": 0,
+        "both_to_donor": 0
+      }
+    }
+  }
+}

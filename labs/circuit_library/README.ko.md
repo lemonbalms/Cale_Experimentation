@@ -1,5 +1,9 @@
 # 회로 도서관 실험
 
+[410~413번 결과](experiments/cale/PIVOT_STENCIL.md) · [조건별 결과 화면](experiments/cale/pivot-stencil.html) · [재현 절차](REPRODUCE.md#convolution-edges-and-recipient-backgrounds)
+
+38층 마지막 위치에서 어텐션 출력을 그대로 두고 잔차만 짝 문항과 바꿨다. B·D 끝 글자 정답은 764/768회에서 56/768회로 줄었다. 첫 글자 정답은 768/768회로 유지됐다. 사후 집계에서 짝 문항의 끝 글자를 고른 횟수는 잔차 교환 698회, 두 직각 대조 각각 0회였다. 합성곱 후 네 위치와 게이트는 5번 헤드의 점수 효과를 여덟 조건에서 상대 기준 안에 재현했다. 잔차의 어떤 성분이 답을 바꾸는지는 남은 질문이다.
+
 [407~409번](experiments/cale/PIVOT_ARROW.md) · [개입 결과 보기](experiments/cale/pivot-arrow.html) · [재현](REPRODUCE.md#scalar-interchange-and-recipient-context)
 
 새 목록 두 세트에서 38층 5번 헤드의 한 방향만 교환해 B·D 전체 헤드 교환 효과의 97.9~102.8%를 재현했다. ±0.05 이내 동등성이나 정답 수 변화는 입증하지 못했다. 게이트를 고정했을 때 61번 위치의 값은 B·D 여덟 조건에서 모두 기여했다. 한 위치만으로 값 전체 효과의 상대 보존 기준을 충족한 경우는 없었다. 별도로 세 글자 쌍과 네 문구에서 헤드 신호에 따른 점수 변화가 나머지 문맥에 의존함을 확인했다.

@@ -2,6 +2,83 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Convolution edges and recipient backgrounds
+
+[Studies 410–413](experiments/cale/PIVOT_STENCIL.md) use three disjoint samples. The context and joint transfer analyses (412–413) share their sample and unmodified computation through layer 37. Their native, peer, gate-only and core-only interventions have to match for every score. The 413 hypothesis follows the 410 observation. Its comparison is independent of 410 and shares inputs with 412.
+
+### Replay the raw scores on CPU
+
+From `labs/circuit_library` with the CPU environment and Node.js, run the following. Each report recomputes the paired statistics, including both stratified bootstrap runs. The independent audit reconstructs ordered letter contrasts and exact sign tails from raw rows. The 412 projections at higher precision are recorded by the GPU run. Their raw vectors and weights are absent from this archive.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+for name in stencil kernel weave parcel; do
+  python -m "experiments.cale.pivot_${name}" > "$OUT/pivot-$name-inputs.json"
+  python -m "experiments.cale.pivot_${name}_report" > "$OUT/pivot-$name.json"
+  for suffix in -inputs.json .json; do
+    cmp "$OUT/pivot-$name$suffix" "experiments/cale/pivot-$name$suffix"
+  done
+done
+python -m experiments.cale.pivot_weave_choices > "$OUT/pivot-weave-choices.json"
+cmp "$OUT/pivot-weave-choices.json" experiments/cale/pivot-weave-choices.json
+python -m experiments.cale.pivot_stencil_view > "$OUT/pivot-stencil.html"
+cmp "$OUT/pivot-stencil.html" experiments/cale/pivot-stencil.html
+node tests/test_cale_pivot_stencil_view.cjs
+python -m pytest -q tests/test_cale_pivot_inlet_audit.py tests/test_cale_pivot_stencil*.py tests/test_cale_pivot_kernel*.py tests/test_cale_pivot_weave*.py tests/test_cale_pivot_parcel*.py
+```
+
+### Rerun all interventions
+
+Use the [original checkpoint and packed trunk](#head-selection-and-fresh-six-item-lists) with absolute paths `PACKED` and `SOURCE`. The GPU environment needs one visible CUDA device per process, the Qwen4 PyTorch reference convolution and gated delta kernels, and the tokenizer used for 409. Changes in the kernels, tokenizer or precision can change exact results. Run the tensor tests above in this environment to include PyTorch-specific checks. The following serial version shares a GPU across successive processes. The final worker module emits both 412 and 413 from the same batches. Expect an error if their controls differ.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+umask 077
+OUT=$(mktemp -d)
+cp -R experiments/cale/pivot-406 "$OUT/"
+cp experiments/cale/pivot-ledger.json experiments/cale/pivot-lattice.json experiments/cale/pivot-ruler.json "$OUT/"
+for name in stencil kernel weave parcel; do
+  cp "experiments/cale/pivot-$name-inputs.json" "$OUT/"
+done
+python - "$OUT" "$PACKED" "$SOURCE" <<'PY'
+import json, subprocess, sys
+from pathlib import Path
+from importlib import import_module
+root, packed, source = map(Path, sys.argv[1:])
+names = ("stencil","kernel","weave","parcel")
+for i in range(410,414):
+    (root / f"pivot-{i}").mkdir()
+code = """
+from pathlib import Path
+import importlib, sys, torch
+m = importlib.import_module("experiments.cale.pivot_"+sys.argv[1]+"_gpu")
+m.p.ROOT = m.g.port.p.ROOT = Path(sys.argv[2])
+if sys.argv[1] == "parcel":
+    m.p.shared.ROOT = m.p.ROOT
+torch.set_num_threads(2)
+m.run(*map(Path,sys.argv[3:7]),int(sys.argv[7]))
+"""
+for i,name in ((410,"stencil"),(411,"kernel"),(412,"parcel")):
+    for j in range(3):
+        private = root / f"scratch-{i}-{j}"
+        private.mkdir(mode=0o700)
+        subprocess.run([sys.executable,"-c",code,name,root,root/f"pivot-{i}",packed,source,private,str(j)],check=True)
+for name in names:
+    result = import_module("experiments.cale.pivot_"+name+"_report").main(root)
+    out = root / f"pivot-{name}.json"
+    with out.open("x") as handle:
+        print(json.dumps(result,indent=2,allow_nan=False),file=handle)
+    if out.read_bytes() != (Path("experiments/cale")/out.name).read_bytes():
+        raise RuntimeError(name+" report changed")
+    print(name,"published match")
+PY
+```
+
+To verify token positions independently, adapt the [409 tokenizer check](#scalar-interchange-and-recipient-context) to `pivot_stencil`, `pivot_kernel` and `pivot_weave` with the corresponding raw files. The 413 token digests must equal those for 412.
+
 ## Scalar interchange and recipient context
 
 [Studies 407–409](experiments/cale/PIVOT_ARROW.md) use 288 new stem pairs per study. Study 407 interchanges a scalar before the projection and tests fixed doses. Study 408 replicates it and separates the two inputs to the gated norm. Study 409 uses the original scan, selecting the edge to the final token in head 5. The supplementary contrast on recipient context uses 408 for discovery and 409 for confirmation. Its family is separate from the three original protocols.

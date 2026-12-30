@@ -1,5 +1,9 @@
 # Circuit library · Qwen4
 
+[Studies 410–413](experiments/cale/PIVOT_STENCIL.md) · [Explore](experiments/cale/pivot-stencil.html) · [Reproduce](REPRODUCE.md#convolution-edges-and-recipient-backgrounds)
+
+Swapping the final layer-38 residual input between paired B and D lists while holding the attention output fixed reduced correct last-letter predictions from 764 to 56 out of 768. First-letter accuracy stayed at 768/768. An exploratory recount found 698 predictions of the opposite ending and zero for either rotation control. Swapping four filtered values and the gate reproduced the head’s relative score effect in eight B/D conditions. The responsible residual components remain unknown.
+
 [Studies 407–409](experiments/cale/PIVOT_ARROW.md) · [Explore the interventions](experiments/cale/pivot-arrow.html) · [Reproduce](REPRODUCE.md#scalar-interchange-and-recipient-context)
 
 On two fresh sets of lists, moving one predicted component of layer 38 head 5 reproduced 97.9–102.8% of the mean B–D score change from swapping the entire head. The tests did not establish equivalence within ±0.05 logits or a change in strict correctness. With the gate fixed, the value at position 61 contributed in all eight B–D conditions. No single position met the retention criterion. A separate held-out test across all three letter pairs and four wordings showed that the effect of the head signal depended on the recipient context.
