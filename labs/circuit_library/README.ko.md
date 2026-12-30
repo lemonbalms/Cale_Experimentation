@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[597~600번 잔차 방향 검증](experiments/cale/PIVOT_CRESS.md) · [재현 절차](REPRODUCE.md#residual-direction). 양끝 중 하나만 B인 경우 한 방향이 140번 up을 통한 후보 격차 변화의 99.2%를 전달했다. 그 방향을 제외하면 97.0%가 사라졌다. 4,608개 입력 전체에서 정답 개선은 확인하지 못했다.
+
 [593~596번 실제 질문 교환과 140번의 역할](experiments/cale/PIVOT_CASSIA.md) · [재현 절차](REPRODUCE.md#native-up-transfer). 첫째와 마지막을 묻는 조건에서 38층 잔차를 39층 140번 up으로 전달하거나 차단하자 두 후보의 점수 차이가 바뀌었다. up만 교환해 86개가 새로 맞았지만 64개는 원본 기준에 미달한 조건이었다. 정답률 향상은 검정에서 확인되지 않았다.
 
 [589~592번 한 행 판독기의 전이](experiments/cale/PIVOT_CARAWAY.md) · [재현 절차](REPRODUCE.md#shared-reader-transfer). 39층 140번 up 한 행과 이전 자료에서 정한 기준값으로 새 입력 4,608개 중 4,587개의 정답이 B인지 구별했다. B를 물은 세 위치의 점수 효과는 두 지시문에서 모두 재현되지 않았다. 정답률 개선은 확인되지 않았다.

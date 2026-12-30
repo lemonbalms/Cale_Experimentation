@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>8,192개 좌표에서 한 방향만 바꾸면 · Cale 597–600</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#1a3037;font:16px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1050px;margin:auto;padding:32px 26px 68px}
+header{border-top:4px solid #15353b;padding-top:14px}
+small,.note{color:#506268;font-size:14px}header small{letter-spacing:.05em;font-weight:650}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4.7vw,40px);letter-spacing:-.05em;line-height:1.25;margin:15px 0 10px}h2{font-size:21px;margin-bottom:8px;letter-spacing:-.03em}
+section{margin-top:25px;padding:20px 22px;border-radius:14px;background:#fff;border:1px solid #d9dfdb}
+form{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+label{font-size:14px;font-weight:680;min-width:0}select{display:block;background:white;border:1px solid #95a5a6;border-radius:8px;padding:10px 8px;color:inherit;font:inherit;width:100%;margin-top:4px;min-height:44px}
+select:focus-visible,summary:focus-visible{outline:3px solid #176884;outline-offset:3px}
+.wide{grid-column:1/-1}#status{margin:13px 0 0;padding-left:11px;border-left:3px solid #127065}
+.chart{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin:15px 0 6px}.card{background:#f0f4f2;padding:13px;border-radius:9px}.card strong{display:block;font-size:26px;font-weight:650}
+.neg{color:#9e4619}.pos{color:#006758}.neg .bar{background:#bd5624}.pos .bar{background:#168375}
+.line{display:grid;grid-template-columns:155px minmax(40px,1fr) 87px 100px;align-items:center;gap:10px;margin-top:10px}
+.track{position:relative;background:#f0f4f3;height:16px;border-radius:3px}.track:after{content:"";position:absolute;left:50%;height:100%;width:1px;background:#536469}
+.bar{position:absolute;top:2px;bottom:2px;border-radius:2px}b{text-align:right}em{font-style:normal;text-align:right;font-size:13px}
+p.note{margin:10px 0 2px}summary{cursor:pointer;font-weight:bold;padding:10px 0}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}th,td{text-align:right;padding:9px 4px;border-bottom:1px solid #e0e5e3}th:first-child,td:first-child{text-align:left}thead{background:#eff4f3}footer{margin-top:28px;color:#415359;font-size:14px}strong{font-weight:660}.scroll{overflow:auto}
+@media(max-width:680px){main{padding:16px 13px 42px}body{font-size:15px}form{grid-template-columns:1fr 1fr}section{padding:15px 12px;margin-top:16px}.chart{gap:5px}.card{padding:8px}.card strong{font-size:18px}.card small{font-size:12px}.line{grid-template-columns:100px 1fr 61px;gap:5px;font-size:13px;margin-top:11px}.line em{grid-column:1/-1;font-size:12px;line-height:1.1}td,th{font-size:12px;padding:9px 2px}h2{font-size:19px}}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.bin{padding:13px;background:#f5f6f4;border-radius:10px}
+.current{background:#e5f0ef;box-shadow:inset 0 0 0 1px #8cb7b0}
+.arrow{color:#47646b;font-size:17px;padding:0 3px}
+legend{font-size:14px}h3{font-size:16px;margin:0}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.arrow{font-size:13px}.bin{padding:10px}.line{grid-template-columns:109px 1fr 60px}.card strong{font-size:16px}}
+
+.pipeline{display:grid;grid-template-columns:1fr auto 1.2fr auto 1fr;align-items:center;gap:16px;margin-top:22px}
+.step{padding:15px;background:#e7efeb;border-radius:10px;min-height:132px}
+.step.mid{background:#193e46;color:white}.step.mid small{color:#bfd7d6}
+.step b{display:block;text-align:left;font-size:24px;line-height:1.2;margin:8px 0}
+.step strong{font-size:15px}
+.dot{color:#846040}
+#verdict{border-left:3px solid #196e63;padding-left:14px;margin-top:14px}
+summary{margin-top:18px}
+@media(max-width:680px){.pipeline{grid-template-columns:1fr;gap:4px}.step{padding:10px;min-height:0}.step b{display:inline-block;margin:0 14px;font-size:19px}.pipeline .arrow{transform:rotate(90deg);justify-self:center}}
+
+.matrix{table-layout:fixed} .matrix td{font-weight:700;font-size:clamp(16px,2vw,22px);background:#eef3f0;border:2px solid white;text-align:center}.matrix th{text-align:center;background:#eef0ec;font-size:14px}.matrix td.pos{background:#d5eee7}.matrix td.neg{background:#f9e5d6}.matrix td small{display:block;font-size:12px;font-weight:500}
+</style></head><body><main>
+<header><small>CALE　/　597–600　　QWEN4　·　38층에서 39층까지</small>
+<h1>잔차에서 한 방향만 바꾸면?</h1>
+<p>첫째와 마지막을 묻는 두 질문에서 중간 계산값을 하나만 바꿉니다. B는 관찰할 글자입니다. X와 Y는 B와 다른 두 글자이고, 네 가운데 글자는 그대로 둡니다.</p></header>
+<section><h2>실제로 더 맞힌 수</h2>
+<p>반대 질문의 up 값을 이식했을 때 얻은 단독 정답에서 잃은 정답을 뺀 수입니다. 각 조건은 768개 입력입니다.</p>
+<table class="matrix"><thead><tr><th>양끝에 B 하나</th><th>양끝이 같음</th><th>목록에 B 없음</th></tr></thead><tbody id="matrix"></tbody></table>
+<p class="note" id="pooled"></p></section>
+<form>
+<label>첫째 · 마지막<select id="code"><option>BX</option><option>XB</option><option>BB</option><option>XX</option><option>XY</option><option>YX</option></select></label>
+<label>질문<select id="side"><option value="0">첫째</option><option value="1">마지막</option></select></label>
+<label>문구<select id="word"><option value="state">목록 · state</option><option value="print">순서 · print</option></select></label>
+<label>묶음<select id="panel"><option value="1">1 · 96개</option><option value="2">2 · 96개</option></select></label>
+<label>측정값<select id="metric"><option value="gap">후보 격차</option><option value="B">B 점수</option><option value="margin">정답 여유</option><option value="strict">단독 정답률</option></select></label>
+<label>잔차 대조<select id="family"><option value="rotate">방향 회전</option><option value="peer">다른 채널</option></select></label>
+</form>
+<p id="status" role="status"></p>
+<section><h2>같은 96개 질문에서</h2>
+<div class="chart" id="shares"></div>
+<p id="explain"></p>
+<div id="bars"></div>
+<div class="scroll"><table><thead><tr><th>유형</th><th>정답 상실</th><th>정답 획득</th><th>순변화</th></tr></thead><tbody id="moves"></tbody></table></div>
+<p class="note">‘다른 목록’은 앞선 실험에서 같은 문구와 같은 위치를 물은 값을 무작위로 뽑았습니다. ‘고정값’은 기존 판독 기준입니다. 양끝이 같은 경우에도 절차를 바꾸지 않습니다.</p></section>
+<section><h2>38층 잔차에서 140번 up까지</h2><p id="energy"></p>
+<div class="scroll"><table><thead><tr><th>전달한 성분</th><th>up 변화</th><th>선택 측정값</th><th>검정</th></tr></thead><tbody id="paths"></tbody></table></div>
+<p class="note">전체 효과는 38층 잔차 전체의 교환 결과입니다. ‘하나만’은 미리 고정한 한 방향만 보낸 결과입니다. ‘제외 효과’는 전체 교환에서 그 방향만 원래대로 복구했을 때 사라지는 양입니다. 원래 정답이 B이면 up 감소를, 그 외에는 증가를 양수로 표시합니다.</p>
+<p id="scope"></p>
+<details><summary>평균 효과의 95% 구간과 대조군</summary>
+<div class="scroll"><table><thead><tr><th>비교</th><th>하한</th><th>상한</th><th>대조 1</th><th>대조 2</th></tr></thead><tbody id="effects"></tbody></table></div>
+<p class="note">96개를 10,000회 짝지어 재표집했습니다. up 교환의 대조는 다른 목록과 고정값입니다. 잔차 대조는 위에서 선택한 방식입니다. 판정은 모든 문구와 위치, 묶음 및 지정한 대조를 통과했는지 표시합니다.</p></details></section>
+<section><h2>게이트와 up을 같이 바꾸면</h2>
+<div class="scroll"><table><thead><tr><th>바뀐 양</th><th>up만</th><th>게이트만</th><th>두 값 함께</th></tr></thead><tbody id="joint"></tbody></table></div>
+<p class="note">곱 변화는 BF16 반올림 전의 값입니다. 이 표에서 B 점수는 원래 부호로 표시합니다. 두 값을 함께 바꾸면 두 변화의 곱이 추가됩니다.</p></section>
+<footer>독립 목록 192개 · 입력 4,608개 · 단측 검정 6,924개</footer></main>
+<script>
+"use strict";
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const ids=["code","side","word","panel","metric","family"];
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const signed=x=>(x>0?"+":"")+x;
+const fmt=x=>(x>0?"+":"")+x.toFixed(3);
+const tr=arr=>"<tr>"+arr.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+const moves=[["up","반대 질문"],["other","다른 목록"],["fixed","고정값"],["gate","게이트만"],["both","두 값 함께"]];
+const pairs=[["BX","XB"],["BB","XX"],["XY","YX"]];
+function show(){
+ const [code,h,w,p,m,f]=ids.map(k=>$(k).value);
+ const g=pairs.findIndex(v=>v.includes(code)), z=pairs[g].indexOf(code), c=["change","same","absent"][g];
+ const key=[p,c,w,h].join("."),row=data.frames[key][z],r=row.reader;
+ const idx=["B","gap","margin","strict"].indexOf(m);
+ const tag=k=>z+"_"+(k==="direct"?"direct":k+"_"+f);
+ const mark=k=>!row.gates[tag(k)]?"조건 미달":data.passing[c][k][m]===1?"양의 방향 통과":data.passing[c][k][m]===-1?"음의 방향 통과":"미확인";
+ $("matrix").innerHTML=[0,1].map(i=>"<tr>"+pairs.map(a=>{
+   const val=data.net[a[i]];
+   return '<td class="'+(val>0?'pos':val<0?'neg':'')+'"'+(code===a[i]?' style="outline:3px solid #143e4a;outline-offset:-4px"':'')+'><small>'+a[i]+'</small>'+signed(val)+'</td>';
+ }).join("")+"</tr>").join("");
+ $("pooled").textContent="전체 순변화 "+signed(sum(Object.values(data.net)))+"개　·　목록 단위 정답 개선 기준 "+(data.general?"통과":"미통과");
+ $("status").textContent="원래 정답 "+code[h]+"　·　반대 질문의 답 "+code[1-h]+"　·　두 후보 "+code[h]+"와 "+(g===1?(z?"B":"X"):code[1-h]);
+ $("shares").innerHTML=[["원본 정답",sum(row.wins)],["B 판독 적중",sum(r.hits)],["1위 동점",r.ties]].map(([t,x])=>'<div class="card"><small>'+t+'</small><strong>'+x+' / 96</strong></div>').join("");
+ $("explain").textContent=({B:"원래 정답이 B이면 B 점수 상승을, 다른 글자이면 하락을 양수로 표시합니다.",gap:"원래 정답과 비교 글자 사이의 격차가 커지면 양수입니다.",margin:"정답과 가장 높은 오답의 격차가 커지면 양수입니다.",strict:"단독 정답률이 상승하면 양수입니다. 1은 100%p입니다."})[m];
+ const max=Math.max(1e-8,...moves.map(([k])=>Math.abs(row.means[k][idx])));
+ $("bars").innerHTML=moves.map(([k,title])=>{
+ const v=row.means[k][idx],pct=50*v/max;
+ return '<div class="line '+(v<0?'neg':'pos')+'"><span>'+title+'</span><div class="track"><span class="bar" style="left:'+(50+Math.min(pct,0))+'%;width:'+Math.abs(pct)+'%"></span></div><b>'+fmt(v)+'</b><em>'+(k==="up"?mark("direct"):"비교값")+'</em></div>';
+ }).join("");
+ $("moves").innerHTML=moves.map(([k,t])=>{const [a,b]=row.moves[k];return tr([t,a,b,signed(b-a)])}).join("");
+ const e=row.energy.part;
+ $("energy").textContent="잔차 전체의 변화 제곱합 중 한 방향이 차지한 비율은 "+(100*e[1]/e[0]).toFixed(3)+"%입니다.";
+ $("paths").innerHTML=[["full","잔차 전체"],["part","하나만"],["need","제외 효과"]].map(([k,t])=>tr([t,fmt(row.means[k][4]),fmt(row.means[k][idx]),k==="full"?"비교값":mark(k)])).join("");
+ $("scope").textContent=g!==0?"지금은 정답 구성을 바꾼 대조 조건입니다.":data.passing[c].majority?"이 조건군에서 전체 효과의 절반 이상을 전달하고 차단했습니다.":data.passing[c].path?"이 조건군에서 전달과 차단은 확인했지만 절반 기준은 충족하지 못했습니다.":"전달과 차단의 전체 기준을 통과하지 못했습니다.";
+ $("effects").innerHTML=[["direct","up 교환"],["part","하나만"],["need","제외 효과"]].map(([k,t])=>{const [v,l,u]=data.cells[key][tag(k)+"."+m];return tr([t,...[l,u,...v.slice(1)].map(fmt)])}).join("");
+ $("joint").innerHTML=tr(["곱",...row.interaction.product.map(fmt)])+tr(["B 점수",...row.interaction.logit.map(fmt)]);
+}
+for(const k of ids)$(k).addEventListener("change",show);
+show();
+</script></body></html>

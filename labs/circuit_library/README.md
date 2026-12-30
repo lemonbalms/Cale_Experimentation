@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 597–600](experiments/cale/PIVOT_CRESS.md) isolated a single residual direction on lists with B at just one end. It reproduced 99.2% of the mean score gap shift through shared up row 140. Holding it back removed 97.0%. Blind swaps failed the accuracy test across 4,608 prompts. [Reproduction](REPRODUCE.md#residual-direction).
+
 [Studies 593–596](experiments/cale/PIVOT_CASSIA.md) · [Reproduce](REPRODUCE.md#native-up-transfer). In first-versus-last queries, the layer 38 residual affected the paired candidate gap through shared up row 140 at layer 39. Isolating that write and holding it back both passed. The effect did not replicate across the middle-position tasks. No accuracy gain passed the registered tests.
 
 [Studies 589–592](experiments/cale/PIVOT_CARAWAY.md) · [Reproduce](REPRODUCE.md#shared-reader-transfer). A single up row of shared channel 140 at layer 39 with a previously calibrated threshold classified 4,587 of 4,608 B versus other targets. A standalone 4,240-byte readout reproduced every classification from host states. Positive B score effects did not replicate across both instructions. No accuracy gain was established.

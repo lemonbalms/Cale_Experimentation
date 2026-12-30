@@ -2,6 +2,52 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Residual direction
+
+[Studies 597–600](experiments/cale/PIVOT_CRESS.md) test how much of a final shared-expert response travels along one fixed direction. Run [593–596](#native-up-transfer) first and keep OUT pointing at its output. Use Linux Bash in the same model environment with three GPUs. Keep model material, fitted directions, donor values, hidden states and raw outputs private.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_cress*.py
+PREVIOUS=$OUT
+OUT=$(mktemp -d)
+dest=experiments/cale
+data=$dest/pivot-597
+mkdir "$OUT/private" "$data"
+PAIR_DIR="$PREVIOUS/private"
+cp "$PAIR_DIR"/path-[012].safetensors "$PAIR_DIR"/bank.safetensors "$PAIR_DIR"/library.json "$PAIR_DIR"/up140.safetensors "$OUT/private/"
+OO="$OUT/private"
+python -m experiments.cale.pivot_cress_axis "$SOURCE" "$PAIR_DIR" "$OO"
+run_stage() {
+  pids=""
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_cress_$1" "$data" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+    pids="$pids $!"
+  done
+  rc=0
+  for pid in $pids; do wait "$pid" || rc=1; done
+  test "$rc" = 0
+}
+sha256sum "$OO"/{bank.safetensors,library.json,up140.safetensors,axes.safetensors} > "$OUT/before.sha256"
+run_stage gpu
+sha256sum -c "$OUT/before.sha256"
+run_stage replay
+sha256sum -c "$OUT/before.sha256"
+python -m experiments.cale.pivot_cress_report > "$dest/pivot-cress.json"
+python -m pytest -q tests/test_cale_pivot_cress*.py
+python -m experiments.cale.pivot_cress_breakdown > "$data/breakdown.json"
+python -m experiments.cale.pivot_cress_view > "$dest/pivot-cress.html"
+node tests/test_cale_pivot_cress_view.cjs
+```
+
+The [design](experiments/cale/pivot_cress.py) pairs 24 prompts per stem across six endpoint patterns, two cues and two instructions. Generate the directions from 1,536 earlier prompts before running any new items. The [calibration](experiments/cale/pivot_cress_axis.py) differentiates a smooth FP64 extension of the shared up readout and checks each mean derivative by centered differences. The intervention itself uses BF16. Check the axis digest and inputs before scoring.
+
+For the paired cue swap, the editing function sees only the operands. The two reference edits use either a seeded old scalar for the same cue and wording or the frozen reader threshold. Pool strict hit changes per stem without selection. Check both panels and the six net changes before claiming a general benefit.
+
+For the path test, hold later writes and all other output channels fixed. Insert one projection of the donor residual into the host, then compare full transfer with a transfer lacking that projection. Test both against matched rotations and peer directions. Check the signal and the target gap separately. Product cancellation is descriptive. The [independent audit](tests/test_cale_pivot_cress_audit.py) rebuilds all 6,924 one-sided tests and paired intervals from the worker outputs. The [descriptive breakdown](experiments/cale/pivot_cress_breakdown.py) separates corrected mistakes from ties and reports the ratio of mean paired effects alongside the worst cell ratio.
+
 ## Native up transfer
 
 [Studies 593–596](experiments/cale/PIVOT_CASSIA.md) test native one-factor swaps and three terminal writes. Reproduce [589–592](#shared-reader-transfer) first, including extraction of the single-row reader. Keep OUT set to the preceding run. Use Linux Bash and the same model environment on three GPUs. Keep the weights, hidden states, scores and generated files private.
