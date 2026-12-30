@@ -1,5 +1,9 @@
 # 회로 도서관 실험
 
+[407~409번](experiments/cale/PIVOT_ARROW.md) · [개입 결과 보기](experiments/cale/pivot-arrow.html) · [재현](REPRODUCE.md#scalar-interchange-and-recipient-context)
+
+새 목록 두 세트에서 38층 5번 헤드의 한 방향만 교환해 B·D 전체 헤드 교환 효과의 97.9~102.8%를 재현했다. ±0.05 이내 동등성이나 정답 수 변화는 입증하지 못했다. 게이트를 고정했을 때 61번 위치의 값은 B·D 여덟 조건에서 모두 기여했다. 한 위치만으로 값 전체 효과의 상대 보존 기준을 충족한 경우는 없었다. 별도로 세 글자 쌍과 네 문구에서 헤드 신호에 따른 점수 변화가 나머지 문맥에 의존함을 확인했다.
+
 [403~406번 실험](experiments/cale/PIVOT_HINGE.md) · [문구별 점수와 정답 수](experiments/cale/pivot-hinge.html) · [재현 절차](REPRODUCE.md#graded-lengths-and-learned-weights)
 
 38층 5번 헤드의 J−B와 J−D 신호로 B−D 방향을 예측했다. 406번의 B·D 여덟 조건에서 이 방향을 읽는 가중치를 제거한 효과가 두 직각 대조와 J·E, A·C의 감소량을 넘었다. 이 방향만 남겼을 때 상대 보존 기준은 모두 통과했지만 ±0.05점 이내 동등성은 하나도 입증되지 않았다. 가중치에서 회전한 대조는 실제 출력에서 허용 오차를 넘어 판정을 보류했다. 406번의 B·D 문항에서는 이 헤드의 출력 가중치를 통째로 지워도 원래대로 768회 모두 맞혔다.

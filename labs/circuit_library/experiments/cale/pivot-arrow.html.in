@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>글자를 가르는 한 방향 · Cale</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#132e36;--muted:#4d6870;--line:#d7e2df;--sea:#006f67;--sand:#994420}
+body{margin:0;background:#f4f6f1;color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1060px;margin:auto;padding:42px 26px}
+header{border-top:3px solid var(--ink);padding:18px 0 2px}
+small,label{font-weight:600;font-size:13px;color:var(--muted)}
+header small{letter-spacing:.15em;color:var(--sea)}
+h1,h2,h3,p{margin:0 0 12px}p{color:var(--muted)}
+h1{font-size:clamp(30px,4.6vw,46px);letter-spacing:-.055em;line-height:1.18;margin:14px 0}
+h2{font-size:22px;line-height:1.4;letter-spacing:-.04em}
+h3{font-size:17px;letter-spacing:-.03em}
+nav,.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+nav{grid-template-columns:1.4fr 1fr 1fr 1.6fr}
+select{display:block;font:inherit;font-size:15px;color:var(--ink);border:1px solid #91a5a3;background:white;padding:10px 6px;width:100%;margin-top:4px;border-radius:7px}
+select:focus-visible{outline:3px solid #b44420}
+section,.duo article{background:white;border:1px solid var(--line);border-radius:12px;padding:22px;min-width:0}
+figure{margin:12px 0}
+.status{font-size:14px;border-left:3px solid var(--sea);padding:10px 12px;color:#074e49;background:#eef7f5}
+.status.warn{color:#733612;border-color:#994420;background:#fcf3eb}
+.row{display:grid;grid-template-columns:96px minmax(60px,1fr) 68px 46px;gap:7px;align-items:center;font-size:14px;padding:7px 0}
+.row span:nth-child(n+3){text-align:right}.row+ .row{border-top:1px solid var(--line)}
+.track{height:16px;position:relative;background:#f2f6f5}
+.track::after{content:"";position:absolute;inset:0 auto 0 var(--base);border-left:1px solid #698585}
+.track b{position:absolute;height:100%;background:var(--sea)}
+.row:nth-child(2) b{background:#50728b}.row:nth-child(4) b{background:var(--sand)}
+.index{font-size:12px;color:var(--muted)}
+.flow{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 0;color:var(--sea);font-weight:650}
+.flow span{color:var(--ink);border:1px solid var(--line);padding:6px 12px;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid var(--line);text-align:right;padding:10px 3px}
+td:first-child,th:first-child{text-align:left}td:nth-child(2){color:var(--sea);font-weight:650}
+a{color:var(--sea)}footer{padding:14px 0}
+@media(max-width:820px){main{padding:18px 12px}nav{grid-template-columns:1fr 1fr;gap:8px}.duo{grid-template-columns:1fr}section,.duo article{padding:15px 12px}.row{grid-template-columns:80px minmax(46px,1fr) 59px 32px;gap:5px;font-size:13px}.index{font-size:11px}.flow{gap:6px;font-size:13px}.flow span{padding:5px 7px}td,th{font-size:13px}}
+</style></head>
+<body><main><header><small>CALE　 /　 QWEN4　 /　 407–409</small>
+<h1>한 방향만 바꿔도 글자 점수가 움직일까</h1>
+<p>끝 글자만 다른 두 목록에서 38층 5번 헤드의 128개 값을 비교합니다. J−B와 J−D에서 예측한 B−D 방향으로 달라진 값 하나만 옮겨 보고, 나머지 성분만 옮겼을 때와 비교합니다.</p></header>
+<nav aria-label="문항 선택">
+<label>끝 글자 쌍과 정답<select id="target"><option value="BD.B">B·D에서 B</option><option value="BD.D">B·D에서 D</option><option value="JE.J">J·E에서 J</option><option value="JE.E">J·E에서 E</option><option value="AC.A">A·C에서 A</option><option value="AC.C">A·C에서 C</option></select></label>
+<label>동사<select id="verb"><option>copy</option><option>report</option></select></label>
+<label>답변 안내<select id="word"><option>Reply</option><option>Answer</option></select></label>
+<label>교환 손실 지표<select id="metric"><option value="loss">두 글자 차이</option><option value="cue">마지막 − 첫 질문</option><option value="lead">최고 오답 대비</option></select></label></nav>
+<p id="explain" aria-live="polite"></p>
+<section><h2>01　전체 신호와 한 성분 비교</h2>
+<p>점수가 줄면 양수입니다. 정답 수는 항상 마지막 글자 질문 96회 중 전체 어휘에서 단독 1위인 횟수입니다. 각 그래프 쌍은 같은 눈금을 씁니다.</p>
+<div class="duo" id="split"></div>
+<small>보존 판정은 두 글자 차이와 두 질문 차이를 함께 사용합니다. 직각 대조는 같은 크기로 다른 방향을 바꾸는 두 조건입니다.</small></section>
+<div class="duo"><article><h2>02　같은 신호를 넣으면</h2>
+<p>문항과 무관하게 B−D 방향으로 1만큼 더한 경우와 뺀 경우를 비교합니다. 아래는 B 점수에서 D 점수를 뺀 값의 변화입니다. 정답이 다른 글자일 때도 같은 두 점수를 봅니다.</p>
+<table><thead><tr><th>실험 · 질문</th><th>예측 방향</th><th>공통 방향</th><th>무작위</th></tr></thead><tbody id="reader"></tbody></table>
+<p id="readtest" class="status"></p></article>
+<article><h2>03　원래 신호의 방향</h2>
+<p>두 목록의 5번 헤드 신호 차이에서 B−D 방향이 차지한 비중입니다. 차이의 제곱길이를 96쌍에 걸쳐 합산했습니다. 같은 쌍에서 평가할 끝 글자만 바꾸면 이 값은 같습니다.</p>
+<table><thead><tr><th>실험</th><th>첫 글자 질문</th><th>마지막 질문</th></tr></thead><tbody id="energy"></tbody></table>
+<p><small>407·408번은 서로 다른 목록을 사용했습니다. 비중이 작아도 그 방향으로 직접 값을 넣었을 때 점수는 달라질 수 있습니다.</small></p></article></div>
+<section><h2>04　어느 입력에서 왔을까</h2>
+<div class="flow"><span>어텐션 값</span> → <span>정규화</span> × <span>게이트</span> → <span>5번 헤드</span></div>
+<p>408번에서 한 입력만 교환합니다. 그 결과를 그대로 보내거나, 예측한 성분만 보내거나, 그 성분만 차단합니다. 각 비교에서 다른 입력은 원래 값으로 고정합니다.</p>
+<div class="duo" id="path"></div>
+<small>입력 비교에는 입력을 바꾼 크기의 대조를, 전달 경로 비교에는 5번 헤드에서 실제로 바뀐 크기의 대조를 사용합니다. 지표를 바꿔도 경로 판정은 두 글자 차이와 두 질문 차이에 대한 것입니다.</small></section>
+<section style="margin-top:16px"><h2>05　무엇을 읽고 어디에서 가져왔을까</h2>
+<p>409번은 마지막 위치의 쿼리, 키와 상태 갱신 계수, 기록되는 값을 여섯 순서로 바꿨습니다. 입력 하나를 바꿀 때마다 교환 손실이 얼마나 늘었는지 평균했습니다. 세 기여도의 합은 세 입력을 모두 바꾼 효과입니다. 이때 게이트는 원래 값으로 고정합니다.</p>
+<table><thead><tr><th>입력</th><th>쿼리</th><th>키·계수</th><th>값</th><th>합계</th></tr></thead><tbody id="shapley"></tbody></table>
+<p id="scan" class="status"></p>
+<h3>아홉 위치의 값 비교</h3>
+<p>55번 토큰은 마지막 글자이고 63번은 답변을 예측하는 위치입니다. <b>한 곳만</b>은 그 위치의 값만 교환한 효과입니다. <b>제외 시 감소</b>는 아홉 곳을 전부 바꾼 효과에서 그 위치만 빼고 바꾼 효과를 뺀 값입니다.</p>
+<table><thead><tr><th>위치</th><th>한 곳만</th><th>제외 시 감소</th><th>정답 수</th><th>판정</th></tr></thead><tbody id="sites"></tbody></table>
+<small>정답 수는 한 곳만 바꾼 결과입니다. 이 표의 위치는 합성곱을 거친 값이 어텐션에 입력되는 지점입니다. 상대 보존은 한 곳만 바꿔도 값 전체 교환 효과의 80%를 초과하고 그 위치를 제외하면 남은 효과의 절댓값이 20% 미만이라는 뜻입니다.</small>
+</section>
+<section style="margin-top:16px">
+<h2>06　같은 신호를 문맥마다 다르게 읽을까</h2>
+<p>두 문항에서 네 신호를 번갈아 넣었습니다. 나머지 문맥이 기본 점수만 정하고 5번 헤드의 신호를 언제나 같은 함수로 읽는다면, 아래의 짝 평균은 0이어야 합니다. 신호 안에서 값과 게이트가 곱해져도 이 예측은 같습니다.</p>
+<p><small>각 문항에서 전체 교환 손실에서 두 입력을 각각 바꾼 손실을 뺍니다. 두 문항에서 각자 맞는 끝 글자를 기준으로 부호를 정하고 두 값을 평균합니다. 위에서 고른 글자 쌍과 문구만 적용합니다.</small></p>
+<table><thead><tr><th>자료</th><th>첫 질문</th><th>끝 질문</th><th>양수인 쌍¹</th></tr></thead><tbody id="paired"></tbody></table>
+<p id="pairtest" class="status"></p>
+<small>¹ 마지막 질문에서 짝 평균이 양수인 목록 수입니다. 408번 관찰 후 409번 점수를 보기 전에 고정한 별도 검정입니다.</small>
+</section>
+<footer><a href="PIVOT_ARROW.md">판정과 검산 방법</a>　<a href="pivot-hinge.html">이전 가중치 실험</a></footer></main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const get=id=>document.getElementById(id),data=JSON.parse(get("data").textContent);
+const fmt=x=>(x>0?"+":"")+x.toFixed(3);
+const info=(message,warn)=>'<div class="status'+(warn?' warn':'')+'">'+message+'</div>';
+function chart(id,series,metric){
+ const all=series.flatMap(row=>row[2].map(a=>row[1].means[metric][a]));
+ const low=Math.min(0,...all),width=(Math.max(0,...all)-low)||1,origin=-100*low/width;
+ get(id).innerHTML=series.map(([title,c,arms,labels,note])=>{
+ const line=(a,i)=>{
+ const x=c.means[metric][a],v=100*x/width;
+ return '<div class="row"><span>'+labels[i]+'</span><span aria-hidden="true" class="track" style="--base:'+origin+'%"><b style="left:'+Math.max(0,origin+Math.min(0,v))+'%;width:'+Math.abs(v)+'%"></b></span><span>'+fmt(x)+'</span><span>'+c.wins[a]+'</span></div>';
+ };
+ return '<article><h3>'+title+'</h3><figure><div class="row index"><span>교환</span><span></span><span>로짓</span><span>정답</span></div>'+arms.map(line).join("")+'</figure>'+note+'</article>';
+ }).join("");
+}
+function split(run,c){
+ const v=c.verdict,g=c.gates;
+ let text=!g.eligible?"기준 정답 수 미달":!g.matched?"직각 대조 불일치로 판정 보류":!v.capture?"교환·복원 방향 모두에서 전달 검정 미통과":"교환·복원 방향 모두에서 전달 검정 통과";
+ if(v.capture)text+=" · 상대 보존 "+(v.relative?"통과":"미통과")+" · ±0.05 동등성 "+(v.equivalent?"통과":"미통과");
+ return [run+"번",c,["native.clean","native.swap","axis","rest","plus","minus"],["원래","전체","한 방향","나머지","직각 +","직각 −"],info(text,!v.capture)];
+}
+function branch(c,name,label){
+ const k=c.sources[name],v=k.verdict,g=k.gates;
+ let note=!g.baseline?"원래 정답 기준 미달":!g.input?"입력 대조 불일치":!v.delivery?"입력 효과 검정 미통과":!g.axis?"입력 효과 확인 · 전달 대조 불일치로 경로 보류":!v.via?"입력 효과 확인 · 경로 검정 미통과":"입력 효과와 경로 검정 통과";
+ if(v.via)note+=" · 상대 보존 "+(v.relative?"통과":"미통과")+" · 우위 "+(v.dominant?"확인":"미확인");
+ return [label,c,["move","axis","rest","turn_plus","turn_minus"].map(k=>name+"."+k),["입력 교환","한 방향","나머지","입력 직각 +","입력 직각 −"],info(note,!v.via)];
+}
+function render(){
+ const [pair,answer]=get("target").value.split("."),verb=get("verb").value,word=get("word").value,m=get("metric").value;
+ const id=[pair,verb,word,answer].join("."),a=data["407"][id],b=data["408"][id];
+ const def={loss:"정답과 짝 글자의 점수 차이가 교환 후 얼마나 줄었는지 봅니다.",cue:"마지막 질문의 교환 손실에서 첫 질문의 교환 손실을 뺍니다. 두 질문 모두 같은 끝 글자끼리 비교합니다.",lead:"정답과 최고 오답 간의 점수 차이가 교환 후 얼마나 줄었는지 봅니다."};
+ get("explain").textContent=answer+"로 끝나는 "+verb+" · "+word+" 문항입니다. "+def[m];
+ chart("split",[split("407",a),split("408",b)],m);
+ chart("path",[branch(b,"core","어텐션 값"),branch(b,"gate","게이트 입력")],m);
+ let reader="",energy="",checks=0;
+ for(const [run,c] of [[407,a],[408,b]]){
+ energy+="<tr><td>"+run+"</td>"+c.energy.map(z=>"<td>"+(100*z).toFixed(3)+"%</td>").join("")+"</tr>";
+ for(const q of ["first","last"]){
+ const u=c.tests[q+".response"];
+ reader+="<tr><td>"+run+" · "+(q==="first"?"첫":"끝")+"</td><td>"+fmt(u)+"</td><td>"+fmt(u-c.tests[q+".common_pos"])+"</td><td>"+fmt(u-c.tests[q+".random_pos"])+"</td></tr>";
+ checks+=Number(c.verdict["reader_"+q]);
+ }}
+ get("reader").innerHTML=reader;
+ get("energy").innerHTML=energy;
+ get("readtest").textContent="네 조건 중 "+checks+"개에서 B−D 점수 차이가 증가했고 그 폭이 두 대조의 절댓값을 넘었습니다.";
+ const d=data["409"][id],scores=d.means[m];
+ const shares=[1,2,4].map(bit=>{
+ let sum=0;
+ const s=i=>i?scores[i]:0;
+ for(let i=0;i<8;i++)if(!(i&bit))sum+=(s(i|bit)-s(i))/((i===0||(i|bit)===7)?3:6);
+ return sum;
+ });
+ get("shapley").innerHTML="<tr><td>기여도</td>"+[...shares,scores["7"]].map(n=>"<td>"+fmt(n)+"</td>").join("")+"</tr>";
+ get("scan").textContent="선택한 지표에서 값만 바꾼 효과는 "+fmt(scores["4"])+" 로짓입니다. 판정은 두 글자 차이와 두 질문 차이를 함께 사용합니다. "+(!d.eligible?"기준 정답 수 미달":!d.controls.turn?"회전 대조 불일치로 보류":!d.verdict.value?"값 교환 검정 미통과":d.verdict.largest?"값의 기여도가 다른 두 입력보다 큽니다.":"값 교환 효과를 확인했습니다. 세 기여도 중 우위는 미확인입니다.");
+ get("scan").className="status"+(d.verdict.value?"":" warn");
+ get("sites").innerHTML=Object.entries(d.sites).map(([k,t])=>"<tr><td>"+k+"</td><td>"+fmt(scores[k+".single"])+"</td><td>"+fmt(scores["4"]-scores[k+".omit"])+"</td><td>"+d.wins[k+".single"]+"</td><td>"+(!d.eligible||!d.controls.turn||!d.controls[k]?"보류":t.relative?"상대 보존":t.site?"기여 확인":"미통과")+"</td></tr>").join("");
+ const key=[pair,verb,word].join(".");
+ const groups=[["discovery","408 탐색"],["held_out","409 확인"]];
+ get("paired").innerHTML=groups.map(([tag,name])=>{
+ const r=data.cross[tag][key];
+ return "<tr><td>"+name+"</td><td>"+fmt(r.first.mean)+"</td><td>"+fmt(r.last.mean)+"</td><td>"+r.last.positive+" / 96</td></tr>";
+ }).join("");
+ const pass=data.cross.held_out[key].pass;
+ get("pairtest").textContent=pass?"409번 이 문구에서 끝 질문의 짝 평균과 끝 질문에서 첫 질문을 뺀 차이가 모두 양수라는 검정을 통과했습니다.":"독립 확인에서 두 검정의 결합 기준을 충족하지 못했습니다.";
+ get("pairtest").className="status"+(pass?"":" warn");
+ get("readtest").className="status"+(checks===4?"":" warn");
+}
+for(const id of ["target","verb","word","metric"])get(id).addEventListener("change",render);
+render();
+</script></body></html>

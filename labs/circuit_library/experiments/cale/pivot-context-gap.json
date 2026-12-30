@@ -1,0 +1,2090 @@
+{
+  "spec": {
+    "plan": "b1ad0c2b8180cb4a22ccab5fbbb4f6e9090c8caf6219c7357249e83d837d44e0",
+    "inputs": {
+      "plan": "3ff869013bd19092073be2bbb3dd1ceef903f1e0474de326a2d74dbfcc9561eb",
+      "index": "0e83dee470bca51ebfd44394ac57cd7136e3ce497660af7c47c171348242e947",
+      "prior": {
+        "plan": "51f277d9fe03d13f29df887ea692faf30a7cfee0c109a317cb4f98d961cab1f6",
+        "index": "0e83dee470bca51ebfd44394ac57cd7136e3ce497660af7c47c171348242e947",
+        "prior": {
+          "plan": "92b6e2689c06b7cb94fc108f0d3cbc15b9a5965f65b18a472f49dc5c0a1faeda",
+          "index": "0e83dee470bca51ebfd44394ac57cd7136e3ce497660af7c47c171348242e947",
+          "prior": {
+            "plan": "827eee1ea2135b1fbb8672cbd0f0d5dfb15fc662d1e66c0b556c129df5556fbc",
+            "index": "0e83dee470bca51ebfd44394ac57cd7136e3ce497660af7c47c171348242e947",
+            "prior": {
+              "plan": "2f22b236b02016634d71863119735d5be805bd5df5e7bfbc0f1d344b0040edf5",
+              "index": "0e83dee470bca51ebfd44394ac57cd7136e3ce497660af7c47c171348242e947",
+              "prior": {
+                "plan": "0ee0cd03a7290c156702582bdc48ecd01c2dbb99ebb5605c13389a0d7c6c98c7",
+                "index": "0e83dee470bca51ebfd44394ac57cd7136e3ce497660af7c47c171348242e947",
+                "prior": {
+                  "plan": "875d1d21fc1ae590a8ea8f21c01be11e90059494a42faf224bf98c820e607be0",
+                  "index": "0e83dee470bca51ebfd44394ac57cd7136e3ce497660af7c47c171348242e947",
+                  "prior": {
+                    "plan": "90a6c997a79249f95ed92d5545fe266665f8f5fac1184b9320c2f74048673d2f",
+                    "index": "0e83dee470bca51ebfd44394ac57cd7136e3ce497660af7c47c171348242e947",
+                    "prior": {
+                      "plan": "1f80e689dc4f15242b31b4b91b9ee622b8e8c495b3de0a5ea23cd8b085ed1d4d",
+                      "index": "0e83dee470bca51ebfd44394ac57cd7136e3ce497660af7c47c171348242e947",
+                      "prior": {
+                        "plan": "7b6bcc8ed85c9f9c01eab836b79603de5e7987e745263f6c7b189d904fa02cd2",
+                        "index": "0e83dee470bca51ebfd44394ac57cd7136e3ce497660af7c47c171348242e947",
+                        "prior": {
+                          "plan": "ed4830178a491ecba485e6ca9a743049ce1457ffcc220059031860f9508f3cfd",
+                          "index": "0e83dee470bca51ebfd44394ac57cd7136e3ce497660af7c47c171348242e947",
+                          "prior": {
+                            "plan": "75415aa2a0d698cfeea77cde576b0e97e43823dfa08f4d45da396b443dde03d9",
+                            "index": "0e83dee470bca51ebfd44394ac57cd7136e3ce497660af7c47c171348242e947",
+                            "prior": {
+                              "plan": "df8337cb46bbb423b787db723e127709bab56b63578db2159ed8e072b94f356d",
+                              "index": "0e83dee470bca51ebfd44394ac57cd7136e3ce497660af7c47c171348242e947",
+                              "prior": {
+                                "plan": "7883562d24ac20074727ac25680a6407402b03f607b10e7fa4fa96865998c5d6",
+                                "index": "0e83dee470bca51ebfd44394ac57cd7136e3ce497660af7c47c171348242e947",
+                                "prior": {
+                                  "plan": "52f1d0c2a49c1c98cac5611d73d2a2797579820e1bedabdcbc6e103501dd84ec",
+                                  "index": "0e83dee470bca51ebfd44394ac57cd7136e3ce497660af7c47c171348242e947",
+                                  "prior": {
+                                    "plan": "0b9a2762cd63af9e09277dd6b5514c5acfc227011cdf3402b51957d888c71288",
+                                    "index": "0e83dee470bca51ebfd44394ac57cd7136e3ce497660af7c47c171348242e947",
+                                    "pairs": "26968b082b799d6e096c93100c6365b1ee1111daa83d5bf036a269c73b03bf3c"
+                                  },
+                                  "pairs": "d8bc74d6936d748de23b5b730cd21a0c3a7c9864ff8983f9bcaa981dfb510904"
+                                },
+                                "pairs": "15f0f3be9b7f4686d94313799d565bd71bd48f2de79a813c37ecb795dfe325dd"
+                              },
+                              "pairs": "7f5f4c8c06f523fa831ce30a0bd495b33c09a366cfbc00ca488594642b464dbb"
+                            },
+                            "pairs": "001728efba960820b2bab048d279668515718f88324dbadf1b3de0e0cac73ebc"
+                          },
+                          "pairs": "829cd9dfed23ffe0c07aebd6917ec6f519f4b9af4b4e4e32d757aa8827982d64"
+                        },
+                        "pairs": "a04efece9b92468b67cee9389826321414d8f68c5cced2987e65872dd89e399e"
+                      },
+                      "pairs": "a9f36b1e111bde62c3f7ef4c9b908c8af69364f5c5762e5a8bf530d6299c92fd"
+                    },
+                    "pairs": "9abd97ac0d4ded5c0742383b5697ec12dd37041f4218828e6fce6c3d67a94c9c"
+                  },
+                  "pairs": "a39f295c862ec8eae7b4718dff8245027255a2973fa3da48ce4982fcbac8d360"
+                },
+                "pairs": "c095e49b2f1c9cc25eaf34b6ce7f83a1cc49c20391d19ea138403b49b218ac98"
+              },
+              "pairs": "2cef3ecee48bc3a8e701f2dc0ece48835eb897da6657b1b000d14a7e01f78f41"
+            },
+            "pairs": "a05ef3bc21cb50563194cbdd3991bb6fb0a57e9b1ac8dc80cb49bccc0e96e077"
+          },
+          "pairs": "5531b0d16d170826b77238f9adfe905874bf84b2db1e08395a26b394a2f15abd"
+        },
+        "pairs": "18d8c4754ad4ccb6905e37d0b0727ae2e6753dbea9aaf4f1314e9a1b18219456"
+      },
+      "pairs": "d35a7067e935f3b2d17a01b3e67ac0f5dc5fe0298d817919ecbc808611ad32fa"
+    }
+  },
+  "hashes": {
+    "pivot-408/inlet-0.json": "2ffb76bc8e955706d93127f224435a8cc0c63609223de5a331d2b2907eafefd8",
+    "pivot-408/inlet-1.json": "90bc0fbe0b763f27b7f3c58f6e63373be3d3e51e06f65967d3234d8d6626279b",
+    "pivot-408/inlet-2.json": "3dfe631eb00dcb4939b56774da055a8b1167e49d4a4b8a16619822797b2ed11b",
+    "pivot-409/deposit-0.json": "a12213236f56e6093169a5e66c19e293653e0c83554c09b0f80051b2302fad26",
+    "pivot-409/deposit-1.json": "9a45f99502a5618e6c808b3a417bd8c83103d8f2d3a3a35e5403066f8ecee21c",
+    "pivot-409/deposit-2.json": "b95bab3c1cb1c0095d37c34e2630b1974048dfae8faf478e09fbb0b9203e2ab8"
+  },
+  "count": 96,
+  "discovery": {
+    "BD.copy.Reply": {
+      "first": {
+        "eligible": true,
+        "projection_error": 7.806255641895632e-18,
+        "left": -0.005208333333333333,
+        "right": -0.021484375,
+        "mean": -0.013346354166666666,
+        "positive": 32,
+        "negative": 41
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 5.995204332975845e-15,
+        "left": 1.4772135416666667,
+        "right": 2.2389322916666665,
+        "mean": 1.8580729166666667,
+        "positive": 96,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 1.858072917,
+          "threshold": 0,
+          "panels": [
+            1.89453125,
+            1.908854167,
+            1.829427083,
+            1.799479167
+          ],
+          "lower": [
+            1.732421875,
+            1.734375
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -1.858072917,
+          "threshold": 0,
+          "panels": [
+            -1.89453125,
+            -1.908854167,
+            -1.829427083,
+            -1.799479167
+          ],
+          "lower": [
+            -1.977539062,
+            -1.978515625
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 1.871419271,
+          "threshold": 0,
+          "panels": [
+            1.923177083,
+            1.911458333,
+            1.846354167,
+            1.8046875
+          ],
+          "lower": [
+            1.745768229,
+            1.747395833
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -1.871419271,
+          "threshold": 0,
+          "panels": [
+            -1.923177083,
+            -1.911458333,
+            -1.846354167,
+            -1.8046875
+          ],
+          "lower": [
+            -1.991536458,
+            -1.992513021
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    },
+    "BD.copy.Answer": {
+      "first": {
+        "eligible": true,
+        "projection_error": 2.42861286636753e-17,
+        "left": -0.0013020833333333333,
+        "right": 0.001953125,
+        "mean": 0.0003255208333333333,
+        "positive": 30,
+        "negative": 36
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 4.6629367034256575e-15,
+        "left": 0.935546875,
+        "right": 1.4622395833333333,
+        "mean": 1.1988932291666667,
+        "positive": 96,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 1.198893229,
+          "threshold": 0,
+          "panels": [
+            1.2109375,
+            1.141927083,
+            1.1796875,
+            1.263020833
+          ],
+          "lower": [
+            1.079752604,
+            1.080078125
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -1.198893229,
+          "threshold": 0,
+          "panels": [
+            -1.2109375,
+            -1.141927083,
+            -1.1796875,
+            -1.263020833
+          ],
+          "lower": [
+            -1.318359375,
+            -1.318359375
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 1.198567708,
+          "threshold": 0,
+          "panels": [
+            1.20703125,
+            1.1484375,
+            1.171875,
+            1.266927083
+          ],
+          "lower": [
+            1.076171875,
+            1.078450521
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -1.198567708,
+          "threshold": 0,
+          "panels": [
+            -1.20703125,
+            -1.1484375,
+            -1.171875,
+            -1.266927083
+          ],
+          "lower": [
+            -1.321289062,
+            -1.320638021
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    },
+    "BD.report.Reply": {
+      "first": {
+        "eligible": true,
+        "projection_error": 2.2985086056692694e-17,
+        "left": -0.014973958333333334,
+        "right": -0.0026041666666666665,
+        "mean": -0.0087890625,
+        "positive": 26,
+        "negative": 45
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 4.6629367034256575e-15,
+        "left": 1.171875,
+        "right": 1.9407552083333333,
+        "mean": 1.5563151041666667,
+        "positive": 96,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 1.556315104,
+          "threshold": 0,
+          "panels": [
+            1.466145833,
+            1.661458333,
+            1.567708333,
+            1.529947917
+          ],
+          "lower": [
+            1.438151042,
+            1.439778646
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -1.556315104,
+          "threshold": 0,
+          "panels": [
+            -1.466145833,
+            -1.661458333,
+            -1.567708333,
+            -1.529947917
+          ],
+          "lower": [
+            -1.674804688,
+            -1.675130208
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 1.565104167,
+          "threshold": 0,
+          "panels": [
+            1.493489583,
+            1.653645833,
+            1.579427083,
+            1.533854167
+          ],
+          "lower": [
+            1.442057292,
+            1.443033854
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -1.565104167,
+          "threshold": 0,
+          "panels": [
+            -1.493489583,
+            -1.653645833,
+            -1.579427083,
+            -1.533854167
+          ],
+          "lower": [
+            -1.690429688,
+            -1.690429688
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    },
+    "BD.report.Answer": {
+      "first": {
+        "eligible": true,
+        "projection_error": 1.9081958235744878e-17,
+        "left": 0.009765625,
+        "right": 0.0078125,
+        "mean": 0.0087890625,
+        "positive": 42,
+        "negative": 40
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 6.8833827526759706e-15,
+        "left": 0.76171875,
+        "right": 1.443359375,
+        "mean": 1.1025390625,
+        "positive": 96,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 1.102539062,
+          "threshold": 0,
+          "panels": [
+            1.079427083,
+            1.165364583,
+            1.10546875,
+            1.059895833
+          ],
+          "lower": [
+            0.992838542,
+            0.993815104
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -1.102539062,
+          "threshold": 0,
+          "panels": [
+            -1.079427083,
+            -1.165364583,
+            -1.10546875,
+            -1.059895833
+          ],
+          "lower": [
+            -1.213541667,
+            -1.213216146
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 1.09375,
+          "threshold": 0,
+          "panels": [
+            1.072916667,
+            1.12890625,
+            1.109375,
+            1.063802083
+          ],
+          "lower": [
+            0.972981771,
+            0.974609375
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -1.09375,
+          "threshold": 0,
+          "panels": [
+            -1.072916667,
+            -1.12890625,
+            -1.109375,
+            -1.063802083
+          ],
+          "lower": [
+            -1.213541667,
+            -1.211588542
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    },
+    "JE.copy.Reply": {
+      "first": {
+        "eligible": true,
+        "projection_error": 3.191891195797325e-16,
+        "left": 0.00390625,
+        "right": 0.009114583333333334,
+        "mean": 0.006510416666666667,
+        "positive": 38,
+        "negative": 31
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 5.551115123125783e-16,
+        "left": 2.8606770833333335,
+        "right": 2.8626302083333335,
+        "mean": 2.8616536458333335,
+        "positive": 96,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 2.861653646,
+          "threshold": 0,
+          "panels": [
+            2.830729167,
+            2.830729167,
+            2.880208333,
+            2.904947917
+          ],
+          "lower": [
+            2.64453125,
+            2.641927083
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -2.861653646,
+          "threshold": 0,
+          "panels": [
+            -2.830729167,
+            -2.830729167,
+            -2.880208333,
+            -2.904947917
+          ],
+          "lower": [
+            -3.057291667,
+            -3.059244792
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 2.855143229,
+          "threshold": 0,
+          "panels": [
+            2.809895833,
+            2.822916667,
+            2.888020833,
+            2.899739583
+          ],
+          "lower": [
+            2.632486979,
+            2.629231771
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -2.855143229,
+          "threshold": 0,
+          "panels": [
+            -2.809895833,
+            -2.822916667,
+            -2.888020833,
+            -2.899739583
+          ],
+          "lower": [
+            -3.056315104,
+            -3.057942708
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    },
+    "JE.copy.Answer": {
+      "first": {
+        "eligible": true,
+        "projection_error": 8.326672684688674e-17,
+        "left": 0.001953125,
+        "right": 0.021484375,
+        "mean": 0.01171875,
+        "positive": 33,
+        "negative": 31
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 1.942890293094024e-16,
+        "left": 1.9231770833333333,
+        "right": 1.55078125,
+        "mean": 1.7369791666666667,
+        "positive": 96,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 1.736979167,
+          "threshold": 0,
+          "panels": [
+            1.682291667,
+            1.807291667,
+            1.747395833,
+            1.7109375
+          ],
+          "lower": [
+            1.528320312,
+            1.52734375
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -1.736979167,
+          "threshold": 0,
+          "panels": [
+            -1.682291667,
+            -1.807291667,
+            -1.747395833,
+            -1.7109375
+          ],
+          "lower": [
+            -1.938802083,
+            -1.94140625
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 1.725260417,
+          "threshold": 0,
+          "panels": [
+            1.71484375,
+            1.752604167,
+            1.704427083,
+            1.729166667
+          ],
+          "lower": [
+            1.514322917,
+            1.512369792
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -1.725260417,
+          "threshold": 0,
+          "panels": [
+            -1.71484375,
+            -1.752604167,
+            -1.704427083,
+            -1.729166667
+          ],
+          "lower": [
+            -1.932291667,
+            -1.93359375
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    },
+    "JE.report.Reply": {
+      "first": {
+        "eligible": true,
+        "projection_error": 1.8388068845354155e-16,
+        "left": 0.001953125,
+        "right": 0.001953125,
+        "mean": 0.001953125,
+        "positive": 41,
+        "negative": 37
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 5.551115123125783e-16,
+        "left": 2.3489583333333335,
+        "right": 2.5143229166666665,
+        "mean": 2.431640625,
+        "positive": 96,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 2.431640625,
+          "threshold": 0,
+          "panels": [
+            2.459635417,
+            2.315104167,
+            2.555989583,
+            2.395833333
+          ],
+          "lower": [
+            2.201497396,
+            2.203450521
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -2.431640625,
+          "threshold": 0,
+          "panels": [
+            -2.459635417,
+            -2.315104167,
+            -2.555989583,
+            -2.395833333
+          ],
+          "lower": [
+            -2.646158854,
+            -2.643880208
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 2.4296875,
+          "threshold": 0,
+          "panels": [
+            2.485677083,
+            2.3046875,
+            2.552083333,
+            2.376302083
+          ],
+          "lower": [
+            2.199544271,
+            2.200520833
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -2.4296875,
+          "threshold": 0,
+          "panels": [
+            -2.485677083,
+            -2.3046875,
+            -2.552083333,
+            -2.376302083
+          ],
+          "lower": [
+            -2.645833333,
+            -2.64453125
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    },
+    "JE.report.Answer": {
+      "first": {
+        "eligible": true,
+        "projection_error": 4.34114549863196e-16,
+        "left": 0.0078125,
+        "right": -0.014973958333333334,
+        "mean": -0.0035807291666666665,
+        "positive": 37,
+        "negative": 40
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 4.996003610813204e-16,
+        "left": 1.3470052083333333,
+        "right": 1.3717447916666667,
+        "mean": 1.359375,
+        "positive": 96,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 1.359375,
+          "threshold": 0,
+          "panels": [
+            1.23828125,
+            1.420572917,
+            1.44921875,
+            1.329427083
+          ],
+          "lower": [
+            1.215494792,
+            1.213541667
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -1.359375,
+          "threshold": 0,
+          "panels": [
+            -1.23828125,
+            -1.420572917,
+            -1.44921875,
+            -1.329427083
+          ],
+          "lower": [
+            -1.497721354,
+            -1.499023438
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 1.362955729,
+          "threshold": 0,
+          "panels": [
+            1.231770833,
+            1.453125,
+            1.4375,
+            1.329427083
+          ],
+          "lower": [
+            1.215169271,
+            1.213541667
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -1.362955729,
+          "threshold": 0,
+          "panels": [
+            -1.231770833,
+            -1.453125,
+            -1.4375,
+            -1.329427083
+          ],
+          "lower": [
+            -1.506835938,
+            -1.506835938
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    },
+    "AC.copy.Reply": {
+      "first": {
+        "eligible": true,
+        "projection_error": 6.938893903907228e-17,
+        "left": 0.013671875,
+        "right": 0.004557291666666667,
+        "mean": 0.009114583333333334,
+        "positive": 40,
+        "negative": 29
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 2.0816681711721685e-17,
+        "left": 1.3326822916666667,
+        "right": 1.5546875,
+        "mean": 1.4436848958333333,
+        "positive": 96,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 1.443684896,
+          "threshold": 0,
+          "panels": [
+            1.399739583,
+            1.489583333,
+            1.514322917,
+            1.37109375
+          ],
+          "lower": [
+            1.332356771,
+            1.331705729
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -1.443684896,
+          "threshold": 0,
+          "panels": [
+            -1.399739583,
+            -1.489583333,
+            -1.514322917,
+            -1.37109375
+          ],
+          "lower": [
+            -1.553385417,
+            -1.552083333
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 1.434570312,
+          "threshold": 0,
+          "panels": [
+            1.390625,
+            1.48046875,
+            1.50390625,
+            1.36328125
+          ],
+          "lower": [
+            1.323242188,
+            1.324544271
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -1.434570312,
+          "threshold": 0,
+          "panels": [
+            -1.390625,
+            -1.48046875,
+            -1.50390625,
+            -1.36328125
+          ],
+          "lower": [
+            -1.545898438,
+            -1.545572917
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    },
+    "AC.copy.Answer": {
+      "first": {
+        "eligible": true,
+        "projection_error": 1.7694179454963432e-16,
+        "left": -0.015625,
+        "right": 0.00390625,
+        "mean": -0.005859375,
+        "positive": 34,
+        "negative": 35
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 1.6653345369377348e-16,
+        "left": 0.7903645833333334,
+        "right": 1.1393229166666667,
+        "mean": 0.96484375,
+        "positive": 95,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 0.96484375,
+          "threshold": 0,
+          "panels": [
+            0.938802083,
+            0.942708333,
+            0.985677083,
+            0.9921875
+          ],
+          "lower": [
+            0.836914062,
+            0.8359375
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -0.96484375,
+          "threshold": 0,
+          "panels": [
+            -0.938802083,
+            -0.942708333,
+            -0.985677083,
+            -0.9921875
+          ],
+          "lower": [
+            -1.085286458,
+            -1.0859375
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 0.970703125,
+          "threshold": 0,
+          "panels": [
+            0.9375,
+            0.9453125,
+            0.9921875,
+            1.0078125
+          ],
+          "lower": [
+            0.844726562,
+            0.844401042
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -0.970703125,
+          "threshold": 0,
+          "panels": [
+            -0.9375,
+            -0.9453125,
+            -0.9921875,
+            -1.0078125
+          ],
+          "lower": [
+            -1.091145833,
+            -1.090820312
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    },
+    "AC.report.Reply": {
+      "first": {
+        "eligible": true,
+        "projection_error": 6.938893903907228e-17,
+        "left": -0.018229166666666668,
+        "right": -0.00390625,
+        "mean": -0.011067708333333334,
+        "positive": 34,
+        "negative": 34
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 1.3322676295501878e-15,
+        "left": 1.19140625,
+        "right": 1.248046875,
+        "mean": 1.2197265625,
+        "positive": 96,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 1.219726562,
+          "threshold": 0,
+          "panels": [
+            1.1953125,
+            1.225260417,
+            1.256510417,
+            1.201822917
+          ],
+          "lower": [
+            1.084309896,
+            1.082356771
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -1.219726562,
+          "threshold": 0,
+          "panels": [
+            -1.1953125,
+            -1.225260417,
+            -1.256510417,
+            -1.201822917
+          ],
+          "lower": [
+            -1.345703125,
+            -1.344726562
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 1.230794271,
+          "threshold": 0,
+          "panels": [
+            1.190104167,
+            1.2265625,
+            1.29296875,
+            1.213541667
+          ],
+          "lower": [
+            1.095377604,
+            1.09375
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -1.230794271,
+          "threshold": 0,
+          "panels": [
+            -1.190104167,
+            -1.2265625,
+            -1.29296875,
+            -1.213541667
+          ],
+          "lower": [
+            -1.358723958,
+            -1.359049479
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    },
+    "AC.report.Answer": {
+      "first": {
+        "eligible": true,
+        "projection_error": 8.326672684688674e-17,
+        "left": 0.024739583333333332,
+        "right": -0.005859375,
+        "mean": 0.009440104166666666,
+        "positive": 40,
+        "negative": 34
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 3.3306690738754696e-16,
+        "left": 0.6490885416666666,
+        "right": 1.0026041666666667,
+        "mean": 0.8258463541666666,
+        "positive": 96,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 0.825846354,
+          "threshold": 0,
+          "panels": [
+            0.72265625,
+            0.865885417,
+            0.88671875,
+            0.828125
+          ],
+          "lower": [
+            0.704427083,
+            0.705078125
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -0.825846354,
+          "threshold": 0,
+          "panels": [
+            -0.72265625,
+            -0.865885417,
+            -0.88671875,
+            -0.828125
+          ],
+          "lower": [
+            -0.946614583,
+            -0.946614583
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 0.81640625,
+          "threshold": 0,
+          "panels": [
+            0.68359375,
+            0.86328125,
+            0.89453125,
+            0.82421875
+          ],
+          "lower": [
+            0.688802083,
+            0.688151042
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -0.81640625,
+          "threshold": 0,
+          "panels": [
+            -0.68359375,
+            -0.86328125,
+            -0.89453125,
+            -0.82421875
+          ],
+          "lower": [
+            -0.945963542,
+            -0.947265625
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    }
+  },
+  "held_out": {
+    "BD.copy.Reply": {
+      "first": {
+        "eligible": true,
+        "projection_error": 9.974659986866641e-18,
+        "left": -0.004557291666666667,
+        "right": -0.005859375,
+        "mean": -0.005208333333333333,
+        "positive": 36,
+        "negative": 33
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 5.551115123125783e-15,
+        "left": 1.4739583333333333,
+        "right": 2.3424479166666665,
+        "mean": 1.908203125,
+        "positive": 96,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 1.908203125,
+          "threshold": 0,
+          "panels": [
+            1.83203125,
+            1.993489583,
+            1.8359375,
+            1.971354167
+          ],
+          "lower": [
+            1.787434896,
+            1.787434896
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -1.908203125,
+          "threshold": 0,
+          "panels": [
+            -1.83203125,
+            -1.993489583,
+            -1.8359375,
+            -1.971354167
+          ],
+          "lower": [
+            -2.033528646,
+            -2.034505208
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 1.913411458,
+          "threshold": 0,
+          "panels": [
+            1.830729167,
+            2.01953125,
+            1.82421875,
+            1.979166667
+          ],
+          "lower": [
+            1.784505208,
+            1.784179688
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -1.913411458,
+          "threshold": 0,
+          "panels": [
+            -1.830729167,
+            -2.01953125,
+            -1.82421875,
+            -1.979166667
+          ],
+          "lower": [
+            -2.049153646,
+            -2.048828125
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    },
+    "BD.copy.Answer": {
+      "first": {
+        "eligible": true,
+        "projection_error": 1.214306433183765e-17,
+        "left": 0.011067708333333334,
+        "right": -0.011067708333333334,
+        "mean": 0.0,
+        "positive": 27,
+        "negative": 32
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 5.10702591327572e-15,
+        "left": 1.0006510416666667,
+        "right": 1.5677083333333333,
+        "mean": 1.2841796875,
+        "positive": 96,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 1.284179688,
+          "threshold": 0,
+          "panels": [
+            1.29296875,
+            1.321614583,
+            1.184895833,
+            1.337239583
+          ],
+          "lower": [
+            1.168945312,
+            1.169596354
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -1.284179688,
+          "threshold": 0,
+          "panels": [
+            -1.29296875,
+            -1.321614583,
+            -1.184895833,
+            -1.337239583
+          ],
+          "lower": [
+            -1.407552083,
+            -1.409505208
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 1.284179688,
+          "threshold": 0,
+          "panels": [
+            1.286458333,
+            1.329427083,
+            1.17578125,
+            1.345052083
+          ],
+          "lower": [
+            1.1640625,
+            1.165039062
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -1.284179688,
+          "threshold": 0,
+          "panels": [
+            -1.286458333,
+            -1.329427083,
+            -1.17578125,
+            -1.345052083
+          ],
+          "lower": [
+            -1.413736979,
+            -1.413085938
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    },
+    "BD.report.Reply": {
+      "first": {
+        "eligible": true,
+        "projection_error": 1.8865117801247777e-17,
+        "left": 0.010416666666666666,
+        "right": -0.011067708333333334,
+        "mean": -0.0003255208333333333,
+        "positive": 37,
+        "negative": 35
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 4.884981308350689e-15,
+        "left": 1.15234375,
+        "right": 1.919921875,
+        "mean": 1.5361328125,
+        "positive": 96,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 1.536132812,
+          "threshold": 0,
+          "panels": [
+            1.57421875,
+            1.528645833,
+            1.5,
+            1.541666667
+          ],
+          "lower": [
+            1.428059896,
+            1.428385417
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -1.536132812,
+          "threshold": 0,
+          "panels": [
+            -1.57421875,
+            -1.528645833,
+            -1.5,
+            -1.541666667
+          ],
+          "lower": [
+            -1.65234375,
+            -1.652994792
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 1.536458333,
+          "threshold": 0,
+          "panels": [
+            1.5625,
+            1.553385417,
+            1.48046875,
+            1.549479167
+          ],
+          "lower": [
+            1.421223958,
+            1.421875
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -1.536458333,
+          "threshold": 0,
+          "panels": [
+            -1.5625,
+            -1.553385417,
+            -1.48046875,
+            -1.549479167
+          ],
+          "lower": [
+            -1.658528646,
+            -1.658203125
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    },
+    "BD.report.Answer": {
+      "first": {
+        "eligible": true,
+        "projection_error": 1.474514954580286e-17,
+        "left": 0.0026041666666666665,
+        "right": -0.012369791666666666,
+        "mean": -0.0048828125,
+        "positive": 39,
+        "negative": 38
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 5.773159728050814e-15,
+        "left": 0.8704427083333334,
+        "right": 1.3977864583333333,
+        "mean": 1.1341145833333333,
+        "positive": 96,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 1.134114583,
+          "threshold": 0,
+          "panels": [
+            1.200520833,
+            1.141927083,
+            1.09375,
+            1.100260417
+          ],
+          "lower": [
+            1.0390625,
+            1.038085938
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -1.134114583,
+          "threshold": 0,
+          "panels": [
+            -1.200520833,
+            -1.141927083,
+            -1.09375,
+            -1.100260417
+          ],
+          "lower": [
+            -1.231119792,
+            -1.232421875
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 1.138997396,
+          "threshold": 0,
+          "panels": [
+            1.204427083,
+            1.166666667,
+            1.096354167,
+            1.088541667
+          ],
+          "lower": [
+            1.040690104,
+            1.041666667
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -1.138997396,
+          "threshold": 0,
+          "panels": [
+            -1.204427083,
+            -1.166666667,
+            -1.096354167,
+            -1.088541667
+          ],
+          "lower": [
+            -1.236979167,
+            -1.237955729
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    },
+    "JE.copy.Reply": {
+      "first": {
+        "eligible": true,
+        "projection_error": 1.214306433183765e-16,
+        "left": 0.0032552083333333335,
+        "right": -0.017578125,
+        "mean": -0.007161458333333333,
+        "positive": 33,
+        "negative": 38
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 2.220446049250313e-16,
+        "left": 2.8684895833333335,
+        "right": 2.9921875,
+        "mean": 2.9303385416666665,
+        "positive": 96,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 2.930338542,
+          "threshold": 0,
+          "panels": [
+            2.966145833,
+            2.776041667,
+            2.970052083,
+            3.009114583
+          ],
+          "lower": [
+            2.778971354,
+            2.779947917
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -2.930338542,
+          "threshold": 0,
+          "panels": [
+            -2.966145833,
+            -2.776041667,
+            -2.970052083,
+            -3.009114583
+          ],
+          "lower": [
+            -3.078450521,
+            -3.080403646
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 2.9375,
+          "threshold": 0,
+          "panels": [
+            2.9765625,
+            2.766927083,
+            2.9765625,
+            3.029947917
+          ],
+          "lower": [
+            2.784505208,
+            2.783528646
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -2.9375,
+          "threshold": 0,
+          "panels": [
+            -2.9765625,
+            -2.766927083,
+            -2.9765625,
+            -3.029947917
+          ],
+          "lower": [
+            -3.090169271,
+            -3.091471354
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    },
+    "JE.copy.Answer": {
+      "first": {
+        "eligible": true,
+        "projection_error": 2.480654570646834e-16,
+        "left": -0.019205729166666668,
+        "right": 0.017578125,
+        "mean": -0.0008138020833333334,
+        "positive": 38,
+        "negative": 38
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 1.6653345369377348e-16,
+        "left": 1.984375,
+        "right": 1.7109375,
+        "mean": 1.84765625,
+        "positive": 96,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 1.84765625,
+          "threshold": 0,
+          "panels": [
+            1.86328125,
+            1.834635417,
+            1.803385417,
+            1.889322917
+          ],
+          "lower": [
+            1.680013021,
+            1.68359375
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -1.84765625,
+          "threshold": 0,
+          "panels": [
+            -1.86328125,
+            -1.834635417,
+            -1.803385417,
+            -1.889322917
+          ],
+          "lower": [
+            -2.027018229,
+            -2.026367188
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 1.848470052,
+          "threshold": 0,
+          "panels": [
+            1.879557292,
+            1.826822917,
+            1.82421875,
+            1.86328125
+          ],
+          "lower": [
+            1.678222656,
+            1.67985026
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -1.848470052,
+          "threshold": 0,
+          "panels": [
+            -1.879557292,
+            -1.826822917,
+            -1.82421875,
+            -1.86328125
+          ],
+          "lower": [
+            -2.03125,
+            -2.029459635
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    },
+    "JE.report.Reply": {
+      "first": {
+        "eligible": true,
+        "projection_error": 3.469446951953614e-16,
+        "left": 0.0032552083333333335,
+        "right": 0.005208333333333333,
+        "mean": 0.004231770833333333,
+        "positive": 38,
+        "negative": 36
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 2.7755575615628914e-16,
+        "left": 2.3997395833333335,
+        "right": 2.57421875,
+        "mean": 2.4869791666666665,
+        "positive": 96,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 2.486979167,
+          "threshold": 0,
+          "panels": [
+            2.4453125,
+            2.48828125,
+            2.61328125,
+            2.401041667
+          ],
+          "lower": [
+            2.342773438,
+            2.343098958
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -2.486979167,
+          "threshold": 0,
+          "panels": [
+            -2.4453125,
+            -2.48828125,
+            -2.61328125,
+            -2.401041667
+          ],
+          "lower": [
+            -2.631835938,
+            -2.632161458
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 2.482747396,
+          "threshold": 0,
+          "panels": [
+            2.446614583,
+            2.489583333,
+            2.618489583,
+            2.376302083
+          ],
+          "lower": [
+            2.335286458,
+            2.336914062
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -2.482747396,
+          "threshold": 0,
+          "panels": [
+            -2.446614583,
+            -2.489583333,
+            -2.618489583,
+            -2.376302083
+          ],
+          "lower": [
+            -2.631510417,
+            -2.630533854
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    },
+    "JE.report.Answer": {
+      "first": {
+        "eligible": true,
+        "projection_error": 1.5265566588595902e-16,
+        "left": 0.009114583333333334,
+        "right": -0.012369791666666666,
+        "mean": -0.0016276041666666667,
+        "positive": 33,
+        "negative": 34
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 1.942890293094024e-16,
+        "left": 1.4049479166666667,
+        "right": 1.3235677083333333,
+        "mean": 1.3642578125,
+        "positive": 96,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 1.364257812,
+          "threshold": 0,
+          "panels": [
+            1.3359375,
+            1.272135417,
+            1.569010417,
+            1.279947917
+          ],
+          "lower": [
+            1.209960938,
+            1.209960938
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -1.364257812,
+          "threshold": 0,
+          "panels": [
+            -1.3359375,
+            -1.272135417,
+            -1.569010417,
+            -1.279947917
+          ],
+          "lower": [
+            -1.526041667,
+            -1.526692708
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 1.365885417,
+          "threshold": 0,
+          "panels": [
+            1.337239583,
+            1.278645833,
+            1.567708333,
+            1.279947917
+          ],
+          "lower": [
+            1.203450521,
+            1.202799479
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -1.365885417,
+          "threshold": 0,
+          "panels": [
+            -1.337239583,
+            -1.278645833,
+            -1.567708333,
+            -1.279947917
+          ],
+          "lower": [
+            -1.534179688,
+            -1.534505208
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    },
+    "AC.copy.Reply": {
+      "first": {
+        "eligible": true,
+        "projection_error": 6.938893903907228e-17,
+        "left": -0.013020833333333334,
+        "right": -0.009765625,
+        "mean": -0.011393229166666666,
+        "positive": 30,
+        "negative": 40
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 1.1102230246251565e-16,
+        "left": 1.2669270833333333,
+        "right": 1.6321614583333333,
+        "mean": 1.4495442708333333,
+        "positive": 96,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 1.449544271,
+          "threshold": 0,
+          "panels": [
+            1.4296875,
+            1.473958333,
+            1.485677083,
+            1.408854167
+          ],
+          "lower": [
+            1.323242188,
+            1.322591146
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -1.449544271,
+          "threshold": 0,
+          "panels": [
+            -1.4296875,
+            -1.473958333,
+            -1.485677083,
+            -1.408854167
+          ],
+          "lower": [
+            -1.569335938,
+            -1.567708333
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 1.4609375,
+          "threshold": 0,
+          "panels": [
+            1.43359375,
+            1.5,
+            1.4921875,
+            1.41796875
+          ],
+          "lower": [
+            1.340494792,
+            1.33984375
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -1.4609375,
+          "threshold": 0,
+          "panels": [
+            -1.43359375,
+            -1.5,
+            -1.4921875,
+            -1.41796875
+          ],
+          "lower": [
+            -1.578125,
+            -1.576497396
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    },
+    "AC.copy.Answer": {
+      "first": {
+        "eligible": true,
+        "projection_error": 1.691355389077387e-16,
+        "left": 0.006510416666666667,
+        "right": 0.0078125,
+        "mean": 0.007161458333333333,
+        "positive": 40,
+        "negative": 35
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 7.216449660063518e-16,
+        "left": 0.7727864583333334,
+        "right": 1.2272135416666667,
+        "mean": 1.0,
+        "positive": 96,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 1.0,
+          "threshold": 0,
+          "panels": [
+            1.006510417,
+            0.955729167,
+            1.06640625,
+            0.971354167
+          ],
+          "lower": [
+            0.891927083,
+            0.890950521
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -1.0,
+          "threshold": 0,
+          "panels": [
+            -1.006510417,
+            -0.955729167,
+            -1.06640625,
+            -0.971354167
+          ],
+          "lower": [
+            -1.102213542,
+            -1.101888021
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 0.992838542,
+          "threshold": 0,
+          "panels": [
+            0.989583333,
+            0.989583333,
+            1.028645833,
+            0.963541667
+          ],
+          "lower": [
+            0.879557292,
+            0.878255208
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -0.992838542,
+          "threshold": 0,
+          "panels": [
+            -0.989583333,
+            -0.989583333,
+            -1.028645833,
+            -0.963541667
+          ],
+          "lower": [
+            -1.099283854,
+            -1.098632812
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    },
+    "AC.report.Reply": {
+      "first": {
+        "eligible": true,
+        "projection_error": 1.457167719820518e-16,
+        "left": -0.012369791666666666,
+        "right": -0.0026041666666666665,
+        "mean": -0.007486979166666667,
+        "positive": 32,
+        "negative": 34
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 5.117434254131581e-17,
+        "left": 1.2252604166666667,
+        "right": 1.2779947916666667,
+        "mean": 1.2516276041666667,
+        "positive": 96,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 1.251627604,
+          "threshold": 0,
+          "panels": [
+            1.263020833,
+            1.291666667,
+            1.268229167,
+            1.18359375
+          ],
+          "lower": [
+            1.13671875,
+            1.138997396
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -1.251627604,
+          "threshold": 0,
+          "panels": [
+            -1.263020833,
+            -1.291666667,
+            -1.268229167,
+            -1.18359375
+          ],
+          "lower": [
+            -1.359700521,
+            -1.362630208
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 1.259114583,
+          "threshold": 0,
+          "panels": [
+            1.286458333,
+            1.282552083,
+            1.279947917,
+            1.1875
+          ],
+          "lower": [
+            1.139322917,
+            1.140950521
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -1.259114583,
+          "threshold": 0,
+          "panels": [
+            -1.286458333,
+            -1.282552083,
+            -1.279947917,
+            -1.1875
+          ],
+          "lower": [
+            -1.375651042,
+            -1.376953125
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    },
+    "AC.report.Answer": {
+      "first": {
+        "eligible": true,
+        "projection_error": 2.0816681711721685e-16,
+        "left": -0.005208333333333333,
+        "right": 0.0013020833333333333,
+        "mean": -0.001953125,
+        "positive": 34,
+        "negative": 36
+      },
+      "last": {
+        "eligible": true,
+        "projection_error": 2.220446049250313e-16,
+        "left": 0.7141927083333334,
+        "right": 0.9986979166666666,
+        "mean": 0.8564453125,
+        "positive": 96,
+        "negative": 0
+      },
+      "tests": {
+        "last.pos": {
+          "mean": 0.856445312,
+          "threshold": 0,
+          "panels": [
+            0.822916667,
+            0.7578125,
+            0.916666667,
+            0.928385417
+          ],
+          "lower": [
+            0.743489583,
+            0.743815104
+          ],
+          "pass": true
+        },
+        "last.neg": {
+          "mean": -0.856445312,
+          "threshold": 0,
+          "panels": [
+            -0.822916667,
+            -0.7578125,
+            -0.916666667,
+            -0.928385417
+          ],
+          "lower": [
+            -0.963216146,
+            -0.962565104
+          ],
+          "pass": false
+        },
+        "cue.pos": {
+          "mean": 0.858398438,
+          "threshold": 0,
+          "panels": [
+            0.811197917,
+            0.748697917,
+            0.924479167,
+            0.94921875
+          ],
+          "lower": [
+            0.733398438,
+            0.733072917
+          ],
+          "pass": true
+        },
+        "cue.neg": {
+          "mean": -0.858398438,
+          "threshold": 0,
+          "panels": [
+            -0.811197917,
+            -0.748697917,
+            -0.924479167,
+            -0.94921875
+          ],
+          "lower": [
+            -0.975911458,
+            -0.975260417
+          ],
+          "pass": false
+        }
+      },
+      "pass": true
+    }
+  }
+}

@@ -2,6 +2,99 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Scalar interchange and recipient context
+
+[Studies 407–409](experiments/cale/PIVOT_ARROW.md) use 288 new stem pairs per study. Study 407 interchanges a scalar before the projection and tests fixed doses. Study 408 replicates it and separates the two inputs to the gated norm. Study 409 uses the original scan, selecting the edge to the final token in head 5. The supplementary contrast on recipient context uses 408 for discovery and 409 for confirmation. Its family is separate from the three original protocols.
+
+Run in `labs/circuit_library` with the CPU environment and Node.js. The per-study report tests rerun the bootstrap. The additional audit reconstructs both ordered margins and exact tails from the raw letter scores. Tensor unit tests require PyTorch and can run in the GPU environment.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+for name in arrow inlet deposit context_gap; do
+  stem=$(printf '%s' "$name" | tr '_' '-')
+  python -m "experiments.cale.pivot_${name}" > "$OUT/pivot-$stem-inputs.json"
+  python -m "experiments.cale.pivot_${name}_report" > "$OUT/pivot-$stem.json"
+  for suffix in -inputs.json .json; do
+    cmp "$OUT/pivot-$stem$suffix" "experiments/cale/pivot-$stem$suffix"
+  done
+done
+python -m experiments.cale.pivot_arrow_view > "$OUT/pivot-arrow.html"
+cmp "$OUT/pivot-arrow.html" experiments/cale/pivot-arrow.html
+node tests/test_cale_pivot_arrow_view.cjs
+python -m pytest -q tests/test_cale_pivot_arrow*.py tests/test_cale_pivot_inlet*.py tests/test_cale_pivot_deposit*.py tests/test_cale_pivot_context_gap*.py
+```
+
+For a fresh GPU replay use the [same packed trunk and original checkpoint](#head-selection-and-fresh-six-item-lists), with absolute paths for `PACKED` and `SOURCE`. Use the same PyTorch reference implementations of the gated delta rule and causal convolution. Each worker requires one visible CUDA device. A different native kernel or model revision can change the exact scores. The original parameter files stay unchanged.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+umask 077
+OUT=$(mktemp -d)
+cp -R experiments/cale/pivot-406 "$OUT/"
+cp experiments/cale/pivot-ledger.json experiments/cale/pivot-lattice.json experiments/cale/pivot-ruler.json "$OUT/"
+for name in arrow inlet deposit context-gap; do
+  cp "experiments/cale/pivot-$name-inputs.json" "$OUT/"
+done
+python - "$OUT" "$PACKED" "$SOURCE" <<'PY'
+import json, subprocess, sys
+from pathlib import Path
+from importlib import import_module
+root, packed, source = map(Path, sys.argv[1:])
+for i, name in enumerate(("arrow","inlet","deposit"),407):
+    ident = "experiments.cale.pivot_" + name
+    dest = root / f"pivot-{i}"
+    dest.mkdir()
+    folder = root / f'private-{i}'
+    folder.mkdir(mode=0o700)
+    for j in range(3):
+        code = """
+import importlib, sys, torch
+from pathlib import Path
+module = importlib.import_module(sys.argv[1])
+module.p.ROOT = Path(sys.argv[2])
+module.g.port.p.ROOT = module.p.ROOT
+torch.set_num_threads(2)
+module.run(*map(Path,sys.argv[3:7]),int(sys.argv[7]))
+"""
+        subprocess.run([sys.executable,"-c",code,ident+"_gpu",root,dest,packed,source,folder,str(j)],check=True)
+    out = root / f"pivot-{name}.json"
+    report = import_module(ident+"_report").main(root)
+    with out.open("x") as fp:
+        print(json.dumps(report, indent=2, allow_nan=False), file=fp)
+    if out.read_bytes() != (Path("experiments/cale")/out.name).read_bytes():
+        raise RuntimeError(name + " report changed")
+    print(name, "published match")
+extra = import_module("experiments.cale.pivot_context_gap_report").main(root)
+expected = Path("experiments/cale/pivot-context-gap.json").read_bytes()
+if (json.dumps(extra, indent=2, allow_nan=False)+"\n").encode() != expected:
+    raise RuntimeError("paired test changed")
+PY
+```
+
+To verify the token roles using the packed tokenizer, run this from the same directory. The three batch digests must match the saved study before decoding. Positions 58 and 61 should both have ID 198.
+
+```sh
+python - "$PACKED" <<'PY'
+from pathlib import Path
+from experiments.cale import lab_plan, pivot_deposit as p, pivot_ruler_gpu as g, preflight
+import json, sys
+tok=preflight.check_tokenizer(Path(sys.argv[1]))
+seqs=[]
+for j in range(3):
+    seq=g.encode(tok,j,p.pairs())
+    assert lab_plan.digest(seq)==json.loads((p.ROOT/f'pivot-409/deposit-{j}.json').read_text())["tokens"]
+    seqs.extend(x for batch in seq for x in batch)
+assert len(seqs)==4608
+print(len(seqs), 'verified input hashes')
+for i in range(55,64):
+    ids=sorted(set(x[i] for x in seqs))
+    print(i,ids,[tok.decode([t]) for t in ids])
+PY
+```
+
 ## Graded lengths and learned weights
 
 [Studies 403–406](experiments/cale/PIVOT_HINGE.md) use separate new sets of prompts. The first tests half-difference magnitudes and matched rotations. The second edits the learned readout using the two frozen axes in the first report. Study 405 predicts B versus D by subtracting those unit axes. Study 406 compares three realized controls after rounding, using the same parameter ablation with output-matched rotations. No stems are reused. Use the CPU environment and Node.js in `labs/circuit_library`. All four CPU replays include the bootstrap. The complete 403 report must match before advancing to 404.

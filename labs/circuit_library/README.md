@@ -1,5 +1,9 @@
 # Circuit library · Qwen4
 
+[Studies 407–409](experiments/cale/PIVOT_ARROW.md) · [Explore the interventions](experiments/cale/pivot-arrow.html) · [Reproduce](REPRODUCE.md#scalar-interchange-and-recipient-context)
+
+On two fresh sets of lists, moving one predicted component of layer 38 head 5 reproduced 97.9–102.8% of the mean B–D score change from swapping the entire head. The tests did not establish equivalence within ±0.05 logits or a change in strict correctness. With the gate fixed, the value at position 61 contributed in all eight B–D conditions. No single position met the retention criterion. A separate held-out test across all three letter pairs and four wordings showed that the effect of the head signal depended on the recipient context.
+
 [Studies 403–406](experiments/cale/PIVOT_HINGE.md) · [Explore the scores](experiments/cale/pivot-hinge.html) · [Reproduce](REPRODUCE.md#graded-lengths-and-learned-weights)
 
 We predicted a B–D direction from the J–B and J–D signals in layer 38 head 5. On fresh lists, ablating this component in the learned projection reduced the score lost on a head swap from 1.925–2.997 to −0.049–0.046 logits. All eight B–D comparisons passed the relative retention and specificity tests with matched output rotations in study 406. None established equivalence within ±0.05 logits. The earlier fixed-weight controls failed to match the actual output changes. Even deleting the head’s entire projection left all 768 B and D answers correct before a swap.
