@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>58·82번의 변화는 무엇을 따를까 · Cale 469–472</title>
+<style>
+:root{--ink:#172f35;--soft:#546b70;--bg:#f5f5f0;--line:#d2ddd8;--teal:#006857;--blue:#2168a9;--rust:#ad4322}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1010px;margin:auto;padding:34px 24px 80px}
+h1{font-size:clamp(27px,4vw,42px);letter-spacing:-.045em;margin:15px 0 8px;line-height:1.25}
+h2{font-size:21px;line-height:1.3;letter-spacing:-.025em;margin:0 0 10px}
+p{margin:6px 0;color:var(--soft)}
+header>div,small{font-size:12px;color:var(--teal);letter-spacing:.09em;font-weight:800}
+section{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:17px;padding:24px}
+.catch{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:22px 0 4px}
+label,.muted,footer,.hint{font-size:14px;color:var(--soft)}
+select{display:block;background:white;padding:10px 9px;margin:4px 0 0;border:1px solid #a6b9b4;color:var(--ink);border-radius:8px;font-size:15px;width:100%;font-family:inherit}
+.flex{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+label{min-width:0}
+#pos{min-width:126px}
+#bars{margin:19px 0 12px}
+.bar{display:grid;grid-template-columns:156px minmax(60px,1fr) 78px 95px;align-items:center;gap:13px;padding:4px 0;font-size:14px}
+.track{position:relative;height:23px;background:#f3f6f5;border-radius:3px}
+.track:after{content:"";position:absolute;left:50%;background:#587172;top:-1px;bottom:-1px;width:1px}
+.track i{position:absolute;height:100%;border-radius:3px}
+.bar b,.bar span:last-child{text-align:right}
+.bar span:last-child{font-size:13px}
+.seal{color:var(--teal);font-weight:750}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:15px 0}
+.cards div{background:#f6faf9;padding:12px 14px;font-size:14px}
+.cards b{font-weight:650;font-size:25px;display:block;letter-spacing:-.02em}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+button{padding:8px 13px;border:1px solid #a2b7af;border-radius:8px;background:white;font-family:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:white}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid #e59934}
+table{margin:16px 0;width:100%;border-collapse:collapse;font-size:15px}
+th,td{font-weight:450;text-align:right;padding:9px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;background:#f4f7f6;color:var(--soft)}
+th:first-child,td:first-child{text-align:left}
+hr{border:none;border-top:1px solid var(--line);margin:24px 0}
+.note{color:var(--ink);background:#f1f6f4;padding:13px 15px;border-radius:8px;font-size:15px}
+footer{margin:20px 5px}
+a{color:var(--teal)}
+@media(max-width:650px){main{padding:22px 12px 40px}section{padding:16px}body{font-size:15px}.catch{grid-template-columns:1fr 1fr;gap:9px}.catch label:first-child{grid-column:1/-1}.bar{grid-template-columns:98px 1fr 53px;gap:8px;font-size:13px;padding-top:7px}.bar span:last-child{grid-column:1/4;text-align:left;font-size:12px;margin-top:-6px}.cards div{padding:10px 6px;font-size:12px}.cards b{font-size:18px}.hint{font-size:13px}td,th{padding:8px 3px;font-size:13px}button{padding:7px 9px}h2{font-size:19px}}
+
+.matrix{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;gap:8px;text-align:center;align-items:stretch;margin:22px 0 12px}
+.matrix div{padding:12px 5px;display:flex;flex-direction:column;justify-content:center;border-radius:10px}
+.matrix strong{font-size:29px;display:block;letter-spacing:-.02em}
+.matrix .label{font-size:14px;color:var(--soft);background:#f5f7f7}
+.matrix small{font-size:12px;letter-spacing:0;font-weight:500;color:inherit}
+.pos{color:#005d50;background:#def1ea}
+.neg{color:#92351f;background:#f9e7e0}
+.flat{color:var(--soft);background:#f1f4f4}
+.legend{display:flex;flex-wrap:wrap;gap:12px;color:var(--soft);font-size:13px}
+.legend b{padding:3px 10px;border-radius:8px}
+.nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0}
+.nav label{flex:1 1 130px}
+#bars .bar{grid-template-columns:152px 1fr 78px}
+#bars b{text-align:right}
+#bars .track{font-size:0}
+.cards b{font-variant-numeric:tabular-nums}
+#status{margin-top:12px}
+@media(max-width:650px){.matrix{grid-template-columns:76px 1fr 1fr;gap:4px}.matrix .label{font-size:12px}.matrix strong{font-size:20px}.matrix small{font-size:11px}.matrix div{padding:8px 2px}.matrix .label:first-child{font-size:11px}#bars .bar{grid-template-columns:104px minmax(40px,1fr) 58px}.cards b{font-size:17px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div>CALE　 /　 QWEN4　 /　 469–472</div>
+<h1>신호의 방향은 어디서 바뀔까?</h1>
+<p>C로 끝나는 같은 글자 목록에서 처음 글자와 끝 글자를 각각 물었습니다. 39층의 58·82번 채널에서 생긴 변화량을 두 질문 사이에 옮겼습니다.</p>
+</header>
+<div class="nav">
+<label>확인 문항<select id="group"><option value="primary">독립 집단 1</option><option value="repeat">독립 집단 2</option><option value="BD">B·D 동시 포함</option></select></label>
+<label>38층 변위<select id="dose"><option value="pulse">A 방향 +36</option><option value="reverse">반대 방향 −36</option><option value="core">같은 질문의 A·C 차이</option><option value="cross">다른 질문의 A·C 차이</option></select></label>
+<label>측정할 값<select id="metric"><option value="S">C 편집 민감도</option><option value="C">원래 C 점수</option><option value="CA">원래 C − A</option><option value="margin">정답 여유</option><option value="win">정답률</option></select></label>
+</div>
+<section>
+<small>01　/　같은 변화량, 다른 질문</small>
+<h2>변화량을 가져온 질문과 받은 질문</h2>
+<p id="help"></p>
+<div id="matrix" class="matrix" aria-live="polite"></div>
+<div class="legend"><b class="pos">양수</b><b class="neg">음수</b><span>네 표현에서 대조군을 모두 넘었을 때만 색을 표시합니다.</span></div>
+<div class="cards"><div>제공한 질문 효과<b id="donor"></b></div><div>받은 질문 효과<b id="host"></b></div><div>대각선 차이<b id="gap"></b></div></div>
+<p class="note" id="status"></p>
+<p class="hint">준 쪽은 두 열의 차이, 받은 쪽은 두 행의 차이를 각각 평균했습니다. 합은 왼쪽 위에서 오른쪽 아래를 뺀 값입니다. 교차 조건에서는 두 곱의 변화량만 옮깁니다.</p>
+</section>
+<section>
+<small>02　/　점수가 만들어지는 경로</small>
+<h2>하향 투영에서 최종 출력까지</h2>
+<div class="nav">
+<label>받는 질문<select id="cue"><option value="first">처음</option><option value="last">끝</option></select></label>
+<label>넣은 곱<select id="part"><option value="pair">58과 82</option><option value="58">58만</option><option value="82">82만</option><option value="foreign">다른 질문의 58과 82</option></select></label>
+<label>투영 방향<select id="row"><option value="S">C 편집 방향</option><option value="C">원래 C 방향</option></select></label>
+</div>
+<div id="bars"></div>
+<p class="hint">첫 두 줄은 혼합기 전 방향의 진단값입니다. 고정 혼합은 원래 정규화 배율과 혼합 게이트를 사용합니다. 실제 혼합은 두 값을 다시 계산합니다. 마지막 줄은 모델의 원래 정밀도로 읽은 결과입니다.</p>
+<p class="note" id="info"></p>
+</section>
+<section>
+<small>03　/　+36에서 두 입력을 따로 바꾼 사후 계산</small>
+<h2>곱하기 전에는 무엇이 방향을 결정할까?</h2>
+<label>채널<select id="operand"><option value="82">82번</option><option value="58">58번</option></select></label>
+<p>같은 목록에서 SiLU와 상향 투영의 시작값 두 개를 고정한 뒤 더할 변화량을 바꿨습니다. 각 칸은 곱이 얼마나 달라졌는지 나타냅니다.</p>
+<div class="matrix" id="products"></div>
+<p id="baseline" class="note"></p>
+<p class="hint">위의 집단 선택만 적용됩니다. 이 표는 저장한 값으로 다시 계산한 평균입니다. 첫 표의 색은 대조 검정 결과를 뜻하고 이 표는 평균의 부호만 표시합니다. 이 조합을 모델에 직접 넣어 최종 정답을 측정하지는 않았습니다.</p>
+</section>
+<section>
+<small>04　/　원래 출력 행</small>
+<h2>실제로 정답이 바뀌었나?</h2>
+<p>위에서 선택한 받는 질문에서 전체 어휘의 단독 1위를 셌습니다. 각 행은 서로 다른 상태에서 출발합니다.</p>
+<table><thead><tr><th>비교</th><th>전</th><th>후</th><th>잃음</th><th>복구</th><th>동점</th></tr></thead><tbody id="wins"></tbody></table>
+<p class="hint">삽입은 원래 상태에 두 곱만 넣습니다. 전체 곱에서 두 곱만 원래대로 돌려놓은 상태와 전체 곱을 비교한 행은 ‘다시 추가’입니다. 전체 복원 시험에서는 38층도 전부 재계산하고 39층 두 곱만 되돌립니다.</p>
+<p id="scope" class="note"></p>
+</section>
+<footer>각 집단에는 서로 다른 배경 96개가 있습니다. 표현 4개를 합친 384회는 같은 배경의 반복입니다. <a href="PIVOT_BEECH.md">판정 근거</a> · <a href="pivot-beech.json">계산 내역</a></footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const get=id=>document.getElementById(id), data=JSON.parse(get("data").textContent);
+const text=(id,s)=>{get(id).textContent=s};
+const fmt=x=>x.toFixed(3).replace("-0.000","0.000").replace("-","−");
+function render(){
+ const [group,dose,metric,cue,part,row]=["group","dose","metric","cue","part","row"].map(k=>get(k).value);
+ const prefix=group+"."+dose+".", host=prefix+cue;
+ const info={S:"C 출력 행 편집에 따른 점수 하락량의 변화",C:"편집 전 C 점수의 변화",CA:"편집 전 C와 A의 점수 차이 변화",margin:"정답과 가장 강한 경쟁자의 점수 차이 변화",win:"단독 정답률의 변화"};
+ const f=x=>metric==="win"?(100*x).toFixed(2)+"%p":fmt(x);
+ text("help",info[metric]+"를 표시합니다. 괄호는 배경 96개를 다시 뽑아 계산한 95% 구간입니다.");
+ let html='<div class="label">받는 질문 ↓</div><div class="label">처음에서 가져옴</div><div class="label">끝에서 가져옴</div>';
+ for(const target of ["first","last"]){
+  const key=prefix+target;
+  html+='<div class="label">'+(target==="first"?"처음 질문":"끝 질문")+'</div>';
+  for(const origin of ["first","last"]){
+   const k=origin===target?"pair":"foreign";
+   const [v,l,h]=data.intervals[key][k+"."+metric],b=data.passed[key][k][metric];
+   html+='<div class="'+(b.pos?"pos":b.neg?"neg":"flat")+'"><strong>'+f(v)+'</strong><small>('+f(l)+', '+f(h)+')</small></div>';
+  }
+ }
+ get("matrix").innerHTML=html;
+ const parts=data.intervals[prefix+"split"];
+ const donor=parts["donor."+metric][0],background=parts["host."+metric][0];
+ text("donor",f(donor));text("host",f(background));text("gap",f(donor+background));
+ const gate=["first","last"].map(z=>data.totals[prefix+z].gate);
+ const check=data.passed[prefix+"split"].donor_over_host[metric];
+ text("status","교차 비교 조건을 충족한 표현은 처음 "+gate[0]+"/4, 끝 "+gate[1]+"/4입니다. "+(check.pos||check.neg?"준 쪽의 차이가 받은 쪽의 차이보다 크다는 검정을 통과했습니다.":"준 쪽의 차이가 더 크다는 판정은 보류합니다."));
+ const labels=["열의 선형 예측","하향 투영 직후","고정 혼합","실제 혼합","최종 읽기"];
+ const vals=["ideal.","down.","frozen.","mixed.",""].map(z=>data.intervals[host][part+"."+z+row][0]);
+ const peak=Math.max(.0001,...vals.map(Math.abs));
+ get("bars").innerHTML=vals.map((v,j)=>{
+   const pct=50*Math.abs(v)/peak;
+   return '<div class="bar"><span>'+labels[j]+'</span><div class="track"><i style="left:'+(v<0?50-pct:50)+'%;width:'+pct+'%;background:var(--'+(v<0?"rust":"teal")+')"></i></div><b>'+fmt(v)+'</b></div>';
+ }).join("");
+ const origin=part==="foreign"?(cue==="first"?"last":"first"):cue, donorKey=prefix+origin;
+ text("info","준 질문에서 38층 변위 평균은 "+fmt(data.totals[donorKey].steps)+"입니다. 39층 곱 변화의 평균은 58번 "+fmt(data.intervals[donorKey]["58.product"][0])+", 82번 "+fmt(data.intervals[donorKey]["82.product"][0])+"입니다.");
+ const op=get("operand").value, q=data.intervals[group+".operands"];
+ let products='<div class="label">시작값 ↓</div><div class="label">처음 변화량</div><div class="label">끝 변화량</div>';
+ for(const a of ["f","l"]){
+  products+='<div class="label">'+(a==="f"?"처음 질문":"끝 질문")+'</div>';
+  for(const b of ["f","l"]){
+    const [v,l,h]=q[a+b+"."+op];
+    products+='<div class="'+(v>0?"pos":"neg")+'"><strong>'+fmt(v)+'</strong><small>('+fmt(l)+', '+fmt(h)+')</small></div>';
+  }
+ }
+ get("products").innerHTML=products;
+ text("baseline","SiLU와 상향 투영의 시작값은 처음 질문에서 평균 ("+fmt(q["first.act."+op][0])+", "+fmt(q["first.up."+op][0])+"), 끝 질문에서 ("+fmt(q["last.act."+op][0])+", "+fmt(q["last.up."+op][0])+")입니다.");
+ const points=data.totals[host].points,names={pair:"삽입",foreign:"교차 삽입",remove:"다시 추가",repair:"전체 복원 시험"};
+ get("wins").innerHTML=Object.keys(names).filter(k=>points[k]).map(k=>{
+  const t=points[k];
+  return "<tr><td>"+names[k]+"</td>"+["before","after","lost","gained","ties"].map(v=>"<td>"+t[v]+"</td>").join("")+"</tr>";
+ }).join("");
+ text("scope",points.repair?"전체 복원 시험은 +36 조건에서만 측정했습니다.":"전체 복원 시험을 보려면 변위를 A 방향 +36으로 바꾸세요.");
+}
+for(const id of ["group","dose","metric","cue","part","row","operand"])get(id).addEventListener("change",render);
+render();
+</script>
+</body>
+</html>

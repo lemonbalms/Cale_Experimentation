@@ -2,6 +2,84 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Matched changes across question cues
+
+[Studies 469–472](experiments/cale/PIVOT_BEECH.md) fix channels 58 and 82 before generating any of the three disjoint 96-stem panels. Insert or restore their products, then transplant their change between first- and last-letter questions on the same list. Also transfer the signed input dose from one question to the other. Confirm both standard panels independently, and report the panel with both B and D separately.
+
+### What the public copy includes
+
+This extension publishes the method, aggregate findings, synthetic input manifest and tests. The three worker files and their derived JSON and browser output stay local. An independent full replay requires the verified model and the frozen calibration from 453. With only Python 3.12, NumPy and pytest, run the manifest, pair and synthetic comparison tests from `labs/circuit_library`.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_beech.py tests/test_cale_pivot_beech_effects.py
+```
+
+### Full Qwen4 rerun
+
+Prepare the private calibration as in study 453. Point PRIVATE to the folder holding the three files and PACKED and SOURCE to the verified checkpoints. The three jobs are independent and can also run sequentially. The example assumes the three intended GPUs are visible at indices 0 through 2.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-469" "$OUT/private"
+for f in component.safetensors intervention.safetensors calibration.json; do
+  cp "$PRIVATE/$f" "$OUT/private"
+done
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_beech_gpu "$OUT/pivot-469" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-beech.json"
+test ! -e "$dest/pivot-beech.html"
+mkdir -p "$dest/pivot-469"
+for j in 0 1 2; do
+  file="pivot-469/beech-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_beech_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-beech.json"
+python -m experiments.cale.pivot_beech_view > "$dest/pivot-beech.html"
+python -m pytest -q tests/test_cale_pivot_beech*.py
+node tests/test_cale_pivot_beech_view.cjs
+python - "$PACKED" <<'PY'
+import json,sys
+from pathlib import Path
+from experiments.cale import preflight,lab_plan,pivot_beech as p
+t=preflight.check_tokenizer(Path(sys.argv[1]))
+encode=p.old.old.old.fit.r.arrow.ruler.phrase.anchor.prev.prev.prev.p.task.encode
+tasks=tuple((p.old.old.old.fit.r.arrow.ruler.phrase.anchor.TASKS[0][0].replace("copy",v).replace("Reply",r),("first","last")) for v,r,c in p.FRAMES[::2])
+all_hashes=[]
+for b in range(1):
+    rows=p.pairs()
+    digests=[]
+    for j in range(3):
+        sets=[]
+        for group in range(3):
+            batch=[encode(t,w,tasks) for pair in rows[96*group+j:96*(group+1):3] for w in pair]
+            assert len(batch)==64 and all(len(item)==8 for item in batch)
+            for a,word in zip(batch,(w for pair in rows[96*group+j:96*(group+1):3] for w in pair),strict=True):
+                assert all(len(q)==64 and q[40:56:3]==[ord(x)-33 for x in word] for q in a)
+            sets.extend([list(x)for x in zip(*batch,strict=True)])
+        digests.append(lab_plan.digest(sets))
+    all_hashes.append(digests)
+    print("block",b,digests)
+assert len(set(h for z in all_hashes for h in z))==3
+assert all_hashes[0]==json.loads((p.ROOT/"pivot-beech.json").read_bytes())["tokens"]
+PY
+```
+
+The reader checks all 45,888 paired sign tests against archived logits locally. The score vectors store four letter scores, the first letter score, IDs and scores of the two leading non-C items and three edited C scores. Keep all raw measurements and the generated JSON and HTML on the local host. A positive value for S means greater sensitivity to the frozen C edit. The original decoder metrics use the unmodified C logit. Results of the full propagation repair use a different background from isolated insertion.
+
 ## Product channels and paired transpositions
 
 [Studies 465–468](experiments/cale/PIVOT_JUNIPER.md) use independent selection and confirmation groups with 96 stems each. The third panel exchanges the last two letters of the same 96 confirmation C lists. The discovery step takes only the first eight frames of each worker. The nine candidate sets must match the selection digest in every confirmation frame.
