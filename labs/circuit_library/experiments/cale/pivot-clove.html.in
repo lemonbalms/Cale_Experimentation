@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>36층과 38층의 역할 · Cale 557–560</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#1a3037;font:16px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1050px;margin:auto;padding:32px 26px 68px}
+header{border-top:4px solid #15353b;padding-top:14px}
+small,.note{color:#506268;font-size:14px}header small{letter-spacing:.05em;font-weight:650}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4.7vw,40px);letter-spacing:-.05em;line-height:1.25;margin:15px 0 10px}h2{font-size:21px;margin-bottom:8px;letter-spacing:-.03em}
+section{margin-top:25px;padding:20px 22px;border-radius:14px;background:#fff;border:1px solid #d9dfdb}
+form{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+label{font-size:14px;font-weight:680;min-width:0}select{display:block;background:white;border:1px solid #95a5a6;border-radius:8px;padding:10px 8px;color:inherit;font:inherit;width:100%;margin-top:4px;min-height:44px}
+select:focus-visible,summary:focus-visible{outline:3px solid #176884;outline-offset:3px}
+.wide{grid-column:1/-1}#status{margin:13px 0 0;padding-left:11px;border-left:3px solid #127065}
+.chart{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin:15px 0 6px}.card{background:#f0f4f2;padding:13px;border-radius:9px}.card strong{display:block;font-size:26px;font-weight:650}
+.neg{color:#9e4619}.pos{color:#006758}.neg .bar{background:#bd5624}.pos .bar{background:#168375}
+.line{display:grid;grid-template-columns:155px minmax(40px,1fr) 87px 100px;align-items:center;gap:10px;margin-top:10px}
+.track{position:relative;background:#f0f4f3;height:16px;border-radius:3px}.track:after{content:"";position:absolute;left:50%;height:100%;width:1px;background:#536469}
+.bar{position:absolute;top:2px;bottom:2px;border-radius:2px}b{text-align:right}em{font-style:normal;text-align:right;font-size:13px}
+p.note{margin:10px 0 2px}summary{cursor:pointer;font-weight:bold;padding:10px 0}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}th,td{text-align:right;padding:9px 4px;border-bottom:1px solid #e0e5e3}th:first-child,td:first-child{text-align:left}thead{background:#eff4f3}footer{margin-top:28px;color:#415359;font-size:14px}strong{font-weight:660}.scroll{overflow:auto}
+@media(max-width:680px){main{padding:16px 13px 42px}body{font-size:15px}form{grid-template-columns:1fr 1fr}section{padding:15px 12px;margin-top:16px}.chart{gap:5px}.card{padding:8px}.card strong{font-size:18px}.card small{font-size:12px}.line{grid-template-columns:100px 1fr 61px;gap:5px;font-size:13px;margin-top:11px}.line em{grid-column:1/-1;font-size:12px;line-height:1.1}td,th{font-size:12px;padding:9px 2px}h2{font-size:19px}}
+</style>
+</head><body><main>
+<header><small>CALE　/　QWEN4-35B-A3B　　557–560</small>
+<h1>두 헤드가 답에 더하는 점수</h1>
+<p>목록의 첫 글자와 끝 글자를 따로 묻습니다. 36층 22번 헤드를 끄거나 38층 5번 헤드의 일부를 되살렸을 때 끝 글자와 짝 글자의 점수 차이를 비교합니다.</p></header>
+<form>
+<label>끝 글자<select id="letter"><option>B</option><option>D</option><option>A</option><option>C</option></select></label>
+<label>질문<select id="cue"><option value="last">마지막 글자</option><option value="first">첫 글자</option></select></label>
+<label>지시 문구<select id="word"><option value="copy">copy Reply</option><option value="report">report Answer</option></select></label>
+<label>독립 문항<select id="panel"><option value="1">묶음 1</option><option value="2">묶음 2</option></select></label>
+<label class="wide">가중치 개입<select id="probe">
+<option value="h22">36층 22번 제거 · 회전 대조</option>
+<option value="near">36층 22번 제거 · 21번과 23번 대조</option>
+<optgroup label="38층 5번 · 36층 원래 상태">
+<option value="U0">빈 헤드에 B·D 방향 추가</option><option value="U1">나머지에 B·D 방향 추가</option>
+<option value="R0">빈 헤드에 나머지 추가</option><option value="R1">B·D 방향에 나머지 추가</option>
+</optgroup>
+<optgroup label="38층 5번 · 36층 22번 제거">
+<option value="offU0">빈 헤드에 B·D 방향 추가 · 22번 제거</option><option value="offU1">나머지에 B·D 방향 추가 · 22번 제거</option>
+<option value="offR0">빈 헤드에 나머지 추가 · 22번 제거</option><option value="offR1">B·D 방향에 나머지 추가 · 22번 제거</option>
+</optgroup>
+<optgroup label="효과의 차이">
+<option value="joint">나머지 추가 효과 · 방향 있을 때 − 없을 때</option>
+<option value="offjoint">위 차이 · 22번 제거 시</option>
+<option value="crossU0">빈 헤드에 방향 추가 · 22번 제거 − 유지</option>
+<option value="crossU1">나머지에 방향 추가 · 22번 제거 − 유지</option>
+<option value="crossR0">빈 헤드에 나머지 추가 · 22번 제거 − 유지</option>
+<option value="crossR1">방향에 나머지 추가 · 22번 제거 − 유지</option>
+</optgroup></select></label></form>
+<div id="status" role="status"></div>
+<section><h2>실제 출력의 변화</h2><div class="chart" id="cards"></div>
+<p class="note" id="headline"></p>
+<p class="note">각 값은 96개 문항 평균입니다. 단독 정답은 전체 어휘 중 정답만 1위인 문항 수의 변화입니다. 첫 글자 질문에서도 점수 축은 두 끝 글자의 차이를 유지합니다.</p></section>
+<section><h2>어느 단계에서 점수가 달라지나</h2>
+<p class="note">각 단계까지 계산한 뒤 남은 단계가 마지막 위치에 더하는 값을 원본으로 고정했습니다. 가로축 가운데가 0입니다. 양수는 원래 끝 글자에, 음수는 짝 글자에 유리합니다.</p>
+<div id="path"></div><p class="note">아래는 위 단계 사이에서 효과가 얼마나 달라졌는지 보여 줍니다. 39층의 전문가 출력과 게인 항목은 하나씩 따로 고정했으므로 합산할 수 없습니다.</p><div id="components"></div></section>
+<section><h2>같은 96쌍에서 가중치를 바꾼 결과</h2>
+<p class="note">왼쪽은 36층 22번 유지, 오른쪽은 제거입니다. 각 칸은 평균 점수 차이와 단독 정답 수입니다. 아래 표는 위의 개입 선택과 관계없이 여덟 상태를 모두 보여 줍니다.</p>
+<table><thead><tr><th>38층 5번</th><th>유지</th><th>제거</th></tr></thead><tbody id="grid"></tbody></table>
+<details><summary>두 끝 글자의 신호와 정답 변동</summary><div class="scroll">
+<table><thead><tr><th>상태</th><th>P</th><th>T</th><th>양쪽 정답</th><th>잃음 / 얻음</th></tr></thead><tbody id="signals"></tbody></table></div>
+<p class="note">P는 0·2번 갈래의 한 방향, T는 3번 갈래입니다. 원래 짝 차이에 투영한 잔존량입니다. 잃음과 얻음은 두 끝 글자 192건에서 원본과 비교했습니다.</p></details></section>
+<section><h2>대조와 재현 범위</h2><p class="note" id="criteria"></p>
+<details><summary>선택한 개입의 평균과 대조 수치</summary><table><thead><tr><th>측정 위치</th><th>개입</th><th>대조 1</th><th>대조 2</th></tr></thead><tbody id="effects"></tbody></table></details>
+</section>
+<footer>‘한 조건’은 선택한 묶음에서 통과한 경우입니다. ‘두 묶음’은 같은 문구에서 부호가 재현됐다는 뜻입니다. ‘두 문구’는 네 조건 모두 같은 부호로 통과한 경우입니다. 미확인은 효과의 부재를 입증하지 않습니다. 95% 구간은 목록 쌍을 유지해 10,000회 재표집했습니다. 재현 판정에는 별도로 다중 비교를 보정한 부호 검정을 사용했습니다.</footer>
+</main>
+<script>
+"use strict";
+const study=__DATA__;
+const get=id=>document.getElementById(id);
+const ids=["letter","cue","word","panel","probe"];
+const format=n=>(n>0?"+":"")+n.toFixed(3);
+const tint=x=>x>0?"pos":x<0?"neg":"";
+const families=[["pre38","38층 어텐션"],["pre39","38층 MLP"],["preMLP","39층 어텐션"],["live","39층 MLP"]];
+const changes=[["mlp38","38층 MLP"],["attn39","39층 어텐션"],["mlp39","39층 MLP"],["routed39","선택된 전문가"],["shared39","공유 전문가"],["gain39","출력 게인"],["viaP","P 복구로 사라진 양"]];
+const states=[["empty","전체 제거"],["only","B·D 방향만"],["rest","나머지만"],["ref","전체 유지"]];
+const key=(prefix,k)=>k==="ref"&&prefix?"h22":prefix+k;
+const pct=x=>(100*x).toFixed(1)+"%";
+function show(){
+ const [c,cue,w,index,probe]=ids.map(k=>get(k).value);
+ const pair="AC".includes(c)?"AC":"BD",which=pair.indexOf(c);
+ const q=study[pair+index+"."+cue+"."+w], arm=q.cells;
+ const item=(route,metric="gap")=>q.effects[probe+"."+c+"."+route+"."+metric];
+ const verdict=x=>!q.gates[probe]?"조건 미달":x[5]?"두 문구":x[4]?"두 묶음":x[3]?"한 조건":"미확인";
+ const card=(label,txt,n)=>'<div class="card"><small>'+label+'</small><strong class="'+tint(n)+'">'+txt+'</strong></div>';
+ const live=item("live"),win=item("live","strict"),hit=Math.round(96*win[0][0]);
+ get("status").textContent=c+" − "+pair[1-which]+" 점수 차이 · "+(q.baseline?"원본 기준 충족":"원본 기준 미달")+" · "+(q.gates[probe]?"검정 대상":"판정 보류");
+ get("cards").innerHTML=card("점수 변화",format(live[0][0]),live[0][0])+card("단독 정답",(hit>0?"+":"")+hit+"건",hit)+card("점수 재현",verdict(live),0);
+ get("headline").textContent="점수 변화의 95% 구간 "+format(live[1])+" ~ "+format(live[2])+" · 단독 정답 수 변화 판정　"+verdict(win);
+ const height=Math.max(.001,...families.concat(changes).map(([k])=>Math.abs(item(k)[0][0])));
+ const line=([k,label])=>{
+ const value=item(k),delta=value[0][0];
+ const length=49*Math.abs(delta)/height;
+ return '<div class="line '+tint(delta)+'"><span>'+label+'</span><div class="track"><div class="bar" style="width:'+length+'%;'+(delta<0?"right":"left")+':50%"></div></div><b>'+format(delta)+'</b><em>'+verdict(value)+'</em></div>';
+ };
+ get("path").innerHTML=families.map(line).join("");
+ get("components").innerHTML=changes.map(line).join("");
+ function row(label,cells){return '<tr><th scope="row">'+label+"</th>"+cells.map(x=>"<td>"+x+"</td>").join("")+"</tr>"}
+ get("grid").innerHTML=states.map(([k,title])=>row(title,["","off"].map(b=>{
+ const stat=arm[key(b,k)][which];
+ return stat.gap.toFixed(3)+" · "+stat.strict+"/96";
+ }))).join("");
+ get("signals").innerHTML=["","off"].flatMap(b=>states.map(([k,title])=>{
+ const a=arm[key(b,k)],total=a[2];
+ return row((b?"제거":"유지")+" · "+title,[pct(1+a[3].P[0]),pct(1+a[3].T[0]),total.pairs+"/96",total.lost+" / "+total.gained]);
+ })).join("");
+ get("effects").innerHTML=families.concat(changes,[["resetP","P 복구 후"],["P","짝 P 이식"]]).map(([k,label],i)=>row(label+(i<4?"까지":i<7?" 추가분":""),item(k)[0].map(format))).join("");
+ get("criteria").textContent=(probe==="near"?"대조는 36층 21번과 23번의 전체 제거입니다.":"대조는 개입으로 생긴 출력 변화를 양쪽으로 90도 회전한 결과입니다.")+" 각 문항에서 개입의 효과와 대조의 절댓값을 비교했습니다. 효과의 차이를 볼 때는 두 조건의 회전 결과도 짝지어 뺍니다. 원래 값은 매번 같은 문항의 무개입 상태에서 가져왔습니다.";
+}
+ids.forEach(k=>get(k).addEventListener("change",show)); show();
+</script></body></html>

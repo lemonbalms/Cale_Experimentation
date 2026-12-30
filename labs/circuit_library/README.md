@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 557–560](experiments/cale/PIVOT_CLOVE.md) · [Reproduction](REPRODUCE.md#conditional-head-paths). On mixed-case B/D endings a direction within layer 38 head 5 improved the logit gap while its complement partially offset the gain. The offset persisted with the final MLP frozen. Deleting layer 36 head 22 attenuated the paired P projection by 7.67–8.99% with no loss of strict winners.
+
 [Studies 553–556](experiments/cale/PIVOT_MINT.md) · [Reproduction](REPRODUCE.md#head-weight-interventions). Removing a prespecified direction in layer 38 head 5 lowered the B/D last-letter logit gap by 0.99–1.61. Adding just that component to the deleted block raised the gap by 1.01–1.64. The same 765 of 768 prompts had a strict correct winner before and after directional removal.
 
 [Studies 549–552](experiments/cale/PIVOT_BASIL.md) · [Reproduction](REPRODUCE.md#matched-path-controls). All 352 control geometries passed. Clamping layer 38 preserved the earlier projected score effect. Transplanting the paired signals from five exchanged sites raised strict A wins from 23/192 to 123/192. Live downstream computation without the paired transplant yielded 0/192.

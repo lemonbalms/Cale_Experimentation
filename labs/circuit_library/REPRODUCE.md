@@ -2,6 +2,54 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Conditional head paths
+
+[Studies 557–560](experiments/cale/PIVOT_CLOVE.md) test the interaction of layer 36 head 22 and two components of layer 38 head 5. Use the private study 541 environment and all study 553 prerequisites, including the verified 406 reference, the fixed 403 and 414 directions and the 553 input manifest. Run at the root of `labs/circuit_library` with PACKED and SOURCE as in 553. Use a new output directory with enough CPU memory to hold edited batches until the next layer. Keep the six original head blocks and request-level measurements private.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_clove.py tests/test_cale_pivot_clove_report.py
+```
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-557" "$OUT/private"
+python -m pytest -q tests/test_cale_pivot_clove_gpu.py
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_clove_gpu "$OUT/pivot-557" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-clove.json"
+test ! -e "$dest/pivot-clove.html"
+mkdir -p "$dest/pivot-557"
+for j in 0 1 2; do
+  file="pivot-557/clove-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+python -m experiments.cale.pivot_clove_archive "$SOURCE" "$OUT/private"
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_clove_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-clove.json"
+python -m experiments.cale.pivot_clove_view > "$dest/pivot-clove.html"
+python -m pytest -q tests/test_cale_pivot_clove*.py
+node tests/test_cale_pivot_clove_view.cjs
+```
+
+[The design](experiments/cale/pivot_clove.py) fixes 384 new stems. A middle distractor is lowercase, both endpoints uppercase. No stem repeats a letter ignoring case. The 64-token alignment, single-token changes and worker digests are checked. The preregistered split excludes unordered case-sensitive middle four, first five and six-letter sets used previously. Report prior overlap separately after converting everything to uppercase.
+
+Delete the layer 36 columns of head 22 across all tokens. Use the neighboring head deletions and two signed quarter turns as separate comparisons. In layer 38 replace the columns of head 5 by zero, only its frozen B/D component U, its remainder R, or the original block. Test the four conditional additions in both states of head 22. Rotate the realized change relative to each edge's starting state. Test R1 minus R0 and each edge with head 22 off minus on. Use the paired control differences. Holding the final native writes fixed after each step yields stage effects. Replace the routed output, gated shared output or MLP gain separately on the updated recipient. Also reset the last P coordinate, then rerun layer 39 with the edited prefix. Check the reset error after rounding. Test P transfer on the original host with T held at the native paired displacement.
+
+Require baseline eligibility, all relevant control geometries, paired exact sign tests in both directions against zero and both absolute controls at 0.025 / 131072, positive net support in every block of 24, then agreement across both panels and both wordings. Run the [independent audit](tests/test_cale_pivot_clove_audit.py) after producing the report to test all 82,944 tails. The Node check validates 512 offline settings. Public tests also exercise the audit with known effects in the absence of the private results.
+
 ## Head weight interventions
 
 [Studies 553–556](experiments/cale/PIVOT_MINT.md) edit the layer 38 output projection and recompute the suffix. Run in the private disposable environment of study 541 from the root of `labs/circuit_library`. Use the same packed experts PACKED and original checkpoint SOURCE. The 414 calibration is fixed. Keep the frozen axes of 403 and 414, generate the 406 reference as in the earlier protocols and preserve the input manifests through 549. The model is changed only in device memory. The three original head blocks are stored in private local archives and must never be published. Use a fresh OUT. The local per-item outputs are private.
