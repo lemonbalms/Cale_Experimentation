@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>네 경로의 결합 효과 · Cale 497–500</title>
+<style>
+:root{color-scheme:light;--ink:#112e36;--sub:#465d64;--rule:#cedbd8;--pos:#006f5f;--neg:#a0452b;--paper:#f5f6f1}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1100px;padding:32px clamp(14px,4vw,46px) 60px;margin:auto}
+header{border-top:4px solid;padding-top:12px}
+small,label,th{color:var(--sub);font-size:14px;font-weight:600}
+.top{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.045em;line-height:1.2;margin:24px 0 10px}
+h2{font-size:22px;letter-spacing:-.03em;margin:24px 0 8px}
+p{margin:7px 0 13px;color:var(--sub);max-width:850px}
+section{margin:26px 0;padding-top:1px;border-top:1px solid var(--rule)}
+.controls,.stats{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+select{display:block;width:100%;margin-top:4px;padding:10px;color:var(--ink);border-radius:6px;border:1px solid #9daead;font:inherit;background:white}
+:focus-visible{outline:3px solid #ce7026;outline-offset:3px}
+.stats{grid-template-columns:repeat(3,1fr);margin:12px 0}
+article{background:white;padding:13px 17px;border-top:3px solid #718789}
+article.exact{border-color:var(--pos)}
+article strong{display:block;font-size:clamp(20px,3vw,30px);letter-spacing:-.03em}
+article span{display:block;color:var(--sub);font-size:14px}
+#ids{color:var(--pos);font-weight:650;overflow-wrap:anywhere}
+table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:left;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}
+th:first-child{width:23%}
+th:last-child{width:17%}
+tbody th{color:var(--ink)}
+td span{display:block;font-size:12px;color:var(--sub)}
+b{color:var(--pos)}
+b.neg{color:var(--neg)}
+.track{position:relative;height:13px;background:linear-gradient(to right,#e1e8e5 49.7%,#849792 49.7%,#849792 50.3%,#e1e8e5 50.3%);margin:4px 0}
+.track i{position:absolute;top:2px;height:9px;background:var(--pos)}
+.track i.neg{background:var(--neg)}
+#note{border-left:3px solid var(--pos);padding-left:14px}
+details{margin-top:16px;color:var(--sub)}
+summary{cursor:pointer;color:var(--ink);font-weight:650}
+footer{font-size:14px;border-top:1px solid var(--rule);padding-top:14px;color:var(--sub)}
+@media(max-width:650px){
+ main{padding-top:16px}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats{grid-template-columns:1fr;gap:6px}article{padding:9px 12px}article strong{float:right;font-size:18px}article span{clear:both}
+ table,th,td,td span{font-size:12px}td,th{padding:7px 3px;overflow-wrap:anywhere}
+ th:first-child{width:19%}th:last-child{width:19%}h2{font-size:19px}p{font-size:14px}
+}
+
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.block{padding:10px;background:#fff;border:1px solid var(--rule);border-radius:6px}
+.block small{font-weight:550;font-size:13px}
+.block b{display:block;font-size:18px}
+.block span{font-variant-numeric:tabular-nums;color:var(--sub);font-size:13px}
+.block.checked{border-color:var(--pos);background:#e8f5ee}
+.thin{width:14%}
+#steps th{width:26%}
+#steps td:last-child{text-align:right}
+@media(max-width:640px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.block b{font-size:16px}}
+</style>
+<main>
+<header>
+<div class="top"><small>CALE　/　497–500</small><small>Qwen4-35B-A3B　·　39층 공유 전문가</small></div>
+<h1>네 경로가 함께 바뀔 때</h1>
+<p>목록의 끝 글자만 바꾼 두 입력을 짝지었습니다. 첫 번째 입력을 기준으로 네 갈래 중 일부를 짝의 값으로 바꾸고, 지정한 채널을 통해 전달된 변화만 남긴 뒤 원래대로 돌렸습니다.</p>
+</header>
+<div class="controls">
+<label>끝 글자<select id="letter"><option value="C">C</option><option value="A">A</option><option value="B">B</option><option value="D">D</option></select></label>
+<label>질문 위치<select id="cue"><option value="last">끝 글자</option><option value="first">첫 글자</option></select></label>
+<label>채널<select id="group"><option value="rest">나머지 일곱 개</option><option value="one">선별 1위 한 개</option></select></label>
+<label>기준<select id="metric"><option value="fixed">원래 오답 고정</option><option value="margin">전체 어휘 대비</option><option value="pair">끝 글자 쌍</option><option value="win">단독 정답률</option></select></label>
+</div>
+<p id="ids"></p>
+<p id="note" aria-live="polite"></p>
+<section>
+<h2>01　네 갈래를 함께 돌려놓은 효과</h2>
+<p>각 칸에 독립 집단 1과 2의 평균을 순서대로 표시합니다. 집단마다 서로 다른 목록 96개에 질문 표현 4개를 사용했습니다.</p>
+<div class="stats" id="totals"></div>
+<p id="decision"></p>
+<details><summary>점수와 판정 기준</summary>
+<p>원래 오답 고정은 개입 전 점수가 가장 높은 오답을 그대로 두고 정답과의 차이를 계산합니다. 전체 어휘 대비는 매번 가장 높은 오답을 찾습니다. 끝 글자 쌍은 첫 글자를 물을 때도 A 대 C, B 대 D의 차이를 목록의 끝 글자 쪽으로 계산합니다. 단독 정답률은 정답 점수가 모든 오답보다 높은 비율입니다.</p>
+<p>두 집단과 네 가지 표현 모두에서 기준을 통과한 방향에 증가·감소를 표시했습니다. 회전 대조와 비교가 불가능하거나 기저 성능이 낮으면 보류합니다. 미재현은 모든 조건을 통과하지 못했다는 뜻입니다. 각 표의 괄호 안은 목록별로 표현 4개를 묶어 10,000회 재표집한 95% 구간입니다.</p>
+</details>
+<div class="chips" id="masks"></div>
+<p>숫자는 바꾼 잔차 경로입니다. 초록 테두리는 두 집단에서 같은 방향으로 재현된 조합입니다. 원본은 비교의 출발점입니다.</p>
+<details><summary>두 갈래 이상에서 추가된 효과의 합</summary>
+<p>각 조합에서 그 안에 포함된 더 작은 조합의 기여를 한 번씩 뺐습니다. 차수별 기여를 모두 더하면 네 갈래 전체의 효과가 됩니다. 각 차수의 크기는 기술 통계입니다.</p>
+<div id="orders"></div>
+</details>
+</section>
+<section>
+<h2>02　어느 단계까지의 결합 효과인가</h2>
+<p>네 갈래를 모두 교환한 상태에서 각 단계의 값을 한 번씩 바꿉니다. 그 단계의 원본 값에 단독 교환 네 번의 변화를 합해 넣고 이후 계산을 다시 실행합니다. 아래는 바꾸기 전과 비교한 점수 변화입니다. 각 행은 별도 개입이므로 행끼리 합산하지 않습니다.</p>
+<table><thead><tr><th>교체 지점</th><th>집단 1</th><th>집단 2</th><th>재현</th></tr></thead><tbody id="steps"></tbody></table>
+<p id="closure"></p>
+<details><summary>단계별 차이와 수치 정밀도</summary>
+<p>앞 행의 교체 효과를 뺀 값과 벡터의 결합 정도입니다. 비율은 동시 변화와 단독 변화 합의 차이를 동시 변화 길이로 나눈 값입니다. 집단별로 제곱합의 제곱근을 사용했습니다. FP64 계산은 실제 어텐션 이후 입력에서 시작해 곱 단계까지 진행했습니다. 비율이 크다는 사실만으로 출력에 미치는 영향이 크다고 판단할 수 없습니다.</p>
+<table><thead><tr><th>지점</th><th>앞 행과 차이</th><th>BF16 비율</th><th>FP64 비율</th></tr></thead><tbody id="profile"></tbody></table>
+</details>
+</section>
+<section>
+<h2>03　병렬 경로 분리</h2>
+<p>입력 혼합기의 정규화된 값과 혼합 계수 중 하나만 짝에서 가져오거나, 전문가 내부의 두 피연산자 중 하나만 바꾼 뒤 복원했습니다. 각 경우 주변 경로는 원래 값입니다.</p>
+<table><thead><tr><th>경로</th><th>집단 1</th><th>집단 2</th><th>재현</th></tr></thead><tbody id="extra"></tbody></table>
+</section>
+<footer>모든 개입은 마지막 입력 토큰에서 수행했습니다. 앞선 층이 어떻게 위치를 찾았는지와 작은 모듈의 독립적인 문제 해결 능력은 별도 검증 대상입니다.</footer>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id);
+const labels={input:"잔차 입력",normal:"그룹 정규화",low:"256차원 투영",silu:"혼합기 SiLU",pre:"계수 투영",gate:"시그모이드",feature:"가중 평균",linear:"두 입력 투영",activated:"전문가 SiLU",product:"곱",shared:"공유 출력",state:"잔차 출력",mixed:"최종 혼합",content:"입력 내용",weights:"혼합 계수",act:"SiLU 항",up:"선형 항"};
+function render(){
+ const [c,cue,g,m]=["letter","cue","group","metric"].map(k=>el(k).value);
+ const pair="AC".includes(c)?"AC":"BD",tag=[c,cue,g].join(".");
+ const keys=["1","2"].map(i=>pair+i+"."+tag),v=data.repeated[tag][m];
+ const unit=m==="win"?"%p":"로짓",scale=m==="win"?100:1;
+ const verdict=k=>data.quality[tag][k]<8?"보류":v.pos.includes(k)?"증가":v.neg.includes(k)?"감소":"미재현";
+ const fmt=x=>Math.abs(x*scale)<.005?"0.00":(x>0?"+":"")+(x*scale).toFixed(2);
+ const read=(k,suffix=m)=>keys.map(n=>data.intervals[n][k+"."+suffix]);
+ const scores=k=>read(k).map(d=>fmt(d[0])).join(" / ");
+ el("ids").textContent="채널　"+data.columns[pair][g].join(" · ")+"　/　단위 "+unit;
+ const metric={pair:"끝 글자 "+c+"와 짝의 글자 사이 점수 차",fixed:"원래 최고 오답을 고정한 정답 여유",margin:"그때마다 가장 높은 오답과의 점수 차",win:"단독 정답률"};
+ el("note").textContent=(cue==="first"?"목록마다 다른 첫 글자":"끝 글자 "+c)+"를 묻는 조건입니다. "+metric[m]+"의 변화를 표시합니다.";
+ el("totals").innerHTML=[["m15","동시 복원"],["order1","단독 복원의 합"],["excess","두 값의 차이"]].map(([k,t])=>'<article><small>'+t+'</small><strong>'+scores(k)+'</strong></article>').join("");
+ el("decision").textContent="동시 복원은 ‘"+verdict("m15")+"’, 단독 복원의 합을 뺀 효과는 ‘"+verdict("excess")+"’입니다.";
+ el("masks").innerHTML=Array.from({length:16},(_,mask)=>{
+   const k="m"+mask,what=[0,1,2,3].filter(i=>mask&(1<<i)).join(" · ");
+   const status=mask?verdict(k):"출발점";
+   return '<div class="block '+(["증가","감소"].includes(status)?"checked":"")+'"><small>'+(mask?"경로 "+what:"원본")+'</small><b>'+(mask?scores(k):"0.00 / 0.00")+'</b><span>'+status+'</span></div>';
+ }).join("");
+ el("orders").innerHTML=[1,2,3,4].map(n=>'<p>'+n+'차　'+scores("order"+n)+'</p>').join("");
+ function table(id,names){
+  const max=Math.max(.001,...names.flatMap(k=>read(k).map(row=>Math.abs(row[0]))));
+  function cell([x,a,b]){
+   const cl=x<0?"neg":"",length=50*Math.abs(x)/max;
+   return '<td><b class="'+cl+'">'+fmt(x)+'</b><div class="track"><i class="'+cl+'" style="left:'+(x<0?50-length:50)+'%;width:'+length+'%"></i></div><span>('+fmt(a)+', '+fmt(b)+')</span></td>';
+  }
+  el(id).innerHTML=names.map(k=>'<tr><th>'+labels[k]+'</th>'+read(k).map(cell).join("")+'<td>'+verdict(k)+'</td></tr>').join("");
+ }
+ table("steps",data.cuts);
+ table("extra",["content","weights","act","up"]);
+ el("closure").textContent="전체 결합 효과에서 최종 혼합 단계의 교체 효과를 뺀 나머지는 "+scores("remainder")+" "+unit+"입니다. 최고 오답이 바뀌거나 정답률로 환산하면 이 차이도 커질 수 있습니다.";
+ function ratio(mode,k){
+   return keys.map(n=>{const q=data.profile[n][mode][k];return q==null?"—":q===0?"0":q<.001?"<0.001":q.toFixed(3)}).join(" / ");
+ }
+ el("profile").innerHTML=["input","normal",...data.cuts].map(k=>'<tr><th>'+labels[k]+'</th><td>'+(data.cuts.includes(k)?scores("step."+k):"—")+'</td><td>'+ratio("actual",k)+'</td><td>'+ratio("fp64",k)+'</td></tr>').join("");
+}
+for(const id of ["letter","cue","group","metric"])el(id).addEventListener("change",render);
+render();
+</script>
+</html>

@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[497~500번 잔차 경로 결합](experiments/cale/PIVOT_PLUM.md) · [재현 절차](REPRODUCE.md#four-stream-factorial). 39층의 네 경로를 16가지 조합으로 교환하고 11개 계산 단계에서 값을 대체했다. C의 일곱 채널은 공유 전문가의 SiLU 직후, A의 494번과 D의 일곱 채널은 곱 직후의 교체에서 큰 점수 변화가 재현됐다. 원래 최고 오답을 고정하면 동시 효과와 단독 합의 차이는 A의 494번과 C의 일곱 채널 모두 8개 조건 중 7개만 통과했다.
+
 [493~496번 모듈 재장착](experiments/cale/PIVOT_OLIVE.md) · [재현 절차](REPRODUCE.md#restoring-two-shared-modules). A·C와 B·D 모듈을 원래 위치에 각각 복원하면 6,144개 입력 모두에서 전체 어휘 점수가 일치했다. 별도로 투영해 더하면 1위는 유지됐지만 완전 일치는 0개였다. 두 모듈이 글자 점수에 기여한 범위와 네 잔차 경로의 영향을 구분했다.
 
 [489~492번 공유 채널 8개](experiments/cale/PIVOT_TEAK.md) · [재현 절차](REPRODUCE.md#shared-product-and-column-exchanges). 39층에서 공유 채널 8개를 되돌리면 A와 C의 정답 여유가 증가했다. B와 D로의 전이는 확인되지 않았다. 별도 프로세스에서 8개 채널을 원래 열 위치에 놓자 1,536개 입력의 공유 출력 기여를 모두 재현했다. 입력 벡터는 원본 모델이 계산했다.

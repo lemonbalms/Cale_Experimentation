@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 497–500](experiments/cale/PIVOT_PLUM.md) · [Local replay](REPRODUCE.md#four-stream-factorial). We tested all 16 input subsets and intervened at 11 boundaries in layer 39. With the original competitor fixed, the seven C channels showed a large score change after the expert SiLU. The A channel and seven D channels showed a large change after multiplication. The joint effect minus the sum of single effects did not meet the full replication rule under this fixed comparison.
+
 [Studies 493–496](experiments/cale/PIVOT_OLIVE.md) · [Local replay](REPRODUCE.md#restoring-two-shared-modules). Reinserting either eight-channel unit at its original product positions reproduced every logit on all 6,144 held-out prompts. Adding two separately projected BF16 outputs preserved the top token yet matched no complete logit vector. We distinguish letter-pair effects, margins against the vocabulary and the role of four input streams.
 
 [Studies 489–492](experiments/cale/PIVOT_TEAK.md) · [Local replay](REPRODUCE.md#shared-product-and-column-exchanges). Restoring eight layer 39 shared channels increased the A and C margins across both new panels. The same intervention did not replicate for B or D. A separate process reproduced the masked contribution on 1,536 real feature vectors when the eight channels occupied their original column positions. The preceding model still supplied the inputs.

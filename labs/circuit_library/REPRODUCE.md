@@ -2,6 +2,58 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Four-stream factorial
+
+[Studies 497–500](experiments/cale/PIVOT_PLUM.md) trace the nonlinear interaction of layer 39 input streams in two frozen channel groups per letter pair. Use Python 3.12 from `labs/circuit_library`, NumPy and pytest. The synthetic test includes a counterexample in a single wording. GPU tests require the model environment.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_plum.py tests/test_cale_pivot_plum_report.py tests/test_cale_pivot_plum_pipeline.py
+```
+
+Use the original Qwen4 checkpoint, tokenizer, lattice reference and packed experts described below. Keep SOURCE and PACKED set as for study 493. The group membership is fixed by the earlier screening result. The experiment reads no held-out outputs or exported weights to select channels. Recreate evidence in a separate local checkout. Keep worker data and rendered views local.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-497" "$OUT/private"
+python -m pytest -q tests/test_cale_pivot_plum_gpu.py
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_plum_gpu "$OUT/pivot-497" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-plum.json"
+test ! -e "$dest/pivot-plum.html"
+mkdir -p "$dest/pivot-497"
+for j in 0 1 2; do
+  file="pivot-497/plum-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_plum_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-plum.json"
+python -m experiments.cale.pivot_plum_view > "$dest/pivot-plum.html"
+python -m pytest -q tests/test_cale_pivot_plum*.py
+node tests/test_cale_pivot_plum_view.cjs
+python -m experiments.cale.pivot_plum_rivals > "$OUT/rivals.json"
+```
+
+For each of 384 new lists, test two endings and all eight cue and wording combinations. All 16 bit masks are evaluated with attention held at the host and only the selected shared channels changed. The first five letters exclude A through D. Require distinct unordered prefixes of five, complete sets of six and middle sets of four relative to the prior study history. Historical overlap of unordered suffix sets of five is allowed and counted in a test.
+
+The FP64 branch starts from actual post-attention residuals and ends at the selected products. The BF16 replay must reproduce the live feature, operands and products for every mask. Use the same 4,096-row projection grid and evaluate the full-width activation before extracting the channel subset. Commit no weights or hidden states.
+
+For each subset, score native minus switched. For serial replacements, set the chosen boundary to native plus the sum of the four single differences, round once to BF16, and compute the resulting score minus the jointly switched score. Use the original host rival in the fixed margin. For the ordinary margin, recompute the highest non-target score per condition. Keep both directions of rotation, grouping by worker and ending. Compare each signed effect to zero and both absolute controls, require the same direction on all four wordings and both panels with the preregistered threshold 0.025 / 131072. An adjacent difference only receives a zero test for diagnosis. The audit reconstructs all 106,496 one-sided tests and the geometry ratios. Exact decomposition by interaction order is descriptive. The offline viewer covers 64 settings.
+
+The optional rival analysis is descriptive and post hoc. It counts when the other letter in the pair becomes the recorded highest non-target token. The change in its rank can matter even on a correct answer. Verify that the change in the competitor penalty exactly accounts for the difference between moving and frozen margins, separately at all eleven boundaries.
+
 ## Restoring two shared modules
 
 [Studies 493–496](experiments/cale/PIVOT_OLIVE.md) measure exact full-vocabulary replay, then test the path from layer 39 inputs through individual product groups. Run the portable checks from `labs/circuit_library` with Python 3.12, NumPy and pytest.
