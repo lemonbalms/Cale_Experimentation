@@ -2,6 +2,61 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Restoring two shared modules
+
+[Studies 493–496](experiments/cale/PIVOT_OLIVE.md) measure exact full-vocabulary replay, then test the path from layer 39 inputs through individual product groups. Run the portable checks from `labs/circuit_library` with Python 3.12, NumPy and pytest.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_olive.py tests/test_cale_pivot_olive_report.py tests/test_cale_pivot_olive_pipeline.py tests/test_cale_pivot_olive_context.py
+```
+
+For model measurements, first complete [the preceding screen](#shared-product-and-column-exchanges) and its [private export](#sub-operator-precision-check). Keep OUT set to the previous working directory, with PACKED and SOURCE unchanged. Use the same tokenizer, BF16 setup, safetensors writer and three GPUs. Each process checks the A/C file digest and compares its three matrices with the checkpoint. It selects B/D channels in a three-worker barrier using only the first 96 stems. A fresh B/D unit is saved and read back locally. Restart failed runs in a fresh directory with OUT reset to the previous run first. Keep all model artifacts, measurements and generated pages local.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+previous="$OUT/private"
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-493" "$OUT/private"
+units="$OUT/private"
+for j in 0 1 2; do
+  cp "$previous/$j/unit.safetensors" "$units/ac-$j.safetensors"
+done
+python -m pytest -q tests/test_cale_pivot_olive_gpu.py
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_olive_gpu "$OUT/pivot-493" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-olive.json"
+test ! -e "$dest/pivot-olive.html"
+mkdir -p "$dest/pivot-493"
+for j in 0 1 2; do
+  file="pivot-493/olive-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_olive_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-olive.json"
+python -m experiments.cale.pivot_olive_view > "$dest/pivot-olive.html"
+python -m pytest -q tests/test_cale_pivot_olive*.py
+node tests/test_cale_pivot_olive_view.cjs
+python -m experiments.cale.pivot_olive_context > "$OUT/context.json"
+```
+
+Each module uses eight gate and up rows and eight output columns. The remaining expert has zeros at those locations. In each held-out frame, rerun the last layer with a joint projection after restoring the products, a BF16 sum of separate projections, and an omitted branch. Score exact equality for each sequence across all hidden states and every final-token logit. Also track top-one changes and the worst logit error. No test of generation from scratch is implied.
+
+For causal tests, intervene only at the last token with the host bypass and non-target contributions held fixed. Compare opening the host subset from a peer product vector, restoring from a peer subset and restoring from zero. Single-stream tests hold the attention write fixed. The attention test exchanges its content and injection gain. Retain only product changes from the selected channels, then restore. The audit reconstructs 61,056 one-sided votes and gates. Require the same direction in both panels and all wordings, with the preregistered one-sided threshold 0.025 / 131072. Cross-module dominance requires the base effect to pass and exceed the other module’s absolute effect. The remaining seven channels are evaluated jointly.
+
+The last command is an exploratory breakdown by how many letters from the opposite pair occur before the last letter. Each stem contributes four last-cue prompts per ending. This checks context sensitivity without changing the preregistered decision rules or interpreting differences across panels as randomized letter effects.
+
 ## Shared product and column exchanges
 
 [Studies 489–492](experiments/cale/PIVOT_TEAK.md) freeze the channel search on 96 old A/C stems before scoring two new A/C panels and two new B/D panels. From `labs/circuit_library`, run the CPU checks with Python 3.12, NumPy and pytest.

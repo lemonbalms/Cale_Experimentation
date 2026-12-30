@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>채널 8개의 복원과 입력 경로 · Cale 493–496</title>
+<style>
+:root{color-scheme:light;--ink:#112e36;--sub:#465d64;--rule:#cedbd8;--pos:#006f5f;--neg:#a0452b;--paper:#f5f6f1}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1100px;padding:32px clamp(14px,4vw,46px) 60px;margin:auto}
+header{border-top:4px solid;padding-top:12px}
+small,label,th{color:var(--sub);font-size:14px;font-weight:600}
+.top{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.045em;line-height:1.2;margin:24px 0 10px}
+h2{font-size:22px;letter-spacing:-.03em;margin:24px 0 8px}
+p{margin:7px 0 13px;color:var(--sub);max-width:850px}
+section{margin:26px 0;padding-top:1px;border-top:1px solid var(--rule)}
+.controls,.stats{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+select{display:block;width:100%;margin-top:4px;padding:10px;color:var(--ink);border-radius:6px;border:1px solid #9daead;font:inherit;background:white}
+:focus-visible{outline:3px solid #ce7026;outline-offset:3px}
+.stats{grid-template-columns:repeat(3,1fr);margin:12px 0}
+article{background:white;padding:13px 17px;border-top:3px solid #718789}
+article.exact{border-color:var(--pos)}
+article strong{display:block;font-size:clamp(20px,3vw,30px);letter-spacing:-.03em}
+article span{display:block;color:var(--sub);font-size:14px}
+#ids{color:var(--pos);font-weight:650;overflow-wrap:anywhere}
+table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:left;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}
+th:first-child{width:23%}
+th:last-child{width:17%}
+tbody th{color:var(--ink)}
+td span{display:block;font-size:12px;color:var(--sub)}
+b{color:var(--pos)}
+b.neg{color:var(--neg)}
+.track{position:relative;height:13px;background:linear-gradient(to right,#e1e8e5 49.7%,#849792 49.7%,#849792 50.3%,#e1e8e5 50.3%);margin:4px 0}
+.track i{position:absolute;top:2px;height:9px;background:var(--pos)}
+.track i.neg{background:var(--neg)}
+#note{border-left:3px solid var(--pos);padding-left:14px}
+details{margin-top:16px;color:var(--sub)}
+summary{cursor:pointer;color:var(--ink);font-weight:650}
+footer{font-size:14px;border-top:1px solid var(--rule);padding-top:14px;color:var(--sub)}
+@media(max-width:650px){
+ main{padding-top:16px}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats{grid-template-columns:1fr;gap:6px}article{padding:9px 12px}article strong{float:right;font-size:18px}article span{clear:both}
+ table,th,td,td span{font-size:12px}td,th{padding:7px 3px;overflow-wrap:anywhere}
+ th:first-child{width:19%}th:last-child{width:19%}h2{font-size:19px}p{font-size:14px}
+}
+</style>
+<main>
+<header>
+<div class="top"><small>CALE　/　493–496</small><small>Qwen4-35B-A3B　·　39층 공유 전문가</small></div>
+<h1>채널 8개를 떼었다가 다시 넣으면</h1>
+<p>원본 모델과 점수가 같은지, 어떤 입력 경로가 글자 선택에 기여하는지 나눠 확인합니다. 선별에 쓰지 않은 목록 384개에 끝 글자 두 종류와 질문 8개를 적용했습니다.</p>
+</header>
+<div class="controls">
+<label>분리한 채널<select id="unit"><option value="AC">A · C 모듈</option><option value="BD">B · D 모듈</option></select></label>
+<label>목록 끝 글자<select id="letter"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></label>
+<label>질문 위치<select id="cue"><option value="last">끝 글자</option><option value="first">첫 글자</option></select></label>
+<label>비교 기준<select id="metric"><option value="margin">정답 여유</option><option value="pair">글자 쌍 점수 차</option><option value="win">단독 정답률</option></select></label>
+</div>
+<section>
+<h2>01　최종 점수가 완전히 같은 입력 수</h2>
+<p id="ids"></p>
+<div id="mounts" class="stats"></div>
+<p id="scope"></p>
+<details><summary>두 가지 복원 방식과 제거 대조</summary>
+<p>원위치 복원은 나머지 504개 곱과 분리된 8개 곱을 원래 순서에 맞추고 한 번에 출력 행렬을 곱합니다. 별도 합산은 각각 계산한 두 출력을 BF16으로 더합니다. 제거 대조는 504개만 남깁니다. 세 방식 모두 각 입력의 64개 토큰에 적용합니다.</p></details>
+</section>
+<section>
+<h2>02　여덟 채널이 답에 주는 영향</h2>
+<p id="note" aria-live="polite"></p>
+<table><thead><tr><th>개입</th><th>독립 집단 1</th><th>독립 집단 2</th><th>재현</th></tr></thead><tbody id="effects"></tbody></table>
+<p id="wins"></p>
+<details><summary>개입과 비교 기준 읽는 법</summary>
+<p>각 문항에서 마지막 글자만 바꾼 짝을 만듭니다. 다른 모든 경로는 원래 값에 둡니다. 단독 이동은 공유 전문가 내부의 512개 곱을 짝의 값으로 둔 뒤 선택한 8개만 복원합니다. 마지막 복원은 8개만 짝의 값으로 바꾼 뒤 되돌립니다. 제거 후 복원은 8개를 0으로 만든 뒤 되돌립니다.</p>
+<p>정답 여유는 정답 점수에서 다른 모든 토큰 중 최고점을 뺀 값입니다. 글자 쌍 점수 차는 목록 끝 글자와 짝의 끝 글자의 차이이며 첫 글자 질문에서도 같은 방향을 비교합니다. 단독 정답률은 여유가 0보다 큰 비율입니다.</p>
+<p>증가와 감소는 각각 4개 문구와 두 집단에서 모두 기준을 통과한 방향입니다. 0 및 양방향 회전 대조와 비교하며 8개 채널에서는 열의 길이를 맞춘 대조군도 요구합니다. 교차 우위는 상대 모듈의 변화량 절댓값도 넘은 경우입니다. 보류는 기저 성능 또는 대조 조건 미달, 미재현은 일관된 방향의 증거가 부족한 경우입니다.</p>
+</details>
+</section>
+<section>
+<h2>03　곱으로 들어오는 신호의 출처</h2>
+<p>잔차 경로 하나 또는 어텐션 출력을 짝의 값으로 바꿉니다. 선택한 곱에만 그 변화를 남긴 뒤 원래 값으로 복원할 때의 차이를 표시합니다.</p>
+<label>채널 범위<select id="branch"><option value="one">선별 1위 한 개</option><option value="rest">나머지 일곱 개</option></select></label>
+<p id="rows"></p>
+<table><thead><tr><th>입력</th><th>독립 집단 1</th><th>독립 집단 2</th><th>재현</th></tr></thead><tbody id="sources"></tbody></table>
+</section>
+<footer>막대의 중앙은 0입니다. 괄호 안은 집단별 96개 목록을 문구 4개와 함께 10,000번 재표집한 95% 구간입니다. 방향 판정은 별도 부호 검정을 사용합니다. 같은 모델에서 글자 점수에 기여한 경로를 측정했습니다. 독립적인 위치 선택 능력은 확인하지 않았습니다.</footer>
+</main>
+<script>
+const report=__DATA__;
+const el=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString("en-US");
+function render(){
+ const unit=el("unit").value, c=el("letter").value, loc=el("cue").value, metric=el("metric").value, branch=el("branch").value;
+ const letterPair="AC".includes(c)?"AC":"BD", tag=c+"."+loc;
+ const groups=["1","2"].map(n=>letterPair+n+"."+tag);
+ const res=report.repeated[tag][metric], quality=report.quality[tag];
+ const factor=metric==="win"?100:1, suffix=factor===100?"%p":"로짓";
+ const sign=x=>Math.abs(x*factor)<0.005?"0.00":(x>0?"+":"")+(x*factor).toFixed(2);
+ const label=k=>quality[k]<8?"보류":res.pos.includes(k)?"증가":res.neg.includes(k)?"감소":"미재현";
+ const cells=(id,paths)=>{
+  const entries=paths.map(([key,name])=>[key,name,groups.map(g=>report.intervals[g][key+"."+metric])]);
+  const max=Math.max(0.001,...entries.flatMap(row=>row[2].map(d=>Math.abs(d[0]))));
+  const value=([x,a,b])=>{
+    const size=Math.abs(x)/max*50, cl=x<0?"neg":"";
+    return '<td><b class="'+cl+'">'+sign(x)+'</b><div class="track"><i class="'+cl+'" style="left:'+(x<0?50-size:50)+'%;width:'+size+'%"></i></div><span>('+sign(a)+', '+sign(b)+')</span></td>';
+  };
+  el(id).innerHTML=entries.map(([key,name,cols])=>'<tr><th>'+name+'</th>'+cols.map(value).join("")+'<td>'+label(key)+'</td></tr>').join("");
+ };
+ el("ids").textContent=unit+" 채널　"+report.selected[unit].join(" · ");
+ el("mounts").innerHTML=[["joint","원위치 복원"],["sum","별도 합산"],["cut","제거 대조"]].map(([k,name])=>{
+  const v=report.mounts[unit][k];
+  return '<article class="'+(v.scores===v.rows?"exact":"")+'"><small>'+name+'</small><strong>'+fmt(v.scores)+' / '+fmt(v.rows)+'</strong><span>1위 변경 '+fmt(v.changed)+'건 · 최대 오차 '+v.error.toPrecision(3)+'</span></article>';
+ }).join("");
+ el("scope").textContent="위 수치는 모듈별 전체 입력에서 마지막 토큰의 어휘 점수 "+fmt(report.width)+"개를 모두 비교한 결과입니다. 글자·질문·비교 기준 선택은 아래 표에 적용됩니다.";
+ const goal=loc==="last"?"끝 글자 "+c:"목록별 첫 글자";
+ const verdict=label(unit+".cross.open");
+ const sentence={"증가":"상대 모듈보다 큰 양의 효과가 재현됐습니다.","감소":"상대 모듈보다 큰 음의 효과가 재현됐습니다.","보류":"상대 모듈과의 비교는 보류했습니다.","미재현":"상대 모듈보다 큰 효과가 일관되게 재현되지는 않았습니다."};
+ el("note").textContent="정답은 "+goal+"입니다. 단위는 "+suffix+"입니다. 단독 이동에서 "+sentence[verdict];
+ cells("effects",[[unit+".open","단독 이동"],[unit+".block","마지막 복원"],[unit+".cut","제거 후 복원"],[unit+"match.open","길이 대조"],[(unit==="AC"?"BD":"AC")+".open","상대 모듈"]]);
+ el("wins").textContent="8개 제거 상태에서 원위치 복원 후 단독 정답 수　"+groups.map((g,i)=>{const v=report.behavior[g][unit+".cut"];return "집단 "+(i+1)+"　"+v.before+" → "+v.after+" / 384"}).join("　·　");
+ el("rows").textContent="채널　"+report.selected[unit+branch].join(" · ")+"　/　단위 "+suffix;
+ cells("sources",["s0","s1","s2","s3","all","attn"].map((k,i)=>[unit+branch+"."+k,["잔차 0","잔차 1","잔차 2","잔차 3","잔차 전체","어텐션"][i]]));
+}
+for(const id of ["unit","letter","cue","metric","branch"])el(id).addEventListener("change",render);
+render();
+</script>
+</html>

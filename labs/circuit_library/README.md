@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 493–496](experiments/cale/PIVOT_OLIVE.md) · [Local replay](REPRODUCE.md#restoring-two-shared-modules). Reinserting either eight-channel unit at its original product positions reproduced every logit on all 6,144 held-out prompts. Adding two separately projected BF16 outputs preserved the top token yet matched no complete logit vector. We distinguish letter-pair effects, margins against the vocabulary and the role of four input streams.
+
 [Studies 489–492](experiments/cale/PIVOT_TEAK.md) · [Local replay](REPRODUCE.md#shared-product-and-column-exchanges). Restoring eight layer 39 shared channels increased the A and C margins across both new panels. The same intervention did not replicate for B or D. A separate process reproduced the masked contribution on 1,536 real feature vectors when the eight channels occupied their original column positions. The preceding model still supplied the inputs.
 
 [Studies 485–488](experiments/cale/PIVOT_PALM.md) · [Local replay](REPRODUCE.md#expert-contributions-and-output-weights). On 192 held-out lists, the layer 39 shared expert contributed about 70% of the MLP margin gain toward A and 97% toward C under order averaging. Removing the A–C component from eight routed output matrices reduced transfer. The starting margin rose more than the final margin. Weight edits did not reliably reduce strict wins. First-letter probes exceeded the movement error threshold.

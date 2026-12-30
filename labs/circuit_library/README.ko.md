@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[493~496번 모듈 재장착](experiments/cale/PIVOT_OLIVE.md) · [재현 절차](REPRODUCE.md#restoring-two-shared-modules). A·C와 B·D 모듈을 원래 위치에 각각 복원하면 6,144개 입력 모두에서 전체 어휘 점수가 일치했다. 별도로 투영해 더하면 1위는 유지됐지만 완전 일치는 0개였다. 두 모듈이 글자 점수에 기여한 범위와 네 잔차 경로의 영향을 구분했다.
+
 [489~492번 공유 채널 8개](experiments/cale/PIVOT_TEAK.md) · [재현 절차](REPRODUCE.md#shared-product-and-column-exchanges). 39층에서 공유 채널 8개를 되돌리면 A와 C의 정답 여유가 증가했다. B와 D로의 전이는 확인되지 않았다. 별도 프로세스에서 8개 채널을 원래 열 위치에 놓자 1,536개 입력의 공유 출력 기여를 모두 재현했다. 입력 벡터는 원본 모델이 계산했다.
 
 [485~488번 전문가와 출력 가중치](experiments/cale/PIVOT_PALM.md) · [재현 절차](REPRODUCE.md#expert-contributions-and-output-weights). 새 목록 192개에서 공유 전문가의 출력이 39층 MLP가 보탠 정답 여유의 약 70%(A)와 97%(C)를 설명했다. 선택 전문가 8개의 출력 가중치에서 A·C 성분을 지우자 전달량은 줄었지만 도착점의 정답 수 감소까지는 재현되지 않았다. 첫 글자 질문은 개입 오차로 판정을 보류했다.
