@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>원래 답에서 지운 세 좌표 · Cale</title>
+<style>@@STYLE@@
+#plot{width:100%;max-width:480px;display:block;margin:10px auto}
+#plot text{font:14px system-ui,sans-serif;fill:#223b3e}
+#desc{font-variant-numeric:tabular-nums}
+</style>
+<main>
+<header>
+<div class="cap">CALE &nbsp; / &nbsp; QWEN4 &nbsp; / &nbsp; 378 – 379</div>
+<h1>원래 답에서 지운 세 좌표</h1>
+<p>34층을 그대로 둔 1,536개 문항입니다. 39층 공유 전문가가 내놓은 2,048개 수를 세 방향에 투영하고, 그 세 좌표만 지우거나 옮겼습니다.</p>
+<nav><a href="pivot-atlas.html">이전 실험 · 방향 주입</a><a href="PIVOT_ATLAS.md">검증 보고서</a></nav>
+</header>
+<section>
+<div class="cap">01 &nbsp; / &nbsp; 원래 계산과 비교</div>
+<h2>어떤 방향에 글자 정보가 있는가</h2>
+<div class="pickers">
+<label>검증 묶음<select id="panel"><option value="0">A · ABCD</option><option value="1">A · JKLM</option><option value="2">B · ABCD</option><option value="3">B · JKLM</option></select></label>
+<label>세 방향을 구한 자료<select id="basis"><option value="0">원래 응답</option><option value="1">N에서 바꾼 응답</option></select></label>
+</div>
+<div class="cols">
+<div>
+<h3>선택한 묶음의 384개 문항</h3>
+<table><thead><tr><th>측정값</th><th>대상</th><th>대조</th></tr></thead><tbody id="values"></tbody></table>
+<p class="hint" id="desc"></p>
+<h3>네 묶음을 모두 통과한 검사</h3>
+<table><tbody id="gates"></tbody></table>
+</div>
+<div>
+<h3>원래 응답 방향과 이루는 각도</h3>
+<svg id="plot" viewBox="0 0 418 174" role="img" aria-label="두 부분공간의 세 주각"></svg>
+<p class="hint">각 부채꼴은 두 3차원 부분공간 사이의 주각 하나입니다. 0°이면 그 방향이 겹치고 90°이면 직교합니다. 원래 응답을 선택하면 자기 자신과 비교하므로 모두 0°입니다.</p>
+</div>
+</div>
+</section>
+<section>
+<div class="cap">02 &nbsp; / &nbsp; 실제 1위와 정답 여유</div>
+<h2>문항 하나의 세 좌표를 바꾸면</h2>
+<div class="pickers"><label>원래 응답에서 주목할 문항<select id="exceptions"></select></label></div>
+<div class="pickers"><label>문항<select id="case"></select></label><label>좌표를 가져올 문항<select id="donor"></select></label></div>
+<h3 id="task"></h3>
+<table><thead><tr><th>39층 개입</th><th>1위</th><th>정답 여유</th><th>변화</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="hint">정답 여유는 정답 점수에서 가장 높은 다른 답의 점수를 뺀 값입니다. 양수이면 단독 정답입니다. 제거는 기준 평균으로 세 좌표를 되돌리고 교환은 같은 접두 조합의 다른 문항에서 좌표를 가져옵니다. 대조 방향의 이동 길이는 대상에 맞췄습니다.</p>
+</section>
+<footer>오프라인 문항 검산 &nbsp; · &nbsp; 384개 신규 접두 조합 &nbsp; · &nbsp; Qwen4-35B-A3B</footer>
+</main>
+<script type="application/json" id="data">@@ROWS@@</script>
+<script>
+"use strict";
+const $=n=>document.getElementById(n),d=JSON.parse($("data").textContent),s=d.summary;
+const all=Object.values(s.cohorts).flatMap(Object.values);
+const pick=(id,opt)=>{$(id).innerHTML=opt.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join("");$(id).value="0"};
+const fmt=v=>(v>0?"+":"")+v.toFixed(3);
+const get=key=>+$(key).value;
+const entry=()=>all[get("panel")].stems[Math.floor(get("case")/4)];
+const names=["natural","unrelated","induced","control"];
+const exceptions=[];
+for(const [i,quartet] of d.rows.entries()){
+ const p=Math.floor(i/96),t=all[p].stems[i%96];
+ quartet.forEach((arms,j)=>{
+  const initial=arms[16][1],after=arms[0][1];
+  if(initial>0&&after>0)return;
+  const reason=initial<=0?"원래 단독 정답 아님":after===0?"제거 후 동점":"제거 후 오답";
+  exceptions.push({p,c:i%96*4+j,label:t.stem+t.order[j]+" · "+reason,initial});
+ });
+}
+exceptions.sort((a,b)=>b.initial-a.initial);
+pick("exceptions",["전체 문항에서 찾기",...exceptions.map(x=>x.label)]);
+$("exceptions").onchange=()=>{
+ const x=exceptions[get("exceptions")-1];
+ if(!x)return;
+ $("panel").value=String(x.p);$("basis").value="0";panel();
+ $("case").value=String(x.c);sample();
+};
+function render(){
+ const c=get("case"),j=c%4,t=entry(),k=get("donor")+1;
+ $("exceptions").value=String(get("basis")?0:1+exceptions.findIndex(x=>x.p===get("panel")&&x.c===c));
+ const outcomes=d.rows[get("panel")*96+Math.floor(c/4)][j];
+ const q=get("basis")*8, indices=[16,q,q+4,q+k,q+4+k,16+k,20];
+ $("task").textContent=t.stem+t.order[j]+"　←　"+t.stem+t.order[(j+k)%4];
+ $("rows").innerHTML=indices.map((index,i)=>{
+ const [id,v]=outcomes[index],letter=id<0?"동점":id>=32&&id<=57?String.fromCharCode(id+33):"#"+id;
+ return '<tr><td>'+["무개입","세 좌표 제거","제거 대조","세 좌표 교환","교환 대조","전체 벡터 교환","복원"][i]+'</td><td>'+letter+'</td><td class="'+(v>0?"pos":"neg")+'">'+fmt(v)+'</td><td>'+fmt(v-outcomes[16][1])+'</td></tr>'
+ }).join("");
+}
+function sample(){
+ const t=entry(),j=get("case")%4;
+ pick("donor",[1,2,3].map(k=>t.stem+t.order[(j+k)%4]));render();
+}
+function results(){
+ const g=all[get("panel")],bank=get("basis")*2,a=names[bank],b=names[bank+1];
+ $("values").innerHTML=[["글자 판독 정답",g.decoded[a],g.decoded[b]],["제거 후 점수 하락",fmt(g.erase[a]),fmt(g.erase[b])],["교환한 글자 상승",fmt(g.swap[a]),fmt(g.swap[b])],["제거 후 단독 정답 상실",g.outcomes[a+".erase"].lost,g.outcomes[b+".erase"].lost]].map(row=>"<tr><td>"+row.join("</td><td>")+"</td></tr>").join("");
+ $("desc").textContent="무개입 정답 "+g.outcomes.clean.correct+"/384개. "+(bank?"28·29번 헤드로 얻은 방향":"다른 글자 그룹의 방향")+"이 대조입니다. 점수 하락과 상승은 비교 글자 대비 평균 로짓의 변화입니다.";
+ $("gates").innerHTML=["read","erase","swap"].map((k,i)=>"<tr><td>"+["원래 글자 판독","세 좌표 제거","세 좌표 교환"][i]+"</td><td>"+(s.replicated[a+"."+k]?"통과":"미달")+"</td></tr>").join("");
+ $("plot").innerHTML=s.geometry[get("panel")%2].principal[bank].map((v,i)=>{
+ let angle=Math.acos(Math.max(0,Math.min(v,1))),x=79*Math.cos(angle),y=-79*Math.sin(angle);
+ return '<g transform="translate('+(18+i*138)+',105)"><path d="M0 0 H79 A79 79 0 0 0 '+x+' '+y+' Z" fill="#cfebe0"/><path d="M0 -88 V0 H92" stroke="#66857f" fill="none"/><path d="M0 0 L'+x+' '+y+'" stroke="#006950" stroke-width="3"/><text x="0" y="31">'+(i+1)+"축 · "+(angle*180/Math.PI).toFixed(1)+'°</text></g>'
+ }).join("");render();
+}
+function panel(){pick("case",all[get("panel")].stems.flatMap(t=>t.order.split("").map(c=>t.stem+c)));sample();results()}
+$("case").onchange=sample;$("basis").onchange=results;$("donor").onchange=render;$("panel").onchange=panel;
+panel();
+</script>
+</html>

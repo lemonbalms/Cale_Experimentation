@@ -2,6 +2,109 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Expert counts and transfer to new prompts
+
+[Studies 374–377](experiments/cale/PIVOT_ATLAS.md) separate changes caused by grouped arithmetic from signals in shared expert 39. The [offline comparison](experiments/cale/pivot-atlas.html) includes all 62 previous errors and all 1,536 new test lists, including ties and errors. Each test stem is the unit of analysis. Keep the original 32 calibration stems out of testing. The same calibration is repeated on each worker as a check.
+
+Recompute the two reports from the stored summaries of activations and recorded vocabulary scores. With the CPU dependencies and Node.js, run from this directory.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+python -m experiments.cale.pivot_atlas > "$OUT/pivot-atlas-inputs.json"
+python -m experiments.cale.pivot_tally_report > "$OUT/pivot-tally.json"
+python -m experiments.cale.pivot_atlas_report > "$OUT/pivot-atlas.json"
+python -m experiments.cale.pivot_atlas_specificity > "$OUT/pivot-atlas-specificity.json"
+python -m experiments.cale.pivot_atlas_view > "$OUT/pivot-atlas.html"
+for f in "$OUT"/*; do cmp "$f" "experiments/cale/$(basename "$f")"; done
+node tests/test_cale_pivot_atlas_view.cjs
+python -m pytest -q tests/test_cale_pivot_tally*.py tests/test_cale_pivot_atlas*.py
+```
+
+For independent GPU measurements use the same local `PACKED` scaffold and full `SOURCE` weights as the preceding study. One CUDA device must be visible to each worker. Keep 64 prompts of 64 tokens, BF16, all 256 experts and top-eight routing. The first run passes only the other prompts’ assignment counts to the replacement. The second uses constant-size batched matrix multiplication and discards unselected positions. It also verifies the hidden states under a 17-row rotation. Read the original screen and previous strict-error comparison from the published tree.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/unused"
+for f in pivot-screen.json pivot-366 pivot-372 pivot-atlas-inputs.json; do
+  ln -s "$PWD/experiments/cale/$f" "$OUT/$f"
+done
+for n in 374 376; do
+  case "$n" in
+    374) key=tally ;;
+    376) key=atlas ;;
+  esac
+  mkdir "$OUT/pivot-$n"
+  for j in 0 1 2; do
+    python -m "experiments.cale.pivot_${key}_gpu" "$OUT/pivot-$n" "$PACKED" "$SOURCE" "$OUT/unused" "$j"
+  done
+done
+python - "$OUT" <<'PY'
+from experiments.cale import pivot_tally_report as tally, pivot_atlas_report as atlas
+from experiments.cale import pivot_atlas_specificity as pairs
+from pathlib import Path
+import json, sys
+root = Path(sys.argv[1])
+for key, module in (("tally", tally), ("atlas", atlas), ("atlas-specificity", pairs)):
+    report = module.main(root)
+    path = root / ("pivot-"+key+".json")
+    with path.open("x") as f:
+        print(json.dumps(report, indent=2, allow_nan=False), file=f)
+    print(key, "published match", path.read_bytes() == (Path("experiments/cale") / path.name).read_bytes())
+PY
+```
+
+For 374 each mask bit indicates a mismatch after that layer. The three masks compare the target to the screen, the changed batch and the opposite side of the same intervention. For 376 the signal is calculated only from the N recipients in calibration. Injection into a different recipient tests transfer. Removing its projected component from the live change tests alignment. A CPU replay checks the stored measurements. Repeating the layer-wise comparisons and reconstructing the directions from activations requires the GPU run.
+
+The secondary letter-by-letter analysis was fixed while the GPU jobs were running, before their layer 39 outcomes were inspected. It compares each ordered pair of letters only when the true choice is one of the other two letters in the quartet. Keep it separate from the primary test on the same prompts.
+
+The first transfer run stopped at the BF16 displacement check for injected directions. A preflight test on the adjusted replay still used the former amplitude. It was corrected to reconstruct all three actual vectors from their recorded scales before launching the next run. That run stopped at a separate displacement check for the local control. No scores were exported by either stopped GPU run. Keep the same 3 percent gate and all original rows. The final implementation measures the original nominal dose, then uses 18 bisections on the same direction and records the closest measured length for both comparisons. It uses no ranking by answer quality. Check the lengths and direction cosines in the recorded data.
+
+## Unedited answers and three coordinates
+
+[Study 378 and its analysis](experiments/cale/PIVOT_ATLAS.md) use 384 additional stems. No test row undergoes a layer 34 head change. Only the original 32 calibration stems are reused to fit four bases. Require the induced template checksums and calibration outputs from the previous study. Run the preceding count and transfer checks as well.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+python -m experiments.cale.pivot_plane > "$OUT/pivot-plane-inputs.json"
+cmp "$OUT/pivot-plane-inputs.json" experiments/cale/pivot-plane-inputs.json
+python -m experiments.cale.pivot_plane_report > "$OUT/pivot-plane.json"
+cmp "$OUT/pivot-plane.json" experiments/cale/pivot-plane.json
+python -m experiments.cale.pivot_plane_view > "$OUT/pivot-plane.html"
+cmp "$OUT/pivot-plane.html" experiments/cale/pivot-plane.html
+node tests/test_cale_pivot_plane_view.cjs
+python -m pytest -q tests/test_cale_pivot_plane*.py
+```
+
+For the GPU replay first complete the 376 GPU protocol. Reuse its `OUT` directory including the regenerated `pivot-376` and `pivot-atlas.json`. This uses the same one-device worker contract and requires the original checkpoint for all 40 layers.
+
+```sh
+set -eu
+test -s "$OUT/pivot-atlas.json"
+ln -s "$PWD/experiments/cale/pivot-plane-inputs.json" "$OUT/pivot-plane-inputs.json"
+mkdir "$OUT/pivot-378"
+for j in 0 1 2; do
+  python -m experiments.cale.pivot_plane_gpu "$OUT/pivot-378" "$PACKED" "$SOURCE" "$OUT/unused" "$j"
+done
+python - "$OUT" <<'PY'
+from experiments.cale import pivot_plane_report as plane
+from pathlib import Path
+import json, sys
+root = Path(sys.argv[1])
+out = root / "pivot-plane.json"
+with out.open("x") as f:
+    print(json.dumps(plane.main(root), indent=2, allow_nan=False), file=f)
+print("published match", out.read_bytes() == Path("experiments/cale/pivot-plane.json").read_bytes())
+PY
+```
+
+Rank the clean shared output against four training templates. For the unrelated control the letter rank within ABCD corresponds to the same rank within JKLM and conversely. Decode, remove coordinates and exchange coordinates separately. The second operation never takes a test answer as input. The third knows the paired recipient index. Keep the standard target, control and unchanged full-vector paths separate and retain every dose violation.
+
 ## Matched stems and native errors
 
 [Studies 366–372](experiments/cale/PIVOT_RESCUE.md) compare four ending families on identical four-letter stems. The separate error screen selects one order per stem before intervention. The [offline view](experiments/cale/pivot-rescue.html) shows the original baselines, all rotations and the matched controls. The [batch replay](experiments/cale/pivot-company.json) is a follow-up on all 62 strict errors. It does not supply additional independent stems.

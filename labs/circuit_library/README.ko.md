@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+**[글자를 읽는 세 좌표](experiments/cale/PIVOT_ATLAS.md)**　네 후보 중 끝 글자를 39층 공유 출력에서 1,536개 모두 읽었다. 세 좌표를 지우면 단독 정답 두 개를 잃었다. 다른 글자의 세 좌표로 바꾼 4,608회 중 그 글자가 단독 1위가 된 경우는 없었다. 별도 방향 주입 시험은 대조군 오차로 판정을 보류했다. 이전 배치 효과는 다른 문항의 전문가별 배정 건수만으로 재현됐다. [배치와 주입](experiments/cale/pivot-atlas.html) · [좌표 교환](experiments/cale/pivot-plane.html) · [주입 검산](REPRODUCE.md#expert-counts-and-transfer-to-new-prompts) · [제거 검산](REPRODUCE.md#unedited-answers-and-three-coordinates)
+
 **[같은 문항과 배치 효과](experiments/cale/PIVOT_RESCUE.md)**　함께 계산하는 문항만 바꿔도 오답 62개 중 48개가 정답이 됐다. 선택 전문가 출력을 복원하자 기록된 점수도 모두 돌아왔다. 별도의 두 묶음에서는 39층 공유 벡터가 섞은 글자의 점수를 높였다. 실제 오답 복원은 독립 표본에서 재현되지 않았다. [문항 비교](experiments/cale/pivot-rescue.html) · [재현 방법](REPRODUCE.md#matched-stems-and-native-errors)
 
 **[전문가 층 안의 경로](experiments/cale/PIVOT_EXPERTS.md)**　다섯 글자 목록에서 공유 전문가의 벡터가 반응하면 섞은 글자의 상대 점수가 0.105와 0.107 올랐다. 전체 증폭은 모든 구간에서 나타나야 한다는 기준을 넘지 못했다. ABCD 구간의 약세는 재현됐고 원래 오답 한 건이 정답으로 바뀌었다. [문항 비교](experiments/cale/pivot-experts.html) · [재현 방법](REPRODUCE.md#which-part-of-the-expert-block)

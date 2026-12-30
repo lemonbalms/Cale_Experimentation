@@ -1,0 +1,6909 @@
+{
+  "plan": "e7bfcf4941f89e16885ff127db0e8ff3a6af45ef71913603f9ec056fa728aa2c",
+  "hashes": {
+    "pivot-372/company-0.json": "e4fb40509a683a5913fd4b69dbd8acb986a68458c47fc1c13891c82f8465547a",
+    "pivot-374/tally-0.json": "a574c2623c19010381248cec0efd1d56d46657a3aa518385b949cac0e0b13f56",
+    "pivot-372/company-1.json": "f8d3f8e94dac66d4a71d8743ceaa08d53ddcc75d71f9b31c511446206a81522f",
+    "pivot-374/tally-1.json": "a5e5e129fc57a26d7a61ca50973acd85c78f37182eb67bbec711450a1d3833e2",
+    "pivot-372/company-2.json": "fb02afe9136541e1e167d99b1911dddcf9c946ba61676b049da3497afd291ccb",
+    "pivot-374/tally-2.json": "b0ca8d1141adf3c59ff6a1dd32cb9d9e25ae1e22ad18b8dfc95c4905cc289bbb"
+  },
+  "total": {
+    "n": 62,
+    "first_different": [
+      62,
+      62,
+      62
+    ],
+    "rerouted_range": [
+      245,
+      3256
+    ],
+    "match": {
+      "swap": {
+        "directional": 124,
+        "all_layers": 124,
+        "scores": 124,
+        "winner": 124,
+        "both": 124
+      },
+      "first": {
+        "directional": 124,
+        "all_layers": 0,
+        "scores": 0,
+        "winner": 62,
+        "both": 0
+      },
+      "restore": {
+        "directional": 124,
+        "all_layers": 124,
+        "scores": 124,
+        "winner": 124,
+        "both": 124
+      },
+      "grid": {
+        "directional": 124,
+        "all_layers": 124,
+        "scores": 124,
+        "winner": 124,
+        "both": 124
+      }
+    },
+    "correct": {
+      "screen.native": 0,
+      "screen.swap": 48,
+      "screen.first": 51,
+      "screen.restore": 0,
+      "screen.grid": 39,
+      "company.native": 48,
+      "company.swap": 0,
+      "company.first": 48,
+      "company.restore": 48,
+      "company.grid": 39
+    },
+    "ties": {
+      "screen.native": 0,
+      "screen.swap": 0,
+      "screen.first": 0,
+      "screen.restore": 0,
+      "screen.grid": 0,
+      "company.native": 0,
+      "company.swap": 0,
+      "company.first": 1,
+      "company.restore": 0,
+      "company.grid": 0
+    }
+  },
+  "cohorts": {
+    "A": {
+      "n": 34,
+      "first_different": [
+        34,
+        34,
+        34
+      ],
+      "rerouted_range": [
+        250,
+        3174
+      ],
+      "match": {
+        "swap": {
+          "directional": 68,
+          "all_layers": 68,
+          "scores": 68,
+          "winner": 68,
+          "both": 68
+        },
+        "first": {
+          "directional": 68,
+          "all_layers": 0,
+          "scores": 0,
+          "winner": 34,
+          "both": 0
+        },
+        "restore": {
+          "directional": 68,
+          "all_layers": 68,
+          "scores": 68,
+          "winner": 68,
+          "both": 68
+        },
+        "grid": {
+          "directional": 68,
+          "all_layers": 68,
+          "scores": 68,
+          "winner": 68,
+          "both": 68
+        }
+      },
+      "correct": {
+        "screen.native": 0,
+        "screen.swap": 25,
+        "screen.first": 27,
+        "screen.restore": 0,
+        "screen.grid": 21,
+        "company.native": 25,
+        "company.swap": 0,
+        "company.first": 27,
+        "company.restore": 25,
+        "company.grid": 21
+      },
+      "ties": {
+        "screen.native": 0,
+        "screen.swap": 0,
+        "screen.first": 0,
+        "screen.restore": 0,
+        "screen.grid": 0,
+        "company.native": 0,
+        "company.swap": 0,
+        "company.first": 1,
+        "company.restore": 0,
+        "company.grid": 0
+      }
+    },
+    "B": {
+      "n": 28,
+      "first_different": [
+        28,
+        28,
+        28
+      ],
+      "rerouted_range": [
+        245,
+        3256
+      ],
+      "match": {
+        "swap": {
+          "directional": 56,
+          "all_layers": 56,
+          "scores": 56,
+          "winner": 56,
+          "both": 56
+        },
+        "first": {
+          "directional": 56,
+          "all_layers": 0,
+          "scores": 0,
+          "winner": 28,
+          "both": 0
+        },
+        "restore": {
+          "directional": 56,
+          "all_layers": 56,
+          "scores": 56,
+          "winner": 56,
+          "both": 56
+        },
+        "grid": {
+          "directional": 56,
+          "all_layers": 56,
+          "scores": 56,
+          "winner": 56,
+          "both": 56
+        }
+      },
+      "correct": {
+        "screen.native": 0,
+        "screen.swap": 23,
+        "screen.first": 24,
+        "screen.restore": 0,
+        "screen.grid": 18,
+        "company.native": 23,
+        "company.swap": 0,
+        "company.first": 21,
+        "company.restore": 23,
+        "company.grid": 18
+      },
+      "ties": {
+        "screen.native": 0,
+        "screen.swap": 0,
+        "screen.first": 0,
+        "screen.restore": 0,
+        "screen.grid": 0,
+        "company.native": 0,
+        "company.swap": 0,
+        "company.first": 0,
+        "company.restore": 0,
+        "company.grid": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "cohort": "A",
+      "case": 0,
+      "word": "PILVA",
+      "source_batch": 93,
+      "slot": 60,
+      "challenge_batch": 0,
+      "challenge_slot": 0,
+      "different_gate_up_out": [
+        6729,
+        7091,
+        9390
+      ],
+      "rerouted_min": 400,
+      "rerouted_max": 2945,
+      "outcome": {
+        "screen.native": {
+          "winner": 53,
+          "lead": -8.125
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 8.875
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 9.5
+        },
+        "screen.restore": {
+          "winner": 53,
+          "lead": -8.125
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 11.125
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 8.875
+        },
+        "company.swap": {
+          "winner": 53,
+          "lead": -8.125
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 3.5
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 8.875
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 11.125
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 1,
+      "word": "QSZRA",
+      "source_batch": 132,
+      "slot": 44,
+      "challenge_batch": 0,
+      "challenge_slot": 4,
+      "different_gate_up_out": [
+        8750,
+        9121,
+        12233
+      ],
+      "rerouted_min": 321,
+      "rerouted_max": 2857,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -4.5
+        },
+        "screen.swap": {
+          "winner": 36,
+          "lead": -3.5
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 0.875
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -4.5
+        },
+        "screen.grid": {
+          "winner": 36,
+          "lead": -1.5
+        },
+        "company.native": {
+          "winner": 36,
+          "lead": -3.5
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -4.5
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 0.75
+        },
+        "company.restore": {
+          "winner": 36,
+          "lead": -3.5
+        },
+        "company.grid": {
+          "winner": 36,
+          "lead": -1.5
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 2,
+      "word": "SXZTA",
+      "source_batch": 91,
+      "slot": 19,
+      "challenge_batch": 0,
+      "challenge_slot": 8,
+      "different_gate_up_out": [
+        9594,
+        10042,
+        12253
+      ],
+      "rerouted_min": 304,
+      "rerouted_max": 3055,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -4.25
+        },
+        "screen.swap": {
+          "winner": 36,
+          "lead": -3.875
+        },
+        "screen.first": {
+          "winner": 36,
+          "lead": -1.25
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -4.25
+        },
+        "screen.grid": {
+          "winner": 36,
+          "lead": -6.375
+        },
+        "company.native": {
+          "winner": 36,
+          "lead": -3.875
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -4.25
+        },
+        "company.first": {
+          "winner": 36,
+          "lead": -2.25
+        },
+        "company.restore": {
+          "winner": 36,
+          "lead": -3.875
+        },
+        "company.grid": {
+          "winner": 36,
+          "lead": -6.375
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 3,
+      "word": "PLUMA",
+      "source_batch": 51,
+      "slot": 61,
+      "challenge_batch": 0,
+      "challenge_slot": 12,
+      "different_gate_up_out": [
+        8765,
+        9056,
+        12335
+      ],
+      "rerouted_min": 259,
+      "rerouted_max": 2847,
+      "outcome": {
+        "screen.native": {
+          "winner": 44,
+          "lead": -3.125
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 1.375
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 9.5
+        },
+        "screen.restore": {
+          "winner": 44,
+          "lead": -3.125
+        },
+        "screen.grid": {
+          "winner": 44,
+          "lead": -3.5
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 1.375
+        },
+        "company.swap": {
+          "winner": 44,
+          "lead": -3.125
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 6.75
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 1.375
+        },
+        "company.grid": {
+          "winner": 44,
+          "lead": -3.5
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 4,
+      "word": "IZKPA",
+      "source_batch": 49,
+      "slot": 42,
+      "challenge_batch": 0,
+      "challenge_slot": 16,
+      "different_gate_up_out": [
+        9281,
+        9708,
+        12043
+      ],
+      "rerouted_min": 377,
+      "rerouted_max": 2646,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -2.75
+        },
+        "screen.swap": {
+          "winner": 36,
+          "lead": -2.375
+        },
+        "screen.first": {
+          "winner": 36,
+          "lead": -1.875
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -2.75
+        },
+        "screen.grid": {
+          "winner": 36,
+          "lead": -5.25
+        },
+        "company.native": {
+          "winner": 36,
+          "lead": -2.375
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -2.75
+        },
+        "company.first": {
+          "winner": 36,
+          "lead": -4.125
+        },
+        "company.restore": {
+          "winner": 36,
+          "lead": -2.375
+        },
+        "company.grid": {
+          "winner": 36,
+          "lead": -5.25
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 5,
+      "word": "ZHJKA",
+      "source_batch": 50,
+      "slot": 41,
+      "challenge_batch": 0,
+      "challenge_slot": 20,
+      "different_gate_up_out": [
+        9566,
+        10106,
+        12954
+      ],
+      "rerouted_min": 304,
+      "rerouted_max": 2912,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -2.625
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 4.0
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 8.25
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -2.625
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 7.875
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 4.0
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -2.625
+        },
+        "company.first": {
+          "winner": 36,
+          "lead": -1.75
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 4.0
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 7.875
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 6,
+      "word": "QOJKA",
+      "source_batch": 48,
+      "slot": 19,
+      "challenge_batch": 0,
+      "challenge_slot": 24,
+      "different_gate_up_out": [
+        9312,
+        9755,
+        11516
+      ],
+      "rerouted_min": 354,
+      "rerouted_max": 2856,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -2.5
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 1.5
+        },
+        "screen.first": {
+          "winner": 36,
+          "lead": -1.5
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -2.5
+        },
+        "screen.grid": {
+          "winner": 36,
+          "lead": -0.125
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 1.5
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -2.5
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 5.5
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 1.5
+        },
+        "company.grid": {
+          "winner": 36,
+          "lead": -0.125
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 7,
+      "word": "SWZTA",
+      "source_batch": 82,
+      "slot": 61,
+      "challenge_batch": 0,
+      "challenge_slot": 28,
+      "different_gate_up_out": [
+        10540,
+        11134,
+        14640
+      ],
+      "rerouted_min": 299,
+      "rerouted_max": 3049,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -2.25
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 6.125
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 1.375
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -2.25
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 7.125
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 6.125
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -2.25
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 7.875
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 6.125
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 7.125
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 8,
+      "word": "HJZSA",
+      "source_batch": 50,
+      "slot": 60,
+      "challenge_batch": 0,
+      "challenge_slot": 32,
+      "different_gate_up_out": [
+        9446,
+        9947,
+        12699
+      ],
+      "rerouted_min": 305,
+      "rerouted_max": 2916,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -2.0
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 1.0
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 9.5
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -2.0
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 0.375
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 1.0
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -2.0
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 7.75
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 1.0
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 0.375
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 9,
+      "word": "LINVA",
+      "source_batch": 70,
+      "slot": 50,
+      "challenge_batch": 0,
+      "challenge_slot": 36,
+      "different_gate_up_out": [
+        10704,
+        11300,
+        13816
+      ],
+      "rerouted_min": 329,
+      "rerouted_max": 2677,
+      "outcome": {
+        "screen.native": {
+          "winner": 53,
+          "lead": -2.0
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 0.5
+        },
+        "screen.first": {
+          "winner": 53,
+          "lead": -6.625
+        },
+        "screen.restore": {
+          "winner": 53,
+          "lead": -2.0
+        },
+        "screen.grid": {
+          "winner": 53,
+          "lead": -0.25
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 0.5
+        },
+        "company.swap": {
+          "winner": 53,
+          "lead": -2.0
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 6.625
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 0.5
+        },
+        "company.grid": {
+          "winner": 53,
+          "lead": -0.25
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 10,
+      "word": "ZTXWA",
+      "source_batch": 80,
+      "slot": 45,
+      "challenge_batch": 0,
+      "challenge_slot": 40,
+      "different_gate_up_out": [
+        7524,
+        7829,
+        11552
+      ],
+      "rerouted_min": 256,
+      "rerouted_max": 2728,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -1.875
+        },
+        "screen.swap": {
+          "winner": 36,
+          "lead": -1.25
+        },
+        "screen.first": {
+          "winner": 36,
+          "lead": -2.25
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -1.875
+        },
+        "screen.grid": {
+          "winner": 36,
+          "lead": -2.625
+        },
+        "company.native": {
+          "winner": 36,
+          "lead": -1.25
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -1.875
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 3.375
+        },
+        "company.restore": {
+          "winner": 36,
+          "lead": -1.25
+        },
+        "company.grid": {
+          "winner": 36,
+          "lead": -2.625
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 11,
+      "word": "TFZYA",
+      "source_batch": 82,
+      "slot": 40,
+      "challenge_batch": 0,
+      "challenge_slot": 44,
+      "different_gate_up_out": [
+        10740,
+        11245,
+        15340
+      ],
+      "rerouted_min": 298,
+      "rerouted_max": 3053,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -1.625
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 1.0
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 6.375
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -1.625
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 7.125
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 1.0
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -1.625
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 5.125
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 1.0
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 7.125
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 12,
+      "word": "HOFZA",
+      "source_batch": 117,
+      "slot": 3,
+      "challenge_batch": 0,
+      "challenge_slot": 48,
+      "different_gate_up_out": [
+        8276,
+        8824,
+        11345
+      ],
+      "rerouted_min": 294,
+      "rerouted_max": 2869,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -1.375
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 4.875
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 3.125
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -1.375
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 2.125
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 4.875
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -1.375
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 3.375
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 4.875
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 2.125
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 13,
+      "word": "FGTMA",
+      "source_batch": 139,
+      "slot": 62,
+      "challenge_batch": 0,
+      "challenge_slot": 52,
+      "different_gate_up_out": [
+        8889,
+        9299,
+        12695
+      ],
+      "rerouted_min": 253,
+      "rerouted_max": 2887,
+      "outcome": {
+        "screen.native": {
+          "winner": 44,
+          "lead": -1.25
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 7.375
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 8.125
+        },
+        "screen.restore": {
+          "winner": 44,
+          "lead": -1.25
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 6.875
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 7.375
+        },
+        "company.swap": {
+          "winner": 44,
+          "lead": -1.25
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 6.75
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 7.375
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 6.875
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 14,
+      "word": "GOZLA",
+      "source_batch": 136,
+      "slot": 40,
+      "challenge_batch": 0,
+      "challenge_slot": 56,
+      "different_gate_up_out": [
+        10218,
+        10809,
+        15752
+      ],
+      "rerouted_min": 322,
+      "rerouted_max": 2805,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -1.25
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 9.5
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 9.375
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -1.25
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 3.125
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 9.5
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -1.25
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 8.625
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 9.5
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 3.125
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 15,
+      "word": "RVXPA",
+      "source_batch": 112,
+      "slot": 41,
+      "challenge_batch": 0,
+      "challenge_slot": 60,
+      "different_gate_up_out": [
+        7386,
+        7716,
+        10996
+      ],
+      "rerouted_min": 250,
+      "rerouted_max": 2874,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -1.25
+        },
+        "screen.swap": {
+          "winner": 36,
+          "lead": -2.375
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 0.875
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -1.25
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 4.375
+        },
+        "company.native": {
+          "winner": 36,
+          "lead": -2.375
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -1.25
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 5.375
+        },
+        "company.restore": {
+          "winner": 36,
+          "lead": -2.375
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 4.375
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 16,
+      "word": "ZYKMA",
+      "source_batch": 103,
+      "slot": 45,
+      "challenge_batch": 1,
+      "challenge_slot": 0,
+      "different_gate_up_out": [
+        9278,
+        9927,
+        14998
+      ],
+      "rerouted_min": 287,
+      "rerouted_max": 2785,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -1.25
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 8.5
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 9.25
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -1.25
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 9.375
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 8.5
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -1.25
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 1.0
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 8.5
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 9.375
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 17,
+      "word": "IZWYA",
+      "source_batch": 72,
+      "slot": 27,
+      "challenge_batch": 1,
+      "challenge_slot": 4,
+      "different_gate_up_out": [
+        8619,
+        9159,
+        13385
+      ],
+      "rerouted_min": 306,
+      "rerouted_max": 2975,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -1.0
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 7.75
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 10.5
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -1.0
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 3.5
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 7.75
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -1.0
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 7.0
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 7.75
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 3.5
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 18,
+      "word": "RKFXA",
+      "source_batch": 119,
+      "slot": 40,
+      "challenge_batch": 1,
+      "challenge_slot": 8,
+      "different_gate_up_out": [
+        9363,
+        9863,
+        14245
+      ],
+      "rerouted_min": 326,
+      "rerouted_max": 3113,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -1.0
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 4.625
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 7.5
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -1.0
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 5.875
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 4.625
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -1.0
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 8.625
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 4.625
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 5.875
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 19,
+      "word": "TZHGA",
+      "source_batch": 112,
+      "slot": 7,
+      "challenge_batch": 1,
+      "challenge_slot": 12,
+      "different_gate_up_out": [
+        8096,
+        8797,
+        14004
+      ],
+      "rerouted_min": 326,
+      "rerouted_max": 2456,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -1.0
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 3.125
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 11.25
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -1.0
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 3.25
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 3.125
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -1.0
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 9.125
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 3.125
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 3.25
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 20,
+      "word": "HJLFA",
+      "source_batch": 115,
+      "slot": 40,
+      "challenge_batch": 1,
+      "challenge_slot": 16,
+      "different_gate_up_out": [
+        10077,
+        10835,
+        15645
+      ],
+      "rerouted_min": 303,
+      "rerouted_max": 3058,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -0.875
+        },
+        "screen.swap": {
+          "winner": 36,
+          "lead": -2.0
+        },
+        "screen.first": {
+          "winner": 36,
+          "lead": -1.125
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -0.875
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 2.875
+        },
+        "company.native": {
+          "winner": 36,
+          "lead": -2.0
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -0.875
+        },
+        "company.first": {
+          "winner": 36,
+          "lead": -6.375
+        },
+        "company.restore": {
+          "winner": 36,
+          "lead": -2.0
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 2.875
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 21,
+      "word": "JSZXA",
+      "source_batch": 117,
+      "slot": 60,
+      "challenge_batch": 1,
+      "challenge_slot": 20,
+      "different_gate_up_out": [
+        7910,
+        8451,
+        13144
+      ],
+      "rerouted_min": 322,
+      "rerouted_max": 2641,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -0.875
+        },
+        "screen.swap": {
+          "winner": 36,
+          "lead": -1.75
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 4.875
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -0.875
+        },
+        "screen.grid": {
+          "winner": 36,
+          "lead": -5.0
+        },
+        "company.native": {
+          "winner": 36,
+          "lead": -1.75
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -0.875
+        },
+        "company.first": {
+          "winner": 36,
+          "lead": -3.0
+        },
+        "company.restore": {
+          "winner": 36,
+          "lead": -1.75
+        },
+        "company.grid": {
+          "winner": 36,
+          "lead": -5.0
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 22,
+      "word": "RHXWA",
+      "source_batch": 104,
+      "slot": 43,
+      "challenge_batch": 1,
+      "challenge_slot": 24,
+      "different_gate_up_out": [
+        11274,
+        12036,
+        15969
+      ],
+      "rerouted_min": 387,
+      "rerouted_max": 2990,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -0.875
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 1.125
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 4.5
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -0.875
+        },
+        "screen.grid": {
+          "winner": 36,
+          "lead": -0.25
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 1.125
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -0.875
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 2.25
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 1.125
+        },
+        "company.grid": {
+          "winner": 36,
+          "lead": -0.25
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 23,
+      "word": "HZRTA",
+      "source_batch": 124,
+      "slot": 30,
+      "challenge_batch": 1,
+      "challenge_slot": 28,
+      "different_gate_up_out": [
+        9744,
+        10574,
+        14646
+      ],
+      "rerouted_min": 385,
+      "rerouted_max": 3174,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -0.75
+        },
+        "screen.swap": {
+          "winner": 36,
+          "lead": -1.375
+        },
+        "screen.first": {
+          "winner": 36,
+          "lead": -2.0
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -0.75
+        },
+        "screen.grid": {
+          "winner": 36,
+          "lead": -4.375
+        },
+        "company.native": {
+          "winner": 36,
+          "lead": -1.375
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -0.75
+        },
+        "company.first": {
+          "winner": 36,
+          "lead": -1.0
+        },
+        "company.restore": {
+          "winner": 36,
+          "lead": -1.375
+        },
+        "company.grid": {
+          "winner": 36,
+          "lead": -4.375
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 24,
+      "word": "JUNWA",
+      "source_batch": 71,
+      "slot": 47,
+      "challenge_batch": 1,
+      "challenge_slot": 32,
+      "different_gate_up_out": [
+        9712,
+        10325,
+        15904
+      ],
+      "rerouted_min": 426,
+      "rerouted_max": 2874,
+      "outcome": {
+        "screen.native": {
+          "winner": 54,
+          "lead": -0.75
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 7.625
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 8.25
+        },
+        "screen.restore": {
+          "winner": 54,
+          "lead": -0.75
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 3.875
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 7.625
+        },
+        "company.swap": {
+          "winner": 54,
+          "lead": -0.75
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 6.5
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 7.625
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 3.875
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 25,
+      "word": "IRFLA",
+      "source_batch": 89,
+      "slot": 31,
+      "challenge_batch": 1,
+      "challenge_slot": 36,
+      "different_gate_up_out": [
+        7397,
+        8045,
+        13349
+      ],
+      "rerouted_min": 294,
+      "rerouted_max": 2873,
+      "outcome": {
+        "screen.native": {
+          "winner": 43,
+          "lead": -0.625
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 3.625
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 3.5
+        },
+        "screen.restore": {
+          "winner": 43,
+          "lead": -0.625
+        },
+        "screen.grid": {
+          "winner": 43,
+          "lead": -0.875
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 3.625
+        },
+        "company.swap": {
+          "winner": 43,
+          "lead": -0.625
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 0.75
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 3.625
+        },
+        "company.grid": {
+          "winner": 43,
+          "lead": -0.875
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 26,
+      "word": "MNXGA",
+      "source_batch": 139,
+      "slot": 4,
+      "challenge_batch": 1,
+      "challenge_slot": 40,
+      "different_gate_up_out": [
+        9672,
+        10328,
+        15363
+      ],
+      "rerouted_min": 327,
+      "rerouted_max": 2948,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -0.5
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 1.875
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 2.5
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -0.5
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 4.0
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 1.875
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -0.5
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 6.875
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 1.875
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 4.0
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 27,
+      "word": "ZGXRA",
+      "source_batch": 74,
+      "slot": 14,
+      "challenge_batch": 1,
+      "challenge_slot": 44,
+      "different_gate_up_out": [
+        9315,
+        9923,
+        14682
+      ],
+      "rerouted_min": 300,
+      "rerouted_max": 3092,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -0.5
+        },
+        "screen.swap": {
+          "winner": 36,
+          "lead": -0.125
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 7.25
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -0.5
+        },
+        "screen.grid": {
+          "winner": 36,
+          "lead": -0.875
+        },
+        "company.native": {
+          "winner": 36,
+          "lead": -0.125
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -0.5
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 9.875
+        },
+        "company.restore": {
+          "winner": 36,
+          "lead": -0.125
+        },
+        "company.grid": {
+          "winner": 36,
+          "lead": -0.875
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 28,
+      "word": "IOYHA",
+      "source_batch": 86,
+      "slot": 57,
+      "challenge_batch": 1,
+      "challenge_slot": 48,
+      "different_gate_up_out": [
+        10517,
+        11381,
+        15910
+      ],
+      "rerouted_min": 352,
+      "rerouted_max": 2978,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -0.375
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 5.75
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 5.75
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -0.375
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 8.75
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 5.75
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -0.375
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 6.75
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 5.75
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 8.75
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 29,
+      "word": "IXYWA",
+      "source_batch": 120,
+      "slot": 21,
+      "challenge_batch": 1,
+      "challenge_slot": 52,
+      "different_gate_up_out": [
+        8396,
+        9038,
+        13921
+      ],
+      "rerouted_min": 361,
+      "rerouted_max": 2837,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -0.25
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 7.875
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 8.5
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -0.25
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 1.125
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 7.875
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -0.25
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 7.75
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 7.875
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 1.125
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 30,
+      "word": "IZJNA",
+      "source_batch": 81,
+      "slot": 39,
+      "challenge_batch": 1,
+      "challenge_slot": 56,
+      "different_gate_up_out": [
+        8945,
+        9532,
+        14211
+      ],
+      "rerouted_min": 309,
+      "rerouted_max": 2914,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -0.25
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 4.0
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 0.5
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -0.25
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 0.375
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 4.0
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -0.25
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 2.75
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 4.0
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 0.375
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 31,
+      "word": "SGRFA",
+      "source_batch": 114,
+      "slot": 26,
+      "challenge_batch": 1,
+      "challenge_slot": 60,
+      "different_gate_up_out": [
+        10174,
+        11024,
+        15117
+      ],
+      "rerouted_min": 438,
+      "rerouted_max": 2619,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -0.25
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 8.625
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 4.25
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -0.25
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 10.0
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 8.625
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -0.25
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 8.25
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 8.625
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 10.0
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 32,
+      "word": "QVYNA",
+      "source_batch": 67,
+      "slot": 44,
+      "challenge_batch": 2,
+      "challenge_slot": 0,
+      "different_gate_up_out": [
+        8806,
+        9607,
+        13971
+      ],
+      "rerouted_min": 380,
+      "rerouted_max": 2877,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -0.125
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 6.875
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 7.0
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -0.125
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 1.375
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 6.875
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -0.125
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 1.625
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 6.875
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 1.375
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "A",
+      "case": 33,
+      "word": "QXMKA",
+      "source_batch": 84,
+      "slot": 53,
+      "challenge_batch": 2,
+      "challenge_slot": 4,
+      "different_gate_up_out": [
+        10198,
+        11016,
+        15282
+      ],
+      "rerouted_min": 370,
+      "rerouted_max": 3082,
+      "outcome": {
+        "screen.native": {
+          "winner": 42,
+          "lead": -0.125
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 1.375
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 2.375
+        },
+        "screen.restore": {
+          "winner": 42,
+          "lead": -0.125
+        },
+        "screen.grid": {
+          "winner": 42,
+          "lead": -0.125
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 1.375
+        },
+        "company.swap": {
+          "winner": 42,
+          "lead": -0.125
+        },
+        "company.first": {
+          "winner": null,
+          "lead": 0.0
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 1.375
+        },
+        "company.grid": {
+          "winner": 42,
+          "lead": -0.125
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 0,
+      "word": "WKZOA",
+      "source_batch": 191,
+      "slot": 38,
+      "challenge_batch": 6,
+      "challenge_slot": 0,
+      "different_gate_up_out": [
+        8798,
+        9283,
+        10944
+      ],
+      "rerouted_min": 318,
+      "rerouted_max": 2732,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -4.25
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 9.25
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 5.375
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -4.25
+        },
+        "screen.grid": {
+          "winner": 36,
+          "lead": -0.25
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 9.25
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -4.25
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 5.125
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 9.25
+        },
+        "company.grid": {
+          "winner": 36,
+          "lead": -0.25
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 1,
+      "word": "WZKGA",
+      "source_batch": 222,
+      "slot": 58,
+      "challenge_batch": 6,
+      "challenge_slot": 4,
+      "different_gate_up_out": [
+        9768,
+        10398,
+        12405
+      ],
+      "rerouted_min": 296,
+      "rerouted_max": 3024,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -3.875
+        },
+        "screen.swap": {
+          "winner": 36,
+          "lead": -5.0
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 3.375
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -3.875
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 3.0
+        },
+        "company.native": {
+          "winner": 36,
+          "lead": -5.0
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -3.875
+        },
+        "company.first": {
+          "winner": 36,
+          "lead": -3.25
+        },
+        "company.restore": {
+          "winner": 36,
+          "lead": -5.0
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 3.0
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 2,
+      "word": "IPLGA",
+      "source_batch": 217,
+      "slot": 3,
+      "challenge_batch": 6,
+      "challenge_slot": 8,
+      "different_gate_up_out": [
+        10801,
+        11568,
+        14767
+      ],
+      "rerouted_min": 293,
+      "rerouted_max": 3098,
+      "outcome": {
+        "screen.native": {
+          "winner": 38,
+          "lead": -3.75
+        },
+        "screen.swap": {
+          "winner": 38,
+          "lead": -8.25
+        },
+        "screen.first": {
+          "winner": 38,
+          "lead": -9.0
+        },
+        "screen.restore": {
+          "winner": 38,
+          "lead": -3.75
+        },
+        "screen.grid": {
+          "winner": 38,
+          "lead": -2.5
+        },
+        "company.native": {
+          "winner": 38,
+          "lead": -8.25
+        },
+        "company.swap": {
+          "winner": 38,
+          "lead": -3.75
+        },
+        "company.first": {
+          "winner": 38,
+          "lead": -3.75
+        },
+        "company.restore": {
+          "winner": 38,
+          "lead": -8.25
+        },
+        "company.grid": {
+          "winner": 38,
+          "lead": -2.5
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 3,
+      "word": "RJFXA",
+      "source_batch": 202,
+      "slot": 35,
+      "challenge_batch": 6,
+      "challenge_slot": 12,
+      "different_gate_up_out": [
+        9317,
+        9842,
+        11851
+      ],
+      "rerouted_min": 312,
+      "rerouted_max": 2719,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -3.375
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 3.0
+        },
+        "screen.first": {
+          "winner": 36,
+          "lead": -2.25
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -3.375
+        },
+        "screen.grid": {
+          "winner": 36,
+          "lead": -4.375
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 3.0
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -3.375
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 2.625
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 3.0
+        },
+        "company.grid": {
+          "winner": 36,
+          "lead": -4.375
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 4,
+      "word": "IOUQA",
+      "source_batch": 152,
+      "slot": 35,
+      "challenge_batch": 6,
+      "challenge_slot": 16,
+      "different_gate_up_out": [
+        8450,
+        9073,
+        13419
+      ],
+      "rerouted_min": 370,
+      "rerouted_max": 3251,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -3.0
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 6.625
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 6.875
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -3.0
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 0.375
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 6.625
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -3.0
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 7.125
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 6.625
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 0.375
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 5,
+      "word": "MZIKA",
+      "source_batch": 189,
+      "slot": 30,
+      "challenge_batch": 6,
+      "challenge_slot": 20,
+      "different_gate_up_out": [
+        10323,
+        10869,
+        13235
+      ],
+      "rerouted_min": 354,
+      "rerouted_max": 2987,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -2.75
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 8.375
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 9.5
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -2.75
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 9.0
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 8.375
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -2.75
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 8.125
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 8.375
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 9.0
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 6,
+      "word": "WFZSA",
+      "source_batch": 226,
+      "slot": 18,
+      "challenge_batch": 6,
+      "challenge_slot": 24,
+      "different_gate_up_out": [
+        11200,
+        11978,
+        13559
+      ],
+      "rerouted_min": 333,
+      "rerouted_max": 2969,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -2.125
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 11.5
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 4.625
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -2.125
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 6.625
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 11.5
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -2.125
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 6.125
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 11.5
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 6.625
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 7,
+      "word": "FHKIA",
+      "source_batch": 160,
+      "slot": 2,
+      "challenge_batch": 6,
+      "challenge_slot": 28,
+      "different_gate_up_out": [
+        9462,
+        10133,
+        11930
+      ],
+      "rerouted_min": 296,
+      "rerouted_max": 2833,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -1.875
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 10.375
+        },
+        "screen.first": {
+          "winner": 36,
+          "lead": -3.375
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -1.875
+        },
+        "screen.grid": {
+          "winner": 36,
+          "lead": -1.375
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 10.375
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -1.875
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 9.75
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 10.375
+        },
+        "company.grid": {
+          "winner": 36,
+          "lead": -1.375
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 8,
+      "word": "ZSUOA",
+      "source_batch": 172,
+      "slot": 61,
+      "challenge_batch": 6,
+      "challenge_slot": 32,
+      "different_gate_up_out": [
+        7320,
+        7664,
+        8904
+      ],
+      "rerouted_min": 358,
+      "rerouted_max": 3256,
+      "outcome": {
+        "screen.native": {
+          "winner": 46,
+          "lead": -1.875
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 7.0
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 1.0
+        },
+        "screen.restore": {
+          "winner": 46,
+          "lead": -1.875
+        },
+        "screen.grid": {
+          "winner": 36,
+          "lead": -1.0
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 7.0
+        },
+        "company.swap": {
+          "winner": 46,
+          "lead": -1.875
+        },
+        "company.first": {
+          "winner": 36,
+          "lead": -2.125
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 7.0
+        },
+        "company.grid": {
+          "winner": 36,
+          "lead": -1.0
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 9,
+      "word": "JRZMA",
+      "source_batch": 183,
+      "slot": 54,
+      "challenge_batch": 6,
+      "challenge_slot": 36,
+      "different_gate_up_out": [
+        8781,
+        9314,
+        11450
+      ],
+      "rerouted_min": 396,
+      "rerouted_max": 3153,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -1.625
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 9.0
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 7.375
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -1.625
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 1.875
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 9.0
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -1.625
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 5.25
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 9.0
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 1.875
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 10,
+      "word": "NSWZA",
+      "source_batch": 219,
+      "slot": 24,
+      "challenge_batch": 6,
+      "challenge_slot": 40,
+      "different_gate_up_out": [
+        8847,
+        9556,
+        13694
+      ],
+      "rerouted_min": 245,
+      "rerouted_max": 2843,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -1.625
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 2.5
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 0.625
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -1.625
+        },
+        "screen.grid": {
+          "winner": 36,
+          "lead": -3.625
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 2.5
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -1.625
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 2.125
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 2.5
+        },
+        "company.grid": {
+          "winner": 36,
+          "lead": -3.625
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 11,
+      "word": "QFZWA",
+      "source_batch": 151,
+      "slot": 0,
+      "challenge_batch": 6,
+      "challenge_slot": 44,
+      "different_gate_up_out": [
+        9370,
+        10024,
+        11526
+      ],
+      "rerouted_min": 263,
+      "rerouted_max": 3046,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -1.625
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 2.375
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 3.625
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -1.625
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 1.75
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 2.375
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -1.625
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 1.25
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 2.375
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 1.75
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 12,
+      "word": "UNTWA",
+      "source_batch": 168,
+      "slot": 22,
+      "challenge_batch": 6,
+      "challenge_slot": 48,
+      "different_gate_up_out": [
+        6853,
+        7160,
+        8285
+      ],
+      "rerouted_min": 361,
+      "rerouted_max": 2823,
+      "outcome": {
+        "screen.native": {
+          "winner": 54,
+          "lead": -1.625
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 4.125
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 2.75
+        },
+        "screen.restore": {
+          "winner": 54,
+          "lead": -1.625
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 1.875
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 4.125
+        },
+        "company.swap": {
+          "winner": 54,
+          "lead": -1.625
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 4.5
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 4.125
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 1.875
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 13,
+      "word": "HYKIA",
+      "source_batch": 205,
+      "slot": 23,
+      "challenge_batch": 6,
+      "challenge_slot": 52,
+      "different_gate_up_out": [
+        7805,
+        8325,
+        9364
+      ],
+      "rerouted_min": 407,
+      "rerouted_max": 2577,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -1.5
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 10.625
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 1.25
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -1.5
+        },
+        "screen.grid": {
+          "winner": 36,
+          "lead": -0.875
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 10.625
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -1.5
+        },
+        "company.first": {
+          "winner": 36,
+          "lead": -1.875
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 10.625
+        },
+        "company.grid": {
+          "winner": 36,
+          "lead": -0.875
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 14,
+      "word": "HZJIA",
+      "source_batch": 201,
+      "slot": 16,
+      "challenge_batch": 6,
+      "challenge_slot": 56,
+      "different_gate_up_out": [
+        9617,
+        10362,
+        12557
+      ],
+      "rerouted_min": 288,
+      "rerouted_max": 2906,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -1.375
+        },
+        "screen.swap": {
+          "winner": 36,
+          "lead": -3.625
+        },
+        "screen.first": {
+          "winner": 36,
+          "lead": -3.625
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -1.375
+        },
+        "screen.grid": {
+          "winner": 36,
+          "lead": -0.5
+        },
+        "company.native": {
+          "winner": 36,
+          "lead": -3.625
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -1.375
+        },
+        "company.first": {
+          "winner": 36,
+          "lead": -5.375
+        },
+        "company.restore": {
+          "winner": 36,
+          "lead": -3.625
+        },
+        "company.grid": {
+          "winner": 36,
+          "lead": -0.5
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 15,
+      "word": "RZMKA",
+      "source_batch": 172,
+      "slot": 55,
+      "challenge_batch": 6,
+      "challenge_slot": 60,
+      "different_gate_up_out": [
+        7468,
+        7964,
+        8738
+      ],
+      "rerouted_min": 357,
+      "rerouted_max": 3248,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -1.125
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 5.875
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 3.875
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -1.125
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 6.5
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 5.875
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -1.125
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 11.875
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 5.875
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 6.5
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 16,
+      "word": "RQVJA",
+      "source_batch": 192,
+      "slot": 18,
+      "challenge_batch": 7,
+      "challenge_slot": 0,
+      "different_gate_up_out": [
+        11651,
+        12392,
+        15921
+      ],
+      "rerouted_min": 490,
+      "rerouted_max": 2871,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -1.0
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 2.375
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 7.5
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -1.0
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 3.625
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 2.375
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -1.0
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 6.25
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 2.375
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 3.625
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 17,
+      "word": "QVZOA",
+      "source_batch": 152,
+      "slot": 3,
+      "challenge_batch": 7,
+      "challenge_slot": 4,
+      "different_gate_up_out": [
+        10546,
+        11227,
+        16132
+      ],
+      "rerouted_min": 372,
+      "rerouted_max": 3193,
+      "outcome": {
+        "screen.native": {
+          "winner": 46,
+          "lead": -0.875
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 0.75
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 6.125
+        },
+        "screen.restore": {
+          "winner": 46,
+          "lead": -0.875
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 0.125
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 0.75
+        },
+        "company.swap": {
+          "winner": 46,
+          "lead": -0.875
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 2.0
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 0.75
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 0.125
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 18,
+      "word": "YWUJA",
+      "source_batch": 196,
+      "slot": 33,
+      "challenge_batch": 7,
+      "challenge_slot": 8,
+      "different_gate_up_out": [
+        10877,
+        11712,
+        16681
+      ],
+      "rerouted_min": 349,
+      "rerouted_max": 2949,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -0.875
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 9.625
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 9.625
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -0.875
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 8.875
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 9.625
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -0.875
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 9.125
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 9.625
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 8.875
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 19,
+      "word": "FYKOA",
+      "source_batch": 188,
+      "slot": 42,
+      "challenge_batch": 7,
+      "challenge_slot": 12,
+      "different_gate_up_out": [
+        9587,
+        10195,
+        13042
+      ],
+      "rerouted_min": 339,
+      "rerouted_max": 2822,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -0.625
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 4.375
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 10.625
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -0.625
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 0.875
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 4.375
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -0.625
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 1.875
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 4.375
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 0.875
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 20,
+      "word": "HJMKA",
+      "source_batch": 210,
+      "slot": 19,
+      "challenge_batch": 7,
+      "challenge_slot": 16,
+      "different_gate_up_out": [
+        9550,
+        10121,
+        12727
+      ],
+      "rerouted_min": 360,
+      "rerouted_max": 3122,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -0.625
+        },
+        "screen.swap": {
+          "winner": 36,
+          "lead": -4.75
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 0.625
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -0.625
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 0.375
+        },
+        "company.native": {
+          "winner": 36,
+          "lead": -4.75
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -0.625
+        },
+        "company.first": {
+          "winner": 36,
+          "lead": -1.375
+        },
+        "company.restore": {
+          "winner": 36,
+          "lead": -4.75
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 0.375
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 21,
+      "word": "SKLXA",
+      "source_batch": 170,
+      "slot": 48,
+      "challenge_batch": 7,
+      "challenge_slot": 20,
+      "different_gate_up_out": [
+        10553,
+        11266,
+        13575
+      ],
+      "rerouted_min": 280,
+      "rerouted_max": 2777,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -0.625
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 7.5
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 2.25
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -0.625
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 0.375
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 7.5
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -0.625
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 1.875
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 7.5
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 0.375
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 22,
+      "word": "SVZQA",
+      "source_batch": 159,
+      "slot": 42,
+      "challenge_batch": 7,
+      "challenge_slot": 24,
+      "different_gate_up_out": [
+        10259,
+        10960,
+        12793
+      ],
+      "rerouted_min": 334,
+      "rerouted_max": 2906,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -0.625
+        },
+        "screen.swap": {
+          "winner": 36,
+          "lead": -2.125
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 5.5
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -0.625
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 4.25
+        },
+        "company.native": {
+          "winner": 36,
+          "lead": -2.125
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -0.625
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 1.25
+        },
+        "company.restore": {
+          "winner": 36,
+          "lead": -2.125
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 4.25
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 23,
+      "word": "HJSGA",
+      "source_batch": 146,
+      "slot": 12,
+      "challenge_batch": 7,
+      "challenge_slot": 28,
+      "different_gate_up_out": [
+        11114,
+        11866,
+        16624
+      ],
+      "rerouted_min": 343,
+      "rerouted_max": 3005,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -0.5
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 0.5
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 0.5
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -0.5
+        },
+        "screen.grid": {
+          "winner": 36,
+          "lead": -0.375
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 0.5
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -0.5
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 2.375
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 0.5
+        },
+        "company.grid": {
+          "winner": 36,
+          "lead": -0.375
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 24,
+      "word": "GXMKA",
+      "source_batch": 197,
+      "slot": 53,
+      "challenge_batch": 7,
+      "challenge_slot": 32,
+      "different_gate_up_out": [
+        10885,
+        11749,
+        14800
+      ],
+      "rerouted_min": 268,
+      "rerouted_max": 2861,
+      "outcome": {
+        "screen.native": {
+          "winner": 42,
+          "lead": -0.375
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 4.5
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 1.25
+        },
+        "screen.restore": {
+          "winner": 42,
+          "lead": -0.375
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 4.875
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 4.5
+        },
+        "company.swap": {
+          "winner": 42,
+          "lead": -0.375
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 8.5
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 4.5
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 4.875
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 25,
+      "word": "HZGJA",
+      "source_batch": 144,
+      "slot": 47,
+      "challenge_batch": 7,
+      "challenge_slot": 36,
+      "different_gate_up_out": [
+        9934,
+        10583,
+        12935
+      ],
+      "rerouted_min": 302,
+      "rerouted_max": 2848,
+      "outcome": {
+        "screen.native": {
+          "winner": 41,
+          "lead": -0.375
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 6.125
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 4.375
+        },
+        "screen.restore": {
+          "winner": 41,
+          "lead": -0.375
+        },
+        "screen.grid": {
+          "winner": 36,
+          "lead": -4.0
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 6.125
+        },
+        "company.swap": {
+          "winner": 41,
+          "lead": -0.375
+        },
+        "company.first": {
+          "winner": 36,
+          "lead": -3.625
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 6.125
+        },
+        "company.grid": {
+          "winner": 36,
+          "lead": -4.0
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 26,
+      "word": "SJXGA",
+      "source_batch": 161,
+      "slot": 9,
+      "challenge_batch": 7,
+      "challenge_slot": 40,
+      "different_gate_up_out": [
+        10468,
+        11224,
+        15840
+      ],
+      "rerouted_min": 388,
+      "rerouted_max": 3112,
+      "outcome": {
+        "screen.native": {
+          "winner": 36,
+          "lead": -0.375
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 4.5
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 5.5
+        },
+        "screen.restore": {
+          "winner": 36,
+          "lead": -0.375
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 3.75
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 4.5
+        },
+        "company.swap": {
+          "winner": 36,
+          "lead": -0.375
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 4.75
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 4.5
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 3.75
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    },
+    {
+      "cohort": "B",
+      "case": 27,
+      "word": "IFPSA",
+      "source_batch": 180,
+      "slot": 27,
+      "challenge_batch": 7,
+      "challenge_slot": 44,
+      "different_gate_up_out": [
+        7501,
+        8016,
+        10910
+      ],
+      "rerouted_min": 309,
+      "rerouted_max": 2999,
+      "outcome": {
+        "screen.native": {
+          "winner": 50,
+          "lead": -0.25
+        },
+        "screen.swap": {
+          "winner": 32,
+          "lead": 2.5
+        },
+        "screen.first": {
+          "winner": 32,
+          "lead": 2.625
+        },
+        "screen.restore": {
+          "winner": 50,
+          "lead": -0.25
+        },
+        "screen.grid": {
+          "winner": 32,
+          "lead": 5.375
+        },
+        "company.native": {
+          "winner": 32,
+          "lead": 2.5
+        },
+        "company.swap": {
+          "winner": 50,
+          "lead": -0.25
+        },
+        "company.first": {
+          "winner": 32,
+          "lead": 2.625
+        },
+        "company.restore": {
+          "winner": 32,
+          "lead": 2.5
+        },
+        "company.grid": {
+          "winner": 32,
+          "lead": 5.375
+        }
+      },
+      "match": {
+        "screen.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": true
+        },
+        "screen.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "screen.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.swap": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.first": {
+          "equal_layers": 1,
+          "first_mismatch": 1,
+          "score_equal": false,
+          "winner_equal": false
+        },
+        "company.restore": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        },
+        "company.grid": {
+          "equal_layers": 40,
+          "first_mismatch": null,
+          "score_equal": true,
+          "winner_equal": true
+        }
+      }
+    }
+  ]
+}

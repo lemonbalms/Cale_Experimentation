@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>함께 계산한 문항과 글자 신호 · Cale</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f4f3ee;--ink:#192c30;--hint:#486063;--blue:#255b74;--teal:#006950;--red:#a33820;--line:#d9dfd9}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.62 system-ui,sans-serif;word-break:keep-all}
+main{width:min(1096px,92%);margin:auto;padding:30px 0 42px}
+header{border-top:4px solid var(--ink);padding:16px 0}
+strong{font-weight:730}
+.cap{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.095em;color:var(--teal)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.27;letter-spacing:-.04em;margin:16px 0 12px}
+h2{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.04em;line-height:1.45}
+h3{font-size:18px;line-height:1.5}
+p{color:var(--hint);max-width:75ch;margin:8px 0}
+section{margin-top:18px;padding:clamp(16px,3vw,32px);background:#fff;border:1px solid #dde0da;border-radius:16px}
+nav{display:flex;flex-wrap:wrap;gap:16px;font-size:14px}
+a{color:var(--blue);text-underline-offset:4px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.cols>*{min-width:0}
+figure{margin:12px 0}
+select{font:inherit;font-size:15px;max-width:100%;padding:7px 10px;border:1px solid #b3c3be;border-radius:6px;background:white;color:var(--ink)}
+label{font-weight:600;font-size:14px;display:inline-grid;gap:3px}
+.pickers{display:flex;flex-wrap:wrap;gap:15px;margin:15px 0 20px}
+.hint,figcaption{color:var(--hint);font-size:14px;margin:10px 0}
+table{border-collapse:collapse;margin:8px 0 12px;width:100%;font-size:14px;font-variant-numeric:tabular-nums;line-height:1.4}
+th,td{text-align:right;padding:9px 4px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--hint)}
+th:first-child,td:first-child{text-align:left}
+td:not(:first-child){white-space:nowrap}
+tr.highlight{background:#ecf6f0}
+.big{display:flex;flex-wrap:wrap;gap:24px;margin:16px 0}
+.big strong{font-size:27px;display:block;color:var(--teal);letter-spacing:-.04em}
+.big span{color:var(--hint);font-size:14px}
+.pos{color:var(--teal)}.neg{color:var(--red)}
+.row{display:grid;grid-template-columns: minmax(105px,34%) 1fr 64px;align-items:center;font-size:14px;padding:5px 0;gap:7px;font-variant-numeric:tabular-nums}
+.row b{text-align:right}
+.rail{height:12px;background:#f2f4f3;position:relative}
+.rail:after{content:"";width:1px;background:var(--hint);top:-2px;bottom:-2px;position:absolute;left:50%}
+.rail i{height:100%;display:block;position:absolute}
+#path{font-family:ui-monospace,monospace;letter-spacing:.07em;color:var(--blue);font-weight:bold;margin:8px 0}
+#matrix{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;max-width:440px;font-size:clamp(10px,2.5vw,13px);font-variant-numeric:tabular-nums}
+#matrix span,#matrix b{display:grid;place-items:center;aspect-ratio:1}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+summary{font-weight:650;cursor:pointer}
+footer{font-size:13px;margin:25px 0;line-height:2}
+@media(max-width:800px){.cols{grid-template-columns:1fr;gap:16px}.big{gap:14px}main{padding:15px 0}table{font-size:13px}td,th{padding:8px 2px}.row{font-size:13px}#matrix{font-size:clamp(9px,2.7vw,13px)}}
+</style>
+<main>
+<header>
+<div class="cap">CALE &nbsp; / &nbsp; QWEN4 &nbsp; / &nbsp; 374 – 377</div>
+<h1>배치와 글자 신호가 답에 미치는 영향</h1>
+<p>다섯 글자에서 마지막 글자를 고르는 실험입니다. 함께 계산하는 문항이 바꾼 답과 특정 글자 신호를 옮겨 생긴 점수 변화를 따로 살펴보세요.</p>
+<nav><a href="#peers">01 · 배치 교환</a><a href="#letters">02 · 글자 신호</a><a href="#shape">03 · 방향 비교</a></nav>
+</header>
+<section id="peers">
+<div class="cap">01 &nbsp; / &nbsp; 62개 기존 오답</div>
+<h2>다른 문항에서 행 수만 가져오면</h2>
+<div class="big" id="totals"></div>
+<div class="cols">
+<div>
+<p>같은 문항을 두 배치에서 계산합니다. 대상의 위치는 그대로 두고 나머지 63개 문항이 각 전문가에게 보낸 행 수만 교환합니다. 이때 다른 문항의 입력값은 모두 0입니다.</p>
+<p>각 열에 <strong>1위 글자와 정답 여유</strong>를 표시했습니다. 정답 점수에서 가장 강한 경쟁자 점수를 뺐습니다. 양수이면 정답입니다.</p>
+<label>확인할 문항<select id="item"></select></label>
+</div>
+<div>
+<h3 id="base"></h3>
+<table><thead><tr><th>조건</th><th>원래 배치</th><th>변경 배치</th></tr></thead><tbody id="traces"></tbody></table>
+<p class="hint" id="peerNote"></p>
+</div>
+</div>
+</section>
+<section id="letters">
+<div class="cap">02 &nbsp; / &nbsp; 192개 신규 접두 조합</div>
+<h2>39층에 다른 글자의 신호를 넣으면</h2>
+<p>32개 별도 조합에서 마지막 글자가 N인 문항만 골라 글자별 방향을 구했습니다. 새 문항의 공유 전문가 출력에 이 방향을 더하거나, 헤드를 교환한 뒤 그 방향 성분만 빼 봅니다.</p>
+<div class="pickers">
+<label>검증 묶음<select id="panel"><option value="0">A · ABCD</option><option value="1">A · JKLM</option><option value="2">B · ABCD</option><option value="3">B · JKLM</option></select></label>
+<label>문항<select id="example"></select></label>
+<label>주입할 글자<select id="donor"></select></label>
+</div>
+<div class="cols">
+<div>
+<h3>이 묶음의 평균 상대 점수 변화</h3>
+<figure><div id="bars"></div><figcaption>지정한 글자의 점수에서 다른 두 오답의 평균을 뺀 다음 같은 문항의 무개입 값과 비교했습니다. 오른쪽으로 길수록 지정한 글자가 유리합니다.</figcaption></figure>
+<h3>두 묶음과 두 글자 그룹의 재현 판정</h3>
+<p class="hint" id="checks"></p>
+<table><tbody id="claims"></tbody></table>
+</div>
+<div>
+<h3>선택한 문항</h3><div id="path"></div>
+<table><thead><tr><th>조건</th><th>1위</th><th>정답 여유</th><th>상대 변화</th></tr></thead><tbody id="results"></tbody></table>
+<p class="hint">정답 여유는 전체 어휘에서 가장 강한 다른 답과 비교합니다. 상대 변화는 위에서 지정한 글자에 대한 변화입니다. 같은 문항의 세 번 회전은 하나의 문항으로 셉니다.</p>
+</div>
+</div>
+</section>
+<section id="shape">
+<div class="cap">03 &nbsp; / &nbsp; 신호의 형태</div>
+<h2>서로 다른 글자의 방향은 얼마나 비슷한가</h2>
+<div class="cols">
+<div><p>같은 방향이면 1, 직각이면 0, 정반대이면 −1입니다. 초록은 같은 쪽, 주황은 반대쪽을 가리킵니다. 방향은 여덟 글자의 평균을 뺀 뒤 길이를 맞춰 계산했습니다.</p>
+<label>34층 입력<select id="bank"><option value="0">18·19번 헤드</option><option value="1">28·29번 대조</option></select></label>
+<p class="hint">방향의 유사도만으로 글자를 선택하는 기능을 판단할 수 없습니다. 위 표의 주입과 제거 효과를 함께 확인하세요.</p>
+</div>
+<div id="matrix" role="img" aria-label="여덟 글자의 방향 간 코사인 유사도"></div>
+</div>
+<h3>글자별 추가 검증</h3>
+<p>한 글자의 방향을 넣었을 때 같은 그룹의 나머지 세 글자보다 그 글자의 점수가 더 오르는지 각각 확인했습니다. 검증한 두 글자 중 하나가 원래 정답인 문항은 빼고 비교했습니다.</p>
+<table><thead><tr><th>넣은 방향</th><th>통과한 상대</th><th>미달한 상대</th><th>종합</th></tr></thead><tbody id="pairs"></tbody></table>
+<details><summary>검증 조건과 해석 범위</summary>
+<p>검증할 때는 전문가마다 같은 64개 위치를 계산하고 실제로 선택된 8개 전문가만 합칩니다. 각 그룹은 접두 조합 96개, 끝 글자 4개, 회전 3회입니다. 24개씩 네 구간과 두 난수열의 재표집 하한을 함께 봅니다. 원본 정답 기준을 통과해도 이동 거리의 오차가 한 번이라도 3%를 넘으면 해당 묶음의 모든 판정을 보류합니다. 이번에는 네 묶음 모두 같은 문항 대조에서 3%를 초과했습니다.</p>
+<p>개입은 첫 답 토큰까지의 계산입니다. 신호가 해당 글자의 점수를 높이더라도 실제 오답을 고치거나 독립적으로 정답을 찾는 기능이 입증된 것은 아닙니다.</p>
+</details>
+</section>
+<footer>오프라인 문항 검산 &nbsp; · &nbsp; Cale 374–377 &nbsp; · &nbsp; <a href="PIVOT_ATLAS.md">상세 보고서</a> &nbsp; · &nbsp; <a href="pivot-rescue.html">이전 실험</a></footer>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+"use strict";
+const $=name=>document.getElementById(name), d=JSON.parse($("data").textContent);
+const pick=(name,labels)=>{$(name).innerHTML=labels.map((x,j)=>'<option value="'+j+'">'+x+'</option>').join("");$(name).value="0"};
+const fmt=(v,n=3)=>(v>0?"+":"")+v.toFixed(n), id=x=>x==null||x<0?"동점":x>=32&&x<58?String.fromCharCode(x+33):"#"+x;
+const cls=x=>x>0?"pos":x<0?"neg":"";
+const m=d.total.match;
+$("totals").innerHTML=[[m.swap.both+" / "+m.swap.directional,"40층 상태와 점수 일치"],[m.first.scores+" / "+m.first.directional,"첫 층만 교환해 점수 일치"],[d.total.correct["screen.grid"]+" / 62","고정 크기 계산의 정답"]].map(([x,s])=>'<span><strong>'+x+'</strong>'+s+'</span>').join("");
+pick("item",d.tally.map(x=>x[0]));
+function peers(){
+ const [word,a]=d.tally[+$("item").value];
+ $("base").textContent=word.split("").join("  ")+"　·　정답 A";
+ $("traces").innerHTML=["native","swap","first","restore","grid"].map((k,i)=>{
+ let row='<tr><td>'+["무개입","40층 교환","0층만 교환","원상 복원","크기 고정"][i]+'</td>';
+ for(const s of ["screen","company"]){const v=a[s+"."+k];row+='<td class="'+cls(v.lead)+'">'+id(v.winner)+'　'+fmt(v.lead,3)+'</td>'}return row+"</tr>"}).join("");
+ $("peerNote").textContent="행 수를 교환한 두 방향을 따로 셉니다. 원래 오답만 골랐으므로 전체 정확도로 해석할 수 없습니다.";
+}
+const names=["무개입","헤드 교환","39층 고정","대조 교환","대조 39층 고정","어텐션 허용","허용 후 고정","현재 벡터","현재 대조","N에서 얻은 방향","방향 대조","반대 방향","방향 제거","대조 방향 제거","재삽입","취소"];
+const group=()=>d.groups[+$("panel").value], entry=()=>group().cases[+$("example").value];
+function results(){
+ const a=entry(),j=+$("donor").value;
+ $("path").textContent=a.word.split("").join(" ")+"　·　정답 "+a.word.at(-1)+"　·　주입 "+a.donors[j];
+ $("results").innerHTML=names.map((k,i)=>'<tr'+([1,9,12].includes(i)?' class="highlight"':'')+'><td>'+k+'</td><td>'+id(a.winner[i][j])+'</td><td class="'+cls(a.lead[i][j])+'">'+fmt(a.lead[i][j])+'</td><td>'+fmt(a.response[i][j])+'</td></tr>').join("");
+}
+function sample(){pick("donor",entry().donors.split(""));results()}
+function panel(){
+ const g=group(),max=Math.max(.01,...Object.values(g.mean).map(Math.abs));
+ pick("example",g.cases.map(r=>r.word));sample();
+ $("bars").innerHTML=[1,2,3,5,6,7,8,9,10,11,12,13].map(i=>{
+ let v=g.mean[d.arms[i]],width=Math.abs(v)*49/max;
+ return '<div class="row"><span>'+names[i]+'</span><span class="rail"><i style="width:'+width+'%;left:'+(v>=0?50:50-width)+'%;background:'+(v>=0?'#007d65':'#c35532')+'"></i></span><b>'+fmt(v)+'</b></div>'}).join("");
+ const n=g.outcome.clean.correct/3, a=g.outcome.edit;
+ $("checks").textContent="선택 묶음의 무개입 정답 "+n+"/384개. 헤드 교환으로 한 번이라도 고친 문항 "+a.gained_distinct+"개, 잃은 문항 "+a.lost_distinct+"개. 원본 기준 "+(Object.values(g.native).every(x=>x.pass)?"통과":"미달")+". 이동 거리 최대 오차는 방향 주입 "+(100*g.max_injection_error).toFixed(2)+"%, 같은 문항 대조 "+(100*g.max_local_error).toFixed(2)+"%입니다. "+(g.qualified?"종합 기준 통과.":"종합 기준 미달로 판정 보류.");
+}
+$("claims").innerHTML=Object.entries({conditional:"39층 공유 벡터의 기여",free:"후속 어텐션 허용 시 기여",local:"현재 문항의 벡터만 이식",transfer:"N에서 얻은 방향만 주입",alignment:"해당 방향을 빼면 효과 감소"}).map(([k,name])=>'<tr><td>'+name+'</td><td class="'+(d.claims[k]?"pos":"neg")+'">'+(d.claims[k]?"통과":"미달")+'</td></tr>').join("");
+$("pairs").innerHTML=d.labels.split("").map(a=>{
+ const rivals=ok=>Object.keys(d.pairs).filter(k=>k[0]===a&&d.pairs[k]===ok).map(k=>k[1]).join(" ");
+ return "<tr><td>"+a+"</td><td>"+(rivals(true)||"—")+"</td><td>"+(rivals(false)||"—")+"</td><td>"+(rivals(false)?"미달":"통과")+"</td></tr>";
+}).join("");
+function geometry(){
+ let cells='<b></b>'+d.labels.split("").map(c=>"<b>"+c+"</b>").join("");
+ d.code.cos[+$("bank").value].forEach((row,i)=>{
+ cells+="<b>"+d.labels[i]+"</b>";
+ row.forEach((v,j)=>{cells+='<span title="'+d.labels[i]+" · "+d.labels[j]+" "+v.toFixed(5)+'" style="background:rgba('+(v<0?"211,96,42,":"9,128,100,")+(0.035+.53*Math.abs(v))+')">'+v.toFixed(2)+'</span>'})});
+ $("matrix").innerHTML=cells;
+}
+$("item").onchange=peers;$("panel").onchange=panel;$("example").onchange=sample;$("donor").onchange=results;$("bank").onchange=geometry;
+peers();panel();geometry();
+</script>
+</html>
