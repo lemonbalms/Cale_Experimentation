@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 553–556](experiments/cale/PIVOT_MINT.md) · [Reproduction](REPRODUCE.md#head-weight-interventions). Removing a prespecified direction in layer 38 head 5 lowered the B/D last-letter logit gap by 0.99–1.61. Adding just that component to the deleted block raised the gap by 1.01–1.64. The same 765 of 768 prompts had a strict correct winner before and after directional removal.
+
 [Studies 549–552](experiments/cale/PIVOT_BASIL.md) · [Reproduction](REPRODUCE.md#matched-path-controls). All 352 control geometries passed. Clamping layer 38 preserved the earlier projected score effect. Transplanting the paired signals from five exchanged sites raised strict A wins from 23/192 to 123/192. Live downstream computation without the paired transplant yielded 0/192.
 
 [Studies 545–548](experiments/cale/PIVOT_THYME.md) · [Local replay](REPRODUCE.md#live-paired-writes). Attention writes at layers 36 and 38 affected pair scores through distinct transferred signals. Changing the layer 39 MLP write after transfer raised strict A wins from 31/192 to 165/192 in the C-ending report Answer condition. Simultaneous interventions failed the matched-dose requirement.

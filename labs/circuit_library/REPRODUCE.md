@@ -2,6 +2,55 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Head weight interventions
+
+[Studies 553–556](experiments/cale/PIVOT_MINT.md) edit the layer 38 output projection and recompute the suffix. Run in the private disposable environment of study 541 from the root of `labs/circuit_library`. Use the same packed experts PACKED and original checkpoint SOURCE. The 414 calibration is fixed. Keep the frozen axes of 403 and 414, generate the 406 reference as in the earlier protocols and preserve the input manifests through 549. The model is changed only in device memory. The three original head blocks are stored in private local archives and must never be published. Use a fresh OUT. The local per-item outputs are private.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_mint.py tests/test_cale_pivot_mint_report.py
+```
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-553" "$OUT/private"
+python -m pytest -q tests/test_cale_pivot_mint_gpu.py
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_mint_gpu "$OUT/pivot-553" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-mint.json"
+test ! -e "$dest/pivot-mint.html"
+mkdir -p "$dest/pivot-553"
+for j in 0 1 2; do
+  file="pivot-553/mint-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_mint_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-mint.json"
+python -m experiments.cale.pivot_mint_view > "$dest/pivot-mint.html"
+python -m pytest -q tests/test_cale_pivot_mint*.py
+node tests/test_cale_pivot_mint_view.cjs
+```
+
+[The frozen design](experiments/cale/pivot_mint.py) holds out 384 new stems with either one or two distractors from the other ending pair. In each panel of 96, test both endings at the two extreme wordings and both cues. Retain worker sequence hashes and confirm the loaded output blocks against the original weights.
+
+For the final 38 output projection use 128 consecutive columns per head. Delete blocks 4, 5 and 6 separately. For head 5 calculate the direction u from 403 as in 406, remove Wuuᵀ or retain only Wuuᵀ. Check both rounded matrices against 406. Compare retaining this direction with the head fully deleted. The other changes start at the original layer. Verify restored weights and all logits after reloading the saved blocks.
+
+Compare with two quarter turns of the realized output change at each token, ordering coordinates by absolute value of the baseline. For head 5 also apply two fixed signed matrix perturbations and separately compare the effects with both adjacent block deletions. Check geometry after rounding by worker and ending, separately for the first 63 tokens and the last position. Run the full model with each edit. In a second forward replay restore every prefix token before 39. On the remaining four routes use the original host plus edited P, T or both from the paired contrast. Keep the other paired component native. Preserve the two original 39 writes except in the joint route which recomputes the MLP. Screen head contributions separately by projecting the unrounded gated writes onto the final paired difference.
+
+Require the registered baseline, controls, sign and block tests at 0.025 / 131072. Test every edit within a wording and the within-stem difference between wordings. Require both fresh panels for replication. Check all 74,592 tails from worker order with the [audit](tests/test_cale_pivot_mint_audit.py). Run the viewer offline with Node to check 768 settings.
+
 ## Matched path controls
 
 [Studies 549–552](experiments/cale/PIVOT_BASIL.md) intervene on paired native writes and run the downstream layers again. Run in the private disposable environment of study 541 from the root of `labs/circuit_library`. Use the same packed experts PACKED and original checkpoint SOURCE. The 414 calibration is fixed. Keep the historical screen from 545 and the definitions in pivot_thyme.py. Run the 406 lattice reference as for 545. The raw 545 scores are unnecessary. Use a fresh OUT. The local per-item outputs are private.
