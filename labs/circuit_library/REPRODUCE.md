@@ -2,6 +2,79 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Direct and attention inputs to the last MLP
+
+[Studies 461–464](experiments/cale/PIVOT_LARCH.md) use 96 new middles for the paired AC panels and a separate 96 for BD. Keep samples distinct and count one observation per stem for each wording. Only C or D endings enter the signed tests. The three workers interleave rows by stem index modulo three.
+
+### CPU audit and interactive report
+
+From `labs/circuit_library` with Python 3.12, NumPy, pytest and Node.js, reconstruct the manifest, 32,256 comparisons and the offline explorer. PyTorch and safetensors are needed for two additional tensor tests. Use the same numerical environment as the previous study for exact file comparisons.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+OUT=$(mktemp -d)
+python - "$OUT" <<'PY'
+import json,sys,pytest
+from pathlib import Path
+from experiments.cale import pivot_larch as p, pivot_larch_report as r, pivot_larch_view as v
+def compare(name,data):
+    f=Path(sys.argv[1])/name
+    f.write_text(data if name.endswith(".html") else json.dumps(data,indent=2,allow_nan=False)+"\n")
+    if f.read_bytes()!=(p.ROOT/name).read_bytes():
+        raise RuntimeError(name)
+    print(name,"matched",flush=True)
+compare("pivot-larch-inputs.json",p.spec())
+compare("pivot-larch.json",r.main())
+compare("pivot-larch.html",v.build())
+raise SystemExit(pytest.main(["-q",*sorted(map(str,Path("tests").glob("test_cale_pivot_larch*.py")))]))
+PY
+node tests/test_cale_pivot_larch_view.cjs
+```
+
+### Full Qwen4 rerun
+
+Recreate the frozen private calibration in study 453 below, then point PRIVATE to that directory. PACKED and SOURCE are the verified packed and original checkpoints used there. Use a new output directory. The run checks the restored weights, all non-C logits and the untouched prefix. A single GPU can run the workers sequentially.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-461"
+for j in 0 1 2; do
+  python -m experiments.cale.pivot_larch_gpu "$OUT/pivot-461" "$PACKED" "$SOURCE" "$PRIVATE" "$j"
+  cmp "$OUT/pivot-461/larch-$j.json" "experiments/cale/pivot-461/larch-$j.json"
+done
+python - "$PACKED" <<'PY'
+import json,sys
+from pathlib import Path
+from experiments.cale import preflight,lab_plan,pivot_larch as p
+t=preflight.check_tokenizer(Path(sys.argv[1]))
+encode=p.old.fit.r.arrow.ruler.phrase.anchor.prev.prev.prev.p.task.encode
+tasks=tuple((p.old.fit.r.arrow.ruler.phrase.anchor.TASKS[0][0].replace("copy",v).replace("Reply",r),("first","last")) for v,r,c in p.FRAMES[::2])
+all_hashes=[]
+for b in range(1):
+    rows=p.pairs()
+    digests=[]
+    for j in range(3):
+        sets=[]
+        for group in range(3):
+            batch=[encode(t,w,tasks) for pair in rows[96*group+j:96*(group+1):3] for w in pair]
+            assert len(batch)==64 and all(len(item)==8 for item in batch)
+            for a,word in zip(batch,(w for pair in rows[96*group+j:96*(group+1):3] for w in pair),strict=True):
+                assert all(len(q)==64 and q[40:56:3]==[ord(x)-33 for x in word] for q in a)
+            sets.extend([list(x)for x in zip(*batch,strict=True)])
+        digests.append(lab_plan.digest(sets))
+    all_hashes.append(digests)
+    print("block",b,digests)
+assert len(set(h for z in all_hashes for h in z))==3
+assert all_hashes[0]==json.loads((p.ROOT/"pivot-larch.json").read_bytes())["tokens"]
+PY
+```
+
+Each edge score uses the 12 fields of study 457. In `zZ.mM`, Z selects the residual added to the MLP write. Within each two-bit code, bit 1 selects the changed carry and bit 2 selects the changed attention write including gain. M uses the low two bits for the MLP vector and the next two for its gain. Thus `z0.m5` selects a changed carry and native attention for both the vector and gain while leaving the final additive residual fixed. In `zZ.qQ.eE`, Q selects the expert donor and E uses bits 1, 2 and 4 for routed input, expert IDs with weights, and the gated shared output. Codes 0 and 7 are read from the matching M cells. The six q control rows rotate the MLP write difference at fixed native residual. The original readout archive also records the full layer 38 perturbation with and without the 404 clamp.
+
 ## Frozen C row and five downstream signals
 
 [Studies 457–460](experiments/cale/PIVOT_ALDER.md) reuse the exact 453 edit. Block 0 has an ordinary AC panel and two scope controls on 96 new shared stems. Blocks 1–3 contribute 288 more AC stems each. Only the ordinary AC panel has 960 stems. Four wordings and two questions per list share stems. They never enter a paired test as independent observations.
