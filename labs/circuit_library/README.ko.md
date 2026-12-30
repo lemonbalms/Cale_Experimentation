@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[505~508번 값 복원과 출력 방향](experiments/cale/PIVOT_PEAR.md) · [재현 절차](REPRODUCE.md#bounded-channel-replay). 채널 값을 복원하면 129번과 116번 모두 정답 쪽으로 점수를 옮겼다. 곡률 또는 교차곱만 빼면 각각 C와 D 쪽으로 기울었다. 출력 열의 글자 방향을 지운 뒤에도 116번에서 B와 D를 구별하는 신호가 남았다.
+
 [501~504번 채널별 결합 항](experiments/cale/PIVOT_LIME.md) · [재현 절차](REPRODUCE.md#two-origin-deletions). 39층 129번에서 SiLU 곡률 항을 빼면 정답이 A일 때도 C 쪽으로, 116번에서 교차곱을 빼면 B일 때도 D 쪽으로 점수가 움직였다. 두 경우 모두 원본의 C 또는 D 정답 여유도 커져 해당 항이 정답에 필수라는 해석은 보류했다.
 
 [497~500번 잔차 경로 결합](experiments/cale/PIVOT_PLUM.md) · [재현 절차](REPRODUCE.md#four-stream-factorial). 39층의 네 경로를 16가지 조합으로 교환하고 11개 계산 단계에서 값을 대체했다. C의 일곱 채널은 공유 전문가의 SiLU 직후, A의 494번과 D의 일곱 채널은 곱 직후의 교체에서 큰 점수 변화가 재현됐다. 원래 최고 오답을 고정하면 동시 효과와 단독 합의 차이는 A의 494번과 C의 일곱 채널 모두 8개 조건 중 7개만 통과했다.

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>두 채널과 글자 점수 · Cale 505–508</title>
+<style>
+:root{color-scheme:light;--ink:#112e36;--sub:#465d64;--rule:#cedbd8;--pos:#006f5f;--neg:#a0452b;--paper:#f5f6f1}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1100px;padding:32px clamp(14px,4vw,46px) 60px;margin:auto}
+header{border-top:4px solid;padding-top:12px}
+small,label,th{color:var(--sub);font-size:14px;font-weight:600}
+.top{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.045em;line-height:1.2;margin:24px 0 10px}
+h2{font-size:22px;letter-spacing:-.03em;margin:24px 0 8px}
+p{margin:7px 0 13px;color:var(--sub);max-width:850px}
+section{margin:26px 0;padding-top:1px;border-top:1px solid var(--rule)}
+.controls,.stats{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+select{display:block;width:100%;margin-top:4px;padding:10px;color:var(--ink);border-radius:6px;border:1px solid #9daead;font:inherit;background:white}
+:focus-visible{outline:3px solid #ce7026;outline-offset:3px}
+.stats{grid-template-columns:repeat(3,1fr);margin:12px 0}
+article{background:white;padding:13px 17px;border-top:3px solid #718789}
+article.exact{border-color:var(--pos)}
+article strong{display:block;font-size:clamp(20px,3vw,30px);letter-spacing:-.03em}
+article span{display:block;color:var(--sub);font-size:14px}
+#ids{color:var(--pos);font-weight:650;overflow-wrap:anywhere}
+table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:left;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}
+th:first-child{width:23%}
+th:last-child{width:17%}
+tbody th{color:var(--ink)}
+td span{display:block;font-size:12px;color:var(--sub)}
+b{color:var(--pos)}
+b.neg{color:var(--neg)}
+.track{position:relative;height:13px;background:linear-gradient(to right,#e1e8e5 49.7%,#849792 49.7%,#849792 50.3%,#e1e8e5 50.3%);margin:4px 0}
+.track i{position:absolute;top:2px;height:9px;background:var(--pos)}
+.track i.neg{background:var(--neg)}
+#note{border-left:3px solid var(--pos);padding-left:14px}
+details{margin-top:16px;color:var(--sub)}
+summary{cursor:pointer;color:var(--ink);font-weight:650}
+footer{font-size:14px;border-top:1px solid var(--rule);padding-top:14px;color:var(--sub)}
+@media(max-width:650px){
+ main{padding-top:16px}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats{grid-template-columns:1fr;gap:6px}article{padding:9px 12px}article strong{float:right;font-size:18px}article span{clear:both}
+ table,th,td,td span{font-size:12px}td,th{padding:7px 3px;overflow-wrap:anywhere}
+ th:first-child{width:19%}th:last-child{width:19%}h2{font-size:19px}p{font-size:14px}
+}
+
+
+.controls{grid-template-columns:repeat(auto-fit,minmax(163px,1fr))}
+@media(max-width:690px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#focus{width:100%;max-width:340px}
+#names{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+article strong{float:none;display:block;font-size:19px;margin-top:7px}
+article span{font-size:14px}
+#matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#matrix table{font-size:14px}
+#matrix th:first-child{width:30%}
+#matrix th:last-child{width:35%}
+#matrix td{font-variant-numeric:tabular-nums}
+td,th{overflow-wrap:anywhere}
+th:last-child{width:35%}
+.pair{font-variant-numeric:tabular-nums;display:block}
+.pair em{font-style:normal;font-size:12px;color:var(--sub);display:block}
+.track{margin:5px 0 4px}
+#note{font-size:15px}
+@media(max-width:890px){#matrix{grid-template-columns:1fr}}
+@media(max-width:540px){article{padding:10px}article strong{font-size:15px}article span,.pair em{font-size:12px}th:first-child{width:25%}#matrix td,#matrix th{font-size:12px}}
+</style>
+<main>
+<header>
+<div class="top"><small>CALE　/　505–508</small><small>Qwen4-35B-A3B　·　39층 공유 전문가</small></div>
+<h1>정답을 따라갈까, 한 글자를 밀어줄까</h1>
+<p>마지막 글자만 다른 두 목록을 짝지었습니다. 같은 채널의 값을 움직인 뒤, 끝 글자에 따라 점수의 방향이 뒤집히는지 비교합니다. 출력 가중치와 마지막 혼합기를 따로 바꿔 신호가 전달되는 경로도 살펴봅니다.</p>
+</header>
+<div class="controls">
+<label>두 끝 글자<select id="letter"><option value="AC">A · C</option><option value="BD">B · D</option></select></label>
+<label>채널<select id="group"><option value="c129">129 · 곡률</option><option value="c116">116 · 교차곱</option></select></label>
+<label>질문 위치<select id="cue"><option value="last">끝 글자</option><option value="first">첫 글자</option></select></label>
+<label>점수 기준<select id="metric"><option value="ca">C − A</option><option value="db">D − B</option><option value="fixed">원래 오답 고정</option><option value="margin">전체 어휘 대비</option><option value="win">단독 정답률</option></select></label>
+</div>
+<p id="note" aria-live="polite"></p>
+<div id="names"></div>
+<section>
+<h2>01　교환한 값에서 원래 값까지</h2>
+<p>두 목록의 잔차 경로 0·2·3을 교환하고 선택한 채널에 나타난 변화만 남겼습니다. 25%는 두 값 사이를 ¼만큼 이동한 상태이고, 100%는 원래 값입니다.</p>
+<p id="unit"></p>
+<table><thead><tr><th>개입</th><th id="left"></th><th id="right"></th></tr></thead><tbody id="rows"></tbody></table>
+<p>아래 여섯 행은 교환 상태 또는 원본에서 각각 출발합니다. ‘제한’은 항을 뺀 뒤 두 값 사이를 벗어나지 않도록 잘랐습니다. ‘반대’는 같은 크기로 반대 방향으로 움직였습니다.</p>
+<p id="range"></p>
+<details><summary>인접 단계와 범위 제한의 차이</summary><table><tbody id="differences"></tbody></table></details>
+</section>
+<section>
+<h2>02　출력 열에서 방향 하나를 지우면</h2>
+<p id="direction"></p>
+<label>비교할 변화<select id="focus"><option value="restore">교환 → 원본</option><option value="sw_drop">교환 후 항 제거</option><option value="nt_drop">원본에서 항 제거</option></select></label>
+<p>왼쪽 수치는 기존 가중치, 오른쪽 수치는 해당 글자 방향을 제거한 가중치의 반응입니다. 각 가중치에서 출발점도 다시 계산했습니다.</p>
+<div id="matrix"></div>
+<p>값만 전달한 뒤 RMS 정규화와 게이트를 순서대로 다시 계산합니다. ‘RMS 추가’와 ‘게이트 추가’는 직전 단계에서 바뀐 양입니다. 세부 값의 반올림으로 합계가 조금 다를 수 있습니다.</p>
+<h2>03　방향을 지웠을 때 사라진 효과</h2>
+<p>기존 반응에서 방향 제거 후의 반응을 뺀 차이입니다. 원래 반응이 음수일 때는 음의 차이도 신호 감소를 나타낼 수 있습니다. 같은 크기로 가중치를 돌린 두 대조와 비교합니다.</p>
+<table><thead><tr><th>구간</th><th id="lo"></th><th id="hi"></th></tr></thead><tbody id="terms"></tbody></table>
+<p id="wins"></p>
+<details><summary>판정과 실험 단위</summary>
+<p>두 숫자는 집단 1 / 2 평균입니다. 집단별로 목록 96개에 네 표현을 사용했습니다. 막대는 두 집단 평균을 공통 눈금으로 표시합니다. 초록은 양수, 갈색은 음수입니다. 고정 오답은 원본의 최고 오답을 쓰고, 전체 어휘 대비는 매번 가장 높은 오답을 새로 고릅니다.</p>
+<p>증가와 감소는 두 집단의 네 표현 모두에서 같은 방향으로 0과 두 회전 대조의 절댓값을 넘은 경우입니다. 24개씩 네 묶음에서 부호가 우세하고 단측 p가 0.025 ÷ 262,144보다 작아야 합니다. 대조 조건이 맞지 않으면 보류합니다. 미재현은 효과가 없다는 증명이 아닙니다.</p>
+</details></section>
+<footer>첫 글자를 묻는 경우에도 두 열은 목록의 끝 글자로 구분합니다. 점수의 이동만으로 위치 선택이나 단독 정답률 향상을 입증할 수 없습니다.</footer>
+</main>
+<script>
+const data=__DATA__;
+const el=k=>document.getElementById(k), set=(k,v)=>el(k).textContent=v;
+const fields=["letter","group","cue","metric","focus"];
+const moves=[["q25","25%"],["q50","50%"],["q75","75%"],["restore","100%"],["sw_drop","교환 후 제거"],["sw_clip","교환 후 제한"],["sw_reverse","교환 후 반대"],["nt_drop","원본에서 제거"],["nt_clip","원본에서 제한"],["nt_reverse","원본에서 반대"]];
+const steps=[["value","값만"],["scale","RMS 반영"],["live","전체"],["rms","RMS 추가"],["gate","게이트 추가"]];
+const changes=[["inc_q50","25 → 50%"],["inc_q75","50 → 75%"],["inc_restore","75 → 100%"],["sw_vs_clip","교환 후 제거 − 제한"],["sw_vs_reverse","교환 후 제거 − 반대"],["nt_vs_clip","원본 제거 − 제한"],["nt_vs_reverse","원본 제거 − 반대"]];
+
+function render(){
+ const [pair,g,cue,m,k]=fields.map(f=>el(f).value), letters=[...pair], a=g==="c129", w=data.weights[g];
+ const tag=c=>[c,cue,g].join("."), labels=c=>["1","2"].map(n=>pair+n+"."+tag(c));
+ const fmt=n=>Math.abs(n)<.005?"0.00":(n>0?"+":"")+n.toFixed(2);
+ const values=(c,t)=>labels(c).map(x=>data.intervals[x][t+"."+m][0]*(m==="win"?100:1));
+ const avg=(c,t)=>values(c,t).reduce((a,b)=>a+b)/2;
+ const verdict=(c,t)=>{
+   const q=data.repeated[tag(c)][m];
+   return data.valid[tag(c)][t]<8?"보류":q.pos.includes(t)?"증가":q.neg.includes(t)?"감소":"미재현";
+ };
+ const peak=rows=>Math.max(.001,...rows.flatMap(([t])=>letters.map(c=>Math.abs(avg(c,t)))));
+ const cell=(c,t,scale=0)=>{
+    const v=avg(c,t),width=scale?Math.abs(v)*50/scale:0;
+    const bar=scale?'<div class="track"><i class="'+(v<0?"neg":"")+'" style="left:'+(v<0?50-width:50)+'%;width:'+width+'%"></i></div>':"";
+    return '<div class="pair">'+values(c,t).map(fmt).join(" / ")+bar+'<em>'+verdict(c,t)+'</em></div>';
+ };
+ const table=(id,rows)=>{
+    const scale=peak(rows);
+    el(id).innerHTML=rows.map(([t,l])=>'<tr><th>'+l+'</th>'+letters.map(c=>'<td>'+cell(c,t,scale)+'</td>').join("")+'</tr>').join("");
+ };
+ const name=c=>c+"로 끝남";
+ set("left",name(pair[0]));set("right",name(pair[1]));set("lo",name(pair[0]));set("hi",name(pair[1]));
+ set("note",m==="ca"?"양수이면 C, 음수이면 A 쪽으로 이동했습니다.":m==="db"?"양수이면 D, 음수이면 B 쪽으로 이동했습니다.":m==="win"?"양수이면 정답이 단독 1위인 비율이 높아졌습니다.":"양수이면 정답이 오답보다 앞서는 정도가 커졌습니다.");
+ el("names").innerHTML=letters.map(c=>'<article><small>'+name(c)+' · 원본에서 항 제거</small><strong>'+values(c,"nt_drop").map(fmt).join(" / ")+'</strong><span>'+verdict(c,"nt_drop")+'</span></article>').join("");
+ set("unit","집단 1 / 집단 2 평균　·　"+(m==="win"?"%p":"로짓"));
+ table("rows",moves);table("differences",changes);
+ set("range","교환 후 항 제거로 원본을 지나친 횟수　"+letters.map(c=>c+"　"+labels(c).map(x=>data.coverage[x].sw_drop.past_host).join(" / ")+"  (각 384회)").join("　·　"));
+ set("direction",(a?"129번의 A와 C":"116번의 B와 D")+" 판독 방향을 출력 열에서 제거했습니다. 원래 투영의 "+(100*w.remaining).toFixed(3)+"%가 남았습니다. 가중치 대조 "+(w.valid?"통과":"보류")+".");
+ el("matrix").innerHTML=letters.map(c=>'<div><b>'+name(c)+'</b><table><thead><tr><th>구간</th><th>기존</th><th>제거 후</th></tr></thead><tbody>'+steps.map(([s,t])=>'<tr><th>'+t+'</th><td>'+cell(c,s==="live"?k:"original_"+k+"_"+s)+'</td><td>'+cell(c,"edit_"+k+"_"+s)+'</td></tr>').join("")+'</tbody></table></div>').join("");
+ table("terms",steps.map(([s,t])=>["loss_"+k+"_"+s,t]));
+ set("wins","기존 가중치의 단독 정답 수　"+letters.map(c=>c+"　"+labels(c).map(x=>{const z=data.behavior[x][k];return z.before+" → "+z.after}).join(" / ")).join("　·　")+"　(각 384회)");
+}
+for(const field of fields)el(field).addEventListener("change",render);
+render();
+</script>

@@ -2,6 +2,58 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Bounded channel replay
+
+[Studies 505–508](experiments/cale/PIVOT_PEAR.md) test two layer 39 channel outputs at known positions on held-out AC and BD lists. Use Python 3.12, NumPy and pytest from `labs/circuit_library`. The CPU fixtures check both answer orientations, a deliberate single-wording failure, large baseline changes between weight variants and the separation of a letter preference from a response to the target.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_pear.py tests/test_cale_pivot_pear_report.py tests/test_cale_pivot_pear_pipeline.py tests/test_cale_pivot_pear_balance.py
+```
+
+Start with the same original SOURCE, packed experts PACKED, tokenizer and 406 reference used for 501. Rerun in a private disposable checkout. Keep the products, pre-activations and row-level evidence local. The offline viewer has no external assets.
+
+```sh
+set -eu
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OUT=$(mktemp -d)
+mkdir "$OUT/pivot-505" "$OUT/private"
+python -m pytest -q tests/test_cale_pivot_pear_gpu.py
+pids=""
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_pear_gpu "$OUT/pivot-505" "$PACKED" "$SOURCE" "$OUT/private" "$j" &
+  pids="$pids $!"
+done
+rc=0
+for pid in $pids; do wait "$pid" || rc=1; done
+test "$rc" = 0
+# Use a disposable checkout for locally generated measurement files.
+dest=experiments/cale
+test ! -e "$dest/pivot-pear.json"
+test ! -e "$dest/pivot-pear.html"
+mkdir -p "$dest/pivot-505"
+for j in 0 1 2; do
+  file="pivot-505/pear-$j.json"
+  test ! -e "$dest/$file"
+  cp "$OUT/$file" "$dest/$file"
+done
+export VECLIB_MAXIMUM_THREADS=1
+python -m experiments.cale.pivot_pear_report > "$OUT/replay.json"
+cp "$OUT/replay.json" "$dest/pivot-pear.json"
+python -m experiments.cale.pivot_pear_view > "$dest/pivot-pear.html"
+python -m pytest -q tests/test_cale_pivot_pear*.py
+node tests/test_cale_pivot_pear_view.cjs
+python -m experiments.cale.pivot_pear_balance > "$OUT/balance.json"
+```
+
+Use four fresh 96-list panels with all exclusions applied through 504. Disclose historical overlap in unordered suffix sets. Keep attention and stream 1 fixed. Reuse the eight subsets of 0, 2 and 3 at the last token and the two origins from 501. Evaluate both preselected columns on every prompt. Subtract gate curvature at 129 or the cross term at 116. Reflect the realized change or clip the result to the observed interval. Separately interpolate one quarter, one half, three quarters or all the way from switched to native. Recompute scalar edits and exact branch identity on CPU. Require the reflected dose within 5% per worker and ending.
+
+Edit the selected shared down-projection column using the normalized A minus C or B minus D decoder row difference. Compare deletion of this component to two equally long orthogonal changes. Check the realized lengths, cosine and remaining component against 5%. Restore each modified matrix and compare the original full vocabulary. Zeroing the complete column blocks all tested scalar edits. Never change the saved model.
+
+For native restoration and both raw deletions, compare the live response to a replay with fixed source RMS and gate and a replay with updated RMS and fixed gate. Compute the response from the correct baseline for each weight matrix. Test the two adjacent differences as well. For weight sensitivity subtract the edited response from the original and use both absolute differences under weight rotations. For other tests rotate the residual displacement before the mixer and recompute the corresponding stages. Keep the original highest non-target fixed for one margin, recompute it for the other. Always read C−A and D−B in those orientations. Require all four wordings in both new panels, all four blocks with positive net sign balance, one-sided p < 0.025 / 262144, zero and both absolute controls. The independent audit reconstructs all 226,560 tails.
+
+The optional paired decomposition reports half the sum and half the difference of the two prompt shifts with the list unchanged. These descriptive intervals resample lists with all their wordings together. The second component measures alignment only when the score axis matches the requested ending. Check 120 offline view settings against the measured aggregates.
+
 ## Two-origin deletions
 
 [Studies 501–504](experiments/cale/PIVOT_LIME.md) isolate the gate nonlinearity and the product of different streams on two fresh panels per answer pair. Use Python 3.12 with NumPy and pytest. From `labs/circuit_library` run the plan checks and the synthetic end-to-end example.
