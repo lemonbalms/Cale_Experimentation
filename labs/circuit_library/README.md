@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 565–568](experiments/cale/PIVOT_FENNEL.md) · [Reproduction](REPRODUCE.md#shared-channel-replay). On D-last prompts, switching shared channels 223 and 140 reproduced 96.8–101.2% of the B-logit suppression along the layer 39 shared path. Reloading just their two output columns recovered all vocabulary scores in 9,216 states. Deletion did not change the winning answers.
+
 [Studies 561–564](experiments/cale/PIVOT_CUMIN.md) · [Reproduction](REPRODUCE.md#shared-expert-crossings). When D was correct, restoring the B/D direction in layer 38 head 5 changed the shared expert output at layer 39. Switching this output alone increased the D over B logit gap by 0.264–0.324, largely by lowering B. The winning token stayed the same in these B/D crossings. Neither individual channel was established as necessary.
 
 [Studies 557–560](experiments/cale/PIVOT_CLOVE.md) · [Reproduction](REPRODUCE.md#conditional-head-paths). On mixed-case B/D endings a direction within layer 38 head 5 improved the logit gap while its complement partially offset the gain. The offset persisted with the final MLP frozen. Deleting layer 36 head 22 attenuated the paired P projection by 7.67–8.99% with no loss of strict winners.

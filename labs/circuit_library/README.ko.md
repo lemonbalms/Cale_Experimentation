@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[565~568번 두 출력 채널의 이식과 복원](experiments/cale/PIVOT_FENNEL.md) · [재현 절차](REPRODUCE.md#shared-channel-replay). D가 답일 때 39층 223번과 140번을 함께 옮기면 공유 전문가 경로가 만든 B 점수 하락의 96.8~101.2%를 재현했다. 두 출력 열만 복원해 9,216개 상태에서 원래 어휘 점수를 회복했다. 삭제해도 정답은 유지됐다.
+
 [561~564번 공유 전문가 출력과 게이트](experiments/cale/PIVOT_CUMIN.md) · [재현 절차](REPRODUCE.md#shared-expert-crossings). D가 답일 때 38층 5번 헤드의 B·D 방향을 복구하면 39층 공유 전문가의 출력 변화만으로 D의 점수 우위가 0.264~0.324 커졌다. B의 점수가 더 크게 내려갔다. 단일 채널의 필요성은 미확인이다.
 
 [557~560번 두 헤드의 점수 효과](experiments/cale/PIVOT_CLOVE.md) · [재현 절차](REPRODUCE.md#conditional-head-paths). B·D 마지막 글자에서 38층 5번 헤드의 한 방향은 이득을 주고 나머지는 일부 상쇄했다. 39층 MLP를 고정해도 상쇄가 남았다. 36층 22번 제거 후 0·2번 신호의 투영량은 7.67~8.99% 줄었으나 정답은 유지됐다.

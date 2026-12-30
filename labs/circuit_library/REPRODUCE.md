@@ -2,6 +2,50 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Shared channel replay
+
+[Studies 565–568](experiments/cale/PIVOT_FENNEL.md) screen 512 intermediate channels on the prior BD1 panel. Use a disposable private checkout with the study 561 prerequisites, the three regenerated 561 score files and their matching report. Run from `labs/circuit_library` with PACKED and SOURCE set as in 553. Use three free GPUs, adjusting device mapping for your host. Keep the activation files, weight slices and request-level data private.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_fennel*.py
+OUT=$(mktemp -d)
+dest=experiments/cale
+data=$dest/pivot-565
+mkdir "$OUT/private" "$data"
+run_stage() {
+  pids=""
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_fennel_$1" "$data" "$PACKED" "$SOURCE" "$OUT/private" "$j" ${2:+$2} &
+    pids="$pids $!"
+  done
+  rc=0
+  for pid in $pids; do wait "$pid" || rc=1; done
+  test "$rc" = 0
+}
+run_stage gpu
+python -m experiments.cale.pivot_fennel_select > "$data/ranking.json"
+# Preserve a copy of the frozen ranking before scoring the held-out inputs.
+cp "$data/ranking.json" "$OUT/ranking.json"
+run_stage replay
+run_stage replay --verify-ties
+cmp "$data/ranking.json" "$OUT/ranking.json"
+python -m experiments.cale.pivot_fennel_report > "$dest/pivot-fennel.json"
+python -m experiments.cale.pivot_fennel_view > "$dest/pivot-fennel.html"
+python -m pytest -q tests/test_cale_pivot_fennel*.py
+node tests/test_cale_pivot_fennel_view.cjs
+# Only when the first passing pair is 223 and 140.
+CUDA_VISIBLE_DEVICES=0 python -m experiments.cale.pivot_fennel_bundle "$PACKED" "$SOURCE" "$OUT/private"
+```
+
+The [protocol](experiments/cale/pivot_fennel.py) fixes the split, channel counts, effects, controls and thresholds. Only the discovery rows are used for sorting. The validation loader checks every sealed terminal-state hash and recomputes the ranking. Compare `insert` with the effect lost in `block`, then with loss under actual column deletion in `delete`. Rotation and peer contrasts have separate eligibility flags. Inspect `words` for signs replicated across both instructions and panels. The primary `passing` list is restricted to D last and U1 and requires both score endpoints to clear both control families plus a direct half-effect test against rotations. Even a passing prefix is only the smallest in the tested order if no smaller tested prefix passes.
+
+Use identical copies of the 561 report and all files referenced in the frozen ranking when replaying across hosts. The earlier report is checked byte for byte. Only the calculated norm ratios tolerate a difference of up to eight floating-point spacings, with no change to the 5% eligibility rule, selected IDs, scores or ordering.
+
+The recorded discovery order averages the two instruction means. As a separate numerical check the raw sum determines ties by ascending ID. Both orders must select the same sets for every prefix and both peer groups. The second replay uses the raw-sum ordering and checks every score and intervention Gram matrix. The optional private artifact stores only the two output columns. It needs the same model, modulation signals and channel inputs. Its reload test covers the three intermediate inputs in the native recipient on 3,072 prompts.
+
 ## Shared expert crossings
 
 [Studies 561–564](experiments/cale/PIVOT_CUMIN.md) separate the two letter scores and cross the shared expert output with its outer gate at layer 39. Use the private study 541 environment and the prerequisites for 557 including the input manifests through 557 and frozen 403 and 414 directions. Run from `labs/circuit_library` with PACKED and SOURCE as in 553. Choose three free GPUs, adjusting CUDA_VISIBLE_DEVICES below for your host. Keep the six original head blocks and two late columns per worker, intermediate states and individual measurements private.

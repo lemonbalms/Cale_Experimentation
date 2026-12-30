@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>39층 채널 이식과 복구 · Cale 565–568</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#1a3037;font:16px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1050px;margin:auto;padding:32px 26px 68px}
+header{border-top:4px solid #15353b;padding-top:14px}
+small,.note{color:#506268;font-size:14px}header small{letter-spacing:.05em;font-weight:650}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4.7vw,40px);letter-spacing:-.05em;line-height:1.25;margin:15px 0 10px}h2{font-size:21px;margin-bottom:8px;letter-spacing:-.03em}
+section{margin-top:25px;padding:20px 22px;border-radius:14px;background:#fff;border:1px solid #d9dfdb}
+form{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+label{font-size:14px;font-weight:680;min-width:0}select{display:block;background:white;border:1px solid #95a5a6;border-radius:8px;padding:10px 8px;color:inherit;font:inherit;width:100%;margin-top:4px;min-height:44px}
+select:focus-visible,summary:focus-visible{outline:3px solid #176884;outline-offset:3px}
+.wide{grid-column:1/-1}#status{margin:13px 0 0;padding-left:11px;border-left:3px solid #127065}
+.chart{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin:15px 0 6px}.card{background:#f0f4f2;padding:13px;border-radius:9px}.card strong{display:block;font-size:26px;font-weight:650}
+.neg{color:#9e4619}.pos{color:#006758}.neg .bar{background:#bd5624}.pos .bar{background:#168375}
+.line{display:grid;grid-template-columns:155px minmax(40px,1fr) 87px 100px;align-items:center;gap:10px;margin-top:10px}
+.track{position:relative;background:#f0f4f3;height:16px;border-radius:3px}.track:after{content:"";position:absolute;left:50%;height:100%;width:1px;background:#536469}
+.bar{position:absolute;top:2px;bottom:2px;border-radius:2px}b{text-align:right}em{font-style:normal;text-align:right;font-size:13px}
+p.note{margin:10px 0 2px}summary{cursor:pointer;font-weight:bold;padding:10px 0}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}th,td{text-align:right;padding:9px 4px;border-bottom:1px solid #e0e5e3}th:first-child,td:first-child{text-align:left}thead{background:#eff4f3}footer{margin-top:28px;color:#415359;font-size:14px}strong{font-weight:660}.scroll{overflow:auto}
+@media(max-width:680px){main{padding:16px 13px 42px}body{font-size:15px}form{grid-template-columns:1fr 1fr}section{padding:15px 12px;margin-top:16px}.chart{gap:5px}.card{padding:8px}.card strong{font-size:18px}.card small{font-size:12px}.line{grid-template-columns:100px 1fr 61px;gap:5px;font-size:13px;margin-top:11px}.line em{grid-column:1/-1;font-size:12px;line-height:1.1}td,th{font-size:12px;padding:9px 2px}h2{font-size:19px}}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.bin{padding:13px;background:#f5f6f4;border-radius:10px}
+.current{background:#e5f0ef;box-shadow:inset 0 0 0 1px #8cb7b0}
+.arrow{color:#47646b;font-size:17px;padding:0 3px}
+legend{font-size:14px}h3{font-size:16px;margin:0}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.arrow{font-size:13px}.bin{padding:10px}.line{grid-template-columns:109px 1fr 60px}.card strong{font-size:16px}}
+</style>
+</head>
+<body><main>
+<header><small>CALE　/　QWEN4-35B-A3B　　561–564</small>
+<h1>몇 개의 채널로 효과가 옮겨질까</h1>
+<p>38층 5번 헤드의 한 성분을 복구한 뒤 39층 공유 전문가에서 값이 달라지는 경로를 시험합니다. 먼저 이전 문항에서 후보를 고르고, 새 문항에서 그 후보만 옮기거나 막아 봅니다.</p></header>
+<form>
+
+<label>끝 글자<select id="letter"><option>D</option><option>B</option><option>C</option><option>A</option></select></label>
+<label>질문<select id="cue"><option value="last">마지막 글자</option><option value="first">첫 글자</option></select></label>
+<label>지시 문구<select id="word"><option value="copy">copy Reply</option><option value="report">report Answer</option></select></label>
+<label>독립 문항<select id="panel"><option value="1">묶음 1</option><option value="2">묶음 2</option></select></label>
+
+<label class="wide">38층에서 더한 성분<select id="edge"><option value="U1">B·D 방향만 복구</option><option value="R1">나머지 성분만 복구</option></select></label>
+<label class="wide">39층의 후보 채널 수<select id="size"><option value="1">상위 1개</option><option value="2">상위 2개</option><option value="4">상위 4개</option><option value="8">상위 8개</option><option value="16">상위 16개</option><option value="32">상위 32개</option></select></label>
+<label class="wide">비교할 값<select id="metric"><option value="gap">끝 글자와 짝 글자의 점수 차이</option><option value="partner">짝 글자 점수</option><option value="target">끝 글자 점수</option><option value="strict">단독 정답 수</option><option value="margin">정답과 가장 강한 다른 후보의 점수 차이</option></select></label>
+</form>
+<div id="status" role="status"></div>
+<section><h2 id="title"></h2><p class="note" id="labels"></p><div id="cards" class="chart"></div>
+<p class="note" id="selection"></p><p id="detail"></p></section>
+<section><h2>같은 문항에서 비교한 효과</h2>
+<p class="note">중앙선은 0입니다. 이식은 후보만 바꿔 생긴 변화입니다. 차단은 전체 변화에서 후보를 고정한 뒤의 변화를 뺀 값입니다. 열 제거는 해당 가중치를 지워 사라진 효과입니다.</p>
+<div id="bars"></div>
+<p class="note">‘두 문구’는 두 독립 묶음과 두 문구에서 같은 방향으로 대조를 넘긴 경우입니다. ‘두 묶음’은 한 문구에서만 재현된 경우입니다. 미확인은 효과가 없다는 뜻이 아닙니다.</p>
+</section>
+<section><h2>채널 수를 늘리면</h2><table><thead><tr><th>개수</th><th>이식</th><th>차단</th><th>열 제거</th></tr></thead><tbody id="sweep"></tbody></table><p class="note" id="threshold"></p></section>
+<section><h2>대조군과 불확실성</h2><div class="scroll"><table><thead><tr><th>교체 방법</th><th>후보</th><th>대조 1</th><th>대조 2</th><th>95% 구간</th></tr></thead><tbody id="effects"></tbody></table></div><p class="note">회전 대조는 출력 변화를 양쪽으로 90도 돌립니다. 채널 대조는 열의 크기를 기준으로 고른 별도 두 집합입니다. 기준을 벗어난 비교에는 ‘조건 미달’을 표시합니다. 95% 구간은 후보 효과에 대한 문항 쌍 재표집 결과입니다.</p></section>
+<footer>각 묶음은 96쌍입니다. 첫 글자 질문에서 끝 글자와 짝 글자는 모두 오답입니다. 단독 정답은 전체 어휘에서 실제 정답만 1위인 경우입니다. 같은 채널 순서를 모든 조건에 사용합니다.</footer></main>
+<script>
+"use strict";
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const ids=["letter","cue","word","panel","edge","size","metric"];
+const sizes=[1,2,4,8,16,32];
+const paths=[["total","38층 전체 효과"],["value","39층 출력 전체"],["insert","후보만 이식"],["block","후보만 차단"],["delete","열 제거 손실"],["natural","원본 복구 효과"]];
+const controls=[["insert","이식"],["block","차단"],["delete","열 제거"],["natural","원본 복구"]];
+const mark=x=>!x[3]?"조건 미달":x[6]?"두 문구":x[5]?"두 묶음":x[4]?"이 조건":"미확인";
+const color=v=>v>0?"pos":v<0?"neg":"";
+function show(){
+ const [letter,cue,word,panel,edge,size,metric]=ids.map(k=>$(k).value);
+ const pair="BD".includes(letter)?"BD":"AC",other=pair.replace(letter,"");
+ const row=data.rows[pair+panel+"."+cue+"."+word];
+ const get=(k,n=size)=>row.results[edge+"_"+(["total","value"].includes(k)?"":n+"_")+k+"."+letter+"."+metric];
+ const fmt=x=>metric==="strict"?Math.round(96*x*10)/10:(x>0?"+":"")+x.toFixed(3);
+ $("status").textContent="독립 검증 · 96개 문항　"+(cue==="first"?"정답은 첫 글자":"정답은 "+letter)+"　원본 단독 정답 "+row.base[letter].strict+"개";
+ $("title").textContent="상위 "+size+"개 채널을 바꾼 결과";
+ $("labels").textContent={gap:letter+" − "+other+" 점수 차이의 변화",partner:other+" 점수 변화",target:letter+" 점수 변화",strict:"단독 정답 수 변화",margin:"실제 정답과 가장 강한 다른 후보 간 점수 차이의 변화"}[metric];
+ $("cards").innerHTML=controls.slice(0,3).map(([k,label])=>{
+    const z=get(k);
+    return '<div class="card"><small>'+label+'</small><strong class="'+color(z[0][0])+'">'+fmt(z[0][0])+'</strong><small>'+mark(z)+'</small></div>';
+ }).join("");
+ $("selection").textContent="탐색에서 고른 채널 번호　"+data.ids.slice(0,+size).join(" · ");
+ const detail=row.stats[edge][size];
+ $("detail").textContent="선택한 글자에서 후보만 이식한 뒤 "+detail.insert[letter].strict+"개, 후보만 막은 뒤 "+detail.block[letter].strict+"개, 열을 지운 원본 상태에서 "+detail.eraseEnd[letter].strict+"개가 단독 정답입니다.";
+ const peak=Math.max(.001,...paths.map(([k])=>Math.abs(get(k)[0][0])));
+ $("bars").innerHTML=paths.map(([k,l])=>{
+    const z=get(k),v=z[0][0];
+    return '<div class="line '+color(v)+'"><span>'+l+'</span><div class="track"><div class="bar" style="width:'+49*Math.abs(v)/peak+'%;'+(v<0?"right":"left")+':50%"></div></div><b>'+fmt(v)+'</b><em>'+mark(z)+'</em></div>';
+ }).join("");
+ $("sweep").innerHTML=sizes.map(n=>'<tr class="'+(n==size?"current":"")+'"><th>'+n+'</th>'+controls.slice(0,3).map(([k])=>'<td>'+fmt(get(k,n)[0][0])+'</td>').join("")+'</tr>').join("");
+ $("threshold").textContent="사전 기준은 D를 답할 때 B·D 방향을 더한 경우입니다. 경쟁자 B의 하락과 D의 우위 증가가 이식·차단·열 제거에서 두 대조 방식을 모두 통과하고 회전 대조에서 전체 출력 효과의 절반을 넘긴 후보 수는 "+(data.passing.length?data.passing.join(", ")+"개입니다.":"없습니다.")+" 이 기준은 위 선택에 따라 달라지지 않습니다.";
+ $("effects").innerHTML=controls.flatMap(([k,l])=>[false,true].map(peer=>{
+    const z=get(peer?"peer"+k[0].toUpperCase()+k.slice(1):k);
+    return '<tr><th>'+l+' · '+(peer?"채널":"회전")+'<br><small>'+mark(z)+'</small></th>'+z[0].map(v=>'<td>'+fmt(v)+'</td>').join("")+'<td>'+fmt(z[1])+' ~ '+fmt(z[2])+'</td></tr>';
+ })).join("");
+}
+ids.forEach(k=>$(k).addEventListener("change",show));show();
+</script></body></html>
