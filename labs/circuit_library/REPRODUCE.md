@@ -2,6 +2,44 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Value gain and head transport
+
+[Studies 632–637](experiments/cale/PIVOT_CROSSFLOW.md) cross two sentence frames and two verbs on 192 new stems. Run [628–631](#isolating-a-layer-36-mediator) first. Keep the prior measurements, summary and calibrated axes. The three workers have 48 batches each. Allow room for the new private copies of BF16 activations, projected values, gains and additive operands. Use Bash in the existing model environment. The CPU [known-effect fixture](tests/test_cale_pivot_crossflow_synthetic.py) exercises the entire design with artificial scores.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_crossflow*.py
+dest=experiments/cale
+data=$dest/pivot-632
+mkdir "$data"
+OO="$OUT/crossflow-private"
+mkdir "$OO"
+OLD="$OUT/chicory-private"
+cp "$OLD/axes.safetensors" "$OO/"
+echo "e1301b7d43186155fe758b549f7bc09b034e12aeb45fcb81c11620aaad828d6a  $OO/axes.safetensors" | sha256sum -c -
+run_crossflow_stage() {
+  local stage=$1 pids="" j pid rc=0
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_crossflow_$stage" "$data" "$PACKED" "$SOURCE" "$OO" "$j" &
+    pids="$pids $!"
+  done
+  for pid in $pids; do wait "$pid" || rc=1; done
+  return "$rc"
+}
+run_crossflow_stage prefix
+run_crossflow_stage gpu
+python -m experiments.cale.pivot_crossflow_report
+python -m experiments.cale.pivot_crossflow_view
+python -m pytest -q tests/test_cale_pivot_crossflow*.py
+node tests/test_cale_pivot_crossflow_view.cjs
+```
+
+The [plan](experiments/cale/pivot_crossflow.py) requires matched tokens and both independent blocks. The [prefix pass](experiments/cale/pivot_crossflow_prefix.py) captures the unscaled attention output and gains. Reconstruct every BF16 write before crossing them. The [bridge](experiments/cale/pivot_crossflow_bridge.py) separately rotates streams, features and both, matching the rounded treatment norm. It also moves induced layer 36 head changes across prompts with the same letters and cue. The [readouts](experiments/cale/pivot_crossflow_gpu.py) check permutation and recovery. Verify all previous and current input identities using the [audit](experiments/cale/pivot_crossflow_audit.py).
+
+The [report](experiments/cale/pivot_crossflow_report.py) tests both signs of the registered effects. Keep native BF16 decisions, two-row FP64 diagnostics, live and restricted readouts separate. Each paired comparison retains every stem. Inspect the [numerical tests](tests/test_cale_pivot_crossflow_report.py) and [view](experiments/cale/pivot_crossflow_view.py). Rows of the 4 by 4 table are recipients and columns are donors. Preserve only the code, templates, input digest and aggregate written findings in this public tree. The [diagnostic](experiments/cale/pivot_crossflow_limits.py) checks original and opposite question eligibility, and distinguishes equal totals from identical strict outcomes. This post-hoc display does not change the registered tests.
+
 ## Isolating a layer 36 mediator
 
 [Studies 628–631](experiments/cale/PIVOT_CHICORY.md) use 192 fresh stems and two wordings. Complete [625–627](#early-writer-interventions) first. Keep their native model, calibrated axes, precision files and report. Retain working space for 72 batches of BF16 operands. Use the same three accelerators and Bash environment.

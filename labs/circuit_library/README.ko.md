@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[632~637번 실험](experiments/cale/PIVOT_CROSSFLOW.md) · [재현 절차](REPRODUCE.md#value-gain-and-head-transport). 35층의 출력 벡터와 네 배율을 분리했다. B가 한쪽에만 있을 때 벡터만 교환하면 평균 −1.690로짓, 배율만 교환하면 −0.019로짓이었다. 벡터 우세는 28/32조건, 여섯 대조 전수 초과는 2/32조건이었다.
+
 [628~631번 실험](experiments/cale/PIVOT_CHICORY.md) · [재현 절차](REPRODUCE.md#isolating-a-layer-36-mediator). 35층 어텐션 교환 뒤 36~39층을 다시 계산하자 한쪽 끝에만 B가 있는 조건에서 평균 점수 차가 1.771로짓 줄었다. 36층 22번 헤드만 복원해도 1.754로짓 감소가 남았다. 이 헤드를 경유한다는 가설은 두 계산 모두 0/16조건으로 보류했다.
 
 [625~627번 실험](experiments/cale/PIVOT_SENNA.md) · [재현 절차](REPRODUCE.md#early-writer-interventions). 73개 항 중 선정한 35층 어텐션을 교환하면 B가 한쪽에만 있는 독립 8조건에서 점수 차가 평균 0.216로짓 줄었다. 정답은 762/768로 같았다. 36층 22번 헤드의 이전 미달 조건은 새 두 묶음에서 통과했다. 두 연산의 직접 연결은 미확인이다.
