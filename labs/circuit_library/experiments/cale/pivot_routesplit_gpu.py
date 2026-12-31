@@ -158,7 +158,9 @@ def signature(row):
     return {"ids": row["ids"].tolist(), "weights": row["w"].tolist()}
 
 
-def cross(layer, args, x, y, h, mean, info, path, t, columns, folder, job):
+def cross(
+    layer, args, x, y, h, mean, info, path, t, columns, folder, job, *, p=p, extend=None
+):
     lo, _ = ref.projected(layer, args, x)
     check(lo.equal(y), "natural")
     a = x.clone()
@@ -212,6 +214,10 @@ def cross(layer, args, x, y, h, mean, info, path, t, columns, folder, job):
         )
         t["routers"][rule] = signature(mixed)
         stages = decompose(layer.mlp.experts.ex, bank, rule, mixed)
+        if extend is not None and rule == "heads":
+            extra = extend(layer.mlp.experts.ex, bank, mixed, stages)
+            check(not table.keys() & extra.keys(), "extra keys")
+            table.update({k: v.cpu() for k, v in extra.items()})
         stages["pre"] = early["exit"]
         check(set(stages) == set(p.STAGES + p.ROUTES), "stage list")
         for label, values in stages.items():
@@ -241,7 +247,7 @@ def finish(layer, args, x, y, table):
     return paths
 
 
-def emit(lm, head, t, job):
+def emit(lm, head, t, job, *, p=p):
     ids = torch.tensor(p.labels(job, t["n"]), device="cuda")
     fixed = torch.tensor([ord(c) - 33 for c in p.LETTERS], device="cuda")
     paths = t.pop("paths")
@@ -262,16 +268,18 @@ def emit(lm, head, t, job):
 
 
 @torch.inference_mode()
-def run(dest, packed, source, folder, job):
+def run(
+    dest, packed, source, folder, job, *, p=p, number=811, tag="routesplit", extend=None
+):
     path = dest / f"chain-{job}.json"
     check(
-        dest.name == "pivot-811"
+        dest.name == f"pivot-{number}"
         and not path.exists()
         and folder.is_dir()
-        and p.spec() == preflight.read(p.ROOT / "pivot-routesplit-inputs.json"),
+        and p.spec() == preflight.read(p.ROOT / f"pivot-{tag}-inputs.json"),
         "manifest",
     )
-    tokens = preflight.read(p.ROOT / "pivot-routesplit-tokens.json")[job]
+    tokens = preflight.read(p.ROOT / f"pivot-{tag}-tokens.json")[job]
     file = p.ROOT / "pivot-745" / p.bundle.NAME
     tool = p.bundle.Intervention(file)
     mean, info, columns = [], [], []
@@ -326,12 +334,14 @@ def run(dest, packed, source, folder, job):
                     columns,
                     folder,
                     job,
+                    p=p,
+                    extend=extend,
                 )
         elif i == 39:
             t["paths"] = finish(layer, args, x, y, t.pop("table"))
         check(g.st.forward(layer, args, x).equal(y), "restored")
         if i == 39:
-            emit(lm, head, t, job)
+            emit(lm, head, t, job, p=p)
         if j == p.N - 1:
             ex = layer.mlp.experts
             check(

@@ -41,7 +41,7 @@ def routing(row):
     return np.stack((idx, weights), -1)
 
 
-def scores(row, ids):
+def scores(row, ids, *, p=p):
     y = np.asarray(row["scores"])
     check(
         y.shape == (len(p.ARMS), 64, 14)
@@ -70,17 +70,27 @@ def scores(row, ids):
     return y
 
 
-def shard(root, j, reference):
-    data = (root / f"pivot-811/chain-{j}.json").read_bytes()
+def shard(
+    root,
+    j,
+    reference,
+    *,
+    p=p,
+    number=811,
+    tag="routesplit",
+    parent=801,
+    same_anchor=False,
+):
+    data = (root / f"pivot-{number}/chain-{j}.json").read_bytes()
     obj = json.loads(data)
-    tokens = json.loads((root / "pivot-routesplit-tokens.json").read_bytes())
+    tokens = json.loads((root / f"pivot-{tag}-tokens.json").read_bytes())
     ref = json.loads((root / f"pivot-706/prefix-{j}.json").read_bytes())
     check(
         obj["job"] == j
         and obj["artifact"] == p.bundle.SHA
         and obj["spec"]
         == p.spec()
-        == json.loads((root / "pivot-routesplit-inputs.json").read_bytes())
+        == json.loads((root / f"pivot-{tag}-inputs.json").read_bytes())
         and obj["tokens"] == tokens[j]
         and len(set(tokens)) == 3
         and all(old.prior.old.valid(t) for t in tokens)
@@ -94,7 +104,7 @@ def shard(root, j, reference):
             n == actual == audits + 1 and full == 1 and 0 <= back <= n, "expert calls"
         )
     y = np.stack(
-        [scores(a, np.array(p.labels(j, i))) for i, a in enumerate(obj["rows"])]
+        [scores(a, np.array(p.labels(j, i)), p=p) for i, a in enumerate(obj["rows"])]
     )
     check(np.array_equal(y[:, 0], y[:, 1]), "low replay")
     check(
@@ -122,7 +132,7 @@ def shard(root, j, reference):
         and abs(geometry[0, :, 4].mean() - 1) < 1e-6,
         "orthogonal",
     )
-    prior = (root / f"pivot-801/chain-{j}.json").read_bytes()
+    prior = (root / f"pivot-{parent}/chain-{j}.json").read_bytes()
     check(
         old.sha(prior) == reference["hashes"][j] and disk == reference["archive"],
         "prior measurements",
@@ -134,6 +144,9 @@ def shard(root, j, reference):
     for rule in p.RULES:
         overlap[rule + ".pre"] = "att38." + rule
         overlap[rule + ".exit"] = "exit38." + rule
+    if same_anchor:
+        overlap = {k: k for k in p.prior.ARMS}
+        check(anchor["routers"] == obj["rows"][0]["routers"], "anchor routing")
     check(
         obj["columns"] == COLUMNS
         and anchor["nativeHash"] == obj["rows"][0]["nativeHash"],

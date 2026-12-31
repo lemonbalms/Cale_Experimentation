@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[816~820번 새 문항 재현](experiments/cale/PIVOT_ROUTEATOM.md) · [전문가 교체](experiments/cale/PIVOT_ROUTEATOM_IDENTITY.md) · [재현 절차](REPRODUCE.md#locked-predictions-and-individual-expert-substitutions). 미리 고정한 2차 식은 한국어 A 오답 35건을 모두 찾았지만 동점 두 건도 A로 예측했다. 38층에서 2·3번 헤드의 출력 투영 열을 함께 차단하면 34건이 복구됐다. 이 중 6건은 어느 한쪽만 차단해서는 복구되지 않았다. 한국어 원본에서는 정답 손실이 없었고 영어에서는 3건을 잃었다.
+
 [806~810번 입구 상태](experiments/cale/PIVOT_ENTRYSPLIT.md) · [811~815번 전문가와 출력 투영](experiments/cale/PIVOT_ROUTESPLIT.md) · [재현 절차](REPRODUCE.md#inherited-positions-and-expert-routing). 단독 1위 변화 86건 중 두 직접 경로의 양방향 공통 일치는 38건이었다. 36층 입구에서 63번 상태를 더하면 74건으로 늘었고 62번을 더하면 30건이었다. 별도 실험에서 38층 MLP 입력을 혼합한 직후 2차 식으로 합산하자 한국어 두 문구의 A 오답 25건과 10건을 오탐과 누락 없이 재현했다. 실제 2·3번 헤드의 출력 투영 열을 차단하면 24건과 10건이 정답으로 돌아왔다.
 
 [796~800번 경로 교환](experiments/cale/PIVOT_WRITEBRIDGE.md) · [801~805번 합산 위치](experiments/cale/PIVOT_READSTAGE.md) · [재현 절차](REPRODUCE.md#complete-suffix-cuts-and-stagewise-recombination). 61번의 키·값과 62번 값을 함께 옮기면 각각을 단독으로 옮길 때보다 점수 오차가 줄었다. 단독 1위 변화 78건 중 양방향에서 동시에 재현한 것은 36건이다. 별도 실험에서 38층 마지막 위치의 2·3번 헤드를 함께 끊으면 실험으로 유발한 한국어 A 오답 26건과 4건이 모두 정답으로 돌아왔다. 이 쌍의 평균 변화만 빼면 각각 15건과 3건이 돌아왔다.

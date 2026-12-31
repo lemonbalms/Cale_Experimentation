@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>38층에서 답이 바뀌는 지점 · Cale 816–820</title>
+<style>
+:root{--ink:#182f3c;--sub:#536471;--teal:#056e66;--rust:#9b4429;--line:#ccd8db;--warm:#fff2dc;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:var(--ink);background:#f0f4f4;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{max-width:1030px;padding:clamp(10px,3vw,28px);margin:auto}
+header,section{padding:clamp(16px,4vw,32px);border-radius:16px;margin-bottom:18px}header{background:var(--ink);color:white}section{background:white;border:1px solid var(--line)}
+h1,h2,h3,p{margin:.4em 0;word-break:keep-all}h1,h2,h3{line-height:1.3;letter-spacing:-.04em;text-wrap:balance}h1{font-size:clamp(1.65rem,4vw,2.45rem)}h2{font-size:clamp(1.26rem,3vw,1.6rem)}h3{margin:1.6em 0 .3em;font-size:1.09rem}small{font-size:.8rem;font-weight:750;letter-spacing:.12em;color:var(--teal)}header small{color:#94e6d4}
+label{display:flex;gap:.4em;align-items:center;margin:14px 0;flex-wrap:wrap;font-size:.94rem;font-weight:620}select,button{cursor:pointer;background:white;font:inherit;color:var(--ink);padding:8px 11px;border:1px solid #96aeb3;border-radius:9px;max-width:100%}button:focus-visible,select:focus-visible{outline:3px solid #e7842c;outline-offset:2px}
+.hint,footer{font-size:.9rem;color:var(--sub)}.split,.cards,.pair{display:grid;gap:10px;margin:14px 0}.cards{grid-template-columns:repeat(4,1fr)}.cards div{background:#e9f4f1;border-radius:10px;padding:.65rem}.cards div.warn{background:var(--warm);color:var(--rust)}.cards b{display:block;font-size:1.65rem}
+.pair{grid-template-columns:repeat(2,1fr)}.pair>div{min-width:0}.split{grid-template-columns:repeat(4,1fr)}.split div{background:#f3f5f7;border-radius:8px;padding:10px}.split b{font-size:1.2rem;display:block}
+output{display:block;background:#edf4f6;border-radius:10px;padding:14px;margin:12px 0;font-size:.94rem}
+table{width:100%;border-collapse:collapse;font-size:.94rem;margin:16px 0}th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:var(--sub);font-weight:670}tbody tr:first-child{background:#eaf6f2}
+.line{display:grid;grid-template-columns:6em 1fr 4.8em;gap:8px;align-items:center;margin:10px 0;font-size:.9rem}.line b{text-align:right}.line span{background:#e1e7e9;border-radius:10px;overflow:hidden}.line i{display:block;background:var(--teal);height:12px}
+#grid{display:grid;grid-template-columns:3em repeat(8,minmax(0,1fr));gap:5px;align-items:center;text-align:center;margin:12px 0;font-size:.9rem}#grid button{font-weight:640;min-width:0;padding:10px 0}#grid button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--rust)}#grid button:hover{border-color:var(--rust)}#grid span{color:var(--sub)}
+@media(max-width:690px){.pair{grid-template-columns:1fr}.cards,.split{grid-template-columns:repeat(2,1fr)}table{font-size:.79rem;table-layout:fixed}td,th{padding:7px 3px;word-break:keep-all}th:first-child{width:27%}#grid{font-size:.73rem;gap:2px;grid-template-columns:2em repeat(8,minmax(0,1fr))}#grid button{border-radius:5px}#grid button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--rust)}}
+</style>
+</head>
+<body>
+<header>
+<small>CALE 816–820　 /　 QWEN4-35B-A3B</small>
+<h1>38층에서 답이 바뀌는 지점</h1>
+<p>목록의 첫 글자를 고르는 과제입니다. 34층에 작은 변화를 준 뒤 목록에 없는 A를 고른 사례를 추적했습니다.</p>
+<label>지시문 <select id="lang"><option value="ko">한국어 원문</option><option value="ko2">한국어 바꿔쓰기</option><option value="en">영어</option></select></label>
+<p id="basis"></p>
+</header>
+<section>
+<small>01　재구성</small>
+<h2>일부만 실행해서 같은 오답을 예측할 수 있을까</h2>
+<p>앞선 실험에서 선택한 2차 식을 새 문항에 적용했습니다. 같은 입력에서 얻은 부분 실행의 결과를 합치고 실제 모델로 뒷부분을 계산합니다.</p>
+<label>합산 방식 <select id="prediction"></select></label>
+<div id="events" class="cards"></div>
+<output id="verdict"></output>
+<p class="hint">오탐은 전체 개입에서 A를 고르지 않았는데 A를 예측한 경우입니다. 단독 1위가 동점으로 바뀌거나 그 반대인 경우도 1위 불일치에 포함했습니다.</p>
+</section>
+<section>
+<small>02　가중치 차단과 복원</small>
+<h2>어느 헤드를 차단해야 정답이 돌아올까</h2>
+<p>마지막 위치에서만 해당 헤드의 출력 투영 열을 0으로 바꾼 뒤 복원했습니다. 헤드 번호는 0부터 셉니다.</p>
+<table><thead><tr><th>차단</th><th>복구</th><th>A 잔존</th><th>원본 손실</th><th>추가 손실</th></tr></thead><tbody id="cuts"></tbody></table>
+<label>대조할 헤드 <select id="control"></select></label>
+<output id="pairStats"></output>
+<h3>같은 오답을 세 가지 차단으로 비교</h3>
+<div class="split" id="parts"></div>
+<p class="hint">각 상자는 해당 오답을 정답으로 돌린 차단 조건의 조합입니다. 두 개를 함께 끈 경우는 ‘동시’로 표시합니다. 각 오답은 한 상자에만 들어갑니다.</p>
+</section>
+<section>
+<small>03　전문가 선택</small>
+<h2>선택된 전문가와 순서 중 어디에서 차이가 생길까</h2>
+<p>각 순위의 비율은 고정하고 전문가 번호만 바꿉니다. 막대가 짧을수록 입력을 먼저 합친 결과에 가깝습니다.</p>
+<div class="pair"><div>
+<label>집합이 달라진 곳 <select id="subset"></select></label>
+<div id="bars"></div>
+</div><div><output id="routeText"></output></div></div>
+<h3>항별로 전문가 한 곳만 교체하기</h3>
+<p class="hint">가로축은 선택 순위, 세로축은 2·3 분리식의 항입니다. 숫자는 해당 번호가 실제로 교체된 입력 수입니다. 한 입력에서 여러 곳이 바뀔 수 있습니다.</p>
+<label>실험 방향 <select id="mode"><option>하나만 교체</option><option>전부 교체하고 하나만 원복</option></select></label>
+<div id="grid"></div>
+<output id="slot" aria-live="polite"></output>
+<p id="superposition" class="hint"></p>
+</section>
+<footer>이 실험은 특정 상태 변화가 답으로 전달되는 과정을 다룹니다. 해당 가중치에 과제 지식이 독립적으로 저장됐는지는 아직 확인되지 않았습니다.</footer>
+<script>
+"use strict";
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const state=()=>data[$("lang").value];
+const n=x=>x===null?"—":x.toFixed(4);
+const fill=(id,items,i)=>{$(id).replaceChildren(...items.map(text=>new Option(text)));$(id).selectedIndex=i;};
+let index=7;
+function pred(){
+ const {cases,events:[count]}=state(),[,a,b,c,d,t,w]=cases[$("prediction").selectedIndex];
+ $("events").innerHTML=["A 일치","오탐","누락","1위 불일치"].map((v,i)=>"<div class='"+(i?"warn":"")+"'>"+v+"<b>"+[a,b,c,d][i]+"</b></div>").join("");
+ $("verdict").textContent=(count?(b+c?"A 오답 집합을 정확히 재현하지 못했습니다.":"A 오답 집합이 일치했습니다."):"A 오답이 없어 재현 판정을 보류합니다.")+" 원래 맞힌 문항에서 1위 불일치 중 "+t+"건은 동점 상태가 달라졌습니다. 2,304건 전체에서 1위 불일치는 "+w+"건입니다.";
+}
+function cuts(){
+ const q=state(),rows=[2,0,1,$("control").selectedIndex+3];
+ $("cuts").innerHTML=rows.map(i=>{const [x,a,b,c,d]=q.cuts[i];return "<tr>"+[x,q.events[0]?a:"—",d,b,c].map(v=>"<td>"+v+"</td>").join("")+"</tr>";}).join("");
+ $("pairStats").textContent="동시 차단의 점수 변화 감소율 D는 "+q.cuts[2][5]+", 대조 쌍은 "+q.cuts[rows[3]][5]+"입니다. 원본 손실은 차단으로 잃은 원본 정답, 추가 손실은 개입 후에도 유지되던 정답을 잃은 수입니다.";
+}
+function bars(){
+ const q=state(),[tag,count,...a]=q.routes[$("subset").selectedIndex],max=Math.max(...a,1e-8);
+ $("bars").innerHTML=["기존 번호","집합만","순서만","둘 다"].map((v,i)=>"<div class='line'>"+v+"<span><i style='width:"+100*a[i]/max+"%'></i></span><b>"+n(a[i])+"</b></div>").join("");
+ $("routeText").textContent=tag+"에 해당하는 "+count+"건의 평균 절대 오차입니다. 문구 전체 6개 점수 조건에서 집합만 바꾼 쪽이 순서만 바꾼 쪽보다 오차가 작다는 검정은 혼합 뒤 실행을 목표로 하면 "+q.paired[0]+"개, 전체 개입을 목표로 하면 "+q.paired[1]+"개가 통과했습니다.";
+}
+const terms=["h2","h3","9","1"];
+function focusSlot(){
+ const cs=state().slots[index],count=cs[0],[mean,change,tie]=cs[1+$("mode").selectedIndex];
+ Array.from($("grid").querySelectorAll("button")).forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));
+ $("slot").textContent=terms[Math.floor(index/8)]+" 항 "+(index%8+1)+"순위　"+(count?count+"건에서 A와 정답의 점수 차이는 평균 "+n(mean)+"만큼 변했습니다. 1위 변화 "+change+"건, 동점 "+tie+"건입니다.":"교체된 번호가 없습니다.");
+}
+function draw(){
+ const q=state(),[cases,sets]=q.events;
+ $("basis").textContent="새 목록 768세트　·　원본 단독 정답 "+q.n+" / 2,304건　·　유발한 A 오답 "+cases+"건 ("+sets+"세트)"+(q.eligible?"":" · 원본 기준 미달");
+ $("parts").innerHTML=["복구 없음","동시만","3만","3과 동시","2만","2와 동시","2와 3 각각","세 조건 모두"].map((s,i)=>"<div>"+s+"<b>"+q.parts[i]+"건</b></div>").join("");
+ const g=$("grid"),max=Math.max(...q.slots.map(x=>x[0]),1);
+ g.replaceChildren();
+ function tag(t){const s=document.createElement("span");s.textContent=t;g.append(s);}
+ tag("");for(let i=1;i<=8;i++)tag(i);
+ q.slots.forEach(([c],i)=>{
+  if(i%8===0)tag(terms[i/8]);
+  const b=document.createElement("button");b.textContent=c;
+  b.setAttribute("aria-label",terms[Math.floor(i/8)]+" 항 "+(i%8+1)+"순위 "+c+"건");
+  b.style.background="rgba(27,167,143,"+(.035+.36*Math.sqrt(c/max))+")";
+  b.onclick=()=>{index=i;focusSlot()};g.append(b);
+ });
+ $("superposition").textContent="두 곳 이상 바뀐 입력에서 6개 점수 조건 중 "+q.support[0]+"개가 표본 기준을 충족했습니다. 개별 점수 변화를 합쳐 전체 변화의 제곱오차를 절반 넘게 줄인 조건은 교체 "+q.support[1]+"개, 원복 "+q.support[2]+"개입니다.";
+ pred();cuts();bars();focusSlot();
+}
+fill("prediction",state().cases.map(x=>x[0]),0);
+fill("control",state().cuts.slice(3).map(x=>x[0]+"번"),0);
+fill("subset",state().routes.map(x=>x[0]),0);
+$("lang").onchange=draw;$("prediction").onchange=pred;$("control").onchange=cuts;$("subset").onchange=bars;$("mode").onchange=focusSlot;
+draw();
+</script>
+</body>
+</html>

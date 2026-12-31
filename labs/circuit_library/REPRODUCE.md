@@ -2,6 +2,34 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Locked predictions and individual expert substitutions
+
+[Study 816–820](experiments/cale/PIVOT_ROUTEATOM.md) · [Results by condition](experiments/cale/PIVOT_ROUTEATOM_TABLES.md) · [Predeclared comparisons](experiments/cale/pivot_routeatom.py)
+
+Run the [previous study](#inherited-positions-and-expert-routing) first. Retain the same checkpoint, packed layers, 706 reference data, 745 intervention, 811 summary and all three 811 measurement files. Each new job checks the prior input manifest and creates a new private intervention archive. Use absolute paths for `SOURCE`, `PACKED` and `OUT`. Run the commands from this directory with an empty destination.
+
+```sh
+set -euC
+umask 077
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+dest=experiments/cale/pivot-816
+scratch="$OUT/interventions-816"
+mkdir "$dest" "$scratch"
+for shard in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=0 python -um experiments.cale.pivot_routeatom_gpu "$dest" "$PACKED" "$SOURCE" "$scratch" "$shard"
+done
+python -m experiments.cale.pivot_routeatom_report
+python -m experiments.cale.pivot_routeatom_view
+python -m experiments.cale.pivot_routeatom_compare
+python -m experiments.cale.pivot_routeatom_identity
+python -m pytest -q tests/test_cale_pivot_routeatom*.py tests/test_cale_pivot_routesplit*.py
+git diff --exit-code -- experiments/cale/PIVOT_ROUTEATOM_TABLES.md experiments/cale/PIVOT_ROUTEATOM_IDENTITY.md
+```
+
+[Verification](experiments/cale/pivot_routeatom_verify.py) compares all 69 overlapping arms and the router assignments on the old anchor. The [raw audit](tests/test_cale_pivot_routeatom_report.py) rebuilds per-item slot masks and tests from the new inputs. Use PyTorch for hook and restoration tests, and Node.js for the offline script syntax check. The [exploratory lookup](experiments/cale/PIVOT_ROUTEATOM_IDENTITY.md) uses only the first half of the original Korean prompt for discovery and holds out all three prompts on the last half. The primary prediction is `second.mix`. Keep both baseline-route controls and count ties separately. Reconstructing the error set requires the partial executions on each input.
+
+Open `experiments/cale/pivot-routeatom-compare.html` locally. Keep generated HTML, private summaries, raw measurements, and all tensor archives out of the public repository.
+
 ## Inherited positions and expert routing
 
 [Incoming positions](experiments/cale/PIVOT_ENTRYSPLIT.md) · [Expert routes and column cuts](experiments/cale/PIVOT_ROUTESPLIT.md) · [Offline comparison](experiments/cale/pivot_routesplit_compare.py)

@@ -268,3 +268,6 @@ basis-*.fp32
 /experiments/cale/pivot-entrysplit.json
 /experiments/cale/pivot-routesplit.json
 /experiments/cale/pivot-routesplit-compare.html
+/experiments/cale/pivot-816/
+/experiments/cale/pivot-routeatom.json
+/experiments/cale/pivot-routeatom-compare.html
