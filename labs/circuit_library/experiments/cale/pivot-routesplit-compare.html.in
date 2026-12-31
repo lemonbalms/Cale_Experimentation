@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>선택이 달라지는 경로 · Cale 806–815</title>
+<style>
+:root{font:16px/1.62 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;--ink:#132f3b;--sea:#006953;--pale:#e4f2ec;--line:#cfdcda;--sub:#425c66;--hot:#9b3812;--honey:#fff0d7;color:var(--ink);background:#f5f6f1;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{max-width:1050px;margin:0 auto;padding:clamp(12px,3.5vw,32px)}h1,h2,h3,p{margin:.45em 0;text-wrap:pretty;word-break:keep-all}h1,h2,h3{line-height:1.28;letter-spacing:-.04em;text-wrap:balance}h1{font-size:clamp(1.65rem,4vw,2.5rem)}h2{font-size:clamp(1.3rem,3vw,1.7rem)}h3{font-size:1.14rem;margin:1.7rem 0 .7rem}
+header,section{border-radius:18px;padding:clamp(16px,4vw,34px);margin-bottom:20px}header{background:var(--ink);color:#fff}header p{color:#d1e4e3;margin-bottom:0}section{background:#fff;border:1px solid var(--line)}small{font-size:13px;font-weight:700;color:var(--sea);letter-spacing:.06em}header small{color:#afe0cc}p.hint,footer,.tag{color:var(--sub);font-size:.91rem}
+label{display:flex;flex-direction:column;gap:.27rem;color:var(--sub);font-weight:600;font-size:.9rem}select,button{font:inherit;color:var(--ink);cursor:pointer;border:1px solid #aabeb8;border-radius:10px;background:#fff;padding:9px 11px;max-width:100%}button{font-weight:610;text-align:left}button:focus-visible,select:focus-visible{outline:3px solid #bd621c;outline-offset:2px}button[aria-pressed=true]{background:var(--sea);color:white;border-color:var(--sea)}button:hover{border-color:var(--sea)}
+.grid,.fig,.headgrid{display:grid;gap:9px;margin:15px 0}.grid{grid-template-columns:repeat(5,1fr)}.grid span{display:block;font-size:.84rem;font-weight:460}.fig,.headgrid{grid-template-columns:repeat(4,1fr)}.fig div{background:var(--pale);border-radius:11px;padding:12px}.fig b{font-size:1.38rem;color:var(--sea);display:block}.fig div:nth-child(2){background:var(--honey)}.fig div:nth-child(2) b{color:var(--hot)}
+.headgrid button{line-height:1.43;font-size:.92rem}.headgrid button span{display:block;font-size:.82rem;font-weight:400}.headgrid button[data-n="1"]{border-width:2px;border-color:var(--sea)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0;align-items:end}.controls button{font-size:.95rem}
+table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{text-align:right;padding:9px 5px;border-bottom:1px solid var(--line)}th{font-size:.85rem;color:var(--sub)}td:first-child,th:first-child{text-align:left}td:nth-child(2){width:30%}.bar{display:block;height:7px;background:var(--pale);border-radius:4px}.bar i{display:block;background:var(--sea);height:100%;border-radius:4px}output{display:block;background:#eef3f3;padding:14px;border-radius:10px;margin-top:12px;font-size:.97rem;word-break:keep-all}.route{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}.route div{border-top:3px solid var(--sea);padding:10px 2px;color:var(--sub);font-size:.88rem}.route b{display:block;font-size:1.16rem;color:var(--ink)}.route div:last-child{border-color:#bb7737}
+@media(max-width:740px){.grid,.fig,.route,.headgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid button:last-child,.route div:last-child{grid-column:span 2}td,th{padding:8px 2px;font-size:.84rem}td:nth-child(2){width:21%}button{padding:9px 8px}.fig div{padding:9px}.fig b{font-size:1.17rem}body{font-size:15px}}@media(max-width:390px){.bar{display:none}th,td{font-size:.8rem}.grid span{font-size:.77rem}}
+</style>
+</head>
+<body>
+<header><small>CALE　/　QWEN4-35B-A3B　/　806–815</small>
+<h1>선택이 달라지는 경로</h1>
+<p>한 글자를 고르는 두 실험입니다. 첫 실험은 정보가 들어오는 위치를, 두 번째 실험은 신호를 합치고 읽는 방법을 바꿨습니다. 버튼을 누르면 저장된 실측 결과를 보여 줍니다.</p></header>
+<section>
+<small>01　/　61번 줄바꿈 교환</small>
+<h2>어떤 신호를 보내야 같은 답으로 바뀔까</h2>
+<p>원래 실행과 61번 상태를 바꾼 실행을 양방향으로 비교합니다. 원하는 신호를 골라 켜 보세요. 번호는 0부터 셉니다.</p>
+<div id="bits" class="grid" role="group" aria-label="보낼 신호 선택"></div>
+<div class="controls"><button data-mask="3">두 쓰기만</button><button data-mask="7">62번까지</button><button data-mask="11">63번까지</button><button data-mask="15">두 위치까지</button><button data-mask="31">전체 복원</button><button data-mask="0">모두 끄기</button></div>
+<div id="panel" aria-live="polite"></div>
+<p class="hint">공통 일치는 가는 쪽과 돌아오는 쪽이 모두 맞은 사례입니다. 추가는 원래 없던 단독 1위 변화가 어느 한쪽에서 생긴 수입니다. 문항은 192세트에서 나온 6,144개이고 배경은 두 가지입니다. 모든 신호를 켠 경우는 계산이 맞는지 확인하는 대조입니다.</p>
+</section>
+<section>
+<small>02　/　목록에 없는 A 선택</small>
+<h2>어느 헤드를 끊으면 원래 정답이 돌아올까</h2>
+<p>34층의 60번에 변화를 준 뒤, 38층의 마지막 위치에만 특정 헤드 쌍의 투영 가중치 256열을 차단했습니다. 다른 쌍을 누르면 같은 크기의 개입 결과와 비교할 수 있습니다.</p>
+<div class="controls"><label>지시문<select id="lang"><option value="ko">한국어 원문</option><option value="ko2">한국어 바꿔쓰기</option><option value="en">영어</option></select></label></div>
+<p id="cases"></p>
+<div id="heads" class="headgrid" role="group" aria-label="헤드별 복구와 손실"></div>
+<output id="detail"></output>
+<p class="hint">복구는 유발된 A 오답이 단독 정답으로 돌아온 수입니다. 원본 손실은 34층에 변화를 주지 않고 해당 열만 지웠을 때 잃은 정답 수입니다. A가 사라져도 다른 오답이면 복구로 세지 않습니다.</p>
+<h3>어디까지 따로 계산하고 합쳤나</h3>
+<div class="controls"><label>부분 실행을 합하는 방법<select id="rule"><option value="heads">2·3번 헤드 분리</option><option value="second">2차 상호작용까지</option></select></label></div>
+<table><thead><tr><th>합산 위치</th><th>평균 오차</th><th>A 일치</th><th>오탐</th><th>누락</th><th>1위 차이</th></tr></thead><tbody id="stages"></tbody></table>
+<p class="hint">전체 개입을 목표로 합니다. 평균 오차는 A와 정답 사이의 점수 차이가 얼마나 빗나갔는지 나타냅니다. 1위 차이는 다른 오답과 동점 전환도 셉니다.</p>
+<h3>전문가 선택을 고정하면 오차가 줄어들까</h3>
+<label>부분 실행과 혼합 뒤 실행의 전문가 구성<select id="group"><option>전체</option><option>전문가 집합 변경</option><option>집합 유지, 순서 변경</option><option>집합과 순서 유지</option></select></label>
+<div id="bars" class="route"></div>
+<output id="test"></output>
+<p class="hint">여기서는 합친 입력으로 전문가를 한 번 실행한 결과가 목표입니다. 마지막 열만 기준 상태의 경로로 양쪽을 고정합니다. 해당 문항이 없는 구간은 — 로 표시합니다.</p>
+</section>
+<footer>입력 목록과 개입이 다른 두 실험입니다. 첫 실험에서 확인한 경로가 두 번째 현상의 원인인지는 따로 검증해야 합니다.</footer>
+<script>
+const [changes,groups,experiments]=__MEASURED__;
+const el=id=>document.getElementById(id);
+const num=x=>x===null?"—":x.toFixed(4);
+const range=a=>a.map(x=>x.toFixed(3)).join(" ~ ");
+let mask=3, selected=1;
+const modes=[["62번 값","61번에서 전달"],["61번 키·값","자체 쓰기"],["62번 입구","36층에 도착"],["63번 입구","36층에 도착"],["나머지","다른 모든 경로"]];
+function button(host,html,action){
+ const b=document.createElement("button");
+ b.innerHTML=html;b.onclick=action;el(host).append(b);return b;
+}
+modes.forEach(([name,sub],i)=>button("bits",name+"<span>"+sub+"</span>",()=>{mask^=1<<i;draw();}));
+document.querySelectorAll("[data-mask]").forEach(b=>b.onclick=()=>{mask=Number(b.dataset.mask);draw();});
+function draw(){
+ Array.from(el("bits").children).forEach((b,i)=>b.setAttribute("aria-pressed",String(!!(mask&(1<<i)))));
+ const [common,plus,forward,back,z]=groups["m"+mask],rot=groups["rot"+mask];
+ const body=["양방향 공통","추가 변화","정방향 일치","역방향 일치"].map((v,i)=>"<div>"+v+"<b>"+[common,plus,forward,back][i]+"건</b></div>").join("");
+ const ref=rot?("　"+(mask>3?"입구 차이":"필터 차이")+"를 회전하면 공통 "+rot[0]+"건, 추가 "+rot[1]+"건입니다."):"";
+ el("panel").innerHTML="<div class='tag'>조합 "+mask+"　·　1위 변화 "+changes[0]+"건 / "+changes[1]+"개 목록 세트</div><div class='fig'>"+body+"</div><output>점수 복원율 R은 정방향 "+range(z[0])+", 역방향 "+range(z[1])+"입니다. 양방향 대비 복원율 T는 "+range(z[2])+"입니다."+ref+"</output>";
+}
+function fields(){return experiments[el("lang").value];}
+function showHead(){
+ const [, ,pair,rows]=fields();
+ const [j,rescue,loss,extra,d,worst]=rows[selected];
+ Array.from(el("heads").children).forEach((b,i)=>b.setAttribute("aria-pressed",String(i===selected)));
+ el("detail").textContent=j+"·"+(j+1)+"번 헤드　"+(pair[0]?"복구 "+rescue+" / "+pair[0]+"건":"A 오답이 없어 복구 판정 보류")+", 원본 손실 "+loss+"건, 개입 후 정답의 추가 손실 "+extra+"건입니다. 원본 손실은 96개당 최대 "+worst+"건입니다. 점수 변화 감소율 D는 "+range(d)+"입니다.";
+}
+function stages(){
+ const [,seq,stats,t,s]=fields()[4][el("rule").value];
+ const largest=Math.max(...seq.map(x=>x[1]),1e-10);
+ el("stages").innerHTML=seq.map(([stage,mae,[ok,fp,fn],diff])=>"<tr><td>"+stage+"</td><td>"+num(mae)+"<span class='bar'><i style='width:"+100*mae/largest+"%'></i></span></td><td>"+ok+"</td><td>"+fp+"</td><td>"+fn+"</td><td>"+diff+"</td></tr>").join("");
+ const v=stats[el("group").selectedIndex];
+ el("bars").innerHTML=["원래 오차","번호만","비율만","둘 다","기준 경로"].map((lab,i)=>"<div>"+lab+"<b>"+num(v[["expert","ids","weights","fixed","fixed1"][i]])+"</b></div>").join("");
+ el("test").textContent="선택한 구간은 "+v.rows[0]+"건입니다. 문구 전체의 6개 점수 조건에서 번호와 비율을 함께 고정해 오차가 줄었다는 검정은 "+t+"/6, 기준 상태의 경로로 고정하면 "+s+"/6 통과했습니다.";
+}
+function heads(){
+ const [title,n,[cases,sets],rows]=fields();
+ el("cases").textContent=title+"　·　원래 단독 정답 "+n+" / 2,304건 중 A 오답 "+cases+"건 ("+sets+"세트)";
+ el("heads").replaceChildren();
+ rows.forEach(([j,x,y],i)=>button("heads",j+" · "+(j+1)+"번<span>복구 "+(cases?x:"—")+"　손실 "+y+"</span>",()=>{selected=i;showHead()}).dataset.n=i);
+ showHead(); stages();
+}
+el("lang").onchange=heads;el("rule").onchange=stages;el("group").onchange=stages;
+draw();heads();
+</script>
+</body>
+</html>

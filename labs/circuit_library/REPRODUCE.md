@@ -2,6 +2,42 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Inherited positions and expert routing
+
+[Incoming positions](experiments/cale/PIVOT_ENTRYSPLIT.md) · [Expert routes and column cuts](experiments/cale/PIVOT_ROUTESPLIT.md) · [Offline comparison](experiments/cale/pivot_routesplit_compare.py)
+
+Follow the [preceding protocol](#complete-suffix-cuts-and-stagewise-recombination) first. Keep the source checkpoint, packed layers, private 706 prefix records, 745 intervention, 781 and 801 summaries, and 801 measurements. Both runners check source and token identities. The routing study replays the earlier 64-prompt reference before evaluating new sets. Its projection edits affect the final row of an in-memory layer and leave the checkpoint unchanged.
+
+Run these commands from this directory. Use absolute paths for `SOURCE`, `PACKED` and a private writable `OUT`. Use a clean destination for each job. A single GPU can run all three shards in sequence.
+
+```sh
+set -euC
+umask 077
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+for pair in 806:entrysplit 811:routesplit; do
+  id="${pair%:*}"
+  name="${pair#*:}"
+  dest="experiments/cale/pivot-$id"
+  scratch="$OUT/interventions-$id"
+  mkdir "$dest" "$scratch"
+  if [ "$id" = 806 ]; then
+    python -m experiments.cale.pivot_lagtap_archive "$SOURCE" "$scratch"
+  fi
+  for shard in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=0 python -um "experiments.cale.pivot_${name}_gpu" "$dest" "$PACKED" "$SOURCE" "$scratch" "$shard"
+  done
+  python -m "experiments.cale.pivot_${name}_report"
+  python -m "experiments.cale.pivot_${name}_view"
+done
+python -m experiments.cale.pivot_routesplit_compare
+python -m pytest -q tests/test_cale_pivot_entrysplit*.py tests/test_cale_pivot_routesplit*.py
+git diff --exit-code -- experiments/cale/PIVOT_ENTRYSPLIT_TABLES.md experiments/cale/PIVOT_ROUTESPLIT_TABLES.md
+```
+
+Compare the [position table](experiments/cale/PIVOT_ENTRYSPLIT_TABLES.md) with the [paired audit](tests/test_cale_pivot_entrysplit_report.py). A successful full swap checks that the accounting is complete. Evaluate partial transfers separately. The [routing table](experiments/cale/PIVOT_ROUTESPLIT_TABLES.md) and [independent checks](tests/test_cale_pivot_routesplit_report.py) separate agreement with a mixed intermediate state from agreement with the full intervention. The [replay test](tests/test_cale_pivot_routesplit_replay.py) exercises the expert computation on small tensors. Use PyTorch and Node.js for the optional checks.
+
+Open `experiments/cale/pivot-routesplit-compare.html` locally. Keep per-item results, private summaries, generated HTML, and tensor archives outside public commits.
+
 ## Complete suffix cuts and stagewise recombination
 
 [Two-position boundary](experiments/cale/PIVOT_WRITEBRIDGE.md) · [Final read stages](experiments/cale/PIVOT_READSTAGE.md) · [Offline comparison generator](experiments/cale/pivot_readstage_compare.py)

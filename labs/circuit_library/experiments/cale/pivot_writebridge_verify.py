@@ -11,13 +11,13 @@ from experiments.cale.causal_stats import check
 verify = v.base.verify
 
 
-def validate(root, j):
-    raw = (root / f"pivot-796/chain-{j}.json").read_bytes()
+def validate(root, j, p=p, tag="writebridge", num=796, rotations=24):
+    raw = (root / f"pivot-{num}/chain-{j}.json").read_bytes()
     x = json.loads(raw)
     prior = (root / f"pivot-706/prefix-{j}.json").read_bytes()
     doc = json.loads((root / "pivot-neighbor-0-direct.json").read_bytes())
     earlier = json.loads(prior)
-    tokens = json.loads((root / "pivot-writebridge-tokens.json").read_bytes())
+    tokens = json.loads((root / f"pivot-{tag}-tokens.json").read_bytes())
     check(
         verify.old.sha(prior) == doc["sources"]["hashes"][f"prefix-{j}.json"]
         and x["job"] == j
@@ -28,7 +28,7 @@ def validate(root, j):
         and x["archive"] == p.SHA
         and x["spec"]
         == p.spec()
-        == json.loads((root / "pivot-writebridge-inputs.json").read_bytes())
+        == json.loads((root / f"pivot-{tag}-inputs.json").read_bytes())
         and all(x[k] == earlier[k] for k in ("prior", "weights", "source"))
         and len(x["fold"]) == x["permutation_layers"] == x["undo_layers"] == 40
         and len(x["rows"]) == len(p.ROWS),
@@ -46,17 +46,22 @@ def validate(root, j):
         )
         y = np.asarray(row["scores"])
         verify.scores(y, ids, p.ARMS)
-        check(row["checks"] == [88] * 4, "suffix check counts")
-        endpoints(dict(zip(p.ARMS, y, strict=True)))
+        check(
+            row["checks"] == [len(p.PAIRS) * (len(p.GRID) + len(p.SPLIT))] * 4,
+            "suffix check counts",
+        )
+        endpoints(dict(zip(p.ARMS, y, strict=True)), p)
         norms = np.asarray(row["norms"])
         check(
-            norms.shape == (24, 2) and np.isfinite(norms).all() and (norms > 0).all(),
+            norms.shape == (rotations, 2)
+            and np.isfinite(norms).all()
+            and (norms > 0).all(),
             "rotation audit",
         )
     return x, verify.old.sha(raw)
 
 
-def endpoints(z):
+def endpoints(z, p=p):
     for a, b in p.PAIRS.values():
         for lo, hi in ((a, b), (b, a)):
             check(
@@ -78,8 +83,8 @@ def endpoints(z):
             )
 
 
-def collect(root):
-    jobs, hashes = zip(*(validate(root, j) for j in range(3)), strict=True)
+def collect(root, p=p, **opts):
+    jobs, hashes = zip(*(validate(root, j, p, **opts) for j in range(3)), strict=True)
     y = np.asarray([[row["scores"] for row in j["rows"]] for j in jobs], float)
     a = (
         y.reshape(3, 2, 2, 2, 2, 2, len(p.ARMS), 32, 2, 9)

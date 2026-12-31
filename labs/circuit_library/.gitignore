@@ -263,3 +263,8 @@ basis-*.fp32
 /experiments/cale/pivot-writebridge.json
 /experiments/cale/pivot-readstage.json
 /experiments/cale/pivot-readstage-compare.html
+/experiments/cale/pivot-806/
+/experiments/cale/pivot-811/
+/experiments/cale/pivot-entrysplit.json
+/experiments/cale/pivot-routesplit.json
+/experiments/cale/pivot-routesplit-compare.html

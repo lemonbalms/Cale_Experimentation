@@ -34,7 +34,7 @@ EDGES = {
 }
 
 
-def mix(a, b, mode):
+def mix(a, b, mode, p=p):
     out = a.clone()
     norms = []
     for key in p.MODES[mode]:
@@ -51,7 +51,7 @@ def mix(a, b, mode):
     return out, torch.stack(norms).sum(0) if norms else None
 
 
-def gates(rates, donor, mode):
+def gates(rates, donor, mode, p=p):
     if "rates" not in p.MODES[mode]:
         return rates
     out = tuple(a.clone() for a in rates)
@@ -62,7 +62,7 @@ def gates(rates, donor, mode):
     return out
 
 
-def transfer(layer, b, x, mode, i, records, arm, ref, saved, logs):
+def transfer(layer, b, x, mode, i, records, arm, ref, saved, logs, p=p):
     op = layer.linear_attn
     owner = sys.modules[type(op).__module__]
     fn = owner.causal_conv1d_forward
@@ -94,7 +94,7 @@ def transfer(layer, b, x, mode, i, records, arm, ref, saved, logs):
         manual = explicit(change[:, 2048:, 59:63], ref[2048:, 0], saved)
         check(manual.equal(z[:, 2048:, 62]), "numerical replay")
         z[:, 2048:, 62] = manual
-        out, norm = mix(a, z, mode)
+        out, norm = mix(a, z, mode, p)
         if norm is not None:
             logs["norms"].append(norm.tolist())
         if mode in ("m0", "undo"):
@@ -111,7 +111,7 @@ def transfer(layer, b, x, mode, i, records, arm, ref, saved, logs):
             "scan inputs",
         )
         check(g[:, 61].equal(own[2]) and beta[:, 61].equal(own[3]), "base rates")
-        g1, b1 = gates((g, beta), donor[2:], mode)
+        g1, b1 = gates((g, beta), donor[2:], mode, p)
         if mode == "undo":
             check(g.equal(g1) and beta.equal(b1), "restored rates")
         rec["scan"] = True
@@ -139,7 +139,13 @@ def complement(mode):
     raise ValueError(mode)
 
 
-def suffix(layer, b, t, i, ref, saved, sources, outputs, prior, out):
+def default_tail(a, donor, mode, edges, log):
+    return (donor if mode != "undo" and "early" in edges else a)[:, 62:]
+
+
+def suffix(
+    layer, b, t, i, ref, saved, sources, outputs, prior, out, p=p, initial=default_tail
+):
     records = {}
     if i in p.LEVELS:
         for arm, z in sources.items():
@@ -158,7 +164,7 @@ def suffix(layer, b, t, i, ref, saved, sources, outputs, prior, out):
             name = f"{mode}.{arm}"
             donor = sources[partner[arm]]
             if i == 36:
-                tail = (donor if mode != "undo" and "early" in edges else a)[:, 62:]
+                tail = initial(a, donor, mode, edges, t)
             else:
                 tail = prior.pop(name).cuda()
             prefix = (
@@ -168,7 +174,7 @@ def suffix(layer, b, t, i, ref, saved, sources, outputs, prior, out):
             )
             z = torch.cat((prefix[:, :62], tail), 1)
             if i in p.LEVELS:
-                y = transfer(layer, b, z, mode, i, records, arm, ref, saved, t)
+                y = transfer(layer, b, z, mode, i, records, arm, ref, saved, t, p)
             else:
                 y = st.forward(layer, b, z)
             check(y[:, :61].equal(outputs[arm][:, :61]), "stable prefix")
@@ -193,7 +199,7 @@ def suffix(layer, b, t, i, ref, saved, sources, outputs, prior, out):
                 out[k] = out[k][:, -1].clone()
 
 
-def advance(layer, b, x, other, t, i, native, ref, saved):
+def advance(layer, b, x, other, t, i, native, ref, saved, p=p, initial=default_tail):
     prior = t.pop("paths", {})
     sources = {"native": x}
     outputs = {"native": native}
@@ -209,12 +215,12 @@ def advance(layer, b, x, other, t, i, native, ref, saved):
         sources[arm], outputs[arm] = z, y
         out[arm] = (y[:, 58:] if i < 39 else y[:, -1]).contiguous().cpu()
     if i >= 36:
-        suffix(layer, b, t, i, ref, saved, sources, outputs, prior, out)
+        suffix(layer, b, t, i, ref, saved, sources, outputs, prior, out, p, initial)
     check(not prior, "consumed")
     t["paths"] = out
 
 
-def emit(lm, head, t, job):
+def emit(lm, head, t, job, p=p):
     c, n = p.ROWS[t["n"]]
     ids = capture.labels({"b": t["b"], "n": n}, job, p.Panel(c))
     paths = t.pop("paths")
@@ -235,7 +241,7 @@ def emit(lm, head, t, job):
     }
 
 
-def evolve(layer, lm, head, i, pair, job, ref, saved):
+def evolve(layer, lm, head, i, pair, job, ref, saved, p=p, initial=default_tail):
     sources = [t["states"]["clean"].cuda() for t in pair]
     a, h = sources
     check(a[:, :18].equal(h[:, :18]) and (a[:, 18] != h[:, 18]).any(-1).all(), "word")
@@ -250,23 +256,39 @@ def evolve(layer, lm, head, i, pair, job, ref, saved):
         t["states"]["clean"] = native.cpu()
         t["roll"] = roll.cpu()
         if i >= 34:
-            advance(layer, b, x, other, t, i, native, ref, saved)
+            advance(layer, b, x, other, t, i, native, ref, saved, p, initial)
         check(st.forward(layer, b, x).equal(native), "restored")
         if i == 39:
-            emit(lm, head, t, job)
+            emit(lm, head, t, job, p)
 
 
 @torch.inference_mode()
-def run(dest, packed, source, folder, job):
+def run(
+    dest,
+    packed,
+    source,
+    folder,
+    job,
+    *,
+    p=p,
+    initial=default_tail,
+    number=796,
+    tag="writebridge",
+):
+    check(set(p.BASE) == set(partner), "same four endpoints")
+    check(
+        p.PAIRS == refgpu.p.PAIRS and p.LEVELS == (36, 38) and len(p.GRID) == 32,
+        "shared cut",
+    )
     path = dest / f"chain-{job}.json"
     check(
-        dest.name == "pivot-796"
+        dest.name == f"pivot-{number}"
         and not path.exists()
         and folder.is_dir()
-        and p.spec() == preflight.read(p.ROOT / "pivot-writebridge-inputs.json"),
+        and p.spec() == preflight.read(p.ROOT / f"pivot-{tag}-inputs.json"),
         "new inputs",
     )
-    token = preflight.read(p.ROOT / "pivot-writebridge-tokens.json")[job]
+    token = preflight.read(p.ROOT / f"pivot-{tag}-tokens.json")[job]
     reference = preflight.read(p.ROOT / f"pivot-706/prefix-{job}.json")
     index = preflight.check_index(
         preflight.read(source / "model.safetensors.index.json")
@@ -308,7 +330,7 @@ def run(dest, packed, source, folder, job):
             peer = buf.pop(row - 2)
             diff = peer["b"][0]["x"] != t["b"][0]["x"]
             check(diff[:, 18].all() and int(diff.sum()) == 64, "one word")
-            evolve(layer, lm, head, i, [peer, t], job, ref, saved)
+            evolve(layer, lm, head, i, [peer, t], job, ref, saved, p, initial)
         if row == len(p.ROWS) - 1:
             ex = layer.mlp.experts
             check(
