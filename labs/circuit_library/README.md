@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 648–652](experiments/cale/PIVOT_FJORD.md) · [Reproduce](REPRODUCE.md#four-factor-attention-replay). Replaying all four components of head 7 at layer 35 reduced the target gap by 1.931 logits and cleared controls in 16/16 primary conditions. Query and value each passed 14/16. The key-dependent reversal of their interaction is exploratory.
+
 [Studies 643–647](experiments/cale/PIVOT_ESTUARY.md) · [Reproduce](REPRODUCE.md#centered-head-transfer). With all four interior letters replaced, centered transfer at layer 35 head 7 gave +1.939 logits for matching endpoints and −1.965 for reversed endpoints. Both unequal-endpoint panels passed in 16/16 cells. Adding cross-stream rotations reduced these counts to 6/16 and 4/16.
 
 [Studies 638–642](experiments/cale/PIVOT_TRIBUTARY.md) · [Reproduce](REPRODUCE.md#layer-35-head-groups-and-projection-weights). Selecting layer 35 head 7 on separate lists and exchanging its input to the output projection reduced the target gap by 1.949 logits on average. Transfer and reversal cleared the matched competitor in all 16 primary conditions. Weight dependence passed in none.

@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[648~652번 실험](experiments/cale/PIVOT_FJORD.md) · [재현 절차](REPRODUCE.md#four-factor-attention-replay). 35층 7번 헤드 안의 네 요소를 모두 바꾸면 정답 우위가 평균 1.931로짓 줄었다. 전체는 16/16, 질의 벡터와 값은 각각 14/16에서 대조를 넘었다. 키를 바꿨을 때 두 요소의 결합 효과가 뒤집히는 현상은 다음 검증을 위한 가설이다.
+
 [643~647번 실험](experiments/cale/PIVOT_ESTUARY.md) · [재현 절차](REPRODUCE.md#centered-head-transfer). 35층 7번 헤드에서 가운데 네 글자를 바꿔도 양끝 순서가 같으면 이식 효과가 +1.939로짓, 뒤집으면 −1.965로짓이었다. 순서에 따른 효과가 두 패널 각각 16/16에서 재현됐다. 갈래 사이 회전까지 넘은 조건은 6/16과 4/16이었다.
 
 [638~642번 실험](experiments/cale/PIVOT_TRIBUTARY.md) · [재현 절차](REPRODUCE.md#layer-35-head-groups-and-projection-weights). 별도 목록에서 선정한 35층 7번 헤드의 신호를 교환하자 기존 문구에서 정답과 경쟁 글자의 점수 차가 평균 1.949로짓 줄었다. 이식과 되돌림은 16/16조건에서 경쟁군을 넘었다. 해당 가중치가 필수라는 기준은 0/16이었다.

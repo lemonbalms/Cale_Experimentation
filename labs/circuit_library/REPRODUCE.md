@@ -2,6 +2,44 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Four-factor attention replay
+
+[Studies 648–652](experiments/cale/PIVOT_FJORD.md) exclude every recipient and donor list from [643–647](#centered-head-transfer). They use its list generator and the ranking and measured inputs from [638–642](#layer-35-head-groups-and-projection-weights). Use the same environment, keep the sealed selection, and create fresh data and private directories. Each worker processes 24 batches.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_fjord*.py
+dest=experiments/cale
+data=$dest/pivot-648
+mkdir "$data"
+OO="$OUT/fjord-private"
+mkdir "$OO"
+run_fjord_stage() {
+  local stage=$1 pids="" j pid rc=0
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_fjord_$stage" "$data" "$PACKED" "$SOURCE" "$OO" "$j" &
+    pids="$pids $!"
+  done
+  for pid in $pids; do wait "$pid" || rc=1; done
+  return "$rc"
+}
+run_fjord_stage prefix
+run_fjord_stage gpu
+python -m experiments.cale.pivot_fjord_report
+python -m experiments.cale.pivot_fjord_view
+python -m experiments.cale.pivot_fjord_interaction
+python -m pytest -q tests/test_cale_pivot_fjord*.py
+node tests/test_cale_pivot_fjord_view.cjs
+```
+
+Follow the [plan](experiments/cale/pivot_fjord.py) and [prefix](experiments/cale/pivot_fjord_prefix.py). For a pair of questions about one list, [replay](experiments/cale/pivot_fjord_attention.py) every combination of the last raw query and gate logit, and all 64 keys and values. Require exact reproduction of the unmodified head and the paired head at the two natural corners. Only one post-gate head enters the recipient. Repeat for head 6. Check the Q and gate row knockouts separately and restore them from disk.
+
+The [controls](experiments/cale/pivot_fjord_bridge.py) test the sibling at measured and matching lengths, two signs of rotation within streams and two across streams. Compare the two [MLP settings](experiments/cale/pivot_fjord_gpu.py) separately. The [verification](experiments/cale/pivot_fjord_verify.py) and [paired report](experiments/cale/pivot_fjord_report.py) check the endpoints, geometry, strict answer transitions and signed effects. The [offline viewer](experiments/cale/pivot_fjord_view.py) shows all corners. An average over 24 insertion orders is descriptive. The primary test requires insertion, restoration and whole-head effects above controls in every eligible condition with no missing cells. Keep raw scores, model data and generated reports local.
+
+The [interaction diagnostic](experiments/cale/pivot_fjord_interaction.py) was added after reading the results. At fixed G and K, subtract the separate Q and V changes from the joint change relative to that same anchor. Count negative-to-positive transitions as K changes. The program prints both individual counts out of 1,536 and condition means crossing zero out of 16. Panels 0, 1 and 2 are BX/XB, BB/XX and XY/YX. This comparison has no effect on the registered decisions.
+
 ## Centered head transfer
 
 [Studies 643–647](experiments/cale/PIVOT_ESTUARY.md) use the sealed selection from [638–642](#layer-35-head-groups-and-projection-weights). Keep the previous data and summary. Run three workers with the same Bash environment and model. Each worker processes 24 recipient batches and 32 donor batches. Use new directories.

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7번 헤드 안의 네 요소 · Cale 648–652</title>
+<style>
+:root{--ink:#122e38;--muted:#52646b;--line:#d4dddb;--paper:#f6f5ef;--a:#00615f;--b:#963d1e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{width:min(100% - 36px,1000px);margin:38px auto 54px}
+h1{font-size:clamp(27px,3.5vw,40px);margin:.3em 0;line-height:1.32;letter-spacing:-.04em}
+h2{font-size:21px;line-height:1.35;margin:2px 0 14px}
+h3{font-size:16px;margin:24px 0 6px}
+p{margin:12px 0;color:var(--muted)}
+.over{color:var(--a);font:600 13px monospace;letter-spacing:.1em}
+nav,.panes,.filters{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+nav{grid-template-columns:1fr 1fr;margin:20px 0}
+select{display:block;width:100%;min-width:0;color:inherit;font:inherit;font-size:15px;background:white;border:1px solid #a4b2b5;border-radius:7px;padding:9px 4px;margin-top:5px}
+label{min-width:0;font-size:14px;font-weight:600}
+section{border:1px solid var(--line);background:white;padding:22px 24px;border-radius:14px;min-width:0;margin-bottom:16px}
+header{padding:16px 21px;margin-bottom:16px;background:#173943;color:white;border-radius:12px}
+header b{display:block;font-size:20px;margin-bottom:6px}
+header div{font-size:15px;color:#d1eeeb}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
+td,th{text-align:right;padding:8px 3px;border-bottom:1px solid #e2e8e6}
+th{font-size:13px}
+td:first-child,th:first-child{text-align:left}
+th[scope="row"]{font-weight:500}
+small,.fine{font-size:14px;line-height:1.55;color:var(--muted)}
+.neg{color:var(--a)}
+.pos{color:var(--b)}
+#switches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:17px 0}
+#switches label{padding:12px;border:1px solid #cfd9d7;border-radius:7px;cursor:pointer;background:#f7faf9}
+#switches label:has(:checked){background:#d9eeea;border-color:#49958a}
+input{accent-color:var(--a);width:16px;height:16px;vertical-align:middle}
+#switches small{display:block;margin-top:6px}
+#status{font-size:20px}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#grid button{padding:12px 1px;border:1px solid #cfd9d7;background:white;color:var(--ink);font:13px ui-monospace,monospace;cursor:pointer;border-radius:5px}
+#grid button[aria-pressed=true]{outline:3px solid #0e6865;outline-offset:0}
+#grid strong{display:block;font:600 16px/1.7 ui-monospace,monospace}
+#grid span{display:block;font-size:11px}
+#sum{margin:13px 0;color:var(--ink);font-size:16px}
+#local{margin-top:16px}
+#factors b{color:var(--a)}
+@media(max-width:875px){.panes{grid-template-columns:1fr;gap:0}}
+@media(max-width:570px){main{width:calc(100% - 24px);margin:20px auto}section{padding:15px 13px}
+nav{grid-template-columns:1fr;gap:9px}#switches{grid-template-columns:repeat(2,1fr);gap:8px}
+#switches label{padding:9px}td,th{font-size:13px;padding:9px 2px}select{font-size:14px}
+header{padding:15px}#status{font-size:17px}#grid strong{font-size:14px}h2{font-size:19px}}
+</style></head><body>
+<main>
+<div class="over">CALE / QWEN4 · 648–652</div>
+<h1>7번 헤드에서 무엇을 바꾸면 답이 달라질까?</h1>
+<p>같은 목록의 첫 글자와 마지막 글자를 묻는 두 질문을 짝지었다. 선택한 요소만 반대 질문에서 가져오고, 마지막 위치에서 바뀐 한 헤드의 신호를 나머지 모델에 전달했다.</p>
+<nav aria-label="판정 설정">
+<label>목록 양끝<select id="context"><option value="0">B 한 개 · BX / XB</option><option value="2">B 없이 양끝 다름 · XY / YX</option><option value="1">양끝 같음 · BB / XX</option></select></label>
+<label>35층 후속 연산<select id="read"><option value="live">MLP 재계산</option><option value="fixed">기존 MLP 출력 고정</option></select></label>
+<label>변경할 헤드<select id="head"><option value="7">7번 · 검증 대상</option><option value="6">6번 · 비교 대상</option></select></label>
+<label>7번의 통과 기준<select id="bar"><option value="peer">내부 회전과 6번 헤드</option><option value="active">갈래 사이 회전까지 포함</option><option value="within">갈래 내부 회전만</option><option value="raw">방향만 확인</option></select></label>
+</nav>
+<section>
+<h2>1 · 바꿀 요소 선택</h2>
+<div id="switches">
+<label><input id="Q" type="checkbox"> Q · 쿼리<small>무엇을 찾는가</small></label>
+<label><input id="G" type="checkbox"> G · 게이트<small>얼마나 통과시키는가</small></label>
+<label><input id="K" type="checkbox"> K · 키<small>어디와 맞는가</small></label>
+<label><input id="V" type="checkbox"> V · 값<small>어떤 내용을 읽는가</small></label>
+</div>
+<header aria-live="polite"><b id="status"></b><div id="explain"></div></header>
+<small>정답 로짓에서 경쟁 글자 로짓을 뺀 값을 격차로 사용한다. 아래의 양수는 원본보다 정답의 우위가 줄었다는 뜻이다. 정답은 최고점이 하나일 때만 센다.</small>
+</section>
+<div class="panes">
+<section>
+<h2>2 · 전체 조합 비교</h2>
+<p class="fine">칸마다 원본 대비 격차 감소량과 단독 정답 수를 표시했다. 누르면 위의 요소 선택도 함께 바뀐다.</p>
+<div id="grid"></div>
+<p id="sum"></p>
+<label>세부 조건<select id="cell"></select></label>
+<p class="fine" id="local"></p>
+</section>
+<section>
+<h2>3 · 7번 헤드의 원인 후보 검증</h2>
+<p id="scope" class="fine"></p>
+<table><thead><tr><th>요소</th><th>단독 교환</th><th>되돌림</th><th>둘 다¹</th><th>행 차단²</th></tr></thead><tbody id="factors"></tbody></table>
+<p class="fine">¹ 전체 교환, 해당 요소 단독 교환, 전체 교환에서 그 요소만 원상 복귀하는 세 시험을 통과한 조건 수다. ² Q와 G만 가중치 행을 차단해 네 시험을 모두 통과했는지 집계했다. G의 입력을 0으로 만들면 통과율은 0.5다.</p>
+<p id="back"></p>
+<small>회복은 7번의 네 요소를 모두 교환해 잃었던 정답 중 해당 요소를 되돌려 같은 문항에서 다시 얻은 수다. 조건별 격차 검정과 분리해 읽는다.</small>
+</section>
+</div>
+<section>
+<h2>4 · 네 요소를 바꾸는 순서가 다르다면</h2>
+<p class="fine">24가지 순서에서 요소 하나를 더 바꿀 때마다 감소한 격차를 평균했다. 이 값들의 합은 네 요소를 모두 바꾼 효과다. 여러 요소가 함께 작동하면 그 효과를 나누어 갖는다. 이 평균만으로 필수성을 판정할 수 없다.</p>
+<table><thead><tr><th>요소</th><th>7번 기여</th><th>95% 구간</th><th>6번 기여</th></tr></thead><tbody id="shares"></tbody></table>
+</section>
+<section>
+<h2>5 · 키를 바꾸면 Q와 V가 함께 내는 효과도 달라질까?</h2>
+<p class="fine">탐색 분석 · 결과를 본 뒤 추가한 비교다. 사전 판정에 포함하지 않는다. 게이트와 키를 고정한 상태에서 Q와 V를 함께 바꾼 효과가 각각 바꾼 효과의 합보다 얼마나 큰지 계산했다. 음수면 합보다 작고 양수면 합보다 크다.</p>
+<table><thead><tr><th>게이트</th><th>원래 키</th><th>교환한 키</th><th>음수 → 양수</th></tr></thead><tbody id="interaction"></tbody></table>
+<p id="joint" class="fine"></p>
+<small>두 열은 16조건의 평균 로짓이다. 마지막 열은 키만 바꿨을 때 이 차이가 음수에서 양수로 바뀐 조건 수다. 위의 헤드와 세부 조건을 바꿔 비교할 수 있다. 대조 기준 선택은 적용하지 않는다.</small>
+</section>
+<small>Qwen4-35B-A3B · 35층 · BF16 · 각 96개인 두 묶음 · 목록별로 10,000회 재표집 · 36~39층 재계산</small>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id),val=id=>el(id).value;
+const keys=["Q","G","K","V"],fmt=x=>x.toFixed(3);
+const arm=m=>keys.filter((k,i)=>m&(1<<i)).join("")||"원본";
+const title=x=>"묶음 "+x.block+" · "+x.word+" · "+x.code+" · "+(x.cue==="first"?"처음":"마지막");
+const tr=(k,...a)=>'<tr><th scope="row">'+k+"</th>"+a.map(t=>"<td>"+t+"</td>").join("")+"</tr>";
+// Difference of the Q effect with and without V at the same gate and key.
+function interaction(grid,b){
+ const value=(m)=>grid[b|m][0];
+ const effect=(value(9)-value(8))-(value(1)-value(0));
+ return Math.abs(effect)<1e-8?0:effect;
+}
+function setMask(mask){keys.forEach((k,i)=>el(k).checked=!!(mask&(1<<i))); draw(false)}
+function draw(reset){
+ const c=+val("context"),p=data[c],r=val("read"),bar=val("bar"),h=val("head"),s=p[r],grid=s.grid[h],ver=s.verdict[bar];
+ const mask=keys.reduce((a,k,i)=>a+(el(k).checked?1<<i:0),0);
+ const [gap,hits,lost,gain,ties]=grid[mask];
+ const ci=k=>p.ci[r+"."+k];
+ el("status").textContent=h+"번 · "+arm(mask)+" · 격차 감소 "+fmt(gap)+"로짓";
+ el("explain").textContent="단독 정답 "+hits+" / 1,536 · 원본 대비 잃음 "+lost+"개 · 얻음 "+gain+"개 · 동점 "+ties+"개";
+ const range=Math.max(.001,...grid.map(v=>Math.abs(v[0])));
+ el("grid").innerHTML=grid.map(([x,w],i)=>{
+  const col=x>=0?"210,234,227":"245,211,192";
+  return '<button type="button" data-mask="'+i+'" aria-pressed="'+(mask===i)+'" style="background:rgba('+col+','+Math.abs(x)/range+')">'+arm(i)+"<strong>"+fmt(x)+"</strong><span>"+w+"개</span></button>";
+ }).join("");
+ el("sum").textContent="원본 "+grid[0][1]+"개 → 네 요소 교환 "+grid[15][1]+"개";
+ if(reset){
+   el("cell").innerHTML=p.cells.map((x,i)=>'<option value="'+i+'">'+title(x)+"</option>").join("");
+   el("cell").value="0";
+ }
+ const x=p.cells[+val("cell")],pair=x[r][h][mask];
+ el("local").textContent=title(x)+" · 격차 감소 "+fmt(pair[0])+" · 단독 정답 "+pair[1]+" / 96. 원본의 구간별 정답 "+x.quarters.join(", ")+" / 각 24개. 양쪽 질문 원본 기준 "+(x.eligible?"통과":"미달");
+ el("scope").textContent=(c===0&&r==="live"&&bar==="peer"?"주 검증":"보조 분석")+" · 원본 "+p.eligible+" / 16 · 7번 전체 교환 "+ver.whole+" / 16 통과. 아래는 16조건의 통과 수다.";
+ el("factors").innerHTML=keys.map(k=>tr(k,s.counts["put"+k][bar].positive,s.counts["omit"+k][bar].positive,ver[k],ver[k+"Rows"]??"—")).join("");
+ el("back").textContent="회복한 정답 수  "+keys.map(k=>{const b=s.recovery["7"+k];return k+" "+b.back+" / "+b.lost}).join(" · ");
+ el("interaction").innerHTML=[0,2].map(g=>{
+  const changed=p.cells.filter(z=>interaction(z[r][h],g)<0 && interaction(z[r][h],g|4)>0).length;
+  return tr(g?"교환":"원본",fmt(interaction(grid,g)),fmt(interaction(grid,g|4)),changed+" / 16");
+ }).join("");
+ const g=mask&2;
+ el("joint").textContent=h+"번 · "+title(x)+" · 게이트 "+(g?"교환":"원본")+"에서 키를 바꾸면 "+fmt(interaction(x[r][h],g))+" → "+fmt(interaction(x[r][h],g|4))+"로짓";
+ el("shares").innerHTML=keys.map(k=>{const [l,m,t]=ci("7"+k);return tr(k,fmt(m),fmt(l)+" ~ "+fmt(t),fmt(ci("6"+k)[1]))}).join("");
+}
+for(const k of keys)el(k).addEventListener("change",()=>draw(false));
+for(const [id,v] of Object.entries({context:"0",read:"live",head:"7",bar:"peer",cell:"0"})){
+ el(id).value=v;el(id).addEventListener("change",()=>draw(id==="context"));
+}
+el("grid").addEventListener("click",event=>{const b=event.target.closest("button");if(b)setMask(+b.dataset.mask)});
+setMask(15);
+</script></body></html>
