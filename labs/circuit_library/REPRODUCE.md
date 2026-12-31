@@ -2,6 +2,49 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Serial carry and weight restoration
+
+[Studies 617–620](experiments/cale/PIVOT_TULSI.md) ask which layer 37 operands drive a frozen direction through the final mixer. First reproduce [613–616](#joint-products-and-original-operands) and keep its inputs, report and axes. Reuse the same environment. Use three available devices and a new private working directory with at least 5 GiB of space.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_tulsi*.py
+dest=experiments/cale
+data=$dest/pivot-617
+mkdir "$data"
+OO="$OUT/tulsi-private"
+mkdir "$OO"
+OLD="$OUT/hyssop-private"
+cp "$OLD/axes.safetensors" "$OO/"
+echo "e1301b7d43186155fe758b549f7bc09b034e12aeb45fcb81c11620aaad828d6a  $OO/axes.safetensors" | sha256sum -c -
+run_tulsi_stage() {
+  local stage=$1 pids="" j pid rc=0
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_tulsi_$stage" "$data" "$PACKED" "$SOURCE" "$OO" "$j" &
+    pids="$pids $!"
+  done
+  for pid in $pids; do wait "$pid" || rc=1; done
+  return "$rc"
+}
+run_tulsi_stage prefix
+run_tulsi_stage gpu
+python -m experiments.cale.pivot_tulsi_report > "$dest/pivot-tulsi.json"
+python -m pytest -q tests/test_cale_pivot_tulsi*.py
+python -m experiments.cale.pivot_tulsi_cases > "$data/cases.json"
+python -m experiments.cale.pivot_tulsi_view > "$dest/pivot-tulsi.html"
+node tests/test_cale_pivot_tulsi_view.cjs
+```
+
+The [fixed design](experiments/cale/pivot_tulsi.py) excludes all prior symbol sets. Read layer 36 from the [prefix](experiments/cale/pivot_tulsi_prefix.py). The [suffix](experiments/cale/pivot_tulsi_gpu.py) verifies native and permuted batches. It restores layer 37 after editing, verifies layer 38 after undoing the projected change and compares both the layer 39 state and the complete vocabulary. The answer path starts at the last token. Keep all writes after the pre-MLP residual at layer 38 native. Switch the layer 37 output under the native (p) and donor (d) layer 38 attention writes. In each background compare streams 1+4 and 2+3 alone and restored. Use both signs of the length-matched readout control from 613.
+
+Rebuild the [five operands](experiments/cale/pivot_tulsi_producers.py) in BF16 in their original order. The attention write includes injection gains. The shared output includes its sigmoid gate. The MLP gain multiplies the sum of routed and shared outputs. For each single operand and the whole MLP write, switch just that source or everything else, then isolate or restore the two selected final products for each contrast. Compare each arm with two rotations and two peer directions. Treat the single-B, equal-endpoint and no-B lists separately.
+
+Perform the [weight interventions](experiments/cale/pivot_tulsi_weights.py) on real, transient BF16 projections at both endpoints. Form a basis Q from the four blocks of the frozen direction. Form the orthogonal control basis R by appending their one-coordinate cyclic shifts to the QR factorization. Compare W minus Q(QᵀW) with W plus and minus R(QᵀW). Measure actual perturbation length, direction and projection after rounding. Restore each weight tensor exactly before the next bank. For each replay keep operator inputs, selected experts, routing weights and injection gains fixed. Use the edited donor minus the edited recipient with the unedited recipient as origin. Contrast each native transfer against the three weight interventions, once for the entire carry and once for that individual write.
+
+The [paired report](experiments/cale/pivot_tulsi_report.py) and [independent audit](tests/test_cale_pivot_tulsi_audit.py) cover 119,808 directional tests. Use the original eligibility, length and sign gates, the .025/131072 threshold and 10,000 matched bootstrap draws. The [recovery rule](experiments/cale/pivot_tulsi_cases.py) now tracks p7 losses relative to p0. Restore 1+4 via p23 and 2+3 via p14. Cluster the eight related inputs for each stem when summarizing a panel. Check all 576 choices in the [offline comparison](experiments/cale/pivot_tulsi_view.py). Keep activations, matrix digests, scores and generated files private.
+
 ## Joint products and original operands
 
 [Studies 613–616](experiments/cale/PIVOT_HYSSOP.md) compare the paths into and out of the final residual signal. First reproduce [609–612](#frozen-runner-and-final-mixer) and retain its report and inputs. Use the same environment and a fresh private folder for the new activation files. Copy only the fixed axes into it from the earlier run. Allow at least 4.5 GiB free and choose three idle GPU indices.

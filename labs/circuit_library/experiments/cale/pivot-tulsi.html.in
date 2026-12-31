@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>어느 갈래가 정답을 바꿀까 · Cale 617–620</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#1a3037;font:16px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1050px;margin:auto;padding:32px 26px 68px}
+header{border-top:4px solid #15353b;padding-top:14px}
+small,.note{color:#506268;font-size:14px}header small{letter-spacing:.05em;font-weight:650}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4.7vw,40px);letter-spacing:-.05em;line-height:1.25;margin:15px 0 10px}h2{font-size:21px;margin-bottom:8px;letter-spacing:-.03em}
+section{margin-top:25px;padding:20px 22px;border-radius:14px;background:#fff;border:1px solid #d9dfdb}
+form{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+label{font-size:14px;font-weight:680;min-width:0}select{display:block;background:white;border:1px solid #95a5a6;border-radius:8px;padding:10px 8px;color:inherit;font:inherit;width:100%;margin-top:4px;min-height:44px}
+select:focus-visible,summary:focus-visible{outline:3px solid #176884;outline-offset:3px}
+.wide{grid-column:1/-1}#status{margin:13px 0 0;padding-left:11px;border-left:3px solid #127065}
+.chart{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin:15px 0 6px}.card{background:#f0f4f2;padding:13px;border-radius:9px}.card strong{display:block;font-size:26px;font-weight:650}
+.neg{color:#9e4619}.pos{color:#006758}.neg .bar{background:#bd5624}.pos .bar{background:#168375}
+.line{display:grid;grid-template-columns:155px minmax(40px,1fr) 87px 100px;align-items:center;gap:10px;margin-top:10px}
+.track{position:relative;background:#f0f4f3;height:16px;border-radius:3px}.track:after{content:"";position:absolute;left:50%;height:100%;width:1px;background:#536469}
+.bar{position:absolute;top:2px;bottom:2px;border-radius:2px}b{text-align:right}em{font-style:normal;text-align:right;font-size:13px}
+p.note{margin:10px 0 2px}summary{cursor:pointer;font-weight:bold;padding:10px 0}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}th,td{text-align:right;padding:9px 4px;border-bottom:1px solid #e0e5e3}th:first-child,td:first-child{text-align:left}thead{background:#eff4f3}footer{margin-top:28px;color:#415359;font-size:14px}strong{font-weight:660}.scroll{overflow:auto}
+@media(max-width:680px){main{padding:16px 13px 42px}body{font-size:15px}form{grid-template-columns:1fr 1fr}section{padding:15px 12px;margin-top:16px}.chart{gap:5px}.card{padding:8px}.card strong{font-size:18px}.card small{font-size:12px}.line{grid-template-columns:100px 1fr 61px;gap:5px;font-size:13px;margin-top:11px}.line em{grid-column:1/-1;font-size:12px;line-height:1.1}td,th{font-size:12px;padding:9px 2px}h2{font-size:19px}}
+
+
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.pad button{cursor:pointer;font:inherit;background:#f6f9f9;border:1px solid #a7b9b4;border-radius:10px;padding:10px;color:#274043}
+.pad button[aria-pressed=true]{color:#fff;background:#174b4d;border-color:#174b4d}
+button:focus-visible{outline:3px solid #b66525;outline-offset:2px}
+.line{grid-template-columns:140px minmax(38px,1fr) 90px}
+#details{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#details div{padding:13px;background:#f6f5f0;border-radius:8px}
+#details strong{display:block;font-size:23px}
+@media(max-width:640px){.line{grid-template-columns:95px 1fr 68px;gap:5px;font-size:14px}.pad{gap:5px}.pad button{padding:8px 2px;font-size:14px}#details strong{font-size:19px}table{font-size:13px}}
+</style></head><body><main>
+<header><small>CALE　/　617–620　　QWEN4 · 마지막 네 갈래</small>
+<h1>37층의 신호가 어디까지 이어질까?</h1>
+<p>같은 여섯 글자 목록에서 첫째와 마지막을 물었습니다. 37층에서 바꿀 항을 고르면 그 효과가 최종 1·4번 갈래에서 얼마나 남는지 확인할 수 있습니다. 각 선택의 점수는 96개 목록을 실제로 계산한 평균입니다.</p>
+</header>
+<form>
+<label>문항 묶음<select id="panel"><option value="1">묶음 1</option><option value="2">묶음 2</option></select></label>
+<label>양끝 글자<select id="code"><option value="0">B … X</option><option value="1">X … B</option><option value="2">B … B</option><option value="3">X … X</option><option value="4">X … Y</option><option value="5">Y … X</option></select></label>
+<label>지시 문구<select id="word"><option>state</option><option>print</option></select></label>
+<label>묻는 위치<select id="cue"><option value="0">첫째</option><option value="1">마지막</option></select></label>
+<label class="wide">37층에서 바꿀 부분<select id="producer"><option value="input">36층에서 들어온 잔차</option><option value="attention">37층 어텐션</option><option value="mlp">37층 MLP 전체</option><option value="routed">라우팅된 전문가</option><option value="shared">공유 전문가</option><option value="gain">MLP 갈래별 배율</option></select></label>
+<label class="wide">개입 방식<select id="op"><option value="put">단독 · 이 항만 바꿈</option><option value="drop">제외 · 이 항만 복원할 때 사라지는 효과</option></select></label>
+</form>
+<section aria-live="polite"><h2 id="title"></h2><div id="summary" class="chart"></div>
+<p class="note">모든 수치는 정답과 대조 글자의 점수 차이가 변한 양입니다. 음수는 원래 정답에 불리합니다. 두 끝이 같을 때는 B와 X를 비교합니다.</p>
+<p id="status"></p></section>
+<section><h2>한 단계씩 연결하기</h2><div id="bars"></div>
+<p class="note">37층 출력에서 38층 잔차의 한 방향만 전달합니다. 38층 어텐션과 이후 쓰기 연산을 원래 값으로 고정했습니다. 1·4번을 따로 이식하거나 그 두 갈래만 복원하는 방식으로 효과를 나눴습니다.</p></section>
+<section><h2>가중치의 방향을 직접 제거한 결과</h2>
+<table><thead><tr><th>37층 출력</th><th>전체 경로</th><th>해당 항만</th><th>연속 검증</th></tr></thead><tbody id="sources"></tbody></table>
+<p class="note">원래 효과에서 가중치 방향 제거 후 효과를 뺐습니다. 음수는 방향을 제거하자 원래 정답에 불리하던 효과가 줄었다는 뜻입니다. 연속 검증은 두 묶음의 16개 조건에서 중간 경로와 가중치 대조를 모두 통과해야 합니다.</p></section>
+<section><h2 id="scope"></h2><p id="loss"></p><div id="details"></div><p id="rule" class="note"></p>
+<p class="note">이 구역은 같은 묶음과 목록 유형의 768개 입력을 합칩니다. 37층 출력의 지정 성분을 옮겨 잃은 단독 정답을 대상으로 합니다. 전체 어휘에서 1위 동점은 정답에서 제외했습니다. 회복률 구간은 같은 목록의 여덟 변형을 함께 재표집했습니다.</p></section>
+<p class="note">가중치 재계산은 각 연산에 들어오는 원래 입력과 전문가 선택을 고정했습니다. 이 실험은 마지막 토큰에서 분리한 경로에 한정됩니다.</p>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id);
+const get=id=>el(id).value;
+const num=x=>(x>0?"+":"")+x.toFixed(3);
+const pct=x=>(100*x).toFixed(1)+"%";
+const names={input:"36층 출력",attention:"어텐션",mlp:"MLP 전체",routed:"라우팅 전문가",shared:"공유 전문가",gain:"MLP 배율"};
+function render(){
+ const panel=get("panel"),k=Number(get("code")),ctx=["change","same","absent"][k>>1];
+ const pass=data.passing[ctx],row=data.frames[[panel,ctx,get("word"),get("cue")].join(".")][k%2],m=row.means;
+ const name=get("producer"),op=get("op"),pick=op+name;
+ el("title").textContent=names[name]+" · "+(op==="put"?"단독":"제외")+" 효과";
+ el("summary").innerHTML=[["선택한 항",m[pick][0]],["1·4번 단독",m[pick+"Only14"][0]],["1·4번 제외",m[pick+"Need14"][0]]].map(([t,x])=>'<div class="card"><small>'+t+'</small><strong>'+num(x)+'</strong></div>').join("");
+ el("status").textContent="원래 단독 정답 "+row.wins.reduce((x,y)=>x+y,0)+" / 96건. "+(row.paired?"":"두 질문의 기준 미달. ")+(pass.serial.includes(name)?"이 항에서 1·4번까지 두 묶음의 모든 조건을 통과했습니다.":"이 항과 1·4번 사이의 경로가 모든 조건에서 확인되지는 않았습니다.");
+ const bars=[["37층 출력 전체",m.pA[0]],["전체 중 1·4번",m.pOnly14[0]],["전체 중 2·3번",m.pOnly23[0]],["선택한 항",m[pick][0]],["선택 항의 1·4번",m[pick+"Only14"][0]],["1·4번 복원 효과",m[pick+"Need14"][0]]];
+ const scale=Math.max(0.001,...bars.map(v=>Math.abs(v[1])));
+ el("bars").innerHTML=bars.map(([t,v])=>{const width=49*Math.abs(v)/scale;return '<div class="line '+(v<0?"neg":"pos")+'"><span>'+t+'</span><div class="track"><i class="bar" style="left:'+(v<0?50-width:50)+'%;width:'+width+'%"></i></div><b>'+num(v)+'</b></div>'}).join("");
+
+ el("sources").innerHTML=["attention","shared","routed"].map(id=>"<tr><th>"+names[id]+"</th><td>"+num(row.weights["cut"+id].contrasts[0][0])+"</td><td>"+num(row.weights["solo"+id].contrasts[0][0])+"</td><td>"+(pass.weights.includes(id)?"통과":"미확인")+"</td></tr>").join("");
+ const c=data.cases[ctx][panel];
+ el("scope").textContent="묶음 "+panel+" · "+({change:"B가 한쪽 끝에 있는 목록",same:"두 끝이 같은 목록",absent:"B가 없는 목록"})[ctx];
+ el("loss").textContent="원래 단독 정답 "+c.totals.wins+"건 중 "+c.totals.losses+"건을 잃었습니다. 두 복원 방식이 함께 회복한 문항은 "+c.overlap+"건입니다.";
+ el("details").innerHTML=[["14","p23"],["23","p14"]].map(([s,t])=>{const ci=c.rates[s].ci;return "<div>"+s.split("").join("·")+"번 복원<strong>"+c.gains[s]+"건 회복</strong><small>추가 손실 "+c.winners[t].new_loss+"건<br>"+(ci?"회복률 95% 구간<br>"+ci.map(pct).join(" ~ "):"회복률 산출 불가")+"</small></div>"}).join("");
+ el("rule").textContent=(c.pass?"이 묶음은 복원 기준을 통과했습니다.":"이 묶음은 복원 기준을 충족하지 못했습니다.")+" 상실 10건 이상, 절반 이상 회복, 2·3번보다 많이 회복, 추가 손실 0건이 기준입니다.";
+}
+for(const id of ["panel","word","code","cue","producer","op"])el(id).addEventListener("change",render);
+render();
+</script></body></html>

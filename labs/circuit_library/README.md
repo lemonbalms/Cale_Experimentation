@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 617–620](experiments/cale/PIVOT_TULSI.md) · [Reproduce](REPRODUCE.md#serial-carry-and-weight-restoration). On single-B lists the layer 36 output affected the endpoint gap through one layer 38 residual direction and final streams 1 and 4. None of three layer 37 weight banks passed across contexts. Restoring both streams recovered all 20 lost wins, but panel two had only nine losses, below the required ten.
+
 [Studies 613–616](experiments/cale/PIVOT_HYSSOP.md) · [Reproduce](REPRODUCE.md#joint-products-and-original-operands). Restoring streams 1 and 4 recovered 41 of 47 lost strict wins on single-B lists, versus 2 for streams 2 and 3. Separately, the layer 37 carry accounted for a majority of the direct projected gap effect. A serial test of both sites remains open.
 
 [Studies 609–612](experiments/cale/PIVOT_LOVAGE.md) · [Reproduce](REPRODUCE.md#frozen-runner-and-final-mixer). A layer 38 residual edit narrowed the endpoint gap through streams 1 and 4. On single-B lists all 44 lost strict wins had B leading by at most two logits. After excluding ties, the original runner-up won 31 of 33 times.
