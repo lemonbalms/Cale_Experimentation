@@ -2,6 +2,39 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Position 63 and joint head cuts
+
+Study 821–825 [freezes the four writes into position 63](experiments/cale/pivot_arrival.py) and tests live recomputation at layer 35. Study 826–830 [separates projection, routing and final precision](experiments/cale/pivot_pairgap.py). Its replay uses the 816 primary inputs. Its confirmation panel uses different lists. The protocols and tests below can be checked independently of the measurements. A test skipped because a measurement is absent does not constitute a replication.
+
+Run the [preceding study](#locked-predictions-and-individual-expert-substitutions) first. Keep the original checkpoint, packed layers, intervention file and private 706 and 816 measurements. Use absolute paths for `SOURCE`, `PACKED` and a private `OUT`. Run from this directory with empty destinations.
+
+```sh
+set -euC
+umask 077
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+dest=experiments/cale/pivot-821
+scratch="$OUT/interventions-821"
+mkdir "$dest" "$scratch"
+python -m experiments.cale.pivot_lagtap_archive "$SOURCE" "$scratch"
+for shard in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=0 python -um experiments.cale.pivot_arrival_gpu "$dest" "$PACKED" "$SOURCE" "$scratch" "$shard"
+done
+python -m experiments.cale.pivot_arrival_report
+python -m experiments.cale.pivot_arrival_view
+dest=experiments/cale/pivot-826
+scratch="$OUT/interventions-826"
+mkdir "$dest" "$scratch"
+for panel in replay new; do
+  for shard in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=0 python -um experiments.cale.pivot_pairgap_gpu "$dest" "$PACKED" "$SOURCE" "$scratch" "$shard" "$panel"
+  done
+done
+python -m experiments.cale.pivot_pairgap_report
+python -m pytest -q tests/test_cale_pivot_arrival*.py tests/test_cale_pivot_pairgap*.py
+```
+
+The first report compares score differences and bidirectional changes of the unique winner separately. Open `experiments/cale/pivot-arrival-compare.html` locally. The second report checks restored endpoints and the full-vocabulary additive prediction. Its FP64 check re-reads only the gold and A rows. Keep individual records, generated HTML, tensor archives and private summaries outside public commits.
+
 ## Locked predictions and individual expert substitutions
 
 [Study 816–820](experiments/cale/PIVOT_ROUTEATOM.md) · [Results by condition](experiments/cale/PIVOT_ROUTEATOM_TABLES.md) · [Predeclared comparisons](experiments/cale/pivot_routeatom.py)
