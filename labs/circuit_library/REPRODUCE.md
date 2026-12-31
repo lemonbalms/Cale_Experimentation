@@ -2,6 +2,41 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Swapping an instruction and reusing a direction
+
+[Studies 738–744](experiments/cale/PIVOT_INITIALS.md) require the original BF16 weights, packed model, compatible tokenizer and runtime from [732–737](#routing-the-last-query-across-six-layers). Keep the verified prefix files of 706 and the original chain files and reports of 713, 720, 726 and 732. Check out a fresh copy for each replay. The [design](experiments/cale/pivot_initials.py) fixes the two prompts and 192 independent stems. The [follow-up](experiments/cale/pivot_initials_capsule.py) fixes the source of the mean and all historical recipients before analyzing the new choices.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_initials*.py
+python -m experiments.cale.pivot_initials_filters "$SOURCE" "$PACKED"
+for num in 738 743; do
+  target="experiments/cale/pivot-$num"
+  scratch="$OUT/initials-$num"
+  mkdir "$target" "$scratch"
+  if [ "$num" = 738 ]; then
+    runner=experiments.cale.pivot_initials_gpu
+  else
+    python -m experiments.cale.pivot_initials_capsule
+    runner=experiments.cale.pivot_initials_replay_gpu
+  fi
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=0 python -um "$runner" "$target" "$PACKED" "$SOURCE" "$scratch" "$j"
+  done
+done
+python -m experiments.cale.pivot_initials_report
+python -m experiments.cale.pivot_initials_replay
+python -m experiments.cale.pivot_initials_view
+python -m experiments.cale.pivot_initials_margins
+git diff --exit-code -- experiments/cale/PIVOT_INITIALS_TABLES.md
+python -m pytest -q tests/test_cale_pivot_initials*.py
+node tests/test_cale_pivot_initials_view.cjs
+```
+
+The [first runner](experiments/cale/pivot_initials_gpu.py) swaps one token state or a set of positions after the only layer with a separate token input. The opposite direction supplies the complementary swap. The [validator](experiments/cale/pivot_initials_verify.py) checks directions against the measured mean projection of each group. The [independent audit](tests/test_cale_pivot_initials_audit.py) reconstructs 1,808 signed comparisons from the raw score arrays. The [historical runner](experiments/cale/pivot_initials_replay_gpu.py) verifies the original vocabulary digests and restores the full two-site change. The [secondary analysis](experiments/cale/pivot_initials_margins.py) compares the same interventions with the correct answer as a reference. The [impulse check](experiments/cale/pivot_initials_filters.py) applies the original BF16 depthwise filters in float32 to isolated unit inputs. This verifies possible connections before the gated scan only. Keep the vectors, per-input scores, manifests containing run results, and HTML local. Publish the [aggregate tables](experiments/cale/PIVOT_INITIALS_TABLES.md), code and input digests.
+
 ## Routing the last query across six layers
 
 [Studies 732–737](experiments/cale/PIVOT_LAST_READS.md) use the same BF16 checkpoint, packed model, tokenizer, attention kernels and 706 prefix records with their direct reports as in [the single-token read](#isolating-a-single-assistant-token-read). Keep the three chain files and corresponding reports for each of 713, 720 and 726 as well. The [design](experiments/cale/pivot_last_reads.py) locks 192 fresh stems, 198 conditions and the recovery tests. Use a new destination.

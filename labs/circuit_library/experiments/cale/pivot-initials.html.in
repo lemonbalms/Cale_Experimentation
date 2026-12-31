@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>단어 하나로 답이 달라지는 경로 · Cale</title>
+<style>
+:root{color-scheme:light;--ink:#142e37;--dim:#48616b;--a:#006c65;--b:#a24710;--line:#d4e0e0;--page:#f1f5f4}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.58 system-ui,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:38px 24px}header,section,article,footer,div{min-width:0}header{border-bottom:2px solid var(--ink);padding-bottom:17px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4.1vw,42px);line-height:1.26;letter-spacing:-.055em;margin:10px 0}
+h2{font-size:21px;letter-spacing:-.042em}h3{font-size:15px}p{color:var(--dim);margin:6px 0 10px}
+.kicker{font:bold 13px/1.5 system-ui;letter-spacing:.11em;color:var(--a)}.top,.tag,.legend,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.controls{justify-content:flex-start;gap:14px;margin:17px 0}.controls label{display:flex;align-items:center;gap:7px;font-weight:600}
+section,article{background:white;padding:22px;border:1px solid var(--line);border-radius:14px}section,.duo{margin-top:17px}
+.duo{display:grid;grid-template-columns:1.18fr 1fr;gap:16px}select{max-width:100%;min-width:0;font:inherit;font-weight:500;border:1px solid #afc5c6;background:white;color:var(--ink);border-radius:6px;padding:8px 10px}
+select:focus-visible,a:focus-visible{outline:3px solid var(--b)}.sentence{background:#e6f4f1;padding:12px 15px;color:#164943;font-size:16px;border-radius:8px;overflow-wrap:anywhere;word-break:normal}
+mark{color:#fff;background:var(--a);font-weight:700;padding:1px 4px;border-radius:4px}
+.note{font-size:13px;color:var(--dim)}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.tile{padding:12px 15px;border-radius:9px;background:#f2f6f7}.tile strong{display:block;font-size:25px;letter-spacing:-.035em;white-space:nowrap}
+.legend{font-size:13px;font-weight:650;justify-content:flex-start;margin:15px 0 7px;gap:8px 17px}
+.green{color:var(--a)}.amber{color:var(--b)}.green:before,.amber:before{content:"";display:inline-block;background:currentColor;width:11px;height:9px;border-radius:2px;margin-right:4px}
+.charts{display:grid;gap:8px;margin-bottom:13px}
+.row{display:grid;grid-template-columns:37px 1fr 49px 49px;gap:8px;align-items:center;font-size:13px;text-align:right}
+.bars{position:relative;background:#f2f6f6;display:grid;gap:2px;padding:3px 0}.bars i{display:block;height:8px;position:relative;background:var(--a)}.bars i+i{background:var(--b)}.bars:after{position:absolute;left:var(--zero);width:1px;background:#344f53;content:"";height:100%}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}td,th{border-bottom:1px solid var(--line);padding:7px 4px;text-align:right;white-space:nowrap}
+th{color:#385561;background:#eaf2f2}td:first-child,th:first-child{text-align:left;white-space:normal}td:first-child{font-weight:600}tr.hit td{font-weight:700;color:var(--a)}
+.hint{margin-top:12px;padding:11px 15px;background:#eff5f4;border-left:3px solid var(--a);color:#23494c;font-size:14px}footer{padding:21px 5px;color:var(--dim)}
+@media(max-width:870px){.duo{grid-template-columns:1fr;gap:14px}.metrics{grid-template-columns:1fr 1fr}main{padding:25px 15px}}
+@media(max-width:550px){body{font-size:14px}main{padding:21px 10px}section,article{padding:14px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.controls label{align-items:stretch;flex-direction:column;gap:5px}.controls select{width:100%}.controls label:last-child{grid-column:1/-1}.metrics{gap:6px}.tile{padding:10px}.tile strong{font-size:21px}table{font-size:12px}td,th{padding:7px 2px}.row{gap:4px;grid-template-columns:29px 1fr 42px 42px}.note{font-size:12px}.top{gap:3px}h2{font-size:19px}}
+</style>
+</head><body><main>
+<header><div class="top"><span class="kicker">CALE　/　738–744</span><span class="note">Qwen4-35B-A3B　·　192세트　·　6,144쌍</span></div>
+<h1>단어 하나가 답을 바꾸는 경로</h1>
+<p>같은 여섯 글자의 첫 글자나 끝 글자를 요청했다. 대문자로 답하라는 지시에서 31번 단어 하나만 바꿨다. 새 목록에는 U와 C가 모두 없다.</p></header>
+<div class="controls">
+<label>문맥<select id="ctx"><option>① From … state</option><option selected>② In … print</option></select></label>
+<label>목록 표현<select id="word"><option>list</option><option selected>sequence</option></select></label>
+<label>묻는 글자<select id="cue"><option>첫 글자</option><option>끝 글자</option></select></label>
+<label>교체 방향<select id="side"><option>uppercase → capital</option><option>capital → uppercase</option></select></label></div>
+<section><div id="prompt" class="sentence" lang="en"></div>
+<div class="metrics" id="cards" aria-live="polite"></div>
+<div id="change" class="hint"></div>
+<p class="note">각 수치는 이 조건의 768쌍을 기준으로 한다. 두 글자 점수의 차이가 움직여도 둘 다 1위가 아닐 수 있다. 정답은 단독 1위만 인정한다.</p></section>
+<div class="duo">
+<article><h2>언제 정보가 뒤로 넘어갔나</h2>
+<p>한 층의 입구에서 단어의 상태만 바꾼 결과와 그 뒤의 상태만 바꾼 결과를 비교한다. 목표는 다른 표현의 U−C 점수 차이다.</p>
+<div class="legend"><span class="green">단어만 · 31번</span><span class="amber">그 뒤만 · 32–63번</span></div>
+<div id="layers" class="charts"></div><div class="note" id="passes"></div>
+<p class="note">1은 목표와 일치, 0은 원래 거리 유지, 음수는 더 멀어진 경우다. 막대의 검은 선은 0이다. 측정한 층 사이의 변화 시점은 알 수 없다.</p></article>
+<article><h2>34층의 어느 위치가 중요한가</h2>
+<p>각 행은 지정한 위치만 바꿨다. ‘일치’는 원래 답이 바뀐 쌍에서 실제 새 답까지 일치한 수다.</p>
+<table><thead><tr><th>위치</th><th>복원</th><th>일치</th><th>신규</th></tr></thead><tbody id="sites"></tbody></table>
+<p class="note">신규는 목표에서 단독 1위 사이의 변화가 없었던 쌍에서 생긴 새 변화다. 점수 검정 통과와 최종 답의 일치는 따로 해석한다.</p></article></div>
+<section><h2>다른 문맥에서 배운 방향 하나로 옮길 수 있나</h2>
+<p>두 줄바꿈의 상태에서 변화 방향을 구했다. 시험 문항과 다른 문맥·질문·묶음에서 배운 방향이다. 이번 목표는 58번과 61번을 통째로 바꾼 결과다.</p>
+<table><thead><tr><th>주입 신호</th><th>묶음 1</th><th>묶음 2</th><th>합계</th></tr></thead><tbody id="axis"></tbody></table>
+<div class="note" id="reuse"></div>
+</section>
+<section><span class="kicker">과거 문항 재검증　/　743–744</span><h2>목록에 없는 U는 어떻게 바뀌었나</h2>
+<p>이 표는 위 선택과 별도로 ② sequence의 첫 글자 질문만 다룬다. U가 없는 목록에 한정했다. 네 문항군 모두 기존 uppercase 점수를 원본과 대조했다.</p>
+<div class="controls"><label>과거 문항군<select id="cohort"><option>네 문항군 전체</option><option>713</option><option>720</option><option>726</option><option>732</option></select></label></div>
+<div class="metrics" id="old"></div><div class="hint" id="where"></div>
+<p class="note">아래는 uppercase를 출발점으로 한다. ‘평균’은 새 문항의 ① list 끝 글자 질문에서 추출한 벡터 하나다. 회전과 반대 방향은 크기를 맞춘 대조군이다.</p>
+<table><thead><tr><th>개입</th><th>정답</th><th>기존 U 유지</th><th>신규 U</th><th>C</th></tr></thead><tbody id="past"></tbody></table></section>
+<footer class="note">이 파일은 집계값만 사용하며 외부 연결이 필요 없다. 점수 복원과 단독 1위의 일치는 서로 다른 지표다. 모든 층과 위치는 0부터 센다.</footer>
+</main>
+<script>
+"use strict";
+const data=__DATA__;
+const el=id=>document.getElementById(id), pick=id=>el(id).selectedIndex;
+const f=v=>v.toFixed(3), ratio=(a,b)=>b?a+" / "+b:"해당 없음";
+const tile=(name,value)=>'<div class="tile"><div class="note">'+name+'</div><strong>'+value+'</strong></div>';
+const row=(a,hit=false)=>'<tr class="'+(hit?'hit':'')+'">'+a.map(s=>'<td>'+s+'</td>').join("")+'</tr>';
+function paint(){
+ const c=pick("ctx"),w=pick("word"),q=pick("cue"),s=pick("side");
+ const cell=data.cells[4*c+2*w+q], result=cell.sides[s], v=result.values, decisions=result.choices;
+ const a=decisions.native, b=decisions.donor;
+ const term=w?"sequence":"list", item=q?"last":"first", names=["uppercase","capital"];
+ el("prompt").innerHTML=(c?"In":"From")+" the "+term+" below, "+(c?"print":"state")+" the "+item+(c?" letter only. Respond with a single ":" item exactly. Reply with just one ")+"<mark>"+names[s]+" → "+names[1-s]+"</mark> letter.";
+ el("cards").innerHTML=tile("단독 정답",a.won+" → "+b.won)+tile("U 응답",a.U[0]+" → "+b.U[0])+tile("C 응답",a.C[0]+" → "+b.C[0])+tile("다른 단독 1위",b.goalChanges+"쌍");
+ const delta=cell.native["U-C"].change, signed=s?delta.value:-delta.value;
+ el("change").textContent="U−C 점수 차이의 평균 변화는 "+(signed>0?"+":"")+f(signed)+"점이다. 정답이 된 입력은 "+b.gained+"개, 정답을 잃은 입력은 "+b.lost+"개다. 원본 성능 기준은 "+(cell.eligible?"통과했다.":"충족하지 못했다.");
+ const layers=[2,8,16,24,32,34,36,38,39], pairs=layers.map(i=>[v["word"+i],v["~word"+i]]);
+ const low=Math.min(0,...pairs.flat()),high=Math.max(1,...pairs.flat()),width=high-low;
+ const band=t=>'<i style="left:'+((Math.min(t,0)-low)*100/width)+'%;width:'+(Math.abs(t)*100/width)+'%"></i>';
+ el("layers").innerHTML=pairs.map(([x,y],i)=>'<div class="row"><b>'+layers[i]+'층</b><div class="bars" style="--zero:'+(-low*100/width)+'%">'+band(x)+band(y)+'</div><span>'+f(x)+'</span><span>'+f(y)+'</span></div>').join("");
+ const hits=k=>layers.filter(i=>result.passed.includes(k+i)).join("·")||"없음";
+ el("passes").textContent="이 방향에서 단어 우세 층은 "+hits("word")+", 뒤쪽 우세 층은 "+hits("~word")+"이다.";
+ const labels={post:"32–39",body:"40–57",tail:"58–63",first:"58",second:"61",late:"58·61",markers:"59·60",early:"34·38",last:"63"};
+ el("sites").innerHTML=Object.entries(labels).map(([k,label])=>row([label,f(v[k]),ratio(decisions[k].matched,b.goalChanges),decisions[k].new],result.passed.includes(k))).join("");
+ const g=cell.geometry.reuse[s];
+ el("axis").innerHTML=Object.entries({axis:"축 투영",rest:"직교 성분",rotation:"회전 대조",mean:"평균만"}).map(([k,t])=>row([t,...g.blocks.map(x=>f(x.values[k]))])).join("");
+ el("reuse").textContent="변화 제곱길이 중 축이 차지한 비율은 "+(cell.geometry.fraction*100).toFixed(2)+"%다. 두 묶음의 공동 복원 기준은 "+(g.pass?"통과했다.":"미달했다.")+" 축 투영에는 짝의 정보가 필요하다. 평균만 넣을 때는 해당 짝을 참조하지 않는다.";
+}
+function historyPanel(){
+ const i=pick("cohort"), h=data.history.absent;
+ const g=i?h.groups[i-1]:h.pooled, a=g.sides[0].choices, b=a.donor;
+ el("old").innerHTML=tile("비교 입력",g.n+"쌍")+tile("기존 U",a.native.U+"건")+tile("남은 U",b.kept+"건")+tile("새로운 U",b.newU+"건");
+ el("where").textContent="capital로 바꾸자 기존 U 중 "+b.oldCorrect+"건은 정답, "+b.oldToC+"건은 C, "+b.oldTies+"건은 동점이 됐다. 전체 정답은 "+b.gained+"건 늘고 "+b.lost+"건 줄었다.";
+ el("past").innerHTML=Object.entries({native:"원본",donor:"단어 교체",late:"58·61",mean:"평균",rotation:"회전",negative:"반대 방향"}).map(([k,t])=>row([t,a[k].won,a[k].kept,a[k].newU,a[k].C])).join("");
+}
+for(const id of ["ctx","word","cue","side"])el(id).addEventListener("change",paint);
+el("cohort").addEventListener("change",historyPanel);
+paint();historyPanel();
+</script></body></html>
