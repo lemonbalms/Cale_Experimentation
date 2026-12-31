@@ -2,6 +2,44 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Paired residual transfers through head seven
+
+[Studies 702–705](experiments/cale/PIVOT_WAYPOINT.md) test the two background instructions from 698 on another 192 sets. The [plan](experiments/cale/pivot_waypoint.py) lists all seven layer inputs, four position groups, two transfer directions, fixed 2nd-place tokens and 206,928 directional decisions. Use the [paired head setup](#paired-head-interventions) for `SOURCE`, `PACKED` and a private directory `OUT`. Run Bash at the lab root. Retain the original experts, the previous selection and its score manifests. Reserve about 60 GiB for the private operands and outputs across both backgrounds. Three simultaneous jobs require three separate devices and substantial host RAM. For one device, execute the same logical jobs serially with IDs 0, 1 and 2.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_waypoint*.py
+run_waypoint_jobs() {
+  local stage=$1 j pid pids="" rc=0
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_waypoint_$stage" "$data" "$PACKED" "$SOURCE" "$save" "$j" &
+    pids="$pids $!"
+  done
+  for pid in $pids; do wait "$pid" || rc=1; done
+  return "$rc"
+}
+for stage in prefix gpu; do
+  for num in 702 703; do
+    data="experiments/cale/pivot-$num"
+    save="$OUT/waypoint-$num"
+    if [ "$stage" = prefix ]; then mkdir "$data" "$save"; fi
+    run_waypoint_jobs "$stage"
+  done
+  if [ "$stage" = prefix ]; then python -m experiments.cale.pivot_waypoint_data 0 1; fi
+done
+python -m experiments.cale.pivot_waypoint_report
+python -m experiments.cale.pivot_waypoint_pairs
+python -m experiments.cale.pivot_waypoint_view
+python -m pytest -q tests/test_cale_pivot_waypoint*.py
+node tests/test_cale_pivot_waypoint_view.cjs
+```
+
+The [first pass](experiments/cale/pivot_waypoint_prefix.py) reruns all downstream layers for each residual intervention and records the unrestricted vocabulary scores. Inputs are identical except for token 18 between wordings or token 23 between cues. After the layer-1 PLE input, exchanging the selected sites in the reverse run constructs the complementary residual. Check the original, opposite runtime arguments, batch rotation, unhooking, all unchanged earlier positions and [expert arithmetic](experiments/cale/pivot_waypoint_grid.py). Keep BF16 tile batches at 128 including the tail. Short batches produced arithmetic differences in a preliminary kernel check. Each layer checks a full 4,096-token reference and a rotating 64-token sample on every other call.
+
+The [second pass](experiments/cale/pivot_waypoint_gpu.py) reads 106 factor combinations and nine cue conditions per input. It recomputes head 7 with the recipient indexer, then applies the original projection to the recipient heads. The 35–39 MLPs evaluate final positions in tiles and check a whole isolated forward pass per tile. The [reader](experiments/cale/pivot_waypoint_data.py) verifies the raw prompt and file digests, competitors, native scores and inverse transfers. The [independent check](tests/test_cale_pivot_waypoint_audit.py) reassembles the live score grids and recomputes the planned contrasts and sign counts. The [post hoc pair analysis](experiments/cale/pivot_waypoint_pairs.py) counts simultaneous reversals of both original decisions. It was added after seeing the first background in the unrestricted run. It does not change any gates. Keep generated arrays and the interactive `experiments/cale/pivot-waypoint.html` offline.
+
 ## Reciprocal single-token transfers
 
 [Studies 698–701](experiments/cale/PIVOT_DICTION.md) use 192 new letter sets to isolate token 18 in two backgrounds. Study directories 698 and 699 store data for the first and second background. Both provide inputs to the [factor and rank analyses](experiments/cale/pivot_diction_report.py) of 700 and 701. [The design](experiments/cale/pivot_diction.py) locks trial order, references, all 285 states and 263,520 one-sided decisions across both directions. Each of three job IDs processes the same 32 out of 96 sets in each block for both wordings, both questions and both placements. Use the [paired head setup](#paired-head-interventions) for `SOURCE`, `PACKED` and a private directory `OUT`. Run Bash from this lab root. Reserve about 5 GiB per background for captures plus room for replay and outputs. Keep generated files private.

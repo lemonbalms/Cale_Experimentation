@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[702~705번 실험](experiments/cale/PIVOT_WAYPOINT.md) · [재현 절차](REPRODUCE.md#paired-residual-transfers-through-head-seven). 새 192세트에서 24층 두 줄바꿈의 상태를 옮겼다. 35층 7번 헤드에서 두 위치의 키·값을 고정하면 양끝 구별 효과가 작아졌고 그 둘만 전달하면 다시 나타났다. 16조건에서 재현됐지만 원래 2위 대비 기준은 0/16이었다. 사후 분석에서 34층 교체 후 두 표현의 정오가 서로 뒤바뀐 비율은 전체 모델 20/65, 7번 경로만으로는 0/65였다.
+
 [698~701번 실험](experiments/cale/PIVOT_DICTION.md) · [재현 절차](REPRODUCE.md#reciprocal-single-token-transfers). 35층 7번 헤드의 두 줄바꿈에서 키와 값을 함께 교체·복원하자 `list`와 `sequence`에 따른 위치별 기여 차이의 부호가 뒤집혔다가 돌아왔다. 반대편 글자와 비교하면 16/16, 배치를 나누면 30/32다. 원래 2위와의 비교는 원본부터 0/16이었다.
 
 [694~697번 실험](experiments/cale/PIVOT_PHRASING.md) · [재현 절차](REPRODUCE.md#reciprocal-wording-interventions). `list` 한 단어를 `sequence`로 바꾸자 35층 7번 헤드에서 더 크게 기여한 줄바꿈이 58번에서 61번으로 바뀌었다. 이 방향의 변화는 첫 글자와 끝 글자 질문 모두 8/8로 재현됐다. Q·K·V를 교체해 잃은 단독 정답 67건 중 원본의 질문·배치 결합 성분 D만 되돌리면 59건, 두 줄바꿈의 V를 되돌리면 44건이 돌아왔다. 52건은 틀린 뒤에도 정답 글자가 반대편 글자보다 앞섰다.
