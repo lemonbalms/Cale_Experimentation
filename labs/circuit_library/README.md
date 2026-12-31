@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 643–647](experiments/cale/PIVOT_ESTUARY.md) · [Reproduce](REPRODUCE.md#centered-head-transfer). With all four interior letters replaced, centered transfer at layer 35 head 7 gave +1.939 logits for matching endpoints and −1.965 for reversed endpoints. Both unequal-endpoint panels passed in 16/16 cells. Adding cross-stream rotations reduced these counts to 6/16 and 4/16.
+
 [Studies 638–642](experiments/cale/PIVOT_TRIBUTARY.md) · [Reproduce](REPRODUCE.md#layer-35-head-groups-and-projection-weights). Selecting layer 35 head 7 on separate lists and exchanging its input to the output projection reduced the target gap by 1.949 logits on average. Transfer and reversal cleared the matched competitor in all 16 primary conditions. Weight dependence passed in none.
 
 [Studies 632–637](experiments/cale/PIVOT_CROSSFLOW.md) · [Reproduce](REPRODUCE.md#value-gain-and-head-transport). With B at one end, exchanging only the layer 35 output vector changed the mean target gap by −1.690 logits. Exchanging only its four gains changed it by −0.019. Vector dominance passed 28 of 32 cells. Only 2 of 32 cleared all six rotation controls.

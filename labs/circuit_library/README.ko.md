@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[643~647번 실험](experiments/cale/PIVOT_ESTUARY.md) · [재현 절차](REPRODUCE.md#centered-head-transfer). 35층 7번 헤드에서 가운데 네 글자를 바꿔도 양끝 순서가 같으면 이식 효과가 +1.939로짓, 뒤집으면 −1.965로짓이었다. 순서에 따른 효과가 두 패널 각각 16/16에서 재현됐다. 갈래 사이 회전까지 넘은 조건은 6/16과 4/16이었다.
+
 [638~642번 실험](experiments/cale/PIVOT_TRIBUTARY.md) · [재현 절차](REPRODUCE.md#layer-35-head-groups-and-projection-weights). 별도 목록에서 선정한 35층 7번 헤드의 신호를 교환하자 기존 문구에서 정답과 경쟁 글자의 점수 차가 평균 1.949로짓 줄었다. 이식과 되돌림은 16/16조건에서 경쟁군을 넘었다. 해당 가중치가 필수라는 기준은 0/16이었다.
 
 [632~637번 실험](experiments/cale/PIVOT_CROSSFLOW.md) · [재현 절차](REPRODUCE.md#value-gain-and-head-transport). 35층의 출력 벡터와 네 배율을 분리했다. B가 한쪽에만 있을 때 벡터만 교환하면 평균 −1.690로짓, 배율만 교환하면 −0.019로짓이었다. 벡터 우세는 28/32조건, 여섯 대조 전수 초과는 2/32조건이었다.

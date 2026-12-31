@@ -2,6 +2,41 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Centered head transfer
+
+[Studies 643–647](experiments/cale/PIVOT_ESTUARY.md) use the sealed selection from [638–642](#layer-35-head-groups-and-projection-weights). Keep the previous data and summary. Run three workers with the same Bash environment and model. Each worker processes 24 recipient batches and 32 donor batches. Use new directories.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_estuary*.py
+dest=experiments/cale
+data=$dest/pivot-643
+mkdir "$data"
+OO="$OUT/estuary-private"
+mkdir "$OO"
+run_estuary_stage() {
+  local stage=$1 pids="" j pid rc=0
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_estuary_$stage" "$data" "$PACKED" "$SOURCE" "$OO" "$j" &
+    pids="$pids $!"
+  done
+  for pid in $pids; do wait "$pid" || rc=1; done
+  return "$rc"
+}
+run_estuary_stage prefix
+run_estuary_stage gpu
+python -m experiments.cale.pivot_estuary_report
+python -m experiments.cale.pivot_estuary_view
+python -m pytest -q tests/test_cale_pivot_estuary*.py
+node tests/test_cale_pivot_estuary_view.cjs
+```
+
+Check the [plan](experiments/cale/pivot_estuary.py) and [prefix](experiments/cale/pivot_estuary_prefix.py). Split head 7 into a midpoint and a signed half-difference across the two questions on one list. Test removal, reversal, projection masking, exact weight restoration and return of head 7 in a full swap. The [transfer](experiments/cale/pivot_estuary_bridge.py) replaces all four interior letters while keeping, reversing or changing the endpoints. Evaluate positive and negative matched perturbations at the receiver midpoint. Carry the same design through both [MLP settings](experiments/cale/pivot_estuary_gpu.py).
+
+The [verification](experiments/cale/pivot_estuary_verify.py) checks alignment, controls and original scores. The [report](experiments/cale/pivot_estuary_report.py) keeps every cell and reports signed tests and same-item recovery separately. The [viewer](experiments/cale/pivot_estuary_view.py) is offline. Do not interpret a switch of identical endpoints as a test of order. Keep traces, weights and generated artifacts local.
+
 ## Layer 35 head groups and projection weights
 
 [Studies 638–642](experiments/cale/PIVOT_TRIBUTARY.md) start from [632–637](#value-gain-and-head-transport). Keep that summary and all six prior JSON files. The same three logical workers use fresh private directories for 52 batches each, including the 4 held out for selection. Allow space for the saved BF16 inputs and private projection blocks. Use the same model, tokenizer, worker order and Bash environment. The [synthetic test](tests/test_cale_pivot_tributary_synthetic.py) checks the paired analysis without weights.

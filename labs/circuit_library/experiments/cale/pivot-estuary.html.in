@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>첫 글자인가, 글자 자체인가 · Cale 643–647</title>
+<style>
+:root{--ink:#122e38;--muted:#52646b;--line:#d4dddb;--paper:#f6f5ef;--a:#00615f;--b:#963d1e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{width:min(100% - 36px,1000px);margin:38px auto 54px}
+h1{font-size:clamp(27px,3.5vw,40px);margin:.3em 0;line-height:1.32;letter-spacing:-.04em}
+h2{font-size:21px;line-height:1.35;margin:2px 0 14px}
+h3{font-size:16px;margin:24px 0 6px}
+p{margin:12px 0;color:var(--muted)}
+.over{color:var(--a);font:600 13px monospace;letter-spacing:.1em}
+nav,.panes,.filters{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+nav{grid-template-columns:1fr 1fr;margin:20px 0}
+select{display:block;width:100%;min-width:0;color:inherit;font:inherit;font-size:15px;background:white;border:1px solid #a4b2b5;border-radius:7px;padding:9px 4px;margin-top:5px}
+label{min-width:0;font-size:14px;font-weight:600}
+section{border:1px solid var(--line);background:white;padding:22px 24px;border-radius:14px;min-width:0;margin-bottom:16px}
+header{padding:16px 21px;margin-bottom:16px;background:#173943;color:white;border-radius:12px}
+header b{display:block;font-size:20px;margin-bottom:6px}
+header div{font-size:15px;color:#d1eeeb}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
+td,th{text-align:right;padding:8px 3px;border-bottom:1px solid #e2e8e6}
+th{font-size:13px}
+td:first-child,th:first-child{text-align:left}
+th[scope="row"]{font-weight:500}
+small,.fine{font-size:14px;line-height:1.55;color:var(--muted)}
+.neg{color:var(--a)}
+.pos{color:var(--b)}
+#bars{display:grid;gap:14px;margin:20px 0}
+.delta{display:grid;grid-template-columns:82px 1fr 62px;align-items:center;gap:9px;font-size:14px}
+.delta b{text-align:right}
+.track{position:relative;background:#ecf1f0;border-radius:4px;height:15px}
+.track:after{position:absolute;left:50%;top:-4px;height:23px;border-left:1px solid #90a8a6;content:""}
+.track i{position:absolute;top:0;height:100%;border-radius:4px}
+.track .left{right:50%;background:#b45932}
+.track .right{left:50%;background:#037f78}
+.flow{display:flex;gap:8px;align-items:center;justify-content:center;margin:15px 0;background:#f2f6f4;border-radius:8px;padding:16px 0}
+.flow i,.flow b{font-style:normal;display:inline-block;font:600 16px ui-monospace,monospace;padding:5px 6px;border-radius:4px;background:white}
+.flow b{color:white;background:#006d68}
+.flow .ask{font-size:12px}
+.flow strong{font-size:13px}
+#pairs{margin:18px 0}
+#case{margin:16px 0 0}
+#results th,#results td{font-size:14px}
+#note{color:var(--ink)}
+#signals{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:16px 0}
+#signals strong{font-weight:600;color:var(--a)}
+@media(max-width:920px){.panes{grid-template-columns:1fr;gap:0}}
+@media(max-width:575px){main{width:calc(100% - 24px);margin:20px auto}section{padding:15px 13px}nav{grid-template-columns:1fr;gap:9px}
+td,th,#results td,#results th{font-size:13px;padding:8px 2px}
+select{font-size:14px}header{padding:15px}header b{font-size:18px}h2{font-size:19px}
+.flow{gap:4px}.flow i,.flow b{font-size:15px}.flow strong{font-size:12px}.delta{gap:5px}}
+</style></head><body>
+<main>
+<div class="over">CALE / QWEN4 · 643–647</div>
+<h1>7번 헤드가 전하는 것은 위치일까, 글자일까?</h1>
+<p>첫 글자를 물었을 때와 마지막 글자를 물었을 때의 신호 차이를 구했다. 다른 목록에서 이 차이만 가져올 때 양끝을 바꾸면 효과도 뒤집힐까?</p>
+<nav aria-label="검증 범위">
+<label>목록 양끝<select id="context"><option value="0">B 한 개 · BX / XB</option><option value="2">B 없이 서로 다름 · XY / YX</option><option value="1">같은 글자 · BB / XX</option></select></label>
+<label>35층 MLP<select id="read"><option value="live">다시 계산</option><option value="fixed">기존 출력으로 고정</option></select></label>
+<label>판정에 포함할 대조<select id="bar"><option value="peer">갈래 내부 회전과 6번 헤드</option><option value="active">갈래 사이 회전까지 추가</option><option value="within">갈래 내부 회전만</option><option value="raw">방향만 확인</option></select></label>
+<label>자세히 볼 조건<select id="cell"></select></label>
+</nav>
+<header aria-live="polite"><b id="status"></b><div id="explain"></div></header>
+<section>
+<h2>1 · 질문에 따라 달라지는 부분만 지우기</h2>
+<p>두 질문에 대한 7번 헤드 입력의 평균을 C, 현재 질문에서 그 평균을 뺀 값을 D로 표시한다. 정답과 비교 글자의 점수 차이가 클수록 정답이 앞선다. 표의 변화량은 원본 대비 평균 로짓이다.</p>
+<table id="results"><thead><tr><th>7번 입력</th><th>조작</th><th>변화</th><th>95% 구간</th><th>단독 정답</th></tr></thead><tbody id="factors"></tbody></table>
+<div id="signals"></div>
+<p class="fine" id="recovery"></p>
+<small>96개씩 두 묶음에서 각 8조건을 평가했다. 조건별 입력 96개, 총 1,536개다. 같은 목록에서 파생된 결과를 묶어 10,000회 재표집했다. 0은 7번의 투영 가중치만 차단한 결과와 일치해야 한다.</small>
+</section>
+<div class="panes">
+<section>
+<h2>2 · 다른 목록에서 차이 옮기기</h2>
+<p class="fine">기준점 C에서 다른 목록의 질문 차이를 양방향으로 더한다. 움직인 길이는 같게 맞췄다. 오른쪽은 원래 질문 방향이 정답에 유리한 경우다. 왼쪽은 반대 방향이 유리한 경우다.</p>
+<div id="bars"></div>
+<p id="note"></p>
+<small>막대는 두 방향 사이의 평균 로짓 차이다. 아래 표는 각 방향의 효과가 선택한 대조를 넘은 조건 수다. 부호 검정과 4개 구간의 일관성, 두 질문의 원본 성능을 함께 확인한다.</small>
+<table id="pairs"><thead><tr><th>신호 출처</th><th>원본 적합</th><th>양수</th><th>음수</th></tr></thead><tbody id="counts"></tbody></table>
+</section>
+<section>
+<h2>3 · 같은 질문을 다른 목록에 적용하기</h2>
+<p id="selection"></p>
+<div class="flow" id="flow"></div>
+<p class="fine">위 예시는 선택한 조건의 양끝을 기호로 표시한다. 강조한 글자가 정답이다. 가운데 네 글자는 다른 목록에서 전부 교체했다.</p>
+<table><thead><tr><th>신호 출처</th><th>양끝</th><th>출처 정답¹</th><th>효과</th><th>판정</th></tr></thead><tbody id="cases"></tbody></table>
+<p class="fine">¹ 선택한 질문과 반대 질문의 단독 정답 수다. 각각 96개다. 출처나 받는 쪽에서 원본 기준에 미달하면 판정을 보류한다.</p>
+<p class="fine" id="local"></p>
+</section>
+</div>
+<small>Qwen4-35B-A3B · BF16 · 마지막 위치의 35층 출력 투영 · 36–39층 재계산 · 7번과 6번은 0부터 센 번호다. 신호 C와 D는 두 문항을 비교하기 위해 실험자가 계산한 값이다.</small>
+</main>
+<script>
+const data=__DATA__;
+const el=k=>document.getElementById(k);
+const val=k=>el(k).value;
+const fmt=x=>x.toFixed(3);
+const names={home:"자기 목록",same:"양끝 유지",reversed:"양끝 교환",novel:"새 글자",novelRev:"새 글자 교환"};
+const labels={native:["C + D","원본"],mid:["C","차이 제거"],flip:["C − D","방향 반전"],plus:["D","공통 제거"],cut:["0","전체 제거"],minus:["−D","반대 차이"]};
+const tr=(first,...xs)=>'<tr><th scope="row">'+first+"</th>"+xs.map(v=>"<td>"+v+"</td>").join("")+"</tr>";
+const rowLabel=x=>"묶음 "+x.block+" · "+x.word+" · "+x.code+" · "+(x.cue==="first"?"처음":"마지막");
+function draw(reset){
+ const c=+val("context"),r=val("read"),bar=val("bar"),p=data[c],v=p[r].verdict[bar];
+ const ci=k=>p.ci[r+"."+k];
+ const primary=c===0&&r==="live"&&bar==="peer";
+ el("status").textContent=(primary?"주 검증":"보조 분석")+" · 차이 제거와 반전 "+v.ordered+" / 16 · 가중치 의존 "+v.necessary+" / 16";
+ el("explain").textContent=c===1?"양끝이 같아 순서 가설의 판정에서 제외한다. BB의 비교 글자는 X, XX는 B다.":"글자를 따르는 효과 "+v.content+" / 16 · 새 글자에서도 질문을 따르는 효과 "+v.generalCue+" / 16. 전체 범위의 결론은 16개 모두 통과해야 한다.";
+ el("factors").innerHTML=Object.entries(labels).map(([k,[op,name]])=>{
+   const [l,m,h]=ci("arm."+k);
+   return tr(op,name,fmt(m),fmt(l)+" ~ "+fmt(h),p[r].wins[k]);
+ }).join("");
+ el("signals").innerHTML="<strong>전체 교환 뒤 7번 복원 "+v.restored+" / 16</strong><strong>공통 성분 없이 차이만 추가 "+v.signedAlone+" / 16</strong>";
+ const u=p[r].recovery.omit;
+ el("recovery").textContent="16개 헤드를 전부 바꿔 단독 정답 "+u.lost+"개를 잃었다. 7번만 원래대로 돌리면 그중 "+u.back+"개가 돌아오고 새 손실은 "+u.newLoss+"개다. 위의 판정은 문항별 점수 차이를 사용한다.";
+ const scale=Math.max(0.001,...Object.keys(names).map(k=>Math.abs(ci(k)[1])));
+ const title=(k,n)=>k==="reversed"&&c===1?"BB ↔ XX":n;
+ el("bars").innerHTML=Object.entries(names).map(([k,n])=>{
+  const x=ci(k)[1];
+  return '<div class="delta"><span>'+title(k,n)+'</span><span class="track"><i class="'+(x>=0?"right":"left")+'" style="width:'+Math.abs(x)*50/scale+'%"></i></span><b>'+fmt(x)+'</b></div>';
+ }).join("");
+ el("counts").innerHTML=Object.entries(names).map(([k,n])=>tr(title(k,n),p.eligible[k],p[r].counts[k][bar].positive,p[r].counts[k][bar].negative)).join("");
+ el("note").textContent=c===1?"BB와 XX의 교환은 양끝 글자 자체를 바꾼다.":"같은 글자의 순서를 바꿔 효과가 반전되면 글자에 따라 달라지는 신호를 지지한다. 새 글자에서도 같은 방향이 유지되면 질문 자체를 따르는 신호를 지지한다.";
+ if(reset){
+  el("cell").innerHTML=p.cells.map((x,i)=>'<option value="'+i+'">'+rowLabel(x)+'</option>').join("");
+  el("cell").value="0";
+ }
+ const x=p.cells[+val("cell")],d=x[r],first=x.cue==="first";
+ el("selection").textContent=rowLabel(x);
+ function ends(code){return code.split("").map((l,i)=>(first===!i?"<b>"+l+"</b>":"<i>"+l+"</i>")).join(" ⋯ ")}
+ el("flow").innerHTML='<strong>받는 쪽</strong>'+ends(x.code)+'<span class="ask">←</span><strong>제공</strong>'+ends(x.sources[2].code);
+ el("cases").innerHTML=Object.entries(names).map(([k,n],i)=>{
+  const a=x.sources[i],t=d.tests[k][bar];
+  return tr(title(k,n),a.code,a.hits.join(" / "),fmt(d.means[k]),!x.ready[k]?"보류":t[0]?"양수":t[1]?"음수":"미달");
+ }).join("");
+ el("local").textContent="이 조건에서 정답과 비교 글자의 점수 차이는 D를 지우면 "+fmt(d.means["arm.mid"])+", 반대로 넣으면 "+fmt(d.means["arm.flip"])+", 7번 전체를 지우면 "+fmt(d.means["arm.cut"])+"로짓 변했다.";
+}
+for(const [id,v] of Object.entries({context:"0",read:"live",bar:"peer",cell:"0"})){
+ el(id).value=v;
+ el(id).addEventListener("change",()=>draw(id==="context"));
+}
+draw(true);
+</script>
+</body></html>
