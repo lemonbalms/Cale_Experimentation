@@ -115,21 +115,26 @@ def decisions(tests, means):
     return d
 
 
-def analyze(d, ready, *, design=p, judge=decisions):
-    p = design
-    check(set(d) >= set(p.COMPARE), "comparisons")
+def signed_tests(d, ready, keys, family):
+    check(set(d) >= set(keys), "comparisons")
     tests = {}
-    for k in p.COMPARE:
+    for k in keys:
         tests[k] = {}
         for side, sign in SIGNS:
             e = old.prev.evidence(sign * d[k])
             e["passed"] = bool(
                 ready
-                and e["p"] < 0.025 / p.FAMILY
+                and e["p"] < 0.025 / family
                 and min(e["quarters"]) > 0
                 and e["mean"] > 0
             )
             tests[k][side] = e
+    return tests
+
+
+def analyze(d, ready, *, design=p, judge=decisions):
+    p = design
+    tests = signed_tests(d, ready, p.COMPARE, p.FAMILY)
     means = {k: float(v.mean()) for k, v in d.items()}
     flips = {k: int((d[k] > 0).sum()) for k in ("flip", "gateFlip")}
     return {
@@ -288,16 +293,20 @@ def run(root=p.ROOT):
     return assemble(doc, cells, p)
 
 
-def assemble(doc, cells, design, *, interval=old.interval):
-    p = design
-    doc["rows"] = [r for r, _ in cells]
+def draws(p):
     rng = np.random.default_rng(p.SEED)
-    weights = (
+    return (
         np.hstack(
             [rng.multinomial(96, np.full(96, 1 / 96), size=p.DRAWS) for _ in range(2)]
         )
         / 192
     )
+
+
+def assemble(doc, cells, design, *, interval=old.interval):
+    p = design
+    doc["rows"] = [r for r, _ in cells]
+    weights = draws(p)
     doc["summary"] = [
         summarize(
             [v for v in cells if v[0]["context"] == c], weights, p, interval=interval

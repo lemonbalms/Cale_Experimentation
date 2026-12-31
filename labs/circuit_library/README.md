@@ -1,6 +1,8 @@
 # Circuit library · Qwen4
 
-[Studies 658–663](experiments/cale/PIVOT_LITTORAL.md) · [Reproduce](REPRODUCE.md#nested-token-interventions). For first versus last letters, 34 key/value sites in layer 35 head 7 passed all 16 conditions in each unequal-endpoint panel. The eight boundary sites passed 12 and 15. Two newline positions emerged in a post hoc screen. Their joint effect remains untested.
+[Studies 664–672](experiments/cale/PIVOT_NEWLINE.md) · [Weight edits](experiments/cale/PIVOT_ALPHABET.md) · [Reproduce](REPRODUCE.md#joint-newline-interventions). On 192 new lists, restoring the value at position 61 alone rescued the same 12 answers as restoring both late newlines in layer 35 head 7. Removing 25 uppercase readout directions reduced the mean two-site interaction by 93–95% across the unequal-end panels. The native target–rival gap fell by less than 1% in each. Neither panel passed every predeclared condition.
+
+[Studies 658–663](experiments/cale/PIVOT_LITTORAL.md) · [Reproduce](REPRODUCE.md#nested-token-interventions). For first versus last letters, 34 key/value sites in layer 35 head 7 passed all 16 conditions in each unequal-endpoint panel. The eight boundary sites passed 12 and 15. Two newline positions emerged in a post hoc screen. Studies 664–669 tested their joint effect on new lists.
 
 [Studies 653–657](experiments/cale/PIVOT_STRAIT.md) · [Reproduce](REPRODUCE.md#token-level-key-and-value-replay). Swapping keys reversed the query–value interaction at layer 35 head 7 in all 16 conditions of each unequal-end panel and none of the equal-end controls. The endpoint positions failed the insertion and restoration test.
 

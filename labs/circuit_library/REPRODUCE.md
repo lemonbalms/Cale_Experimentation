@@ -2,6 +2,70 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Joint newline interventions
+
+[Studies 664–669](experiments/cale/PIVOT_NEWLINE.md) test the candidate from [658–663](#nested-token-interventions) on 192 new stems. Keep the same CUDA environment, model, packed copy, tokenizer, all earlier input fingerprints, and measured artifacts from [638–642](#layer-35-head-groups-and-projection-weights). Set `OUT` to a private scratch directory. Each logical job needs 5 GiB of scratch space and about 30 GiB of available host RAM. The commands below use three available devices. On one device, execute the three job IDs sequentially within each stage. Preserve the job IDs and order.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_newline*.py
+dest=experiments/cale
+data=$dest/pivot-664
+private_dir="$OUT/newline-private"
+mkdir "$data" "$private_dir"
+run_newline_stage() {
+  local stage=$1 pids="" j pid rc=0
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_newline_$stage" "$data" "$PACKED" "$SOURCE" "$private_dir" "$j" &
+    pids="$pids $!"
+  done
+  for pid in $pids; do wait "$pid" || rc=1; done
+  return "$rc"
+}
+run_newline_stage prefix
+run_newline_stage gpu
+python -m experiments.cale.pivot_newline_report
+python -m experiments.cale.pivot_newline_view
+python -m experiments.cale.pivot_newline_overlap
+python -m experiments.cale.pivot_newline_templates "$PACKED"
+python -m pytest -q tests/test_cale_pivot_newline*.py
+node tests/test_cale_pivot_newline_view.cjs
+```
+
+The [plan](experiments/cale/pivot_newline.py) fixes the two late newline positions, two earlier copies, the adjacent tokens and both singleton comparisons. The [GPU replay](experiments/cale/pivot_newline_gpu.py) checks each pair and its complement against independently written tensors in both directions. Compare head 7 with head 6. Preserve the recipient gate for localization. Evaluate the same 16 conditions per panel with native and fixed layer 35 MLP writes. The live suffix is primary.
+
+The [analysis](experiments/cale/pivot_newline_report.py) checks whether the two late sites exceed half of the full interaction and both matched controls for insertion and restoration. Test the narrower claim of beating each singleton separately. For wording comparisons first align both frames and questions by block, stem and placement. Reuse a stem's bootstrap index across all its variants. The [independent audit](tests/test_cale_pivot_newline_audit.py) reconstructs the 115,200 individual and 960 paired directional tests, the uncertainty intervals and answer transitions. The [post hoc overlap audit](experiments/cale/pivot_newline_overlap.py) compares the actual win masks after restoring either or both values. With `--operators` it follows the same recovered items under all readout edits. The [wording audit](experiments/cale/pivot_newline_templates.py) checks token alignment of all simple substitutions between the two source frames using one sentinel list. It performs no model inference. Keep the private directory and all original artifacts for the parameter replay.
+
+## Uppercase output weights
+
+[Studies 670–672](experiments/cale/PIVOT_ALPHABET.md) reuse all 4,608 inputs and saved states from study 664. Run after [664–669](#joint-newline-interventions) in the same Bash session. Keep the original 664 trace files for exact score comparisons.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_alphabet*.py
+data="$dest/pivot-670"
+mkdir "$data"
+cp "$dest"/pivot-664/prefix-[012].json "$data"/
+run_alphabet() {
+  local pids="" j pid rc=0
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_alphabet_gpu "$data" "$PACKED" "$SOURCE" "$private_dir" "$j" &
+    pids="$pids $!"
+  done
+  for pid in $pids; do wait "$pid" || rc=1; done
+  return "$rc"
+}
+run_alphabet
+python -m experiments.cale.pivot_alphabet_report
+python -m experiments.cale.pivot_alphabet_view
+python -m experiments.cale.pivot_newline_overlap --operators
+python -m pytest -q tests/test_cale_pivot_alphabet*.py
+node tests/test_cale_pivot_alphabet_view.cjs
+```
+
+The [operators](experiments/cale/pivot_alphabet_weights.py) use 25 directions defined by uppercase vocabulary differences and the output weight columns of head 7. Compare removal and retention to equal-dimensional controls, including a matched weight change. Rebuild the original operator using separately stored columns. The [replay](experiments/cale/pivot_alphabet_gpu.py) applies each BF16 operator at the last position and runs both suffixes. The [verifier](experiments/cale/pivot_alphabet_verify.py) requires all 16 restored corners to equal the original final scores for every item, and checks that the original vocabulary output digest is unchanged. The [report](experiments/cale/pivot_alphabet_report.py) keeps the direct readout geometry separate from evidence of an effect on the final answers. Keep all private tensors, operator packs, traces, local reports and generated HTML out of Git. Only input fingerprints, procedures, source and aggregate findings belong in the public branch.
+
 ## Nested token interventions
 
 [Studies 658–663](experiments/cale/PIVOT_LITTORAL.md) test the next localization step after [653–657](#token-level-key-and-value-replay). Retain the measured selection, raw inputs and aggregate from [638–642](#layer-35-head-groups-and-projection-weights) and the preceding input plans. Use the same Bash environment with Python, Node.js, the original checkpoint, packed copy and tokenizer. The three workers need at least 5 GiB of scratch space each plus space for scores. Allow about 30 GiB of available host RAM per concurrent worker. Run the workers sequentially on a single device if necessary, with their original job numbers and order preserved.

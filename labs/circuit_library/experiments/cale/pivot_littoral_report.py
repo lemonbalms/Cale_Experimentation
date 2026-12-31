@@ -11,7 +11,8 @@ from experiments.cale import pivot_strait_report as core
 from experiments.cale.causal_stats import check
 
 
-def contrasts(d, peer):
+def contrasts(d, peer, design=p):
+    p = design
     result = dict(d)
     result["peer"] = d["whole"] - peer["whole"]
     result["peerGate"] = d["gate"] - peer["gate"]
@@ -31,7 +32,8 @@ def contrasts(d, peer):
     return result
 
 
-def decisions(tests, means):
+def decisions(tests, means, design=p):
+    p = design
     out = core.reversal_verdict(tests, means)
     for role in p.MODES:
 
@@ -59,7 +61,8 @@ def decisions(tests, means):
     return out
 
 
-def paired(data):
+def paired(data, design=p):
+    p = design
     flags = {}
     for h in ("7", "6"):
         by_stage = {s: data[s, h]["flip"] > 0 for s in p.STAGES}

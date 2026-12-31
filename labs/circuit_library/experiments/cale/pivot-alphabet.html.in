@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:">
+<title>Qwen4 · 대문자 판별 방향과 실제 답의 변화</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#18333d;--dim:#49616a;--rule:#cdd9d8;--blue:#006662;--pale:#ecf5f2;--red:#a54023}
+body{margin:0;color:var(--ink);background:#f5f4ee;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+main{margin:auto;width:min(1130px,95%);padding:36px 8px 24px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(25px,4.7vw,42px);line-height:1.26;margin:10px 0 15px;letter-spacing:-.04em}h2{font-size:21px;margin-bottom:6px}h3{font-size:16px}
+a{color:var(--blue)}
+p,footer{color:var(--dim);font-size:15px}label,.tag{font-weight:650;font-size:14px}
+.tag{font-family:ui-monospace,monospace;letter-spacing:.13em;color:var(--blue);font-size:13px}
+article,section{border:1px solid var(--rule);border-radius:17px;background:#fff;padding:22px;min-width:0}
+.filters,.mainGrid,.pair,.cards{display:grid;gap:14px;margin:16px 0}
+.filters{grid-template-columns:1.4fr 1fr 1.5fr 1fr}
+.mainGrid{grid-template-columns:1.55fr 1fr;align-items:start}
+.pair{grid-template-columns:1fr 1fr}.cards{grid-template-columns:repeat(3,1fr)}
+aside{display:grid;gap:14px;min-width:0}
+.cards{background:#123942;border-radius:16px;color:white;padding:17px 24px;gap:12px 23px}
+.cards small{display:block;font-size:14px;color:#daefeb}.cards p{color:#daefeb;font-size:14px}
+.cards b{display:block;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em}
+button,select{font:inherit;color:inherit;border:1px solid #96afae;border-radius:7px;background:white;cursor:pointer;font-size:14px}
+select{padding:10px 8px;display:block;width:100%;margin-top:5px;min-height:44px}
+button:focus-visible,select:focus-visible{outline:3px solid #b16519;outline-offset:2px}
+button:hover{background:var(--pale)}
+[aria-pressed=true]{outline:2px solid #124e4e;outline-offset:-2px;background:#eaf5ef}
+table{border-spacing:0;border-collapse:collapse;width:100%;text-align:right;margin:12px 0;font-size:14px}
+td,th{border-bottom:1px solid var(--rule);padding:8px 2px}
+th:first-child,td:first-child{text-align:left}
+td:first-child button{width:100%;text-align:left;min-height:39px;display:flex;align-items:center;justify-content:space-between;line-height:1.2;padding:6px 8px;gap:4px}
+td:first-child span{font-size:12px;color:#506870}
+td.pos{color:var(--blue)}td.neg{color:var(--red)}
+td.plot{width:18%;position:relative}
+td.plot::after{content:'';position:absolute;width:1px;background:#99adaa;left:50%;top:15%;bottom:15%}
+.plot i{height:10px;display:block;position:absolute;border-radius:2px;top:calc(50% - 5px)}
+.note{background:var(--pale);border-radius:8px;padding:12px;line-height:1.55;margin:12px 0 0;font-size:14px;color:#254854}
+p+p{margin-top:8px}
+.weights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.rail{overflow:auto} .rail table{min-width:485px}
+.scale{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px;margin-top:15px}
+.scale i{height:9px;border-radius:2px;background:#cbd9d8}
+.scale .kept{background:#147a72}
+td.keyname{font-weight:600}
+section+section{margin-top:14px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.strip button{padding:10px 2px;line-height:1.45;color:#07625a;border-color:#80b2a8;border-radius:9px}
+.strip .failed{color:#8a3819;background:#fff3e7;border-color:#ebc2a5}
+.strip button span{display:block;font-size:12px}
+#scores{line-height:1.9}
+.key{display:flex;gap:5px;align-items:center;flex-wrap:wrap;font:14px ui-monospace,monospace;margin:18px 0}
+.key>*{display:inline-block;color:#334f5a;background:#e5e9e4;padding:8px 11px;border-radius:8px}
+.key b{background:#c9e8e0;color:#085b53}.key small{font-size:14px}
+.tag{margin-bottom:8px}footer{padding:20px 2px}label{min-width:0}select{min-width:0}
+#summary{font-size:17px;line-height:1.6}.cards b{font-size:28px}
+@media(max-width:930px){.mainGrid,.pair{grid-template-columns:1fr}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+.weights{grid-template-columns:1fr}main{width:100%;padding:20px 10px}.cards{padding:15px 10px;gap:6px}.cards b{font-size:18px}.cards small{font-size:12px}
+h2{font-size:19px}section,article{padding:13px 10px}.strip{grid-template-columns:repeat(2,1fr)}
+td.plot,th.plot,td:first-child span{display:none}td,th{font-size:12px}
+td:first-child button{font-size:12px}.filters{gap:8px}select{font-size:13px;padding:5px}
+}
+</style>
+<main>
+<div class="tag">CALE / 670–672　·　QWEN4 35B A3B　·　35층 7번 헤드</div>
+<h1>대문자를 구별하는 가중치를 바꾸면<br>모델이 내놓는 답도 달라질까?</h1>
+<p id="summary">출력 행렬이 대문자 A–Z의 점수 차이에 직접 연결되는 방향을 계산했다. 마지막 위치에서만 이 방향을 빼거나 남기고, 별도로 보관한 원본 가중치로 복원했다. 다른 헤드와 앞선 위치는 유지했다.</p>
+<div class="pair">
+<section><div class="tag">기하학적 분해</div><h2>256차원 중 25차원</h2>
+<div class="scale" id="dimensions" aria-hidden="true"></div>
+<p class="note">초록은 대문자 점수를 구분하는 방향 25개, 회색은 그에 수직인 방향 231개다. 좌표계를 바꿔 차원 수만 나타낸 그림이다. 실제 뉴런 번호나 정보량을 뜻하지 않는다.</p></section>
+<section><div class="tag">가중치 대조군</div><h2>바꾼 방향과 변화량</h2>
+<table><thead><tr><th>방향</th><th>겹침</th><th>변화량</th><th>배율</th></tr></thead><tbody id="geometry"></tbody></table>
+<p>겹침은 25개 주각의 코사인 제곱 평균이다. 변화량은 가중치 차이의 프로베니우스 노름이다. 6번에서 구한 방향도 7번에 적용했다.</p></section>
+</div>
+<div class="weights">
+<label>목록 양끝<select id="panel"><option value="0">BX · XB　주 검증</option><option value="2">XY · YX　재현</option><option value="1">BB · XX　같은 끝</option></select></label>
+<label>계산 단계<select id="stage"><option value="live">최종 점수 · 전체 계산</option><option value="fixed">최종 점수 · 35층 MLP 고정</option></select></label>
+<label>비교할 결과<select id="metric"><option value="put">58·61 이식 효과</option><option value="back">58·61 복원 효과</option><option value="whole">전체 결합 효과</option><option value="gap">정답과 경쟁 글자 차이</option><option value="margin">정답과 최강 오답 차이</option></select></label>
+</div>
+<p id="caption"></p>
+<div class="cards" aria-live="polite">
+<div><small>원본 가중치 복원</small><b id="restore"></b></div>
+<div><small>25차원 제거</small><b id="cut"></b></div>
+<div><small>25차원만 유지</small><b id="only"></b></div>
+</div>
+<section>
+<div class="tag">01　최종 출력</div><h2>어떤 개입이 영향을 줬나?</h2>
+<p>선택한 결과의 평균과 95% 구간은 같은 목록의 변형을 묶어 계산했다. 오른쪽 열은 질문 사이에서 신호를 교환하지 않은 상태다. 각 가중치 개입으로 생긴 정답 수 변화와 35층 출력 벡터의 평균 이동 거리를 표시한다.</p>
+<div class="rail"><table><thead><tr><th>가중치 처리</th><th class="plot">선택한 결과</th><th>평균</th><th>95% 구간</th><th>정답 / 1,536</th><th>손실 / 획득</th><th>이동 거리</th></tr></thead>
+<tbody id="scores"></tbody></table></div><div class="note" id="contrast"></div></section>
+<section>
+<div class="tag">02　사전 기준</div><h2>조건별로 무엇을 확인했나?</h2>
+<div class="pair">
+<div><table><thead><tr><th>각 비교의 양의 방향</th><th>통과 조건</th></tr></thead><tbody id="checks"></tbody></table></div>
+<div><h3 id="verdict"></h3><p id="joint"></p><p id="source"></p>
+<div class="note">효과가 큰 방향을 원본 가중치에서 계산했기 때문에 직접 투영에서 점수가 줄어드는 것은 예상할 수 있다. 실제 검증은 이후 층의 연산까지 모두 거친 점수를 기준으로 한다. 같은 입력을 사용한 두 실험을 독립 재현 두 건으로 세지 않는다.</div></div>
+</div></section>
+<footer>정답은 전체 어휘 중 단독 1위여야 한다. 일반화하려면 양끝이 다른 두 패널에서 각각 16개 조건을 전부 통과해야 한다. <a href="pivot-newline.html">두 위치의 동시 개입 보기</a></footer>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id), set=(id,text)=>{el(id).textContent=text};
+const fmt=(x,n=3)=>Math.abs(x)<.5*10**-n?(0).toFixed(n):(x>0?"+":"")+x.toFixed(n);
+const names={restore:"원본 복원",cut:"대문자 제거",only:"대문자만 유지",lower:"소문자 방향",peer:"6번 방향",shift:"좌표 이동",scaled:"이동 후 크기 보정"};
+const tests={positive:"원본 양수",loss:"제거 후 감소",halfLost:"감소량이 원본 절반 초과",retained:"25차원만 유지해도 양수",halfRetained:"유지한 효과가 원본 절반 초과",lower:"소문자 대조가 제거 후보다 큼",peer:"6번 대조가 제거 후보다 큼",shift:"좌표 이동 대조가 제거 후보다 큼",scaled:"크기 보정 대조가 제거 후보다 큼"};
+el("dimensions").innerHTML=Array.from({length:256},(_,i)=>'<i class="'+(i<25?'kept':'')+'"></i>').join("");
+el("geometry").innerHTML=["cut","lower","peer","shift","scaled"].map(k=>{
+ const g=data.geometry[k];
+ return '<tr><td>'+names[k]+'</td><td>'+(100*g.overlap).toFixed(1)+'%</td><td>'+g.norm.toFixed(4)+'</td><td>'+g.scale.toFixed(3)+'</td></tr>';
+}).join("");
+function render(){
+ const c=+el("panel").value, s=el("stage").value, k=el("metric").value;
+ const g=data.groups[c],t=g[s],v=t.decisions[k],values=key=>t.ci[k+".value."+key];
+ set("caption",({put:"두 줄바꿈의 값 V만 반대 질문에서 가져온 결합 효과다.",back:"전체 결합 효과에서 두 줄바꿈 바깥의 V만 바꾼 효과를 뺐다.",whole:"모든 위치의 키와 값으로 질의와 값의 상호작용이 변하는 정도다.",gap:"내부 신호를 교환하지 않은 입력에서 정답과 미리 정한 경쟁 글자의 점수 차이다.",margin:"내부 신호를 교환하지 않은 입력에서 정답과 가장 높은 오답의 점수 차이다."})[k]);
+ for(const key of ["restore","cut","only"])set(key,fmt(values(key)[1]));
+ const max=Math.max(1e-9,...Object.keys(names).map(key=>Math.abs(values(key)[1])));
+ el("scores").innerHTML=Object.keys(names).map(key=>{
+   const [lo,x,hi]=values(key),w=Math.abs(x)*48/max,e=t.events[key].native;
+   return '<tr><td class="keyname">'+names[key]+'</td><td class="plot"><i style="left:'+(x<0?50-w:50)+'%;width:'+w+'%;background:'+(x<0?"#b65630":"#068077")+'"></i></td><td>'+fmt(x)+'</td><td>['+fmt(lo)+', '+fmt(hi)+']</td><td>'+e.wins+'</td><td>'+e.lost+' / '+e.gained+'</td><td>'+g.dose[key].toFixed(3)+'</td></tr>';
+ }).join("");
+ const [a,b,d]=t.ci[k+".contrast.loss"];
+ set("contrast","원본에서 제거 후 값을 뺀 평균은 "+fmt(b)+"이고, 같은 문항을 짝지은 95% 구간은 ["+fmt(a)+", "+fmt(d)+"]이다.");
+ el("checks").innerHTML=Object.keys(tests).map(key=>"<tr><td>"+tests[key]+"</td><td>"+v.passes[key]+"/16</td></tr>").join("");
+ set("verdict","아홉 기준 동시 통과　"+v.confirmed+" / 16");
+ set("joint","선택한 계산 단계에서 58·61 이식과 복원 두 효과가 모두 아홉 기준을 넘은 경우는 "+t.joint+"/16이다.");
+ set("source","원본 기준은 "+g.eligible+"/16에서 충족했다. 앞선 실험의 전체 재계산에서 V 위치 가설은 "+g.parent+"/16이었다.");
+}
+for(const id of ["panel","stage","metric"])el(id).addEventListener("change",render);
+render();
+</script>
+</html>
