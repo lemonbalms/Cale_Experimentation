@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 713–719](experiments/cale/PIVOT_CROSSROADS.md) · [Reproduce](REPRODUCE.md#head-complements-and-parameter-dependence). Clamping the final attention output at layer 38 eliminated all 11 original paired reversals. Clamping the MLP output retained all 11. Adding the two isolated layer 35 effects predicted the ordering of two fixed candidates in both directions for 8 of 10 exact exchanges. Full-vocabulary prediction and permanent storage remain open.
+
 [Studies 710–712](experiments/cale/PIVOT_TRANSIT.md) · [Reproduce](REPRODUCE.md#two-serial-cuts-at-layers-35-and-38). On 192 fresh sets, transferring heads 0–7 at the five positions before the final token in layer 35, then the final state after layer 38, moved both letter margins in both contexts. This restricted route reproduced none of the 16 paired reversals from the layer 34 newline swap. The swap beat the neighboring marker control in only one of four comparisons.
 
 [Studies 706–709](experiments/cale/PIVOT_NEIGHBOR.md) · [Reproduce](REPRODUCE.md#paired-decisions-and-inward-competitors). Swapping two newline states at layer 34 changed the target’s margin over both the adjacent and opposite letters. Intervening on heads 0–7 across positions at layer 35 or on the final token after layer 38 separately met the transfer and closure criteria in both contexts. Only 4 of 66 asymmetric pairs exchanged their decisions. No cut met the statistical test for that outcome.

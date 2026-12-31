@@ -2,6 +2,30 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Head complements and parameter dependence
+
+[Studies 713–719](experiments/cale/PIVOT_CROSSROADS.md) follow [the serial test](#two-serial-cuts-at-layers-35-and-38). Retain the data from studies 706–709 including both trace sets, original prefix files and direct scores. Keep the previous manifests, checkpoint, expert files and packed skeleton. The [frozen plan](experiments/cale/pivot_crossroads.py) fixes fresh six-letter sets, input order, 96 conditions and the two source swaps at layer index 34. The [factorial test](experiments/cale/pivot_crossroads_factor.py) separately compares a sum of two isolated effects to the unrestricted swap.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_crossroads*.py
+data=experiments/cale/pivot-713
+save="$OUT/crossroads"
+mkdir "$data" "$save"
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=0 python -um experiments.cale.pivot_crossroads_gpu "$data" "$PACKED" "$SOURCE" "$save" "$j"
+done
+python -m experiments.cale.pivot_crossroads_report
+python -m experiments.cale.pivot_crossroads_sum
+python -m experiments.cale.pivot_crossroads_view
+python -m pytest -q tests/test_cale_pivot_crossroads*.py
+node tests/test_cale_pivot_crossroads_view.cjs
+```
+
+The [runner](experiments/cale/pivot_crossroads_gpu.py) checks all 40 layers. At layer 35 it replays the original state after each temporary weight edit, and at layer 38 it clamps attention or MLP output independently at the last position. The [primary analysis](experiments/cale/pivot_crossroads_report.py) includes the native strongest non-target in both directions and counts strict reciprocal switches. The [independent audit](tests/test_cale_pivot_crossroads_audit.py) recounts these in raw job order. The [additional analysis](experiments/cale/pivot_crossroads_sum.py) evaluates fixed two-token margins, with [separate checks](tests/test_cale_pivot_crossroads_sum.py) on the fresh cohort. Keep chain files, generated scores, examples and interactive HTML local.
+
 ## Two serial cuts at layers 35 and 38
 
 [Studies 710–712](experiments/cale/PIVOT_TRANSIT.md) test two consecutive interventions on another 192 disjoint sets. First reproduce the [paired decision study](#paired-decisions-and-inward-competitors) including its prefix manifests and the first direct report. Retain the same checkpoint, original experts and packed skeleton. The [new design](experiments/cale/pivot_transit.py) uses both unequal-end panels, covers both prompt contexts and changes neither token length nor candidate identity.
