@@ -2,6 +2,68 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Early writer interventions
+
+[Studies 625–626](experiments/cale/PIVOT_SENNA.md) rank 73 residual writes on 192 new lists and test a single winner on 192 other lists. Run [621–624](#layer-36-head-and-carry-tests) first. Keep the prefix records, report and calibrated axes. Use Bash and the same three-accelerator environment. Each worker holds 24 batches of hidden states, permuted copies and the last-position operands in host memory.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_senna*.py
+dest=experiments/cale
+data=$dest/pivot-625
+mkdir "$data"
+OO="$OUT/senna-private"
+mkdir "$OO"
+OLD="$OUT/rooibos-private"
+cp "$OLD/axes.safetensors" "$OO/"
+echo "e1301b7d43186155fe758b549f7bc09b034e12aeb45fcb81c11620aaad828d6a  $OO/axes.safetensors" | sha256sum -c -
+run_senna_stage() {
+  local stage=$1 pids="" j pid rc=0
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_senna_$stage" "$data" "$PACKED" "$SOURCE" "$OO" "$j" &
+    pids="$pids $!"
+  done
+  for pid in $pids; do wait "$pid" || rc=1; done
+  return "$rc"
+}
+run_senna_stage prefix
+python -m experiments.cale.pivot_senna_rank
+run_senna_stage gpu
+python -m experiments.cale.pivot_senna_report
+python -m experiments.cale.pivot_senna_view
+python -m pytest -q tests/test_cale_pivot_senna*.py
+node tests/test_cale_pivot_senna_view.cjs
+```
+
+The [design](experiments/cale/pivot_senna.py) uses one wording and both questions on six placements per stem. The [collector](experiments/cale/pivot_senna_prefix.py) reconstructs native BF16 additions at the final position through layer 35, then adds five frozen writes up to the layer 38 pre-MLP residual. Restore both endpoints exactly. Project onto the same calibrated axis as in study 597. The [ranking](experiments/cale/pivot_senna_rank.py) sees no logits. Use only the single-B cells of blocks 1 and 2 for selection. Preserve the selection file before replay. Its hash binds the subsequent scores to the choice.
+
+The [readout](experiments/cale/pivot_senna_gpu.py) uses blocks 3 and 4. Verify all original vocabulary logits before transmitting each projected intervention along the frozen path. Within each of the 24 held-out cells test six contrasts against zero and four absolute controls. The [audit](experiments/cale/pivot_senna_report.py) uses exact one-sided sign tests with direction and quarter checks. Require all eight cells in a context. The [independent checks](tests/test_cale_pivot_senna_report.py) recompute the selection and every signed test from the three workers. Run the [viewer](experiments/cale/pivot_senna_view.py) after the audit. Keep all intermediate tensors, measurements and generated files private.
+
+### Readout precision for head 22
+
+[Study 627](experiments/cale/pivot_cacao.py) uses another 192 stems in two blocks. Preserve the same shell, source, calibrated axes, 621 report and 625 prefix records. Keep the native BF16 arithmetic and pass the same final mixer vectors to a second two-row FP64 inner product. No re-normalization or additional model run for the precision comparison. Recheck the original threshold in both blocks.
+
+```sh
+python -m pytest -q tests/test_cale_pivot_cacao*.py
+mkdir "$dest/pivot-627"
+run_cacao() {
+  local pids="" j pid rc=0
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um experiments.cale.pivot_cacao_gpu "$dest/pivot-627" "$PACKED" "$SOURCE" "$OO" "$j" &
+    pids="$pids $!"
+  done
+  for pid in $pids; do wait "$pid" || rc=1; done
+  return "$rc"
+}
+run_cacao
+python -m experiments.cale.pivot_cacao_report
+python -m pytest -q tests/test_cale_pivot_cacao*.py
+```
+
+The [paired analysis](experiments/cale/pivot_cacao_report.py) records sign transitions including ties against every absolute control. The [audit](tests/test_cale_pivot_cacao_report.py) recomputes the 240 comparisons. Only the native test on XB, last query, streams 1 and 4 alone is primary.
+
 ## Layer 36 head and carry tests
 
 [Studies 621–624](experiments/cale/PIVOT_ROOIBOS.md) trace the effect through layer 36 on 384 new stems. First run [617–620](#serial-carry-and-weight-restoration). Retain their report, prefix checksums and private axes. Use Bash, the same environment and three free accelerators. Allow 11 GiB of additional private disk space and sufficient host memory for decoded states and interventions. Each worker caches 48 batches in host memory.

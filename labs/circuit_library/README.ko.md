@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[625~627번 실험](experiments/cale/PIVOT_SENNA.md) · [재현 절차](REPRODUCE.md#early-writer-interventions). 73개 항 중 선정한 35층 어텐션을 교환하면 B가 한쪽에만 있는 독립 8조건에서 점수 차가 평균 0.216로짓 줄었다. 정답은 762/768로 같았다. 36층 22번 헤드의 이전 미달 조건은 새 두 묶음에서 통과했다. 두 연산의 직접 연결은 미확인이다.
+
 [621~624번 실험](experiments/cale/PIVOT_ROOIBOS.md) · [재현 절차](REPRODUCE.md#layer-36-head-and-carry-tests). 한쪽 끝에만 B가 있을 때 35층 출력이 36층 교환 효과의 약 70%를 설명했다. 최종 1·4번은 37층 교환으로 잃은 정답 63건 중 61건을 회복했다. 36층 22번 헤드의 가중치 대조는 통과했지만 최종 1·4번 단독 전달은 31/32였다.
 
 [617~620번 실험](experiments/cale/PIVOT_TULSI.md) · [재현 절차](REPRODUCE.md#serial-carry-and-weight-restoration). 한쪽 끝에만 B가 있는 목록에서 36층 출력이 38층 잔차의 한 방향과 최종 1·4번을 통해 양끝 점수 차이에 영향을 줬다. 37층 가중치 세 집합은 공통 출처 기준에 미달했다. 1·4번을 복원해 20건 모두 회복했으나 두 번째 묶음에서 상실이 9건에 그쳐 재현 판정은 보류했다.
