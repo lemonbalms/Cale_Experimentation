@@ -2,6 +2,44 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Role tokens and scan history
+
+[Studies 745–748](experiments/cale/PIVOT_RELAYS.md), [749–752](experiments/cale/PIVOT_SCANWAYS.md) and [753–756](experiments/cale/PIVOT_PORTAGE.md) use the same model, prefix files, source weights, tokenizer and environment as [738–744](#swapping-an-instruction-and-reusing-a-direction). Reproduce the earlier 738 shards and their directions first. Run the following in a fresh checkout with those prerequisites. All positions, layers and masks start at zero.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_relays*.py tests/test_cale_pivot_scanways*.py tests/test_cale_pivot_portage*.py
+python -m experiments.cale.pivot_initials_filters "$SOURCE" "$PACKED"
+for item in 745:relays 749:scanways 753:portage; do
+  study="${item%:*}"
+  name="${item#*:}"
+  dest="experiments/cale/pivot-$study"
+  scratch="$OUT/route-$study"
+  mkdir "$dest" "$scratch"
+  for job in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=0 python -um "experiments.cale.pivot_${name}_gpu" "$dest" "$PACKED" "$SOURCE" "$scratch" "$job"
+  done
+  python -m "experiments.cale.pivot_${name}_report"
+  if [ "$study" = 745 ]; then python -m experiments.cale.pivot_relays_bundle; fi
+done
+python -m experiments.cale.pivot_relays_view
+python -m experiments.cale.pivot_scanways_tables
+python -m experiments.cale.pivot_scanways_view
+python -m experiments.cale.pivot_portage_tables
+git diff --exit-code -- experiments/cale/PIVOT_RELAYS_TABLES.md experiments/cale/PIVOT_SCANWAYS_TABLES.md experiments/cale/PIVOT_PORTAGE_TABLES.md
+python -m pytest -q tests/test_cale_pivot_relays*.py tests/test_cale_pivot_scanways*.py tests/test_cale_pivot_portage*.py
+```
+
+For the [role experiment](experiments/cale/pivot_relays.py) every job replays the four archived rows of shard 0 at the start of each layer. The donors must retain their original vocabulary digests. All three copies of the resulting two directions must be identical. The [audit](tests/test_cale_pivot_relays_audit.py) recomputes the 3,888 sign tests and all 24 orderings from the raw scores. The [standalone loader](experiments/cale/pivot_relays_bundle.py) requires the exact 128 KiB second mean. It reads only the frozen file and the recipient residual. Its unit test checks the numerical operation on synthetic BF16 inputs. See the [tables](experiments/cale/PIVOT_RELAYS_TABLES.md). The local HTML includes aggregates only.
+
+For the [scan experiment](experiments/cale/pivot_scanways.py) the two distinct-endpoint panels are reserved against all prior panels. Previous experiments also reserved an unused repeated-endpoint panel. That extra reservation exhausted the sampler before any model evaluation. For each of layers 34, 36 and 38 the [intervention](experiments/cale/pivot_scanways_gpu.py) crosses the final convolution row and the preceding scan separately. Both natural layer endpoints, the original filter and the complete low route are checked. The high endpoint has additional paths and serves as a comparison target. The [audit](tests/test_cale_pivot_scanways_audit.py) evaluates 3,648 tests and enumerates all 720 orderings. See the [tables](experiments/cale/PIVOT_SCANWAYS_TABLES.md).
+
+The [transfer experiment](experiments/cale/pivot_portage.py) requires the original 745 shards, their report and the exported direction. It recomputes 1,536 previous inputs and scores 3,072 new prompts. Each single-input intervention receives just the residual, the direction and a sign. To check the archived anchors the [report](experiments/cale/pivot_portage_report.py) requires the original native vocabulary digests and 11 score fields for five conditions. The [audit](tests/test_cale_pivot_portage_report.py) realigns the shards, recounts strict wins and checks 161 contrasts. See the [transfer tables](experiments/cale/PIVOT_PORTAGE_TABLES.md). Raw-data and direction checks require the second test invocation after all files have been regenerated.
+
+Keep input-level results, native scores, directions, HTML and generated JSON reports local. The public input files contain digests only.
+
 ## Swapping an instruction and reusing a direction
 
 [Studies 738–744](experiments/cale/PIVOT_INITIALS.md) require the original BF16 weights, packed model, compatible tokenizer and runtime from [732–737](#routing-the-last-query-across-six-layers). Keep the verified prefix files of 706 and the original chain files and reports of 713, 720, 726 and 732. Check out a fresh copy for each replay. The [design](experiments/cale/pivot_initials.py) fixes the two prompts and 192 independent stems. The [follow-up](experiments/cale/pivot_initials_capsule.py) fixes the source of the mean and all historical recipients before analyzing the new choices.

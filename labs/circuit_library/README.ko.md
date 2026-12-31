@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[745~748번 역할 토큰](experiments/cale/PIVOT_RELAYS.md) · [749~752번 누적 상태](experiments/cale/PIVOT_SCANWAYS.md) · [753~756번 독립 재현](experiments/cale/PIVOT_PORTAGE.md) · [재현 절차](REPRODUCE.md#role-tokens-and-scan-history). 34층 60번에서 평균 변화의 작용을 재현했다. 저장한 방향은 이전 점수 기록을 정확히 복원했지만 한국어 576개 중 15개에서 새 오답을 만들었다. 별도 줄바꿈 실험에서는 세 층의 누적 상태만 전달했을 때 R이 0.819~0.950이었다.
+
 [738~744번 실험](experiments/cale/PIVOT_INITIALS.md) · [조건별 집계](experiments/cale/PIVOT_INITIALS_TABLES.md) · [재현 절차](REPRODUCE.md#swapping-an-instruction-and-reusing-a-direction). 지시문에서 `uppercase`를 `capital`로 바꾸면 새 문항과 과거 문항에서 목록 밖 U 오류 61건이 사라졌고 56건이 정답이 됐다. 정답이 U인 117건은 모두 유지됐다. 34층 59·60번 상태 교체는 이 문맥에서 U−C 변화를 상당 부분 재현했다. 두 줄바꿈에서 뽑은 고정 평균 방향은 다른 문맥에서 재사용 기준을 통과하지 못했다.
 
 [732~737번 실험](experiments/cale/PIVOT_LAST_READS.md) · [조건별 집계](experiments/cale/PIVOT_LAST_READS_TABLES.md) · [재현 절차](REPRODUCE.md#routing-the-last-query-across-six-layers). 마지막 위치가 두 번째 줄바꿈을 직접 읽으면 점수 차이의 복원 지수는 0.897~0.974였다. 두 위치를 함께 읽는 최소 조합은 36·38층과 34·35·38층이다. 38층만 택하면 8개 중 1개 조건만 통과했다.

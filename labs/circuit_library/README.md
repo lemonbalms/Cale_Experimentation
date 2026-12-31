@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 745–748](experiments/cale/PIVOT_RELAYS.md) · [Scan paths](experiments/cale/PIVOT_SCANWAYS.md) · [Independent transfer](experiments/cale/PIVOT_PORTAGE.md) · [Reproduction](REPRODUCE.md#role-tokens-and-scan-history). A saved layer-34 direction exactly replayed the recorded scores but introduced 15 errors on 576 Korean prompts. Position 60 carried most of its effect. In a separate intervention, earlier recurrent updates recovered the second newline's effect with R of 0.819–0.950.
+
 [Studies 738–744](experiments/cale/PIVOT_INITIALS.md) · [Aggregate tables](experiments/cale/PIVOT_INITIALS_TABLES.md) · [Reproduction](REPRODUCE.md#swapping-an-instruction-and-reusing-a-direction). Changing `uppercase` to `capital` removed 61 absent-U choices across new and archived prompts. Of these, 56 became correct. Both wordings preserved all 117 correct U answers. Jointly swapping positions 59 and 60 at layer 34 reproduced much of the U−C score shift in the affected context. A fixed mean extracted at two newline positions failed to transfer across contexts.
 
 [Studies 732–737](experiments/cale/PIVOT_LAST_READS.md) · [Counts](experiments/cale/PIVOT_LAST_READS_TABLES.md) · [Reproduction](REPRODUCE.md#routing-the-last-query-across-six-layers). Direct reads from the second newline reduced squared margin error by 89.7–97.4%. When selecting layers to read both changed positions, the minimal passing sets were {36, 38} and {34, 35, 38}. Layer 38 alone passed one of eight comparisons.

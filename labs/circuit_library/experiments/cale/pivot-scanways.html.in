@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>마지막 위치까지 가는 두 경로 · Cale 749–752</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193331;background:#f3f5ef;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+main{max-width:1080px;width:94%;margin:24px auto 48px;border-top:4px solid #163e39}
+h1{font-size:clamp(26px,4vw,42px);line-height:1.2;letter-spacing:-1.5px;margin:12px 0}
+h2{font-size:20px;letter-spacing:-.4px;margin:0 0 6px}
+p{margin:6px 0 12px;color:#455c5b}
+.k{display:flex;justify-content:space-between;font:650 12px/2 ui-monospace,monospace;color:#036856;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+label{font-size:14px;font-weight:650}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #a8bbb6;border-radius:6px;cursor:pointer;min-width:0}
+select{display:block;margin-top:6px;width:100%;padding:9px}
+button:focus-visible,select:focus-visible{outline:3px solid #427bea;outline-offset:2px}
+section{margin:16px 0;padding:18px;border:1px solid #d2ddd8;border-radius:10px;background:white;min-width:0}
+#stages{margin:12px 0}
+.stage{padding:12px;background:#f5f7f2;border-radius:7px;text-align:center}
+.stage button{width:100%;margin-top:6px;display:grid;grid-template-columns:1fr auto;padding:8px 12px;text-align:left;align-items:center}
+.stage [aria-pressed=true]{background:#006a59;color:white;border-color:#006a59}
+.stage .early[aria-pressed=true]{background:#36488d;border-color:#36488d}
+#presets{display:flex;flex-wrap:wrap;gap:7px}
+#presets button{font-size:14px;padding:6px 12px}
+#presets button:hover{background:#eaf3ee}
+.info{font-size:14px;color:#4d6463}
+#details{display:flex;gap:10px;flex-wrap:wrap}
+.card{min-width:152px;background:#f3f5ef;border-radius:6px;padding:10px 14px;flex:1}
+.card small{font-size:13px}
+.card b{display:block;font-size:23px}
+#message{font-size:15px;margin:12px 0 0;color:#00614c;font-weight:650}
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.split section{margin:0}
+#map{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;text-align:center;font-size:13px;align-items:center}
+#map button{min-height:38px;padding:0;border:none;border-radius:4px}
+#map [aria-pressed=true]{outline:3px solid #d76224;outline-offset:0}
+#map b{font-weight:550;font-size:12px}
+#probe{min-height:3em;margin:12px 0 0}
+#shares div{display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid #edf0ed}
+#shares span{font-size:14px}
+#shares b{font-weight:600}
+footer{margin:16px 0}
+@media(max-width:890px){.split{grid-template-columns:1fr}.stage button{padding:6px 8px;font-size:14px}.stage{padding:8px}}
+@media(max-width:620px){section{padding:12px}.grid{gap:5px}.grid label,select{font-size:12px}select{padding:6px 2px}.stage button{display:flex;flex-direction:column;align-items:center;padding:6px 1px;font-size:13px}.stage{padding:5px}.card{min-width:115px;padding:7px 10px}.card b{font-size:19px}#map{gap:2px;font-size:11px}#map button{min-height:33px}#map b{font-size:10px}#presets button{padding:5px 8px;font-size:12px}.k{font-size:11px}p{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<div class="k"><span>CALE / 749–752</span><span>QWEN4 · 61 → 63</span></div>
+<h1>답을 고르기 전에 어떤 정보를 읽을까?</h1>
+<p>같은 여섯 글자에서 처음이나 끝을 고를 때 지시문의 list를 sequence로, 또는 반대로 바꿨습니다. 두 번째 줄바꿈인 61번의 변화가 63번까지 전달되는 여섯 경로를 켜고 꺼 보세요.</p>
+<div class="grid">
+<label>문맥<select id="context"><option>① From … state</option><option>② In … print</option></select></label>
+<label>첫 줄바꿈<select id="bg"><option>유지 · N</option><option>교체 · F</option></select></label>
+<label>정답과 비교<select id="gap"><option>안쪽 글자</option><option>반대 끝 글자</option></select></label>
+</div>
+<section>
+<h2>어느 층에서 읽을까?</h2>
+<p class="info">‘합성곱’은 61번이 두 칸 뒤 63번의 질의·키·값에 직접 남긴 변화입니다. ‘누적 상태’는 61·62번에서 앞서 기록한 변화입니다. 꺼진 경로는 기존 계산을 유지합니다.</p>
+<div id="stages" class="grid"></div>
+<div id="presets"></div>
+</section>
+<section>
+<h2 id="heading"></h2><div id="details"></div>
+<p id="message" aria-live="polite"></p>
+<div id="interval" class="info"></div>
+</section>
+<div class="split">
+<section>
+<h2>여섯 경로의 64가지 조합</h2>
+<p class="info">가로는 합성곱, 세로는 누적 상태입니다. 세 숫자는 34·36·38층 순서로 1은 켬, 0은 끔입니다. 칸의 숫자는 R × 100입니다.</p>
+<div id="map"></div><p id="probe" class="info"></p>
+</section>
+<section>
+<h2>순서를 바꿔 가며 측정한 기여</h2>
+<p class="info">여섯 경로를 여는 순서 720가지에서 각 경로가 추가될 때 R이 얼마나 늘었는지 평균했습니다.</p>
+<div id="shares"></div>
+<p id="total" class="info"></p>
+</section>
+</div>
+<footer>
+<p class="info">목표는 34층 입구에서 두 번째 줄바꿈까지 바꾼 일반 실행입니다. R은 목표 점수 차이까지 제곱오차가 얼마나 줄었는지를 나타냅니다. 1은 일치, 0은 거리 유지, 음수는 더 멀어짐을 뜻합니다. 여섯 경로를 다 열어도 다른 층과 62번 입력은 그대로여서 결과가 목표와 다를 수 있습니다.</p>
+<p class="info">문맥마다 입력 3,072개를 평가했습니다. 정오 역전은 list와 sequence 중 한쪽만 정답이었다가 맞는 쪽이 서로 바뀐 경우입니다. 두 단독 1위가 목표와 모두 같아야 재현으로 셉니다. ‘나머지’는 현재 끈 경로만 켰을 때입니다. 우세 판정은 조건별 보정 검정을 사용합니다.</p>
+</footer>
+</main>
+<script>
+const {data,common}=@@DATA@@;
+const $=id=>document.getElementById(id),bits=[1,2,4,8,16,32],names=["합성곱","누적 상태"];
+const f=v=>(v<0?"−":"")+Math.abs(v).toFixed(3);
+const code=(v,p)=>[1,4,16].map(k=>Number(!!(v&(k<<p)))).join("");
+let mask=60;
+const buttons=[];
+const pick=k=>{mask=k;draw()};
+for(let j=0;j<3;j++){
+ const el=document.createElement("div");el.className="stage";el.innerHTML="<b>"+(34+2*j)+"층</b>";
+ for(let p=0;p<2;p++){
+   let b=document.createElement("button");if(p)b.className="early";
+   b.onclick=()=>pick(mask^(1<<(2*j+p)));el.append(b);buttons.push(b);
+ }
+ $("stages").append(el);
+}
+for(const [label,k] of [["모두 끄기",0],["모두 켜기",63],["합성곱만",21],["누적만",42],["36·38층",60],["나머지만",-1]]){
+ const b=document.createElement("button");b.textContent=label;b.onclick=()=>pick(k<0?63^mask:k);$("presets").append(b);
+}
+const cells=new Map();
+const axis=v=>[0,1,2].reduce((n,i)=>n|(((v>>(2-i))&1)<<(i*2)),0);
+for(let a=-1;a<8;a++)for(let b=-1;b<8;b++){
+ const k=axis(b)+2*axis(a);
+ if(a<0||b<0){
+   const tag=document.createElement("b");
+   tag.textContent=a+b===-2?"":code(axis(Math.max(a,b)),0);
+   $("map").append(tag);continue;
+ }
+ const el=document.createElement("button");el.onclick=()=>pick(k);cells.set(k,el);$("map").append(el);
+}
+function draw(){
+ const d=data[$("context").selectedIndex*4+$("bg").selectedIndex*2+$("gap").selectedIndex];
+ const [r,lo,hi,hits,matched,extra,ties,ok]=d.scores[mask];
+ buttons.forEach((e,i)=>{
+  const on=!!(mask&bits[i]);e.setAttribute("aria-pressed",on);e.innerHTML=names[i%2]+"<b>"+(on?"켬":"끔")+"</b>";
+ });
+ $("heading").textContent="조합 "+mask+" · 일반 실행의 변화와 비교";
+ $("details").innerHTML=[["복원 R",f(r)],["나머지 R",f(d.scores[63^mask][0])],["단독 정답",hits],["역전 재현",matched+" / "+d.reference[2]],["추가 역전",extra]].map(([t,v])=>'<div class="card"><small>'+t+'</small><b>'+v+'</b></div>').join("");
+ $("interval").textContent="R의 95% 구간 "+f(lo)+" ~ "+f(hi)+" · 원본 정답 "+d.reference[0]+" · 목표 정답 "+d.reference[1]+" · 선택한 조합의 동점 "+ties;
+ $("message").textContent=(!d.eligible?"원본 성능 기준 미달":mask===0||mask===63?"양 끝 조합은 우세 검정에서 제외":ok?"이 조건에서 나머지 경로보다 우세":"이 조건에서 우세 검정 미달")+(common.includes(mask)?" · 여덟 조건 모두 통과":"");
+ for(const [k,e] of cells){
+  const v=d.scores[k][0], text="합성곱 "+code(k,0)+" / 누적 "+code(k,1)+" / R "+f(v);
+  e.textContent=Math.round(v*100);e.title=text;e.setAttribute("aria-label",text);e.setAttribute("aria-pressed",k===mask);
+  const t=Math.min(1,Math.abs(v));e.style.background=v<0?"hsl(18 72% "+(96-32*t)+"%)":"hsl(164 61% "+(97-73*t)+"%)";e.style.color=v>.62?"white":"#152929";
+ }
+ $("probe").textContent="합성곱 "+code(mask,0)+" · 누적 "+code(mask,1)+" · 진한 녹색일수록 목표에 가깝고 주황색은 원본보다 멉니다.";
+ $("shares").innerHTML=d.phi.map((n,j)=>"<div><span>"+(34+2*Math.floor(j/2))+"층 "+names[j%2]+"</span><b>"+f(n)+"</b></div>").join("");
+ $("total").textContent="모두 열었을 때 R "+f(d.scores[63][0]);
+}
+for(const e of document.querySelectorAll("select"))e.onchange=draw;
+draw();
+</script>
+</body>
+</html>
