@@ -2,6 +2,42 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Reciprocal wording interventions
+
+[Studies 694–697](experiments/cale/PIVOT_PHRASING.md) use the same 192 new six-letter list sets for all sixteen prompts. The [design](experiments/cale/pivot_phrasing.py) partitions the prompts into four shards. Each shard contains both independent blocks of 96 sets. The three logical jobs split each block into groups of 32 sets, each evaluated in two orders. Never pool repeated prompts as independent sets.
+
+Use the private model, packed checkpoint, tokenizer and selection from [the paired head runs](#paired-head-interventions). From the circuit library root, set `SOURCE`, `PACKED` and the private scratch root `OUT` as described there. Reserve scratch space for all four stages of prefix capture (about 10 GiB per shard for these inputs), replay and temporary files. Keep captures, raw scores and generated reports private. The commands below use Bash and three GPUs. On one device, run each stage's three job IDs in sequence on the same GPU. Retain the original batches and job numbering.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_phrasing*.py
+run_phrasing_jobs() {
+  local stage=$1 j pid pids="" rc=0
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_phrasing_$stage" "$data" "$PACKED" "$SOURCE" "$save" "$j" &
+    pids="$pids $!"
+  done
+  for pid in $pids; do wait "$pid" || rc=1; done
+  return "$rc"
+}
+for stage in prefix gpu; do
+  for num in 694 695 696 697; do
+    data="experiments/cale/pivot-$num"
+    save="$OUT/phrasing-$num"
+    if [ "$stage" = prefix ]; then mkdir "$data" "$save"; fi
+    run_phrasing_jobs "$stage"
+  done
+done
+python -m experiments.cale.pivot_phrasing_report
+python -m experiments.cale.pivot_phrasing_view
+python -m pytest -q tests/test_cale_pivot_phrasing*.py
+node tests/test_cale_pivot_phrasing_view.cjs
+```
+
+The [verifier](experiments/cale/pivot_phrasing_verify.py) checks the twelve batches of token sequences by digest, baseline replays, head readout and shared factors. [Interventions](experiments/cale/pivot_phrasing_gpu.py) separate the full change in the head's interaction from a projection onto 25 uppercase directions. The [report](experiments/cale/pivot_phrasing_report.py) uses a conditional average over two removal orders for M and D, holding question and layout components present. [The independent audit](tests/test_cale_pivot_phrasing_audit.py) recounts all 135,144 one-sided tests and checks individual rescues. [The letter readout](experiments/cale/pivot_phrasing_code.py) counts each set once per wording. Inspect `experiments/cale/pivot-phrasing.html` offline. In this view each lexical contrast points toward the second wording even when the edit starts from that wording. The case explorer lists original strict wins lost under a QKV swap, a sign flip or joint value restoration. Its token breakdown is descriptive and never affects the prespecified tests.
+
 ## Cross-list letter transfer
 
 [Studies 688–693](experiments/cale/PIVOT_GRAFT.md) move the question-by-order interaction of head 7 into prompts with different middle letters. The [frozen plan](experiments/cale/pivot_graft.py) reserves 192 disjoint bundles with three receiver and four donor panels. Use the same private model, packed checkpoint, tokenizer and measured selection from [the paired head runs](#paired-head-interventions). Use Bash from the circuit library root. Set `SOURCE`, `PACKED` and a private scratch directory `OUT` as in those instructions. Allocate about 6 GiB of scratch space per logical job. Keep all generated files private.
