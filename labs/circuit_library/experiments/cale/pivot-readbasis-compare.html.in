@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>어느 신호를 옮기면 답이 달라질까 · Cale 786–795</title>
+<style>
+:root{font:16px/1.62 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:#193747;background:#eef2f3;--sea:#076c61;--rust:#a1410e;--rule:#c6d4d8}
+body{margin:0 auto;padding:clamp(13px,4vw,52px);max-width:980px}h1,h2,p{margin:0 0 .65em}h1{line-height:1.25;letter-spacing:-.04em;font-size:clamp(1.7rem,4vw,2.5rem)}h2{font-size:1.4rem}
+small{font-weight:700;letter-spacing:.1em;color:var(--sea)}section{background:white;border-radius:16px;border:1px solid var(--rule);padding:clamp(14px,3vw,32px);margin-top:24px}select,button{border:1px solid #96a8af;border-radius:7px;font:inherit;color:inherit;background:white;padding:.32em .64em;margin:3px 0}
+button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #3973c3}button.on{color:white;background:var(--sea);border-color:var(--sea)}
+.controls{display:flex;flex-wrap:wrap;gap:8px 14px;margin:16px 0}.hint{color:#536978;font-size:.9em;margin-top:12px}.wire{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+fieldset{margin:0;border:1px solid var(--rule);border-radius:9px;padding:12px;display:grid;gap:6px;min-width:0}legend{font-weight:700;color:#284f64}
+fieldset label{padding:6px;background:#f3f5f6;border-radius:5px}label:has(input:checked){color:#005c53;background:#dcf2ec}input{accent-color:var(--sea);width:18px;height:18px;vertical-align:middle}output{display:block;padding:9px 0;font-weight:700;color:var(--sea)}
+.data{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{border-left:3px solid var(--sea);background:#f5f9f9;padding:10px 16px}.stat b{display:block;font-size:1.6em;line-height:1.3;font-variant-numeric:tabular-nums}.row{display:grid;grid-template-columns:36% 1fr 76px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #dfebed}
+.row b{text-align:right;font-variant-numeric:tabular-nums}.track{position:relative;background:#f0f4f5;height:14px}.track:after{content:"";position:absolute;left:50%;height:18px;top:-2px;width:1px;background:#74939e}.track i{display:block;position:absolute;height:100%;background:var(--sea)}.track i.neg{background:var(--rust)}
+@media(max-width:510px){body{font-size:14px}.wire{gap:6px}fieldset{padding:7px}.stat{padding:9px}.row{grid-template-columns:42% 1fr 56px}}
+</style>
+<main>
+<small>CALE　 /　QWEN4-35B-A3B　 /　786–795</small>
+<h1>어느 신호를 옮기면 답이 달라질까</h1>
+<p>서로 다른 목록 192세트씩을 쓴 두 실험이다. 선택을 바꾸면 실제로 측정한 조건의 결과가 표시된다. 한 실험의 신호가 다른 실험까지 이어지는지는 검증하지 않았다.</p>
+<section>
+<h2>01　한 칸 앞의 신호를 62번에 보낸다</h2>
+<p>목록을 설명하는 단어가 다른 두 문구를 비교했다. 한쪽 문구의 61번 줄바꿈 상태를 다른 쪽에 넣은 뒤, 36층과 38층에서 각 위치가 62번의 키·값에 보내는 신호만 골라 옮겼다.</p>
+<div class="controls">
+<label>문맥 <select id="part"><option>1</option><option>2</option></select></label>
+<label>58번 <select id="bg"><option>유지</option><option>교체</option></select></label>
+<label>방향 <select id="way"><option>정방향</option><option>역방향</option></select></label>
+<label>목표 <select id="goal"><option>전체 개입</option><option>네 입력만</option></select></label></div>
+<div class="wire">
+<fieldset><legend>36층　→　62번</legend><label><input id="b0" type="checkbox" checked>61번 · 한 칸 전</label><label><input id="b1" type="checkbox">62번 · 현재</label></fieldset>
+<fieldset><legend>38층　→　62번</legend><label><input id="b2" type="checkbox" checked>61번 · 한 칸 전</label><label><input id="b3" type="checkbox">62번 · 현재</label></fieldset>
+</div>
+<p class="hint">체크하면 반대쪽 입력을 쓴다. 체크하지 않으면 출발 쪽 입력을 쓴다. 자유 전달은 36층의 변화가 38층의 현재 입력까지 가도록 둔다.</p>
+<div class="controls" id="presets"><button>네 입력 직접 선택</button><button>61번 자유 전달</button><button>방향 회전</button><button>키만</button><button>값만</button></div>
+<output id="status"></output>
+<div class="data" id="results"></div>
+<p class="hint">R은 점수 차이의 제곱오차가 출발점보다 얼마나 줄었는지 나타낸다. 1이면 목표와 일치한다. 추가는 목표에서 단독 1위가 바뀌지 않았던 문항에 생긴 변화다. 정방향은 61번 교체 전에서 교체 후로, 역방향은 그 반대다.</p>
+</section>
+<section>
+<h2>02　저장한 방향으로 같은 효과를 낼 수 있을까</h2>
+<p>다른 실험에서 얻은 64개 문항으로 38층 2·3번 헤드의 평균 변화 방향을 구했다. 새 문항에서는 두 헤드의 실제 변화가 이 방향과 얼마나 겹치는지, 그 성분을 옮긴 뒤 출력까지 얼마나 비슷해지는지 봤다.</p>
+<div class="controls">
+<label>지시문 <select id="phrase"><option>한국어 원문</option><option>한국어 바꾼 문구</option><option>영어</option></select></label>
+<label>목록 <select id="role"><option>A·U 없음</option><option>U 처음</option><option>U 끝</option></select></label>
+<label>점수 <select id="rival"><option>A와 정답 차이</option><option>A와 B·C·D 평균 차이</option></select></label>
+</div>
+<div class="data" id="features"></div>
+<output>실제 2·3번 변화를 옮긴 효과에 대한 점수 복원율 R</output>
+<div id="bars"></div>
+<p class="hint">가운데 선은 0이다. 막대는 −1에서 1까지만 표시한다. 수직 성분은 평행 성분을 제외한 나머지다. 평행 성분은 각 문항에서 실제로 측정한 배율이 필요하다.</p>
+<output>원래 맞혔던 문항에서 A 단독 1위로 바뀐 수</output>
+<div id="errors" class="data"></div>
+<p class="hint">A를 선택하지 않아도 다른 오답이나 동점이 남을 수 있다. 정답 복구 수와 통계 검정은 조건별 표에 따로 기록했다.</p>
+</section>
+</main>
+<script>
+"use strict";
+const [flows,panels]=__MEASURED__;
+const el=id=>document.getElementById(id),sel=id=>el(id).selectedIndex;
+const val=x=>x===null?"—":x.toFixed(3);
+const stat=(name,value)=>'<div class="stat">'+name+'<b>'+value+'</b></div>';
+const chips=Array.from(el("presets").children);
+let preset=0;
+function flow(){
+  const j=8*sel("part")+4*sel("bg")+2*sel("way")+sel("goal");
+  const [name,n,grid]=flows[j];
+  const mask=[0,1,2,3].reduce((v,i)=>v+(el("b"+i).checked?1<<i:0),0);
+  const [near,far,match,extra,tie]=grid[preset===0?mask:15+preset];
+  chips.forEach((b,k)=>{b.classList.toggle("on",k===preset);b.setAttribute("aria-pressed",k===preset?"true":"false")});
+  el("status").textContent=(preset===0?"고정 조합 "+mask:chips[preset].textContent)+"　·　3,072개 입력 중 동점 "+tie+"건";
+  el("results").innerHTML=stat("안쪽 경쟁자 R",val(near))+stat("반대 끝 경쟁자 R",val(far))+stat("같은 1위 변화 / 목표",match+" / "+n)+stat("추가 1위 변화",extra+"건");
+}
+function head(){
+  const [fraction,meanR,scores,loss]=panels[3*sel("phrase")+sel("role")];
+  el("features").innerHTML=stat("평행 성분 에너지", (fraction*100).toFixed(1)+"%")+stat("고정 평균의 활성값 복원율",val(meanR));
+  const labels=["저장 평균","평균의 방향 회전","평행 성분","수직 성분","두 헤드 변화 교환"];
+  el("bars").innerHTML=scores[sel("rival")].map((x,i)=>{
+    const width=50*Math.min(Math.abs(x),1);
+    const left=x<0?50-width:50;
+    return '<div class="row"><span>'+labels[i]+'</span><div class="track"><i class="'+(x<0?'neg':'')+'" style="left:'+left+'%;width:'+width+'%"></i></div><b>'+val(x)+'</b></div>';
+  }).join("");
+  el("errors").innerHTML=["전체 개입","변화분만 제거","출력 전체 차단","저장 평균 빼기","평행 성분 빼기"].map((n,i)=>stat(n,loss[i]+"건")).join("");
+}
+chips.forEach((b,i)=>b.addEventListener("click",()=>{preset=i;flow()}));
+for(const id of ["part","bg","way","goal"])el(id).addEventListener("change",flow);
+for(let j=0;j<4;j++)el("b"+j).addEventListener("change",()=>{preset=0;flow()});
+for(const id of ["phrase","role","rival"])el(id).addEventListener("change",head);
+flow();
+head();
+</script>
+</html>

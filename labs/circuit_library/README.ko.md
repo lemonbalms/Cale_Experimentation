@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[786~790번 필터](experiments/cale/PIVOT_LAGFLOW.md) · [791~795번 고정 방향](experiments/cale/PIVOT_READBASIS.md) · [재현 절차](REPRODUCE.md#filter-input-exchange-and-fixed-read-directions). 한 칸 전 입력을 통해 62번 키·값을 바꾸자 전체 1위 변화 75건 중 정방향 53건과 역방향 59건이 재현됐다. 별도 시험에서 과거 64문항으로 정한 1KiB의 평균 변화가 한국어 지시문 두 종류의 점수에 미친 효과는 재현됐으나, 평균을 빼서 복구한 오답은 각각 5/9건과 1/8건이었다.
+
 [781~785번 헤드 쌍](experiments/cale/PIVOT_READPAIR.md) · [문턱 분석](experiments/cale/PIVOT_READPAIR_BOUNDARY.md) · [재현 절차](REPRODUCE.md#paired-reads-and-matched-margins). 한국어에서 38층 2·3번 헤드의 마지막 출력을 끊자 유발한 A 오답 11건이 모두 사라졌다. 두 잔차 경로에 이 쌍의 변화만 더하면 6건이 재현됐다. 두 헤드의 독립적인 충분성은 확인되지 않았다.
 
 [771~775번 필터 계수](experiments/cale/PIVOT_LAGTAP.md) · [776~780번 마지막 위치](experiments/cale/PIVOT_READSPLIT.md) · [재현 절차](REPRODUCE.md#filter-taps-and-final-reads). 두 층의 한 칸 전 계수 24KiB를 복원해 원래의 1위 변화 94건을 모두 재현했다. 62번만 차단하면 기존 정답도 크게 줄었다. 별도 한국어 시험에서 38층 헤드 0~7의 마지막 위치를 끊자 A 오답이 12건에서 2건으로 줄었다. 점수 변화의 과반을 담당한다는 검정은 통과하지 못했다.

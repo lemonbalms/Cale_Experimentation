@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Filter inputs](experiments/cale/PIVOT_LAGFLOW.md) · [Frozen reads](experiments/cale/PIVOT_READBASIS.md) · [Reproduction](REPRODUCE.md#filter-input-exchange-and-fixed-read-directions). Exchanging the preceding input to the key and value filters at position 62 reproduced 53 of 75 full top-choice changes going forward and 59 going back. In a separate study a 1 KiB mean from 64 earlier prompts transferred the score effect of two heads across two Korean instructions. Subtracting it corrected only 5 of 9 and 1 of 8 induced A errors.
+
 [Paired reads](experiments/cale/PIVOT_READPAIR.md) · [Choice thresholds](experiments/cale/PIVOT_READPAIR_BOUNDARY.md) · [Reproduction](REPRODUCE.md#paired-reads-and-matched-margins). Suppressing layer 38 heads 2 and 3 at the last token reversed all eleven induced A errors on Korean prompts. Adding their reads to two residual paths reproduced only six. The pair did not meet the full score criteria.
 
 [Filter coefficients](experiments/cale/PIVOT_LAGTAP.md) · [Final reads](experiments/cale/PIVOT_READSPLIT.md) · [Reproduction](REPRODUCE.md#filter-taps-and-final-reads). Reinstalling a private 24 KiB lag-one slice restored all 94 top-choice changes. Deleting it at row 62 also damaged baseline accuracy. In a separate Korean task, suppressing layer 38 heads 0–7 at the last position reduced A errors from twelve to two. The effect failed the prespecified majority test.

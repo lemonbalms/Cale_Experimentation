@@ -2,6 +2,44 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Filter input exchange and fixed read directions
+
+[Filter experiment](experiments/cale/PIVOT_LAGFLOW.md) · [Last-read experiment](experiments/cale/PIVOT_READBASIS.md) · [Interactive explorer generator](experiments/cale/pivot_readbasis_compare.py)
+
+Use the checkpoint, tokenizer, packed layers and environment from the [earlier studies](#paired-reads-and-matched-margins). The filter experiment reads the 706 source hashes and the neighbor direct report. The read experiment uses the 745 intervention and validates its 64 extraction prompts against shard 0 and the report from 781. There is no need to deposit old weights or score files in Git. Rebuild prerequisites in order. Work from this directory with absolute paths for `SOURCE`, `PACKED` and a private `OUT` directory.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+for item in 786:lagflow 791:readbasis; do
+  number="${item%:*}"
+  name="${item#*:}"
+  dest="experiments/cale/pivot-$number"
+  scratch="$OUT/interventions-$number"
+  mkdir "$dest" "$scratch"
+  if [ "$number" = 786 ]; then
+    python -m experiments.cale.pivot_lagtap_archive "$SOURCE" "$scratch"
+  fi
+  for job in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=0 python -um "experiments.cale.pivot_${name}_gpu" "$dest" "$PACKED" "$SOURCE" "$scratch" "$job"
+  done
+  python -m "experiments.cale.pivot_${name}_report"
+  python -m "experiments.cale.pivot_${name}_view"
+done
+dest="experiments/cale/pivot-786-precision"
+mkdir "$dest"
+for job in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=0 python -um experiments.cale.pivot_lagflow_precision "$dest" "$PACKED" "$SOURCE" "$OUT/interventions-786" "$job"
+done
+python -m experiments.cale.pivot_lagflow_precision_report
+python -m experiments.cale.pivot_readbasis_compare
+python -m pytest -q tests/test_cale_pivot_lagflow*.py tests/test_cale_pivot_readbasis*.py
+git diff --exit-code -- experiments/cale/PIVOT_LAGFLOW_TABLES.md experiments/cale/PIVOT_READBASIS_TABLES.md
+```
+
+The [follow-up replay](experiments/cale/pivot_lagflow_precision.py) tests BF16 rounding before SiLU with the original filter archive and identical prompts. It keeps the primary results intact. The first [runner](experiments/cale/pivot_lagflow_gpu.py) uses the original filter implementation to recompute every selected K,V row. It also computes a separate four-product estimate of that row and reports numerical error. Read [the verifier](experiments/cale/pivot_lagflow_verify.py) for the complementary-input checks. Each of the three second-study [runs](experiments/cale/pivot_readbasis_gpu.py) writes its own 16 KiB FP32 mean, with head pair 2–3 at byte offset 1024 and length 1024. Its [audit](tests/test_cale_pivot_readbasis_report.py) checks the input anchor, independent scores, decisions and paired sign tests. Install Node.js to exercise the HTML controls. Open the generated `experiments/cale/pivot-readbasis-compare.html` locally. Keep all output JSON, HTML, filter weights and activation means private. The [filter table](experiments/cale/PIVOT_LAGFLOW_TABLES.md) and [read table](experiments/cale/PIVOT_READBASIS_TABLES.md) contain only aggregates.
+
 ## Paired reads and matched margins
 
 [Studies 781–785](experiments/cale/PIVOT_READPAIR.md) use new stems after [776–780](#filter-taps-and-final-reads). Reproduce the same Qwen4 checkpoint, environment, 706 anchor files and 745 intervention first. Run from this directory with absolute paths to the original model, packed model and a private writable folder. Use a fresh output directory. This example runs the shards sequentially.

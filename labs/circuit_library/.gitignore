@@ -250,3 +250,11 @@ kv-lag1.bf16
 /experiments/cale/pivot-readpair.json
 /experiments/cale/pivot-readpair.html
 p2-*.bf16
+/experiments/cale/pivot-786/
+/experiments/cale/pivot-786-precision/
+/experiments/cale/pivot-lagflow-precision.json
+/experiments/cale/pivot-791/
+/experiments/cale/pivot-lagflow.json
+/experiments/cale/pivot-readbasis.json
+/experiments/cale/pivot-readbasis-compare.html
+basis-*.fp32
