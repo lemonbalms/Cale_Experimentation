@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[771~775번 필터 계수](experiments/cale/PIVOT_LAGTAP.md) · [776~780번 마지막 위치](experiments/cale/PIVOT_READSPLIT.md) · [재현 절차](REPRODUCE.md#filter-taps-and-final-reads). 두 층의 한 칸 전 계수 24KiB를 복원해 원래의 1위 변화 94건을 모두 재현했다. 62번만 차단하면 기존 정답도 크게 줄었다. 별도 한국어 시험에서 38층 헤드 0~7의 마지막 위치를 끊자 A 오답이 12건에서 2건으로 줄었다. 점수 변화의 과반을 담당한다는 검정은 통과하지 못했다.
+
 [757~760번 A 오답](experiments/cale/PIVOT_ALPHASHIFT.md) · [761~765번 두 위치의 쓰기](experiments/cale/PIVOT_SCANWRITES.md) · [766~770번 헤드와 가중치](experiments/cale/PIVOT_LETTERGATE.md) · [재현 절차](REPRODUCE.md#a-errors-and-recurrent-writes). 두 위치의 키·값을 옮겨 1위 변화 123건 중 101건을 재현했다. 같은 크기로 회전한 대조는 9건이었다. 별도 시험에서 한국어 A 오답은 두 번째 독립 표본의 3/192세트에서 발생해 영어와의 차이가 사전 기준을 넘지 못했다. 38층을 거친 경로로 점수 변화는 복원했지만 같은 오답을 정확히 복원한 부분 조합은 없었다.
 
 [745~748번 역할 토큰](experiments/cale/PIVOT_RELAYS.md) · [749~752번 누적 상태](experiments/cale/PIVOT_SCANWAYS.md) · [753~756번 독립 재현](experiments/cale/PIVOT_PORTAGE.md) · [재현 절차](REPRODUCE.md#role-tokens-and-scan-history). 34층 60번에서 평균 변화의 작용을 재현했다. 저장한 방향은 이전 점수 기록을 정확히 복원했지만 한국어 576개 중 15개에서 새 오답을 만들었다. 별도 줄바꿈 실험에서는 세 층의 누적 상태만 전달했을 때 R이 0.819~0.950이었다.

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<title>변화가 전달되는 곳 · Cale</title>
+<style>
+:root{color-scheme:light;--ink:#122f34;--accent:#006554;--text:#35535a;--paper:#f6f7f2;--line:#c9d8d4;--orange:#93400b}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.55 system-ui, sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+main{width:min(100% - 32px,1016px);margin:32px auto 56px}header{border-top:3px solid var(--ink);margin-bottom:20px}
+header p,.eyebrow,label,footer{font-size:.83rem;color:var(--text);font-weight:600}
+header p{letter-spacing:.08em}h1,h2{letter-spacing:-.045em;line-height:1.25;margin:.4em 0}
+h1{font-size:clamp(1.72rem,5vw,2.7rem)}h2{font-size:1.32rem}
+nav,.filters,.route,.facts{display:flex;gap:8px;flex-wrap:wrap}
+button,select{border-radius:8px;font:inherit;color:inherit;min-height:44px;cursor:pointer;padding:9px 15px;border:1px solid var(--line);background:white}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,select:focus-visible{outline:3px solid #1a90c9;outline-offset:2px}
+nav button{flex:auto;font-weight:650;font-size:.96rem}
+article{background:white;border:1px solid var(--line);border-radius:14px;margin:14px 0;padding:clamp(13px,3vw,26px)}
+.filters{gap:12px;margin:15px 0 18px}
+label{flex:1;min-width:min(212px,100%)}
+select{margin-top:6px;display:block;width:100%;min-width:0;font-size:1rem}
+.route{align-items:stretch;gap:6px;margin:16px 0}
+.route span{padding:12px;border:1px solid var(--line);border-radius:8px;background:#f5f8f8;flex:1;min-width:0;font-size:.92rem}
+.route b{display:block;font-size:.76rem;margin-bottom:7px;color:var(--text)}
+.route .hot{background:#e2f4eb;color:var(--accent);border-color:#6ca899}
+.route i{align-self:center;font-style:normal}
+#help,#guide,footer{color:var(--text);margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.score{border-block-start:1px solid var(--line);padding-top:12px}
+.score strong{font-size:1.6rem;display:block;margin:5px 0}
+.track{height:10px;border-radius:5px;position:relative;background:#edf0ed;display:flex;overflow:hidden}
+.track span{background:var(--accent);position:absolute;top:0;bottom:0}
+.track span.neg{background:var(--orange)}.track:after{content:"";position:absolute;left:50%;height:100%;border-left:1px solid var(--ink)}
+.facts{margin-top:23px}
+.fact{flex:1;background:var(--paper);padding:14px;border-radius:10px;min-width:120px;font-size:.85rem}
+.fact strong{display:block;font-size:1.38rem;margin-top:5px}
+#interpret{margin:18px 0 0;border-left:3px solid var(--accent);padding-left:14px}
+small{display:block;margin-top:10px;color:var(--text)}a{color:var(--accent);font-weight:650}
+@media(max-width:555px){main{margin-top:14px} .grid{gap:8px} .score strong{font-size:1.35rem} .route{flex-direction:column}.route i{line-height:.75;transform:rotate(90deg)} .route span{padding:7px 12px}.route b{display:inline;margin-right:12px}.fact{min-width:105px} }
+</style>
+<main>
+<header><p>CALE   /   QWEN4-35B-A3B   /   771–780</p>
+<h1>점수가 바뀌면 답도 바뀔까?</h1>
+<div>한 번에 한 조건을 골라 전달 경로와 실제 1위 변화를 비교합니다.</div></header>
+<nav><button type="button">61 → 62 합성곱</button><button type="button">38층 출력 차단</button><button type="button">헤드 신호 전달</button></nav>
+<article>
+<div class="route" id="route"></div>
+<div class="filters"><label>문항 조건<select id="group"></select></label><label>개입<select id="arm"></select></label></div>
+<h2 id="summary"></h2><p id="help"></p>
+<div class="grid" id="scores"></div>
+<small id="scale"></small>
+<div class="facts" id="facts"></div>
+<div id="interpret" aria-live="polite"></div>
+</article>
+<section id="guide"></section>
+<footer>두 실험은 각각 다른 192세트에서 측정했습니다. 모든 층과 위치는 0부터 셉니다. 원본 체크포인트는 그대로 유지했습니다. <a id="link">조건별 집계 열기</a></footer>
+</main>
+<script>
+const data=__RESULTS__, $=id=>document.getElementById(id);
+let tab=0;
+const group=$('group'),arm=$('arm'),buttons=[...document.querySelectorAll('nav button')];
+const cutLabels={key:'키만 차단',value:'값만 차단',turn:'계수를 90도 회전',L36:'36층만 차단',L38:'38층만 차단',rest:'62번만 복원',reload:'파일에서 전체 복원'};
+function names(k){
+ if(k in cutLabels)return cutLabels[k];
+ if(k.startsWith('all')||k.startsWith('row'))return (k[0]==='a'?'모든 위치':'62번')+' · '+['현재','한 칸 전','두 칸 전','세 칸 전'][+k.at(-1)];
+ if(k[0]==='m')return {'m14':'14 · 49의 여집합','m48':'48 · 두 잔차 경로','m49':'49 · 48과 헤드 0~7','m63':'63 · 전체 개입'}[k];
+ if(k.startsWith("add"))return "48과 헤드 "+k.slice(3);
+ const j=+k.at(-1);
+ return ({drop:'전 위치',last:'마지막',prefix:'앞부분'})[k.slice(0,-1)]+" · 헤드 "+(j*8)+"~"+(j*8+7);
+}
+function label(x){return x.replace("absent","A·U 없음").replace("first"," 첫 자리").replace("last"," 끝 자리").replace("KO","한국어").replace("EN","영어")}
+function get(){return data[tab?1:0][group.selectedIndex]}
+function choices(){return get()[2].filter((a,i)=>!tab||(tab===1?i<12:i>=12))}
+function replace(e,o){e.replaceChildren(...o.map(([v,n])=>new Option(n,v)))}
+function route(){
+ const paths=tab?[["34층 입구","60번에 변화 더함"],["38층","출력 투영 "+(tab===1?"차단":"입력 교체")],["39층 이후","A와 정답 비교"]]:[["34층 입구","61번 줄바꿈 교체"],["36·38층","키·값 필터 조작"],["마지막 위치","1위 변화 확인"]];
+ $('route').innerHTML=paths.map(([a,b],i)=>'<span class="'+(i===1?'hot':'')+'"><b>'+a+'</b>'+b+'</span>').join('<i>→</i>')
+}
+function show(){
+ const row=choices()[arm.selectedIndex], [k,a,b,c,d,e,f,h,t,p]=row;
+ const field=tab===0?['D · 안쪽','D · 반대 끝','T · 안쪽','T · 반대 끝']:[(tab===1?'D':'R')+' · A와 기준 글자',(tab===1?'D':'R')+' · A와 정답'];
+ const val=tab?[a,b]:[a,b,c,d];
+ const max=Math.max(1,...val.map(v=>Math.abs(v)));
+ $('summary').textContent=names(k);
+ $('scores').innerHTML=field.map((n,i)=>{
+ const v=val[i], w=50*Math.abs(v)/max;
+ return '<div class="score">'+n+'<strong>'+(v===null?'해당 없음':v.toFixed(3))+'</strong><div class="track"><span class="'+(v<0?'neg':'')+'" style="left:'+(v<0?50-w:50)+'%;width:'+w+'%"></span></div></div>'
+ }).join('');
+ $('scale').textContent='막대 가운데가 0입니다. 현재 눈금은 −'+max.toFixed(2)+'부터 +'+max.toFixed(2)+'까지입니다.';
+ const results=tab===0?[['기준 1위 변화',get()[1]],['같은 변화 재현',e],['추가 변화',f],['기존 정답 손실',h]]:tab===1?[['전체 개입 A 오답',get()[1]],['차단 후 A 오답',c],['기존 정답 손실',d],['원본 보존',e?'통과':'미달']]:[['전체 개입 A 오답',get()[1]],['같은 오답 재현',c],['추가 A 오답',d],['A 오답 합계',e]];
+ $('facts').innerHTML=results.map(([n,v])=>'<div class="fact">'+n+'<strong>'+v+'</strong></div>').join('');
+ $('help').textContent=tab===0?'D는 필터를 바꾼 뒤 사라진 점수 변화의 비율입니다. T는 원래 점수 변화에 얼마나 가까운지 보여 줍니다. 두 값 모두 제곱오차로 계산합니다.':tab===1?'D가 1에 가까울수록 차단으로 원래의 점수 변화가 많이 줄었습니다. 음수는 변화가 더 커졌다는 뜻입니다.':'R이 1에 가까울수록 전체 개입의 점수 변화를 잘 복원했습니다. A가 정답인 행은 두 번째 지표를 생략했습니다.';
+ $('interpret').textContent=tab===0?'이 조건의 원본 성적 보존 기준은 '+(p?'통과했습니다.':'통과하지 못했습니다.')+' 점수 변화와 1위 변화는 서로 다른 기준입니다.':tab===1?'선택한 문항 조건의 필요성 판정은 '+(f?'통과했습니다.':'통과하지 못했습니다.')+' 다른 조건과의 공통 판정은 집계표를 확인하세요.':k==='m63'?'전체 개입을 비교 기준으로 삼았습니다.':(f?'점수 우세 기준을 통과했습니다. ':'점수 우세 기준에 미달했습니다. ')+(get()[1]===0?'재현할 A 오답이 없습니다.':c===get()[1]&&!d?'이 행의 A 오답도 정확히 일치합니다.':'이 행의 A 오답은 정확히 일치하지 않습니다.');
+ $('guide').textContent=tab===0?'각 조건은 3,072회 실행입니다. N은 58번을 유지하고 F는 58번을 먼저 교체했습니다. 안쪽과 반대 끝은 정답 점수와 비교할 글자의 위치입니다. 별도 표시가 없으면 두 층의 62번에서 한 칸 전 계수를 조작합니다.':'각 조건은 192문항입니다. A 오답은 원래 정답이던 문항에서 A가 단독 1위가 된 경우입니다. 기준 글자는 B·C·D이며 점수의 평균을 사용했습니다. 48은 38층 입구의 마지막 위치와 39층의 앞부분을 함께 바꾼 조합입니다.';
+ $('link').href='PIVOT_'+(tab?'READSPLIT':'LAGTAP')+'_TABLES.md';
+}
+function options(key){replace(arm,choices().map(([k])=>[k,names(k)]));arm.value=key;show()}
+function activate(j){tab=j;buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===j)));replace(group,data[tab?1:0].map(([x])=>[x,label(x)]));route();options(['row1','last0','m49'][j])}
+buttons.forEach((b,j)=>b.onclick=()=>activate(j));arm.onchange=show;group.onchange=()=>options(arm.value);activate(0);
+</script></html>

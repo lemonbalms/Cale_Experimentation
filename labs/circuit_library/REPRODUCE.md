@@ -2,6 +2,42 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Filter taps and final reads
+
+[Studies 771–775](experiments/cale/PIVOT_LAGTAP.md) and [776–780](experiments/cale/PIVOT_READSPLIT.md) use two new panels after [757–770](#a-errors-and-recurrent-writes). Keep the 706 anchor files, 745 direction and 766 score shards from the preceding runs. The code verifies the frozen 766 row means against those shards. Use the same checkpoint, BF16 environment, tokenizer and prerequisites. The shards can run sequentially on one available GPU. Run from this directory with a fresh private output folder as in the preceding instructions.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+for item in 771:lagtap 776:readsplit; do
+  study="${item%:*}"
+  name="${item#*:}"
+  dest="experiments/cale/pivot-$study"
+  scratch="$OUT/interventions-$study"
+  mkdir "$dest" "$scratch"
+  if [ "$study" = 771 ]; then
+    python -m experiments.cale.pivot_lagtap_archive "$SOURCE" "$scratch"
+  fi
+  for job in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=0 python -um "experiments.cale.pivot_${name}_gpu" "$dest" "$PACKED" "$SOURCE" "$scratch" "$job"
+  done
+  python -m "experiments.cale.pivot_${name}_report"
+done
+python -m experiments.cale.pivot_readsplit_view
+python -m experiments.cale.pivot_readsplit_interaction
+git diff --exit-code -- experiments/cale/PIVOT_LAGTAP_TABLES.md experiments/cale/PIVOT_READSPLIT_TABLES.md experiments/cale/PIVOT_READSPLIT_INTERACTIONS.md
+python -m pytest -q tests/test_cale_pivot_lagtap*.py tests/test_cale_pivot_readsplit*.py
+```
+
+The [archiver](experiments/cale/pivot_lagtap_archive.py) writes 24 KiB of private BF16 parameters, ordered by layers 36 and 38, key then value. It serializes input channels 2048–8191 at filter index 2, with little-endian bytes. Verify the SHA-256 value in the [design](experiments/cale/pivot_lagtap.py). Do not publish the slice or the generated JSON and HTML.
+
+Compute host memory for all four residual streams. One 64 × 64 batch with 4 × 2048 BF16 coordinates per token takes 64 MiB per full state. A first implementation duplicated these across arms. Two jobs were stopped under memory pressure. Their replacements cache shared prefixes only after checking exact reconstruction. The uninterrupted job used the original layout. Neither change affects the intervention, item selection or scoring. The published runner uses the lossless layout for all jobs. Start with one job and check host memory during layers 36–39 before increasing concurrency.
+
+The [first audit](tests/test_cale_pivot_lagtap_report.py) rebuilds scores from explicit set indices, tests 344 contrasts and recounts decisions at both ends. The [second](tests/test_cale_pivot_readsplit_report.py) checks 24,516 score contrasts plus a set-level language comparison. The [local comparison](experiments/cale/pivot-readsplit.html.in) requires both reports. Open the generated HTML after the view command. Its embedded data are the two aggregate tables.
+
+The [four-way comparison](experiments/cale/PIVOT_READSPLIT_INTERACTIONS.md) is exploratory. It was defined after the first shard's isolated filter check. It verifies each raw file hash, separates projection along the original effect from orthogonal change, and checks all 56 decompositions against the main reports. It does not change any prespecified verdict.
+
 ## A errors and recurrent writes
 
 [Studies 757–760](experiments/cale/PIVOT_ALPHASHIFT.md), [761–765](experiments/cale/PIVOT_SCANWRITES.md) and [766–770](experiments/cale/PIVOT_LETTERGATE.md) use three disjoint panels. Start from [745–756](#role-tokens-and-scan-history), including their prerequisites and the exported 745 mean. The same checkpoint, environment, tokenizer and BF16 operations are required. Positions and layers start at zero. Each job owns one third of each ordered 96-set block. Run from this directory on a free GPU. Use a new destination per run.
