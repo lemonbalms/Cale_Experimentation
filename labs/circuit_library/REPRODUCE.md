@@ -2,6 +2,44 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Layer 35 head groups and projection weights
+
+[Studies 638–642](experiments/cale/PIVOT_TRIBUTARY.md) start from [632–637](#value-gain-and-head-transport). Keep that summary and all six prior JSON files. The same three logical workers use fresh private directories for 52 batches each, including the 4 held out for selection. Allow space for the saved BF16 inputs and private projection blocks. Use the same model, tokenizer, worker order and Bash environment. The [synthetic test](tests/test_cale_pivot_tributary_synthetic.py) checks the paired analysis without weights.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_tributary*.py
+dest=experiments/cale
+data=$dest/pivot-638
+mkdir "$data"
+OO="$OUT/tributary-private"
+mkdir "$OO"
+run_tributary_stage() {
+  local stage=$1 pids="" j pid rc=0
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_tributary_$stage" "$data" "$PACKED" "$SOURCE" "$OO" "$j" &
+    pids="$pids $!"
+  done
+  for pid in $pids; do wait "$pid" || rc=1; done
+  return "$rc"
+}
+run_tributary_stage prefix
+CUDA_VISIBLE_DEVICES="" python -m experiments.cale.pivot_tributary_rank
+run_tributary_stage gpu
+python -m experiments.cale.pivot_tributary_report
+python -m experiments.cale.pivot_tributary_view
+python -m pytest -q tests/test_cale_pivot_tributary*.py
+node tests/test_cale_pivot_tributary_view.cjs
+```
+
+Follow the [design](experiments/cale/pivot_tributary.py) and [prefix checks](experiments/cale/pivot_tributary_prefix.py). Rank 16 post-gate head contributions by their worst signed alignment across four discovery panels on the last 96 stems. Seal the [selection](experiments/cale/pivot_tributary_rank.py) once before evaluating the other 192 stems. Compare the first head to the second and the first four to ranks 5–8. The [interventions](experiments/cale/pivot_tributary_bridge.py) swap selected inputs, restore them in the full swap and mask corresponding weight columns at the last position. Require exact rollback from the saved columns and verify both rotation controls.
+
+Keep the [two readouts](experiments/cale/pivot_tributary_gpu.py) separate. Both recompute layers 36–39. Only the primary readout recomputes the layer 35 MLP. The [audit](experiments/cale/pivot_tributary_audit.py) validates identities and output ranks. The [report](experiments/cale/pivot_tributary_report.py) checks both signs for each predeclared contrast. Retain every original failure, every competitor and both blocks. The [viewer](experiments/cale/pivot_tributary_view.py) displays scope, strict wins, losses and signed gap changes. Keep raw scores, private column packs and generated reports local.
+
+The runtime maps layer 35 from `full_attention` in the source configuration to `indexed_attention`. Verify the runtime name and the BF16 matrix before the first layer. The descriptive recovery counts track the same strict losses, recoveries and new losses. They have no role in the registered decision.
+
 ## Value gain and head transport
 
 [Studies 632–637](experiments/cale/PIVOT_CROSSFLOW.md) cross two sentence frames and two verbs on 192 new stems. Run [628–631](#isolating-a-layer-36-mediator) first. Keep the prior measurements, summary and calibrated axes. The three workers have 48 batches each. Allow room for the new private copies of BF16 activations, projected values, gains and additive operands. Use Bash in the existing model environment. The CPU [known-effect fixture](tests/test_cale_pivot_crossflow_synthetic.py) exercises the entire design with artificial scores.

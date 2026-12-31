@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 638–642](experiments/cale/PIVOT_TRIBUTARY.md) · [Reproduce](REPRODUCE.md#layer-35-head-groups-and-projection-weights). Selecting layer 35 head 7 on separate lists and exchanging its input to the output projection reduced the target gap by 1.949 logits on average. Transfer and reversal cleared the matched competitor in all 16 primary conditions. Weight dependence passed in none.
+
 [Studies 632–637](experiments/cale/PIVOT_CROSSFLOW.md) · [Reproduce](REPRODUCE.md#value-gain-and-head-transport). With B at one end, exchanging only the layer 35 output vector changed the mean target gap by −1.690 logits. Exchanging only its four gains changed it by −0.019. Vector dominance passed 28 of 32 cells. Only 2 of 32 cleared all six rotation controls.
 
 [Studies 628–631](experiments/cale/PIVOT_CHICORY.md) · [Reproduce](REPRODUCE.md#isolating-a-layer-36-mediator). With B at one end, swapping layer 35 attention reduced the mean target gap by 1.771 logits after recomputing layers 36–39. Restoring only head 22 at layer 36 left a 1.754-logit reduction. Mediation passed in 0 of 16 conditions under each readout.

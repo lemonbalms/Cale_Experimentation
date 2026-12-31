@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[638~642번 실험](experiments/cale/PIVOT_TRIBUTARY.md) · [재현 절차](REPRODUCE.md#layer-35-head-groups-and-projection-weights). 별도 목록에서 선정한 35층 7번 헤드의 신호를 교환하자 기존 문구에서 정답과 경쟁 글자의 점수 차가 평균 1.949로짓 줄었다. 이식과 되돌림은 16/16조건에서 경쟁군을 넘었다. 해당 가중치가 필수라는 기준은 0/16이었다.
+
 [632~637번 실험](experiments/cale/PIVOT_CROSSFLOW.md) · [재현 절차](REPRODUCE.md#value-gain-and-head-transport). 35층의 출력 벡터와 네 배율을 분리했다. B가 한쪽에만 있을 때 벡터만 교환하면 평균 −1.690로짓, 배율만 교환하면 −0.019로짓이었다. 벡터 우세는 28/32조건, 여섯 대조 전수 초과는 2/32조건이었다.
 
 [628~631번 실험](experiments/cale/PIVOT_CHICORY.md) · [재현 절차](REPRODUCE.md#isolating-a-layer-36-mediator). 35층 어텐션 교환 뒤 36~39층을 다시 계산하자 한쪽 끝에만 B가 있는 조건에서 평균 점수 차가 1.771로짓 줄었다. 36층 22번 헤드만 복원해도 1.754로짓 감소가 남았다. 이 헤드를 경유한다는 가설은 두 계산 모두 0/16조건으로 보류했다.

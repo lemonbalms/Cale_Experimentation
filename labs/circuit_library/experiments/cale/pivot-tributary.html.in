@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>질문 신호를 운반하는 헤드 · Cale 638–642</title>
+<style>
+:root{--ink:#122e38;--muted:#52646b;--line:#d4dddb;--paper:#f6f5ef;--a:#00615f;--b:#963d1e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{width:min(100% - 36px,1000px);margin:38px auto 54px}
+h1{font-size:clamp(27px,3.5vw,40px);margin:.3em 0;line-height:1.32;letter-spacing:-.04em}
+h2{font-size:21px;line-height:1.35;margin:2px 0 14px}
+h3{font-size:16px;margin:24px 0 6px}
+p{margin:12px 0;color:var(--muted)}
+.over{color:var(--a);font:600 13px monospace;letter-spacing:.1em}
+nav,.panes,.filters{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+nav{grid-template-columns:1fr 1fr;margin:20px 0}
+select{display:block;width:100%;min-width:0;color:inherit;font:inherit;font-size:15px;background:white;border:1px solid #a4b2b5;border-radius:7px;padding:9px 4px;margin-top:5px}
+label{min-width:0;font-size:14px;font-weight:600}
+section{border:1px solid var(--line);background:white;padding:22px 24px;border-radius:14px;min-width:0;margin-bottom:16px}
+header{padding:16px 21px;margin-bottom:16px;background:#173943;color:white;border-radius:12px}
+header b{display:block;font-size:20px;margin-bottom:6px}
+header div{font-size:15px;color:#d1eeeb}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
+td,th{text-align:right;padding:8px 3px;border-bottom:1px solid #e2e8e6}
+th{font-size:13px}
+td:first-child,th:first-child{text-align:left}
+th[scope="row"]{font-weight:500}
+small,.fine{font-size:14px;line-height:1.55;color:var(--muted)}
+.neg{color:var(--a)}
+.pos{color:var(--b)}
+#heads{display:grid;grid-template-columns:1fr 1fr;gap:7px 18px;margin:18px 0;grid-auto-flow:column;grid-template-rows:repeat(8,auto)}
+.head{display:grid;grid-template-columns:33px 1fr 49px;gap:5px;align-items:center;font:13px ui-monospace,monospace;color:#4c5e66}
+.head b{text-align:right;font-weight:500}
+.rail{height:9px;position:relative;background:#edf2f2;border-radius:3px}
+.rail i{position:absolute;top:0;height:9px;border-radius:2px;background:#a8b9ba}
+.pick i{background:#047775}.peer i{background:#b86632}
+.pick{color:#00615f}.peer{color:#90421b}
+#impact b{display:block;font-size:18px}
+#overview{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 0 5px}
+#overview span{background:#eff4f4;border-radius:6px;padding:11px;font-size:14px}
+#overview strong{display:block;font-size:21px}
+#overview .pass{background:#d5f1e8;color:#005450}
+#hint{margin-bottom:0}
+#outcome{font-size:14px}
+#results{margin-top:18px}
+#compare{margin-top:12px}
+@media(max-width:850px){.panes{grid-template-columns:1fr;gap:0}section{padding:18px}}
+@media(max-width:570px){main{width:calc(100% - 24px);margin:20px auto}section{padding:15px 13px}nav{gap:10px}td,th{font-size:13px;padding:8px 2px}.head{grid-template-columns:25px 1fr 43px;font-size:12px}#heads{gap:9px 14px}#overview{grid-template-columns:1fr 1fr}select{font-size:14px}header{padding:15px}header b{font-size:18px}h2{font-size:19px}}
+</style></head><body>
+<main>
+<div class="over">CALE / QWEN4 · 638–642</div>
+<h1>어떤 헤드가 질문의 차이를 전달할까?</h1>
+<p>목록은 그대로 두고 첫 항목과 마지막 항목을 묻는 두 질문을 짝지었다. 답을 내기 직전 35층에서 일부 헤드의 신호만 상대 질문과 바꾼다. 정답이 경쟁 답보다 얼마나 앞서는지, 그 차이가 얼마나 줄어드는지 확인한다.</p>
+<nav aria-label="시험 범위">
+<label>목록 구성<select id="context"><option value="0">B 한 개 · BX / XB</option><option value="1">양끝 같음 · BB / XX</option><option value="2">B 없음 · XY / YX</option></select></label>
+<label>표현 범위<select id="scope"><option value="original">기존 두 표현</option><option value="mixed">교차한 두 표현</option><option value="all">네 표현 전체</option></select></label>
+<label>선택한 헤드 수<select id="size"><option value="1">상위 1개</option><option value="4">상위 4개</option></select></label>
+<label>35층 후속 연산<select id="read"><option value="live">MLP 재계산</option><option value="fixed">MLP 출력 고정</option></select></label>
+</nav>
+<header aria-live="polite"><b id="primary"></b><div id="explain"></div></header>
+<section>
+<h2>독립 문항에서 통과한 조건 수</h2>
+<div id="overview"></div>
+<p class="fine" id="hint">이식과 되돌림이 모두 회전 대조 및 동수의 경쟁 헤드보다 강해야 전달로 센다. 가중치 의존은 여기에 차단 효과까지 요구한다. 절반 초과는 이식과 되돌림 각각이 전체 교환 효과 절반을 넘고 전체 교환의 평균 변화가 음수인 경우다. 추가 대조는 세 개입 모두가 스트림 사이 회전까지 넘은 경우다.</p>
+</section>
+<div class="panes">
+<section>
+<h2>1 · 16개 헤드 중 후보 고르기</h2>
+<p class="fine">선정 전용 목록 96개에서 출력 변화와 같은 방향을 가리키는 정도를 구했다. 네 조건 중 최솟값 순이다. 음수면 반대 방향이다.</p>
+<div id="heads"></div>
+<div id="impact"></div>
+<p class="fine">헤드 번호는 0부터 시작한다. 방향 기여도는 기하학적 정렬을 뜻한다. 이 값만으로 정답에 미친 영향은 알 수 없다.</p>
+</section>
+<section>
+<h2>2 · 신호와 가중치에 개입하기</h2>
+<p class="fine">별도 목록 192개에서 측정한 정답과 경쟁 답 사이의 점수 차이 변화다. 경쟁 답은 반대쪽 끝 글자다. 양끝이 같은 BB와 XX에서는 각각 X와 B를 쓴다. 음수일수록 정답의 우위가 약해진다.</p>
+<table><thead><tr><th>실험</th><th>평균</th><th>95% 구간</th><th>경쟁군</th></tr></thead><tbody id="effects"></tbody></table>
+<p class="fine">이식은 선택한 헤드만 교환한다. 되돌림은 전체 교환에서 해당 헤드만 원상 복귀시킨 효과를 반대 부호로 표시한다. 차단은 해당 출력 가중치 열을 0으로 만든다.</p>
+<p id="sensitivity" class="fine"></p>
+<small>블록별로 같은 목록에 대한 측정을 묶어 10,000번 다시 뽑은 구간이다. 각 조건의 통과 여부는 별도의 부호 검정으로 정했다.</small>
+</section>
+</div>
+<section>
+<h2>3 · 잃어버린 정답을 되찾았을까?</h2>
+<p id="recover"></p>
+<p class="fine">전체 교환으로 단독 정답을 잃은 문항을 하나씩 추적한 참고 수치다. 두 상태에서 모두 정답이었던 문항을 되돌림 후에 잃으면 새 손실로 센다. 이 집계는 위의 판정에 쓰지 않았다.</p>
+</section>
+<section>
+<h2>4 · 원래 질문과 실패 사례 확인하기</h2>
+<label>조건 선택<select id="cell"></select></label>
+<p id="outcome"></p>
+<table id="results"><thead><tr><th>실험</th><th>변화</th><th>단독 정답</th><th>잃음</th><th>얻음</th><th>동점</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="fine">정답 수는 각 상태 그대로 센다. 잃거나 얻은 정답 수는 원본과 비교한다. 되돌림의 변화량은 위와 같이 전체 교환에서 되돌린 값을 뺀다.</p>
+<table id="compare"><thead><tr><th>실험</th><th>경쟁군</th><th>내부 회전</th><th>갈래 간 회전</th><th>판정¹</th></tr></thead><tbody id="controls"></tbody></table>
+<p class="fine">¹ 이식·되돌림·차단 각각의 경쟁군과 내부 회전 대조 통과 여부다. 두 회전 열은 각 문항에서 양방향 중 큰 절댓값을 택해 평균한 값이다. 경쟁군은 부호가 있는 평균을 표시한다. 판정에는 문항별 절댓값을 쓴다.</p>
+</section>
+<small>Qwen4-35B-A3B · BF16 · 마지막 입력 위치의 35층 어텐션 출력 투영 · 네 게인 고정 · 36–39층 재계산 · 단일 토큰 평가</small>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id);
+const val=id=>el(id).value;
+const fmt=x=>x.toFixed(3);
+const acts={put:"이식",omit:"되돌림",block:"차단"};
+const keys=Object.keys(acts);
+const label=r=>"블록 "+r.block+" · "+r.word+" · "+r.code+" · "+(r.cue==="first"?"처음":"마지막");
+const panel=()=>data.panels[+val("context")][val("scope")];
+function detail(){
+ const row=data.cells[panel().indices[+val("cell")]], read=val("read"), k=val("size"), r=row[read], o=row.outcomes;
+ el("outcome").textContent=(row.eligible?"양쪽 질문의 원본 기준 통과":"두 질문 중 적어도 하나가 원본 기준 미달")+" · 현재 질문의 구간별 정답 "+row.quarters.join(", ")+" / 각 24개. 단독 정답 "+o.right+"개, 동점 "+o.tied+"개, 경쟁 답 "+o.rival+"개, 다른 목록 문자 "+o.other+"개, 목록 밖 "+o.outside+"개.";
+ const cells=(s,nums)=>"<tr><th scope=\"row\">"+s+"</th>"+nums.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+ const outcome=(title,id,d)=>cells(title,[d,...r.events[id]]);
+ el("rows").innerHTML=outcome("원본","native","—")+outcome("전체 교환","whole",fmt(r.whole))+keys.map(a=>outcome(acts[a],k+a,fmt(r.effects[k+a].mean))).join("");
+ el("controls").innerHTML=keys.map(a=>{const t=r.effects[k+a];return cells(acts[a],[fmt(t.peerMean),fmt(t.maxWithin),fmt(t.maxBetween),t.peer?"통과":"미달"])}).join("");
+}
+function draw(reset){
+ const p=panel(), k=+val("size"), read=val("read"), v=p[read][k], n=p.n;
+ const primary=val("context")==="0"&&val("scope")==="original"&&read==="live";
+ const ids=(start,end)=>data.heads.slice(start,end).map(h=>"H"+h.head).join(" · ");
+ el("primary").textContent=(primary?"주 검증":"보조 분석")+" / "+ids(0,k)+" · "+(v.weight===n?"모든 조건에서 가중치 의존 기준 통과":"가중치 의존 기준 "+v.weight+" / "+n);
+ el("explain").textContent="경쟁군 "+ids(k,2*k)+" · 원본 기준 "+p.eligible+" / "+n+" 통과. 한 조건이라도 실패하면 전체 범위의 결론은 보류한다.";
+ el("overview").innerHTML=Object.entries({transfer:"전달",weight:"가중치 의존",majority:"절반 초과",active:"추가 대조"}).map(([a,name])=>'<span class="'+(v[a]===n?"pass":"")+'">'+name+"<strong>"+v[a]+" / "+n+"</strong></span>").join("");
+ const floors=data.heads.map(x=>x.floor), lo=Math.min(0,...floors), hi=Math.max(0,...floors), s=100/(hi-lo||1);
+ el("heads").innerHTML=data.heads.map(({head,floor},i)=>'<div class="head '+(i<k?"pick":i<2*k?"peer":"")+'">H'+head+'<span class="rail"><i style="left:'+((Math.min(0,floor)-lo)*s)+'%;width:'+Math.abs(s*floor)+'%"></i></span><b>'+fmt(floor)+'</b></div>').join("");
+ el("impact").innerHTML='<b class="pick">선택 '+ids(0,k)+'</b><span class="peer">경쟁 '+ids(k,2*k)+'</span><br>독립 문항에서 선택군 평균 기여도 '+fmt(p.shares[k]);
+ const ci=a=>p.ci[read+"."+a];
+ el("effects").innerHTML=["whole",...keys].map(a=>{
+   const key=a==="whole"?a:k+a,[l,x,h]=ci(key);
+   return '<tr><th scope="row">'+(acts[a]||"전체 교환")+'</th><td class="'+(x>0?"pos":"neg")+'">'+fmt(x)+'</td><td>'+fmt(l)+' ~ '+fmt(h)+'</td><td>'+(a==="whole"?"—":fmt(ci(key+"Peer")[1]))+'</td></tr>'
+ }).join("");
+ el("sensitivity").textContent="35층 후속 연산을 다시 계산한 값에서 고정한 값을 빼면 "+keys.map(a=>acts[a]+" "+fmt(p.ci["mlp."+k+a][1])).join(", ")+"이다.";
+ const paired=p.recovery[read], u=paired[k], alt=paired[k+"Peer"];
+ el("recover").textContent=(u.lost?"전체 교환으로 잃은 "+u.lost+"건 중 선택군을 되돌리면 "+u.recovered+"건, 경쟁군을 되돌리면 "+alt.recovered+"건이 회복됐다. 이 중 선택군만 이식해도 잃고 선택군을 되돌리면 회복하는 문항은 "+u.both+"건이었다. ":"전체 교환으로 잃은 정답이 없어 회복은 평가할 수 없다. ")+"새 손실은 선택군 "+u.newLoss+"건, 경쟁군 "+alt.newLoss+"건이었다.";
+ if(reset){
+  el("cell").innerHTML=p.indices.map((i,j)=>'<option value="'+j+'">'+label(data.cells[i])+"</option>").join("");
+  el("cell").value="0";
+ }
+ detail();
+}
+for(const [k,v] of Object.entries({context:"0",scope:"original",size:"1",read:"live"})){
+ el(k).value=v;
+ el(k).addEventListener("change",()=>draw(k==="context"||k==="scope"));
+}
+el("cell").addEventListener("change",detail);
+draw(true);
+</script>
+</body></html>
