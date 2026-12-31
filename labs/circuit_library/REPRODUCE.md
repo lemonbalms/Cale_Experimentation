@@ -2,6 +2,42 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Paired decisions and inward competitors
+
+[Studies 706–709](experiments/cale/PIVOT_NEIGHBOR.md) start from 192 new six-letter sets. Fix the same checkpoint and tokenizer as in [paired head interventions](#paired-head-interventions). Use the original experts, a packed skeleton, private workspace `OUT` and the sealed 638 ranking. Keep the earlier prefix manifests, scores and selection files used to verify it. Allow at least 12 GiB of free disk for both sets of private input states. The commands below run one shard at a time in Bash. Each shard needs a single free device with at least 13.25 GiB available at load. To run the three shards concurrently, assign each its own GPU and wait for all three before starting the next stage. Keep job numbers 0, 1 and 2.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_neighbor*.py
+for n in 706 707; do
+  data="experiments/cale/pivot-$n"
+  save="$OUT/neighbor-$n"
+  mkdir "$data" "$save"
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=0 python -um experiments.cale.pivot_neighbor_prefix "$data" "$PACKED" "$SOURCE" "$save" "$j"
+  done
+done
+python -m experiments.cale.pivot_neighbor_report 0 1
+python -m pytest -q tests/test_cale_pivot_neighbor_audit.py
+for n in 706 707; do
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=0 python -um experiments.cale.pivot_neighbor_gpu "experiments/cale/pivot-$n" "$PACKED" "$SOURCE" "$OUT/neighbor-$n" "$j"
+  done
+done
+python -m experiments.cale.pivot_neighbor_report
+python -m experiments.cale.pivot_neighbor_rivals
+python -m experiments.cale.pivot_neighbor_outside
+python -m pytest -q tests/test_cale_pivot_neighbor*.py
+python -m experiments.cale.pivot_neighbor_view
+node tests/test_cale_pivot_neighbor_view.cjs
+```
+
+The [plan](experiments/cale/pivot_neighbor.py) defines 7 unrestricted arms and 21 pairs of interventions on a joint 58+61 swap at the input to layer 34. Inspect the [prefix](experiments/cale/pivot_neighbor_prefix.py) and [suffix](experiments/cale/pivot_neighbor_gpu.py) separately. The [verifier](experiments/cale/pivot_neighbor_verify.py) checks model and token hashes, top-two identities against fixed competitors, exact native and joint score replay, two boundary identities, and expert audits. [Aggregation](experiments/cale/pivot_neighbor_report.py) pairs each stem across position, cue and wording, with [independent recounts](tests/test_cale_pivot_neighbor_audit.py) from the raw scores. A paired reversal can include a tied failure. Exact exchanges require unique winners and the two original IDs in opposite order. These are next-token interventions, with no sampling or answer-length cutoff. Keep private inputs, scores and rendered examples offline.
+
+After observing one first-context exchange against a fourth-position letter, we added a separate [exploratory readout](experiments/cale/pivot_neighbor_rivals.py). It records the six list scores and the strongest original non-target from each wording on the same vocabulary vectors. Each original rival stays fixed across both wordings. This does not change the intervention schedule or pass rules. The dynamic maximum over all non-targets is reported separately. Cases where the wrong model tied are marked because the particular tied token can depend on top-k ordering. The [out-of-list audit](experiments/cale/pivot_neighbor_outside.py) uses the local `pivot-waypoint.json` and its prefix scores from [702–705](#paired-residual-transfers-through-head-seven) together with both direct reports. It was added after inspecting the two backgrounds. Count only unique errors as out-of-list.
+
 ## Paired residual transfers through head seven
 
 [Studies 702–705](experiments/cale/PIVOT_WAYPOINT.md) test the two background instructions from 698 on another 192 sets. The [plan](experiments/cale/pivot_waypoint.py) lists all seven layer inputs, four position groups, two transfer directions, fixed 2nd-place tokens and 206,928 directional decisions. Use the [paired head setup](#paired-head-interventions) for `SOURCE`, `PACKED` and a private directory `OUT`. Run Bash at the lab root. Retain the original experts, the previous selection and its score manifests. Reserve about 60 GiB for the private operands and outputs across both backgrounds. Three simultaneous jobs require three separate devices and substantial host RAM. For one device, execute the same logical jobs serially with IDs 0, 1 and 2.

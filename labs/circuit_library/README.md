@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 706–709](experiments/cale/PIVOT_NEIGHBOR.md) · [Reproduce](REPRODUCE.md#paired-decisions-and-inward-competitors). Swapping two newline states at layer 34 changed the target’s margin over both the adjacent and opposite letters. Intervening on heads 0–7 across positions at layer 35 or on the final token after layer 38 separately met the transfer and closure criteria in both contexts. Only 4 of 66 asymmetric pairs exchanged their decisions. No cut met the statistical test for that outcome.
+
 [Studies 702–705](experiments/cale/PIVOT_WAYPOINT.md) · [Reproduce](REPRODUCE.md#paired-residual-transfers-through-head-seven). Across 192 fresh sets, transferring two newline states at layer 24 changed an endpoint contrast in layer 35 head 7. Clamping and restoring their keys and values passed in all 16 pooled conditions. Neither original runner-up met the baseline criterion in any condition. In a post hoc comparison, swapping the two states at layer 34 reversed both decisions in 20 of 65 pairs with one correct response. Restricting the transfer to head 7 gave 0 of 65.
 
 [Studies 698–701](experiments/cale/PIVOT_DICTION.md) · [Reproduce](REPRODUCE.md#reciprocal-single-token-transfers). Exchanging and restoring keys and values at two newlines in layer 35, head 7 reversed and recovered the `list` versus `sequence` effect on relative site contributions. The opposite-endpoint test passed 16/16 pooled comparisons and 30/32 by placement. Against the original runner-up, the baseline effect passed 0/16.

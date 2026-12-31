@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[706~709번 실험](experiments/cale/PIVOT_NEIGHBOR.md) · [재현 절차](REPRODUCE.md#paired-decisions-and-inward-competitors). 34층에서 두 줄바꿈의 상태를 바꾼 뒤 35층 0~7번 헤드의 전체 위치와 38층 마지막 토큰에서 각각 점수 이동을 차단·복원했다. 두 문맥의 점수 기준은 통과했다. 실제 정오가 함께 뒤집힌 쌍은 4/66이었고, 21곳 모두 정오의 통계 기준에 미달했다.
+
 [702~705번 실험](experiments/cale/PIVOT_WAYPOINT.md) · [재현 절차](REPRODUCE.md#paired-residual-transfers-through-head-seven). 새 192세트에서 24층 두 줄바꿈의 상태를 옮겼다. 35층 7번 헤드에서 두 위치의 키·값을 고정하면 양끝 구별 효과가 작아졌고 그 둘만 전달하면 다시 나타났다. 16조건에서 재현됐지만 원래 2위 대비 기준은 0/16이었다. 사후 분석에서 34층 교체 후 두 표현의 정오가 서로 뒤바뀐 비율은 전체 모델 20/65, 7번 경로만으로는 0/65였다.
 
 [698~701번 실험](experiments/cale/PIVOT_DICTION.md) · [재현 절차](REPRODUCE.md#reciprocal-single-token-transfers). 35층 7번 헤드의 두 줄바꿈에서 키와 값을 함께 교체·복원하자 `list`와 `sequence`에 따른 위치별 기여 차이의 부호가 뒤집혔다가 돌아왔다. 반대편 글자와 비교하면 16/16, 배치를 나누면 30/32다. 원래 2위와의 비교는 원본부터 0/16이었다.
