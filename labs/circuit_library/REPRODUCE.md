@@ -2,6 +2,52 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Joint products and original operands
+
+[Studies 613–616](experiments/cale/PIVOT_HYSSOP.md) compare the paths into and out of the final residual signal. First reproduce [609–612](#frozen-runner-and-final-mixer) and retain its report and inputs. Use the same environment and a fresh private folder for the new activation files. Copy only the fixed axes into it from the earlier run. Allow at least 4.5 GiB free and choose three idle GPU indices.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_hyssop*.py
+dest=experiments/cale
+data=$dest/pivot-613
+mkdir "$data"
+OO="$OUT/hyssop-private"
+mkdir "$OO"
+OLD="$OUT/lovage-private"
+cp "$OLD/axes.safetensors" "$OO/"
+echo "e1301b7d43186155fe758b549f7bc09b034e12aeb45fcb81c11620aaad828d6a  $OO/axes.safetensors" | sha256sum -c -
+run_hyssop_stage() {
+  local stage=$1 pids="" j pid rc=0
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_hyssop_$stage" "$data" "$PACKED" "$SOURCE" "$OO" "$j" &
+    pids="$pids $!"
+  done
+  for pid in $pids; do wait "$pid" || rc=1; done
+  return "$rc"
+}
+run_hyssop_stage prefix
+run_hyssop_stage gpu
+python -m experiments.cale.pivot_hyssop_report > "$dest/pivot-hyssop.json"
+python -m pytest -q tests/test_cale_pivot_hyssop*.py
+python -m experiments.cale.pivot_hyssop_cases > "$data/cases.json"
+python -m experiments.cale.pivot_hyssop_signal > "$data/signal.json"
+python -m experiments.cale.pivot_hyssop_view > "$dest/pivot-hyssop.html"
+node tests/test_cale_pivot_hyssop_view.cjs
+```
+
+The [fixed design](experiments/cale/pivot_hyssop.py) uses two new disjoint panels of 96 stems each. Test both endpoint questions, two wordings and six list placements. Keep the axes, channel 140 clamp, four reference directions and four original metrics from 609. The [prefix pass](experiments/cale/pivot_hyssop_prefix.py) saves layer 37 outputs. The [suffix pass](experiments/cale/pivot_hyssop_gpu.py) verifies both true endpoints of every decomposition, full-vocabulary recovery and batch permutation.
+
+For each of the two direct interventions N to P and H to D, switch every subset of the four gated, normalized streams before taking their BF16 mean. In the [mixer](experiments/cale/pivot_hyssop_mixer.py) bit 0 is stream 1. The masks 9 and 6 select 1+4 and 2+3. Label 7 without an m denotes the full endpoint as in 609. With the other two streams fixed, take the joint change minus both individual changes at each background. Test the sign in both directions. A small mean by itself cannot prove additivity.
+
+For a second control, keep the direction of the change from switching 2+3 at the 2,048-dimensional readout, and its negative. Match the realized length of 1+4 independently for each example by 22 steps of bisection under BF16 rounding. Use the same procedure when restoring the pair. Check both the worker-wise norm ratio and coverage per cell. Compare the 1+4 effects with both absolute controls. Compute the unscaled 2+3 contrast independently.
+
+For the upstream intervention form all eight layer 38 residuals by combining the native or opposite carry, linear attention output and stream gains. Project the difference from native onto the frozen direction. Change only A in the final sum with the three other writes held fixed to their native values. Compare insertion and removal for carry, content, gain and the complete attention write. This tests the input to a single projected path. It holds indirect changes through M, T and L out of this comparison.
+
+The [report](experiments/cale/pivot_hyssop_report.py) and [independent audit](tests/test_cale_pivot_hyssop_audit.py) cover 103,680 one-sided comparisons. Require both panels and all corresponding cell, control and direction checks. Use the fixed .025/131072 threshold and the same 10,000 paired resamples as 609. The [recovery analysis](experiments/cale/pivot_hyssop_cases.py) instead resamples all eight related inputs per stem together, independently within each panel. It drops zero-loss resamples from conditional rates only and records the number retained. Apply the descriptive recovery rule per panel. The [post hoc signal check](experiments/cale/pivot_hyssop_signal.py) verifies the complementary operand identity of the opposite cue. It uses only the first-to-last direction to measure signed alignment with the full projected difference. The [offline interface](experiments/cale/pivot_hyssop_view.py) covers 1,536 selections. Keep all generated scores, private states and local reports outside the published tree.
+
 ## Frozen runner and final mixer
 
 [Studies 609–612](experiments/cale/PIVOT_LOVAGE.md) test the direct residual effect against a competitor chosen before any intervention. First reproduce [605–608](#four-residual-writes) and retain its report and inputs. Use the same environment and a fresh private folder for the new activation files. Copy only the fixed axes into it from the earlier run. Allow at least 4.5 GiB free and choose three idle GPU indices.

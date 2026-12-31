@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[613~616번 신호의 출처와 두 갈래 복원](experiments/cale/PIVOT_HYSSOP.md) · [재현 절차](REPRODUCE.md#joint-products-and-original-operands). 한쪽 끝에 B가 있는 목록에서 1·4번 복원은 잃었던 정답 47건 중 41건, 2·3번 복원은 2건을 회복했다. 37층에서 넘어온 성분은 별도 개입에서 38층 잔차 직접 효과의 절반을 넘었다.
+
 [609~612번 최종 출력과 2위 후보](experiments/cale/PIVOT_LOVAGE.md) · [재현 절차](REPRODUCE.md#frozen-runner-and-final-mixer). 38층 잔차 변화가 최종 혼합기의 1번과 4번 갈래를 통해 양끝 글자의 점수 차이를 줄였다. 한쪽에만 B가 있는 목록에서 잃은 정답 44건은 원래 B가 2로짓 이내로 앞선 경우였다. 동점을 제외하면 33건 중 31건에서 원래 2위가 이겼다.
 
 [605~608번 마지막 네 항 비교](experiments/cale/PIVOT_CLARY.md) · [재현 절차](REPRODUCE.md#four-residual-writes). 한쪽 끝에만 B가 있는 목록에서 140번 곱을 고정하고 잔차의 한 방향을 바꾸면 정답과 반대쪽 글자의 격차가 평균 2.392 로짓 줄었다. 38층 잔차를 직접 전달하는 항만 복원하자 1.797 로짓 돌아왔다. 16개 조건에서 모두 대조를 통과했다.

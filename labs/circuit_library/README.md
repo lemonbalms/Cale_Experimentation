@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 613–616](experiments/cale/PIVOT_HYSSOP.md) · [Reproduce](REPRODUCE.md#joint-products-and-original-operands). Restoring streams 1 and 4 recovered 41 of 47 lost strict wins on single-B lists, versus 2 for streams 2 and 3. Separately, the layer 37 carry accounted for a majority of the direct projected gap effect. A serial test of both sites remains open.
+
 [Studies 609–612](experiments/cale/PIVOT_LOVAGE.md) · [Reproduce](REPRODUCE.md#frozen-runner-and-final-mixer). A layer 38 residual edit narrowed the endpoint gap through streams 1 and 4. On single-B lists all 44 lost strict wins had B leading by at most two logits. After excluding ties, the original runner-up won 31 of 33 times.
 
 [Studies 605–608](experiments/cale/PIVOT_CLARY.md) · [Reproduce](REPRODUCE.md#four-residual-writes). With B at just one endpoint and the channel 140 product held fixed, a residual edit reduced the mean answer gap by 2.392 logits. Restoring only the direct layer 38 residual recovered 1.797 logits. Both contrasts passed matched controls in all 16 cells.

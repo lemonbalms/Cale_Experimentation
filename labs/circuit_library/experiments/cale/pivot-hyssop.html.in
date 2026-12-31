@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>어느 갈래가 정답을 바꿀까 · Cale 613–616</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#1a3037;font:16px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1050px;margin:auto;padding:32px 26px 68px}
+header{border-top:4px solid #15353b;padding-top:14px}
+small,.note{color:#506268;font-size:14px}header small{letter-spacing:.05em;font-weight:650}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4.7vw,40px);letter-spacing:-.05em;line-height:1.25;margin:15px 0 10px}h2{font-size:21px;margin-bottom:8px;letter-spacing:-.03em}
+section{margin-top:25px;padding:20px 22px;border-radius:14px;background:#fff;border:1px solid #d9dfdb}
+form{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+label{font-size:14px;font-weight:680;min-width:0}select{display:block;background:white;border:1px solid #95a5a6;border-radius:8px;padding:10px 8px;color:inherit;font:inherit;width:100%;margin-top:4px;min-height:44px}
+select:focus-visible,summary:focus-visible{outline:3px solid #176884;outline-offset:3px}
+.wide{grid-column:1/-1}#status{margin:13px 0 0;padding-left:11px;border-left:3px solid #127065}
+.chart{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin:15px 0 6px}.card{background:#f0f4f2;padding:13px;border-radius:9px}.card strong{display:block;font-size:26px;font-weight:650}
+.neg{color:#9e4619}.pos{color:#006758}.neg .bar{background:#bd5624}.pos .bar{background:#168375}
+.line{display:grid;grid-template-columns:155px minmax(40px,1fr) 87px 100px;align-items:center;gap:10px;margin-top:10px}
+.track{position:relative;background:#f0f4f3;height:16px;border-radius:3px}.track:after{content:"";position:absolute;left:50%;height:100%;width:1px;background:#536469}
+.bar{position:absolute;top:2px;bottom:2px;border-radius:2px}b{text-align:right}em{font-style:normal;text-align:right;font-size:13px}
+p.note{margin:10px 0 2px}summary{cursor:pointer;font-weight:bold;padding:10px 0}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}th,td{text-align:right;padding:9px 4px;border-bottom:1px solid #e0e5e3}th:first-child,td:first-child{text-align:left}thead{background:#eff4f3}footer{margin-top:28px;color:#415359;font-size:14px}strong{font-weight:660}.scroll{overflow:auto}
+@media(max-width:680px){main{padding:16px 13px 42px}body{font-size:15px}form{grid-template-columns:1fr 1fr}section{padding:15px 12px;margin-top:16px}.chart{gap:5px}.card{padding:8px}.card strong{font-size:18px}.card small{font-size:12px}.line{grid-template-columns:100px 1fr 61px;gap:5px;font-size:13px;margin-top:11px}.line em{grid-column:1/-1;font-size:12px;line-height:1.1}td,th{font-size:12px;padding:9px 2px}h2{font-size:19px}}
+
+
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.pad button{cursor:pointer;font:inherit;background:#f6f9f9;border:1px solid #a7b9b4;border-radius:10px;padding:10px;color:#274043}
+.pad button[aria-pressed=true]{color:#fff;background:#174b4d;border-color:#174b4d}
+button:focus-visible{outline:3px solid #b66525;outline-offset:2px}
+.line{grid-template-columns:140px minmax(38px,1fr) 90px}
+#details{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#details div{padding:13px;background:#f6f5f0;border-radius:8px}
+#details strong{display:block;font-size:23px}
+@media(max-width:640px){.line{grid-template-columns:95px 1fr 68px;gap:5px;font-size:14px}.pad{gap:5px}.pad button{padding:8px 2px;font-size:14px}#details strong{font-size:19px}table{font-size:13px}}
+</style></head><body><main>
+<header><small>CALE　/　613–616　　QWEN4 · 마지막 네 갈래</small>
+<h1>어느 갈래가 정답을 바꿀까?</h1>
+<p>같은 여섯 글자 목록에서 첫째와 마지막을 물었습니다. 다른 질문에서 가져온 38층 신호로 갈래를 바꿔 보세요. 각 선택의 점수는 96개 목록을 실제로 계산한 평균입니다.</p>
+</header>
+<form>
+<label>문항 묶음<select id="panel"><option value="1">묶음 1</option><option value="2">묶음 2</option></select></label>
+<label>양끝 글자<select id="code"><option value="0">B … X</option><option value="1">X … B</option><option value="2">B … B</option><option value="3">X … X</option><option value="4">X … Y</option><option value="5">Y … X</option></select></label>
+<label>지시 문구<select id="word"><option>state</option><option>print</option></select></label>
+<label>묻는 위치<select id="cue"><option value="0">첫째</option><option value="1">마지막</option></select></label>
+<label class="wide">38층 MLP와 39층의 나머지 계산<select id="bg"><option value="p">원래 값으로 고정</option><option value="d">개입 후 값으로 고정</option></select></label>
+</form>
+<section><h2>네 갈래 중 바꿀 곳을 선택하세요</h2>
+<div class="pad" id="switches"><button id="s1" aria-pressed="true">1번</button><button id="s2" aria-pressed="false">2번</button><button id="s3" aria-pressed="false">3번</button><button id="s4" aria-pressed="true">4번</button></div>
+<div aria-live="polite" id="summary" class="chart"></div>
+<p class="note">점수 차이는 정답에서 반대쪽 글자의 점수를 뺀 값입니다. 두 끝이 같으면 B와 X를 비교합니다. 음수는 선택한 배경에 비해 정답이 불리해졌다는 뜻입니다. 단독 정답 수는 전체 어휘에서 동점을 제외합니다.</p>
+<p id="status"></p></section>
+<section><h2>1·4번과 2·3번 비교</h2>
+<div id="bars"></div><p class="note">단독은 해당 갈래만 바꾼 효과입니다. 제외는 모두 바뀐 상태에서 해당 갈래만 복원할 때 사라진 효과입니다. 길이 대조는 2·3번이 출력 직전에 만든 변화의 크기를 1·4번에 맞춘 뒤 양방향으로 시험합니다.</p>
+<p class="hint" id="match"></p></section>
+<section><h2>38층 입력에서 온 신호</h2><p>나머지 계산은 원래 값으로 고정했습니다. 각 항을 따로 바꾸고, 반대로 그 항만 남겨 두어 같은 방향의 신호를 읽었습니다.</p>
+<table><thead><tr><th>신호의 출처</th><th>단독</th><th>제외</th><th>16개 조건</th></tr></thead><tbody id="sources"></tbody></table>
+<p class="note">어텐션 전체는 내용과 배율을 함께 바꿉니다. 조건 판정은 같은 종류의 목록에서 두 묶음과 두 문구, 양쪽 질문, 두 배치의 대조를 종합합니다.</p></section>
+<section><h2 id="scope"></h2><p id="loss"></p><div id="details"></div><p id="rule" class="note"></p>
+<p class="note">이 구역은 선택한 목록 종류와 묶음의 768개 입력을 합산합니다. 원래 맞혔다가 네 항을 모두 바꾸면 잃는 문항만 복원 대상으로 삼습니다. 같은 목록의 여덟 변형을 함께 재표집했습니다.</p></section>
+<p class="note">수치는 로짓 단위입니다. 39층 공유 전문가 140번의 중간 곱은 모든 개입에서 원래 값으로 고정했습니다. 원래 두 질문의 정답률 조건을 충족하지 않는 경우에도 측정값을 표시합니다.</p>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id);
+const get=id=>el(id).value;
+const num=x=>(x>0?"+":"")+x.toFixed(3);
+const pct=x=>(100*x).toFixed(1)+"%";
+const maskName=n=>[1,2,3,4].filter(j=>n&(1<<(j-1))).join("·")||"없음";
+let mask=9;
+function render(){
+ const panel=get("panel"),b=get("bg"),k=Number(get("code")),ctx=["change","same","absent"][k>>1];
+ const pass=data.passing[ctx],row=data.frames[[panel,ctx,get("word"),get("cue")].join(".")][k%2],m=row.means;
+ const a=b+"0",key=b+(mask===15?"7":mask?"m"+mask:"0");
+ const wins=t=>row.matrix[t].reduce((s,v)=>s+v[0],0);
+ const gap=row.delta[key][0]-row.delta[a][0];
+ el("summary").innerHTML=[["변경 갈래",maskName(mask)],["격차 변화",num(gap)],["단독 정답",wins(key)+" / 96"]].map(([t,x])=>'<div class="card"><small>'+t+'</small><strong>'+x+'</strong></div>').join("");
+ el("status").textContent="배경의 단독 정답 "+wins(a)+"건. "+(row.paired?"두 질문 모두 기준 충족.":"기준 미달로 경로 판정 보류. ")+(pass.gap.includes("14")?" 이 목록 유형에서 1·4번이 전체 조건을 통과했습니다.":" 이 목록 유형에서 1·4번의 일관된 효과는 확인되지 않았습니다.");
+ const mt=row.match[b+"Only"];
+ const bars=[["네 갈래 전체",m[b+"A"][0]],["1·4번 단독",m[b+"Only14"][0]],["1·4번 제외",m[b+"Need14"][0]],["2·3번 단독",m[b+"Only23"][0]],["2·3번 제외",m[b+"Need23"][0]],["길이 대조 +",mt.means[0][0]],["길이 대조 −",mt.means[1][0]],["1·4번 상호작용",m[b+"Low14"][0]]];
+ const scale=Math.max(0.001,...bars.map(v=>Math.abs(v[1])));
+ el("bars").innerHTML=bars.map(([t,v])=>{const width=49*Math.abs(v)/scale;return '<div class="line '+(v<0?"neg":"pos")+'"><span>'+t+'</span><div class="track"><i class="bar" style="left:'+(v<0?50-width:50)+'%;width:'+width+'%"></i></div><b>'+num(v)+'</b></div>'}).join("");
+ el("match").textContent="단독 이식에서 길이 오차 5% 이내인 입력은 양방향 각각 "+mt.good.join("건, ")+"건입니다. "+(mt.matched?"길이 기준 충족.":"길이 기준 미달.");
+ el("sources").innerHTML=[["carry","37층 출력"],["attention","어텐션 전체"],["content","어텐션 내용"],["gain","어텐션 배율"]].map(([id,t])=>"<tr><th>"+t+"</th><td>"+num(m["put"+id][0])+"</td><td>"+num(m["drop"+id][0])+"</td><td>"+(pass.sources.includes(id)?"통과":"미확인")+"</td></tr>").join("");
+ const c=data.cases[ctx][panel];
+ el("scope").textContent="묶음 "+panel+" · "+({change:"B가 한쪽 끝에 있는 목록",same:"두 끝이 같은 목록",absent:"B가 없는 목록"})[ctx];
+ el("loss").textContent="원래 단독 정답 "+c.totals.wins+"건 중 "+c.totals.losses+"건을 잃었습니다. 두 복원 방식이 함께 회복한 문항은 "+c.overlap+"건입니다.";
+ el("details").innerHTML=[["14","dm6"],["23","dm9"]].map(([s,t])=>{const ci=c.rates[s].ci;return "<div>"+s.split("").join("·")+"번 복원<strong>"+c.gains[s]+"건 회복</strong><small>추가 손실 "+c.winners[t].new_loss+"건<br>"+(ci?"회복률 95% 구간<br>"+ci.map(pct).join(" ~ "):"회복률 산출 불가")+"</small></div>"}).join("");
+ el("rule").textContent=(c.pass?"이 묶음은 복원 기준을 통과했습니다.":"이 묶음은 복원 기준을 충족하지 못했습니다.")+" 상실 10건 이상, 절반 이상 회복, 2·3번보다 많이 회복, 추가 손실 0건이 기준입니다.";
+}
+for(const id of ["panel","word","code","cue","bg"])el(id).addEventListener("change",render);
+for(let i=0;i<4;i++)el("s"+(i+1)).addEventListener("click",function(){mask^=1<<i;this.setAttribute("aria-pressed",String(Boolean(mask&(1<<i))));render()});
+render();
+</script></body></html>
