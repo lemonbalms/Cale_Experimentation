@@ -258,3 +258,8 @@ p2-*.bf16
 /experiments/cale/pivot-readbasis.json
 /experiments/cale/pivot-readbasis-compare.html
 basis-*.fp32
+/experiments/cale/pivot-796/
+/experiments/cale/pivot-801/
+/experiments/cale/pivot-writebridge.json
+/experiments/cale/pivot-readstage.json
+/experiments/cale/pivot-readstage-compare.html

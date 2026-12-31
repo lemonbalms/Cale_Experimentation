@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>두 경로를 합치면 같은 답이 나올까 · Cale</title>
+<style>
+:root{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;--ink:#1d3043;--accent:#006655;--line:#cfdbdb;--pale:#e6f3ef;--hot:#943f23;color:var(--ink);background:#f2f5f4;font-variant-numeric:tabular-nums}
+body{margin:auto;padding:clamp(14px,4vw,44px);max-width:1024px}section,header{padding:clamp(18px,3.6vw,40px);margin:0 0 22px;border-radius:20px}section{background:#fff;border:1px solid var(--line)}header{background:#142c40;color:#fff}small{font-weight:720;letter-spacing:.07em;color:var(--accent)}header small{color:#a6ead8}header p{color:#d8e4ea;margin-bottom:0}h1,h2{margin:.2em 0 .55em;line-height:1.3;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(1.8rem,4.4vw,2.7rem)}h2{font-size:clamp(1.35rem,3vw,1.7rem)}p{margin:.5em 0 1em;word-break:keep-all}button,select{font:inherit;color:inherit;border:1px solid #afc2c5;border-radius:9px;background:white;padding:8px 11px;cursor:pointer;max-width:100%}button:focus-visible,select:focus-visible{outline:3px solid #cc7734;outline-offset:2px}button:hover,select:hover{background:#f2f6f7}button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+.flex{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.switches{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0 12px}.switches button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;font-weight:670;padding:12px}.switches span{font-size:.8rem;font-weight:500}.switches em{margin-left:auto;font-size:12px;font-style:normal}.preset button{font-size:.9rem;padding:6px 10px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}.cards div{background:var(--pale);border-radius:10px;padding:12px}.cards b{display:block;font-size:1.55rem;color:var(--accent);line-height:1.4}output{display:block;font-weight:680;margin:1.25rem 0 .3rem}.note,figcaption{font-size:.91rem;color:#485f6d}.rule{background:#f2f6f7;padding:13px 16px;border-radius:8px;line-height:1.65}
+.stage{display:grid;grid-template-columns:128px 1fr 92px 115px;gap:15px;align-items:center;border-bottom:1px solid #e6ecec;text-align:left;background:transparent;width:100%;border-radius:0;padding:12px 6px;border-width:0 0 1px}.stage strong{font-weight:630}.stage span:nth-last-child(-n+2){text-align:right}.stage[aria-pressed=true]{background:#ecf6f3;color:var(--ink);border-color:#8dc8b9}.track{height:13px;display:flex;overflow:hidden;border-radius:5px;background:#e6ebed}.track i{background:#07826e}.track u{background:#e59565}.cap{color:#546b75;font-size:.86rem}.stage:last-child{margin-bottom:10px}.dot{display:inline-block;border-radius:3px;background:#07826e;width:11px;height:11px}.lost{background:#e59565}.num{color:var(--hot)}.explain{margin-top:8px;font-size:.95rem}.read{margin-top:12px}
+@media(max-width:740px){.switches{grid-template-columns:repeat(2,1fr)}.switches button:last-child{grid-column:span 2}.cards{grid-template-columns:1fr 1fr}.stage{grid-template-columns:96px 1fr 56px 74px;gap:6px;font-size:.9rem}.stage strong{font-size:.83rem}.cards b{font-size:1.3rem}}
+@media(max-width:490px){:root{font-size:14px}.switches button{padding:9px}.stage{grid-template-columns:78px 1fr 43px 61px;gap:5px;padding:10px 2px}.stage strong{font-size:.8rem}.stage .track{height:9px}section{padding:14px}.cards div{padding:10px}.cards b{font-size:1.2rem}}
+</style>
+<main>
+<header><small>CALE　/　QWEN4-35B-A3B　/　796–805</small><h1>두 경로를 합치면 같은 답이 나올까?</h1><p>두 독립 실험에서 신호를 교환하고 다시 합쳤습니다. 버튼을 누르면 저장된 실측값이 표시됩니다. 두 실험은 입력과 목표가 다릅니다.</p></header>
+<section>
+<small>01　/　61 → 62·63　/　192세트</small>
+<h2>어느 신호를 바꿔야 선택이 돌아올까?</h2>
+<p>같은 목록에서 지시문의 한 단어를 바꾼 뒤, 34층 두 번째 줄바꿈의 상태만 교환했습니다. 그 변화가 마지막 두 위치에 전달되는 다섯 경로를 켜 보세요.</p>
+<div class="flex">
+<label>조건 <select id="case"></select></label>
+<label>정답과 비교할 글자 <select id="rival"><option>안쪽 글자</option><option>반대편 끝 글자</option></select></label>
+</div>
+<div class="switches" id="bits" aria-label="경로 선택"></div>
+<div class="flex preset"><button data-mode="1">62번 값만</button><button data-mode="3">61번 쓰기도</button><button data-mode="7">두 위치 키·값</button><button data-mode="31">모든 경로</button><button data-mode="0">모두 끄기</button></div>
+<output id="label" aria-live="polite"></output>
+<div class="cards" id="answer"></div>
+<p id="compare" class="rule"></p>
+<p class="note">N은 58번을 유지하고 F는 먼저 바꾼 조건입니다. R은 목표 점수 차이의 복원율이고 T는 두 쪽의 대비를 거꾸로 복원한 정도입니다. 1이면 정확히 복원됐고 0 이하면 원래의 차이만큼 오차가 남거나 더 커졌습니다. 모든 경로를 켠 결과는 설계 검산에 사용합니다.</p>
+</section>
+<section>
+<small>02　/　38층 2·3번 헤드　/　768세트</small>
+<h2>어느 단계에서 합산해야 할까?</h2>
+<p>한국어 또는 영어 지시를 받은 모델이 목록의 첫 글자 대신 A를 선택한 경우를 봅니다. 서로 다른 부분만 켠 실행을 합쳐 전체 개입 결과를 예측했습니다.</p>
+<div class="flex"><label>지시문 <select id="lang"><option>한국어 원문</option><option>한국어 바꿔쓰기</option><option>영어</option></select></label>
+<label>합산 방법 <select id="rule"><option>두 묶음</option><option>2·3 분리</option><option>평균·잔여 분리</option><option>2차까지</option><option>3차까지</option></select></label></div>
+<p id="method" class="explain"></p>
+<output id="count"></output>
+<div class="note"><i class="dot"></i> 일치　<i class="dot lost"></i> 누락　·　오탐은 별도 표시</div>
+<div class="stage cap"><span>합산 위치</span><span>A 예측</span><span>오탐</span><span>평균 오차</span></div>
+<div id="chart"></div>
+<p id="detail" aria-live="polite" class="rule read"></p>
+<p class="note">각 행을 누르면 상세 수치를 볼 수 있습니다. 평균 오차는 A와 정답의 점수 차이에 대한 평균 절대 오차입니다. 마지막 ‘점수 합’ 행에서는 A가 정답 점수를 넘으면 A 선택을 예측합니다. 이 행에서는 전체 어휘의 1위를 계산하지 않았습니다.</p>
+</section>
+</main>
+<script>
+"use strict";
+const [flows,reads]=__REPORT__;
+const el=id=>document.getElementById(id);
+const val=x=>x.toFixed(3);
+const bits=[["62번 값","1 · 한 칸 전"],["61번 키·값","2 · 현재 쓰기"],["62번 키","4 · 한 칸 전"],["61번 비율","8 · 감쇠와 쓰기"],["남은 경로","16 · 앞층과 다른 입력"]];
+let mask=3,active=0;
+el("bits").innerHTML=bits.map(([label,n],i)=>'<button data-bit="'+i+'"><span>'+n+'</span>'+label+'<em></em></button>').join("");
+el("case").innerHTML=flows.map(t=>'<option>'+t[0]+'</option>').join("");
+function flow(){
+const [,total,grid,rot]=flows[el("case").selectedIndex], j=el("rival").selectedIndex;
+const z=grid[mask];
+el("bits").querySelectorAll("button").forEach((b,i)=>{const on=!!(mask&(1<<i)); b.setAttribute("aria-pressed",String(on));b.querySelector("em").textContent=on?"켜짐":"꺼짐"});
+el("label").textContent="조합 "+mask+"　·　단독 1위 변화 "+total+"건 중 "+z[2]+"건 재현";
+const card=(title,x)=>'<div>'+title+'<b>'+x+'</b></div>';
+el("answer").innerHTML=card("점수 복원 R",val(z[j][0]))+card("대비 복원 T",val(z[j][1]))+card("양방향 모두 일치",z[5]+"건")+card("추가 변화",z[3]+"건");
+const k=[1,3,7].indexOf(mask);
+el("compare").textContent=(k<0?"반대 조합 "+(31^mask)+"의 R은 "+val(grid[31^mask][j][0])+"입니다.":"같은 길이로 방향만 돌린 대조의 R은 "+val(rot[k][j][0])+"이고, "+rot[k][2]+"건을 재현했습니다.")+" 현재 조합의 동점은 "+z[4]+"건입니다.";
+}
+el("bits").onclick=e=>{let b=e.target.closest("button");if(b){mask^=1<<Number(b.dataset.bit);flow()}};
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mask=Number(b.dataset.mode);flow()});
+el("case").onchange=el("rival").onchange=flow;flow();
+const desc=["2·3번의 변화와 나머지 30개 헤드의 변화를 따로 구해 더합니다.","2번, 3번, 나머지 30개 헤드의 변화를 따로 구합니다.","2·3번의 변화를 과거에 구한 평균과 문항별 잔여분으로 나눠 나머지 30개 헤드의 변화와 더합니다.","평균, 문항별 잔여분, 다른 헤드의 세 요소가 두 개씩 함께 작동한 효과까지 포함합니다.","2·3번의 원래 출력도 분리해 네 요소 중 세 개까지 함께 작동한 효과를 포함합니다."];
+function detail(){
+const d=reads[5*el("lang").selectedIndex+el("rule").selectedIndex][4][active];
+el("chart").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",String(active===i)));
+el("detail").textContent=d[0]+"　·　A 일치 "+d[1]+"건, 오탐 "+d[2]+"건, 누락 "+d[3]+"건. "+(d[5]===null?"점수만 비교했습니다.":"전체 개입과 상태가 같은 경우는 2,304건 중 "+d[5]+"건입니다. 원래 정답 문항에서 1위 판정이 다른 경우는 "+d[6]+"건입니다.")+" R 범위는 "+val(d[7])+"~"+val(d[8])+"이고 6개 점수 조건 중 "+d[9]+"개가 절반 초과 검정을 통과했습니다.";
+}
+function read(){
+const k=el("rule").selectedIndex,[,,n,total,rows]=reads[el("lang").selectedIndex*5+k];
+el("method").textContent=desc[k];
+el("count").textContent="원래 단독 정답 "+n+"건 중 A 오답 "+total+"건"+(total===0?"　·　일치율 판정 보류":"");
+el("chart").innerHTML=rows.map(([title,h,f,m,err],i)=>'<button class="stage" data-stage="'+i+'"><strong>'+title+'</strong><span class="track"><i style="width:'+100*h/(total||1)+'%"></i><u style="width:'+100*m/(total||1)+'%"></u></span><span>'+f+'건</span><span>'+val(err)+'</span></button>').join("");
+detail();
+}
+el("chart").onclick=e=>{let b=e.target.closest("button");if(b){active=Number(b.dataset.stage);detail()}};
+el("lang").onchange=el("rule").onchange=read;read();
+</script>
+</html>

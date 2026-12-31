@@ -2,6 +2,43 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Complete suffix cuts and stagewise recombination
+
+[Two-position boundary](experiments/cale/PIVOT_WRITEBRIDGE.md) · [Final read stages](experiments/cale/PIVOT_READSTAGE.md) · [Offline comparison generator](experiments/cale/pivot_readstage_compare.py)
+
+Run the [preceding protocol](#filter-input-exchange-and-fixed-read-directions) first, including its 791 summary and the three private measurement files. Keep the checkpoint and immutable packed layers unchanged. The 796 runner checks the 706 source records and reads the 24 KiB filter archive from the original checkpoint. The 801 runner needs the 745 intervention. It extracts the reference vector again and verifies the old 64-input control against 791. Each study selects new list sets, independently of model outcomes.
+
+Run these commands from this directory. Use absolute paths for `SOURCE`, `PACKED` and a private writable `OUT`. Use a clean destination for each job. A single GPU can run all three shards in sequence.
+
+```sh
+set -euC
+umask 077
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+for pair in 796:writebridge 801:readstage; do
+  id="${pair%:*}"
+  name="${pair#*:}"
+  dest="experiments/cale/pivot-$id"
+  scratch="$OUT/interventions-$id"
+  mkdir "$dest" "$scratch"
+  if [ "$id" = 796 ]; then
+    python -m experiments.cale.pivot_lagtap_archive "$SOURCE" "$scratch"
+  fi
+  for shard in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=0 python -um "experiments.cale.pivot_${name}_gpu" "$dest" "$PACKED" "$SOURCE" "$scratch" "$shard"
+  done
+  python -m "experiments.cale.pivot_${name}_report"
+  python -m "experiments.cale.pivot_${name}_view"
+done
+python -m experiments.cale.pivot_readstage_precision
+python -m experiments.cale.pivot_readstage_compare
+python -m pytest -q tests/test_cale_pivot_writebridge*.py tests/test_cale_pivot_readstage*.py
+git diff --exit-code -- experiments/cale/PIVOT_WRITEBRIDGE_TABLES.md experiments/cale/PIVOT_READSTAGE_TABLES.md experiments/cale/PIVOT_READSTAGE_PRECISION.md
+```
+
+Inspect the [796 table](experiments/cale/PIVOT_WRITEBRIDGE_TABLES.md) and [801 table](experiments/cale/PIVOT_READSTAGE_TABLES.md). The first [runner](experiments/cale/pivot_writebridge_gpu.py) checks both directions at all four layers. Its [independent audit](tests/test_cale_pivot_writebridge_report.py) recalculates order averages and strict top choices. The second [runner](experiments/cale/pivot_readstage_gpu.py) evaluates subset predictions at six internal states and reruns the downstream model. Its [audit](tests/test_cale_pivot_readstage_report.py) reconstructs the score forecasts directly, including ties and extra predictions. Node.js enables an additional syntax check. Open `experiments/cale/pivot-readstage-compare.html` locally. Do not publish the trajectory files, activation arrays, private summaries or generated HTML.
+
+The supplemental [two-row diagnostic](experiments/cale/PIVOT_READSTAGE_PRECISION.md) evaluates the A and correct-letter inner products in FP64 on exactly the same final hidden states. It changes neither upstream computation nor the primary decision rule. It cannot identify the winner over the full vocabulary.
+
 ## Filter input exchange and fixed read directions
 
 [Filter experiment](experiments/cale/PIVOT_LAGFLOW.md) · [Last-read experiment](experiments/cale/PIVOT_READBASIS.md) · [Interactive explorer generator](experiments/cale/pivot_readbasis_compare.py)

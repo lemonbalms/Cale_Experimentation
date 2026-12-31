@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[796~800번 경로 교환](experiments/cale/PIVOT_WRITEBRIDGE.md) · [801~805번 합산 위치](experiments/cale/PIVOT_READSTAGE.md) · [재현 절차](REPRODUCE.md#complete-suffix-cuts-and-stagewise-recombination). 61번의 키·값과 62번 값을 함께 옮기면 각각을 단독으로 옮길 때보다 점수 오차가 줄었다. 단독 1위 변화 78건 중 양방향에서 동시에 재현한 것은 36건이다. 별도 실험에서 38층 마지막 위치의 2·3번 헤드를 함께 끊으면 실험으로 유발한 한국어 A 오답 26건과 4건이 모두 정답으로 돌아왔다. 이 쌍의 평균 변화만 빼면 각각 15건과 3건이 돌아왔다.
+
 [786~790번 필터](experiments/cale/PIVOT_LAGFLOW.md) · [791~795번 고정 방향](experiments/cale/PIVOT_READBASIS.md) · [재현 절차](REPRODUCE.md#filter-input-exchange-and-fixed-read-directions). 한 칸 전 입력을 통해 62번 키·값을 바꾸자 전체 1위 변화 75건 중 정방향 53건과 역방향 59건이 재현됐다. 별도 시험에서 과거 64문항으로 정한 1KiB의 평균 변화가 한국어 지시문 두 종류의 점수에 미친 효과는 재현됐으나, 평균을 빼서 복구한 오답은 각각 5/9건과 1/8건이었다.
 
 [781~785번 헤드 쌍](experiments/cale/PIVOT_READPAIR.md) · [문턱 분석](experiments/cale/PIVOT_READPAIR_BOUNDARY.md) · [재현 절차](REPRODUCE.md#paired-reads-and-matched-margins). 한국어에서 38층 2·3번 헤드의 마지막 출력을 끊자 유발한 A 오답 11건이 모두 사라졌다. 두 잔차 경로에 이 쌍의 변화만 더하면 6건이 재현됐다. 두 헤드의 독립적인 충분성은 확인되지 않았다.
