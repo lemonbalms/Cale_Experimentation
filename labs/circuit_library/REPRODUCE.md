@@ -2,6 +2,50 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Layer 36 head and carry tests
+
+[Studies 621–624](experiments/cale/PIVOT_ROOIBOS.md) trace the effect through layer 36 on 384 new stems. First run [617–620](#serial-carry-and-weight-restoration). Retain their report, prefix checksums and private axes. Use Bash, the same environment and three free accelerators. Allow 11 GiB of additional private disk space and sufficient host memory for decoded states and interventions. Each worker caches 48 batches in host memory.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_rooibos*.py
+dest=experiments/cale
+data=$dest/pivot-621
+mkdir "$data"
+OO="$OUT/rooibos-private"
+mkdir "$OO"
+OLD="$OUT/tulsi-private"
+cp "$OLD/axes.safetensors" "$OO/"
+echo "e1301b7d43186155fe758b549f7bc09b034e12aeb45fcb81c11620aaad828d6a  $OO/axes.safetensors" | sha256sum -c -
+run_rooibos_stage() {
+  local stage=$1 pids="" j pid rc=0
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_rooibos_$stage" "$data" "$PACKED" "$SOURCE" "$OO" "$j" &
+    pids="$pids $!"
+  done
+  for pid in $pids; do wait "$pid" || rc=1; done
+  return "$rc"
+}
+run_rooibos_stage prefix
+run_rooibos_stage gpu
+python -m experiments.cale.pivot_rooibos_report > "$dest/pivot-rooibos.json"
+python -m experiments.cale.pivot_rooibos_cases > "$data/cases.json"
+python -m experiments.cale.pivot_rooibos_geometry > "$data/geometry.json"
+python -m experiments.cale.pivot_rooibos_view > "$dest/pivot-rooibos.html"
+python -m pytest -q tests/test_cale_pivot_rooibos*.py
+node tests/test_cale_pivot_rooibos_view.cjs
+```
+
+The [frozen design](experiments/cale/pivot_rooibos.py) splits 384 stems into blocks of 96. Blocks 1 and 2 form panel one, blocks 3 and 4 form panel two. Each stem has six placements, two wordings and two queries for 9,216 prompts. Each worker takes every third stem per block. The [prefix](experiments/cale/pivot_rooibos_prefix.py) stores native outputs after zero-based layer 35. The [suffix](experiments/cale/pivot_rooibos_gpu.py) checks permutations and restores the full state and vocabulary scores.
+
+At the last token use a donor from the opposite question on the same list. Retain the single projected channel at the layer 38 pre-MLP residual and keep the later writes fixed as in 617. The layer 37 output exchange is p7. For u31, insert only the layer 36 output with the recipient layer 37 attention and MLP writes fixed. For u60, retain the recipient layer 36 output and use the donor layer 37 writes. Rebuild sums in native BF16 order. For u1, change only the input to layer 36. For u30, change everything at layer 36 except this input. Isolate the exchange and restoration of the two final products in each contrast.
+
+The [projection code](experiments/cale/pivot_rooibos_producers.py) swaps 128 input coordinates for each of heads 21, 22 and 23 before the layer 36 attention output projection. Use zero-based head indices. Hold the injection gain with its recipient. The converse test starts from the donor state, restores that head alone and holds the donor gain. Compare head 22 with both absolute neighbor effects. Repeat the weight interventions of 619 at layer 36 on three complete projection banks and on the 128 columns of head 22 alone. Keep routing and other operands fixed. For the solo head comparison the original and swapped head inputs use the same edited projection. Verify the unchanged full tensor after each restoration.
+
+The [report](experiments/cale/pivot_rooibos_report.py) and [independent audit](tests/test_cale_pivot_rooibos_audit.py) check 359,424 one-sided comparisons against .025/524288. Require consistent results in all 32 cells per context. Keep 96-stem tests distinct from the two 192-stem recovery panels. The [case counts](experiments/cale/pivot_rooibos_cases.py) track p7, u31 and u1 losses against the original p0. The [recovery audit](tests/test_cale_pivot_rooibos_recovery.py) reconstructs lost-item intersections, gains, new losses and grouped intervals from token IDs. Use 10,000 draws stratified by block, keeping eight inputs per stem and context together. The supplemental [geometry](experiments/cale/pivot_rooibos_geometry.py) measures the squared projection fraction at A38, signed alignment and placement ordering. Only the first-to-last direction enters these summaries. Use the reverse direction to check the origin shift. These descriptive diagnostics do not change any preselected decision. Check all 3,840 selections in the [offline comparison](experiments/cale/pivot_rooibos_view.py). Keep all worker files, activation tensors, digests of individual weight banks and generated reports private.
+
 ## Serial carry and weight restoration
 
 [Studies 617–620](experiments/cale/PIVOT_TULSI.md) ask which layer 37 operands drive a frozen direction through the final mixer. First reproduce [613–616](#joint-products-and-original-operands) and keep its inputs, report and axes. Reuse the same environment. Use three available devices and a new private working directory with at least 5 GiB of space.

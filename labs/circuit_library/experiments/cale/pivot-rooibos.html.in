@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>답을 가르는 신호의 출처 · Cale 621–624</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f5ef;color:#193439;margin:0;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1040px;padding:28px 24px 64px;margin:auto}header{border-top:4px solid #193439;padding:15px 0}
+h1,h2,p{margin:0 0 .65em}h1{font-size:clamp(26px,4.8vw,42px);letter-spacing:-.055em}h2{font-size:21px;letter-spacing:-.04em}
+section{background:white;padding:24px;border:1px solid #d7dfd9;border-radius:14px;margin:18px 0}
+small,.note,caption{font-size:14px;color:#486168;text-align:left}small{letter-spacing:.1em;font-weight:700}label{font-weight:650;font-size:14px}
+select{display:block;width:100%;background:#fff;color:#12393f;border:1px solid #8ea6a6;border-radius:7px;font:inherit;padding:9px;margin-top:5px}
+select:focus-visible{outline:3px solid #dd691d} .row{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.node{padding:14px;background:#edf4f0;border-top:3px solid #117364;border-radius:4px}
+.node b{display:block;font-size:25px;color:#0a6458}.line{display:grid;grid-template-columns:174px 1fr 73px 62px;align-items:center;gap:9px;margin:9px 0;font-size:15px}
+.line b,.line span:last-child{text-align:right}.line span:last-child{color:#456266}.axis{height:17px;background:linear-gradient(to right,#f2f5f2 49.7%,#738584 49.7% 50.3%,#f2f5f2 50.3%);position:relative}
+.bar{height:11px;top:3px;position:absolute;background:#097565}.neg{background:#b85322}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:right;border-bottom:1px solid #d9e1da;padding:9px 4px}th:first-child{text-align:left}thead{background:#f0f4f1}
+#status,#rule{margin:12px 0 0;border-left:3px solid #0f776a;padding:3px 10px}caption{padding-bottom:10px}
+#loss{margin-top:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){main{padding:16px 12px 40px}section{padding:15px 12px}.grid{grid-template-columns:1fr;gap:0}.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.row label:first-child{grid-column:1/-1}.node{padding:8px 6px;font-size:13px}.node b{font-size:18px}.line{grid-template-columns:91px 1fr 54px 41px;font-size:13px;gap:5px;margin:13px 0}th,td{font-size:13px;padding:8px 3px}#path{gap:5px}h2{font-size:19px}}
+</style>
+</head>
+<body><main>
+<header><small>CALE　/　621–624　　QWEN4</small>
+<h1>답을 가르는 신호는 어디서 왔을까?</h1>
+<p>같은 여섯 글자의 첫째와 마지막을 번갈아 물었습니다. 한 층의 출력만 반대 질문에서 가져오면 원래 정답의 우위가 얼마나 달라질까요?</p>
+<div class="row">
+<label>양끝 배치 유형<select id="context"><option value="change">한쪽 끝에만 B</option><option value="same">두 끝이 같음</option><option value="absent">B가 없음</option></select></label>
+<label>문항 묶음<select id="panel"><option value="all">두 묶음 합계</option><option value="1">묶음 1</option><option value="2">묶음 2</option></select></label>
+<label>비교 방식<select id="op"><option value="put">단독 이식</option><option value="drop">전체 교환에서 제외</option></select></label></div>
+</header>
+<section aria-live="polite">
+<h2 id="title"></h2>
+<div id="path"></div>
+<p class="note">세 수치는 각 층의 출력을 따로 이식한 효과입니다. 38층 잔차의 한 방향으로만 전달하고 이후 쓰기 연산은 고정했습니다. 음수는 정답과 반대쪽 글자의 격차가 줄었다는 뜻입니다. 두 끝이 같을 때는 B와 비교 글자를 사용합니다.</p>
+<h2>36층의 어느 부분이 기여했나</h2>
+<p class="note" id="method"></p><div id="bars"></div>
+<p class="note">오른쪽 숫자는 평균 로짓 변화와 두 묶음 전체 32개 조건 중 음의 방향으로 대조를 통과한 수입니다. 22번 헤드는 인접한 두 헤드보다도 효과가 커야 합니다.</p>
+<p id="status"></p>
+</section>
+<section><h2>한 조건씩 살펴보기</h2>
+<div class="grid">
+<div class="row">
+<label>블록과 글자 순서<select id="code"></select></label>
+<label>지시 문구<select id="word"><option>state</option><option>print</option></select></label>
+<label>묻는 위치<select id="cue"><option value="0">첫째</option><option value="1">마지막</option></select></label>
+</div>
+<label>전달할 항<select id="producer"></select></label></div>
+<p id="cell" class="note"></p>
+<div id="detail"></div>
+<table><caption>가중치 방향 제거 전 효과에서 제거 후 효과를 뺐습니다. 통과 여부는 두 묶음 전체에 대한 판정입니다.</caption>
+<thead><tr><th>가중치</th><th>36층 전체</th><th>해당 항만</th><th>경로 검증</th></tr></thead>
+<tbody id="sources"></tbody></table>
+</section>
+<section><h2>같은 정답이 돌아왔나</h2>
+<table><caption>각 층의 출력만 단독 이식했을 때 잃은 단독 정답과 최종 갈래별 회복 건수입니다. 동점은 정답에서 제외했습니다.</caption>
+<thead><tr><th>교환</th><th>상실</th><th>1·4 복원</th><th>2·3 복원</th><th>1·4 추가 손실</th></tr></thead>
+<tbody id="recovery"></tbody></table>
+<p id="loss"></p><p id="rule"></p>
+<p class="note">각 묶음에서 10건 이상 상실하고, 1·4번이 절반 이상이면서 2·3번보다 많이 회복하고, 추가 손실이 없어야 합니다. 두 묶음을 각각 평가합니다.</p>
+</section>
+<p class="note">첫째와 마지막을 묻는 제한된 실험입니다. 측정한 경로가 다른 과제에서 같은 기능을 한다거나 해당 층에서 신호가 처음 생겼다는 뜻은 아닙니다.</p>
+</main>
+<script>
+const data=__DATA__;
+const el=k=>document.getElementById(k),get=k=>el(k).value;
+const names={input:"35층 출력",carry:"36층 출력",attention:"어텐션 전체",h21:"21번 헤드",h22:"22번 헤드",h23:"23번 헤드",mlp:"MLP 전체",routed:"라우팅 전문가",shared:"공유 전문가",gain:"MLP 배율"};
+const levels=["35","36","37"],fmt=x=>(x>0?"+":"")+x.toFixed(3);
+const list=(k,options)=>{el(k).innerHTML=options.map(([x,y])=>'<option value="'+x+'">'+y+'</option>').join("");el(k).value=options[0][0]};
+function blocks(){
+ const p=get("panel"),c=get("context");
+ const places={change:["B … X","X … B"],same:["B … B","X … X"],absent:["X … Y","Y … X"]}[c];
+ const ids=p==="all"?[1,2,3,4]:p==="1"?[1,2]:[3,4];
+ list("code",ids.flatMap(i=>places.map((v,z)=>[String(2*i+z),"블록 "+i+" · "+v])));
+}
+function bars(id,rows){
+ const scale=Math.max(0.001,...rows.map(([label,x])=>Math.abs(x)));
+ el(id).innerHTML=rows.map(([label,x,count])=>{
+ const w=49.5*Math.abs(x)/scale;
+ return '<div class="line"><span>'+label+'</span><div class="axis"><i class="bar '+(x<0?"neg":"")+'" style="width:'+w+'%;left:'+(x<0?50-w:50)+'%"></i></div><b>'+fmt(x)+'</b><span>'+count+'/32</span></div>';
+ }).join("");
+}
+function render(){
+ const ctx=get("context"),group=data.cases[ctx],all=group[get("panel")],pass=data.passing[ctx],op=get("op");
+ const cell=Number(get("code")),key=[Math.floor(cell/2),ctx,get("word"),get("cue")].join(".");
+ const row=data.frames[key][cell%2],pick=op+get("producer"),g=all.gap;
+ el("title").textContent="출력 교환으로 생긴 변화 · "+all.layers["37"].totals.inputs.toLocaleString("ko-KR")+"개 입력";
+ el("path").innerHTML=levels.map((l,i)=>'<div class="node">'+l+'층 출력<b>'+fmt(g[["putinput","putcarry","pA"][i]])+'</b></div>').join("");
+ el("method").textContent=op==="put"?"선택한 항만 반대 질문의 값으로 바꿨습니다.":"전체 교환 효과에서 선택한 항만 원상 복구하고 남은 효과를 뺐습니다.";
+ const source=Object.keys(names).filter(k=>k!=="carry");
+ bars("bars",source.map(k=>[names[k],g[op+k],pass.count[op+k]]));
+ const found=source.filter(k=>pass.serial.includes(k)).map(k=>names[k]);
+ el("status").textContent=found.length?"최종 1·4번까지 두 묶음의 모든 대조를 통과한 항은 "+found.join(", ")+"입니다.":"최종 1·4번까지 모든 대조를 통과한 항이 없습니다.";
+ el("cell").textContent="원본 단독 정답 "+row.n+"/96건. "+(row.paired?"두 질문 모두 기준을 통과했습니다.":"원본 기준 미달로 이 조건의 판정을 보류했습니다.");
+ bars("detail",["","Only14","Need14"].map((m,i)=>[["선택한 항","1·4번 단독","1·4번 제외"][i],row.gap[pick+m],pass.count[pick+m]]));
+ el("sources").innerHTML=["attention","h22","shared","routed"].map(k=>"<tr><th>"+names[k]+"</th><td>"+fmt(row.edits["cut"+k])+"</td><td>"+fmt(row.edits["solo"+k])+"</td><td>"+(pass.weights.includes(k)?"통과":"미확인")+"</td></tr>").join("");
+ el("recovery").innerHTML=levels.map(l=>{
+ const t=all.layers[l];
+ return "<tr><th>"+l+"층</th><td>"+t.totals.losses+"</td><td>"+t.gains["14"]+"</td><td>"+t.gains["23"]+"</td><td>"+t.transitions["14"].new_loss+"</td></tr>";
+ }).join("");
+ const union=Object.values(all.loss_sets).reduce((a,b)=>a+b,0);
+ el("loss").textContent="세 지점 중 한 곳 이상에서 잃은 정답은 "+union+"건이고, 세 곳 모두에서 잃은 정답은 "+(all.loss_sets["37+36+35"]||0)+"건입니다.";
+ el("rule").textContent="두 묶음의 회복 기준　"+levels.map(l=>l+"층 "+(group.replicated[l]?"통과":"미달")).join("　·　");
+}
+list("producer",Object.entries(names));
+for(const id of ["context","panel","code","word","cue","op","producer"]){
+ el(id).addEventListener("change",()=>{if(id==="context"||id==="panel")blocks();render()});
+}
+blocks();render();
+</script></body></html>

@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[621~624번 실험](experiments/cale/PIVOT_ROOIBOS.md) · [재현 절차](REPRODUCE.md#layer-36-head-and-carry-tests). 한쪽 끝에만 B가 있을 때 35층 출력이 36층 교환 효과의 약 70%를 설명했다. 최종 1·4번은 37층 교환으로 잃은 정답 63건 중 61건을 회복했다. 36층 22번 헤드의 가중치 대조는 통과했지만 최종 1·4번 단독 전달은 31/32였다.
+
 [617~620번 실험](experiments/cale/PIVOT_TULSI.md) · [재현 절차](REPRODUCE.md#serial-carry-and-weight-restoration). 한쪽 끝에만 B가 있는 목록에서 36층 출력이 38층 잔차의 한 방향과 최종 1·4번을 통해 양끝 점수 차이에 영향을 줬다. 37층 가중치 세 집합은 공통 출처 기준에 미달했다. 1·4번을 복원해 20건 모두 회복했으나 두 번째 묶음에서 상실이 9건에 그쳐 재현 판정은 보류했다.
 
 [613~616번 신호의 출처와 두 갈래 복원](experiments/cale/PIVOT_HYSSOP.md) · [재현 절차](REPRODUCE.md#joint-products-and-original-operands). 한쪽 끝에 B가 있는 목록에서 1·4번 복원은 잃었던 정답 47건 중 41건, 2·3번 복원은 2건을 회복했다. 37층에서 넘어온 성분은 별도 개입에서 38층 잔차 직접 효과의 절반을 넘었다.
