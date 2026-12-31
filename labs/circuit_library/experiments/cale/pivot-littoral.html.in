@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:">
+<title>Qwen4 · 첫 글자와 끝 글자를 구별하는 위치</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#18333d;--dim:#49616a;--rule:#cdd9d8;--blue:#006662;--pale:#ecf5f2;--red:#a54023}
+body{margin:0;color:var(--ink);background:#f5f4ee;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+main{margin:auto;width:min(1130px,95%);padding:36px 8px 24px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(25px,4.7vw,42px);line-height:1.26;margin:10px 0 15px;letter-spacing:-.04em}h2{font-size:21px;margin-bottom:6px}h3{font-size:16px}
+a{color:var(--blue)}
+p,footer{color:var(--dim);font-size:15px}label,.tag{font-weight:650;font-size:14px}
+.tag{font-family:ui-monospace,monospace;letter-spacing:.13em;color:var(--blue);font-size:13px}
+article,section{border:1px solid var(--rule);border-radius:17px;background:#fff;padding:22px;min-width:0}
+.filters,.mainGrid,.triple,.pair,.cards{display:grid;gap:14px;margin:16px 0}
+.filters{grid-template-columns:1.4fr 1fr 1.5fr 1fr}
+.mainGrid{grid-template-columns:1.55fr 1fr;align-items:start}
+.pair{grid-template-columns:1fr 1fr}.triple,.cards{grid-template-columns:repeat(3,1fr)}
+aside{display:grid;gap:14px;min-width:0}
+.cards{background:#123942;border-radius:16px;color:white;padding:17px 24px;gap:12px 23px}
+.cards small{display:block;font-size:14px;color:#daefeb}.cards p{color:#daefeb;font-size:14px}
+.cards b{display:block;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em}
+button,select{font:inherit;color:inherit;border:1px solid #96afae;border-radius:7px;background:white;cursor:pointer;font-size:14px}
+select{padding:10px 8px;display:block;width:100%;margin-top:5px;min-height:44px}
+button:focus-visible,select:focus-visible{outline:3px solid #b16519;outline-offset:2px}
+button:hover{background:var(--pale)}
+[aria-pressed=true]{outline:2px solid #124e4e;outline-offset:-2px;background:#eaf5ef}
+table{border-spacing:0;border-collapse:collapse;width:100%;text-align:right;margin:12px 0;font-size:14px}
+td,th{border-bottom:1px solid var(--rule);padding:8px 2px}
+th:first-child,td:first-child{text-align:left}
+td:first-child button{width:100%;text-align:left;min-height:39px;display:flex;align-items:center;justify-content:space-between;line-height:1.2;padding:6px 8px;gap:4px}
+td:first-child span{font-size:12px;color:#506870}
+td.pos{color:var(--blue)}td.neg{color:var(--red)}
+td.plot{width:18%;position:relative}
+td.plot::after{content:'';position:absolute;width:1px;background:#99adaa;left:50%;top:15%;bottom:15%}
+.plot i{height:10px;display:block;position:absolute;border-radius:2px;top:calc(50% - 5px)}
+.note{background:var(--pale);border-radius:8px;padding:12px;line-height:1.55;margin:12px 0 0;font-size:14px;color:#254854}
+p+p{margin-top:8px}
+.matrix{display:grid;grid-template-columns:repeat(4,1fr);font-size:13px;gap:4px;align-items:center;text-align:center;margin:12px 0}
+.matrix b{font-size:13px}
+.matrix span{padding:10px 0;border:1px solid var(--rule);border-radius:5px}
+summary{cursor:pointer;font-weight:650}details{margin:16px 0}
+.chart{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;margin-top:12px}
+.chart button{min-width:0;position:relative;min-height:74px;font-size:12px;padding:3px}
+.chart i{height:20px;display:block;line-height:20px;margin:4px 1px;border-radius:4px;font-size:14px;font-style:normal;font-weight:bold}
+.chart span{font-size:12px;display:block;letter-spacing:-.02em}
+.inline{display:flex;justify-content:space-between;align-items:start;gap:14px;flex-wrap:wrap}.inline label{width:min(200px,100%)}
+.example{border-left:3px solid #78aba3;padding-left:12px;display:block;margin-top:15px}
+#picked{font-size:17px;color:var(--ink)}#winner{padding:9px 12px;margin-top:9px}
+footer{margin-top:15px}details p{margin-top:9px}
+@media(max-width:930px){.mainGrid{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.chart{grid-template-columns:repeat(10,1fr)}}
+@media(max-width:680px){.cards,.pair,.triple{grid-template-columns:1fr}.cards{padding:16px;gap:12px}.cards b{font-size:21px}
+main{width:100%;padding:20px 11px}h2{font-size:19px}.filters{gap:9px}select{font-size:13px;padding:7px 3px}.chart{grid-template-columns:repeat(6,1fr)}.plot{display:none}section,article{padding:14px}table,button,td:first-child span{font-size:12px}td:first-child button{display:block;padding:5px}td:first-child span{display:block}.chart button{min-height:69px}th,td{padding:6px 2px}}
+</style>
+<main>
+<header><div class="tag">CALE · QWEN4 / 658–663</div>
+<h1>첫 글자와 끝 글자를 어디서 구별할까?</h1>
+<p>같은 목록을 두고 첫 글자와 마지막 글자를 각각 물었다. 두 실행의 35층에서 읽을 위치를 정하는 키(K)와 그 위치가 전달하는 값(V)을 바꾸고 되돌렸다.</p>
+<div class="example">예시　[ A, B, C, D, E, F ]　→　첫 글자 A　/　마지막 글자 F</div>
+</header>
+<div class="filters">
+<label>목록의 양끝<select id="panel"><option value="0">B 한 개 · BX / XB</option><option value="2">B 없음 · XY / YX</option><option value="1">같은 글자 · BB / XX</option></select></label>
+<label>어텐션 헤드<select id="head"><option value="7">7번 · 주 검증</option><option value="6">6번 · 비교</option></select></label>
+<label>측정 지점<select id="stage"><option value="live">최종 점수 · MLP 재계산</option><option value="fixed">최종 점수 · MLP 고정</option><option value="pre">35층 · 게이트 전</option><option value="post">35층 · 게이트 후</option></select></label>
+<label>위치를 한정할 요소<select id="role"><option value="both">키와 값</option><option value="key">키</option><option value="value">값</option></select></label>
+</div>
+<div class="cards" aria-live="polite">
+<div><small>키 교체 전 → 후의 결합 효과</small><b id="sign"></b><p id="diff"></p></div>
+<div><small>두 게이트 모두 반전한 조건</small><b id="passes"></b><p id="flips"></p></div>
+<div><small>응답 경계의 우세 조건</small><b id="dominance"></b><p id="tail"></p></div>
+</div>
+<p id="remark"></p>
+<div class="mainGrid">
+<section>
+<h2>1. 어느 구역을 바꾸면 효과가 옮겨갈까?</h2>
+<p>이식은 선택한 구역을 바꿨을 때 나타난 효과다. 복원은 전체 교체 후 이 구역만 되돌리면 얼마나 줄어드는지를 측정한다. 구역 이름을 눌러 상세 수치를 확인할 수 있다.</p>
+<table><thead><tr><th>구역 · 위치</th><th class="plot">← 이식 →</th><th>이식</th><th>복원</th><th>둘 다 양수¹</th></tr></thead><tbody id="effects"></tbody></table>
+<div class="note" id="detail"></div>
+<p>¹ 전체 반전과 이식·복원 검정을 모두 통과한 조건 수다. 상단 우세 판정에는 효과 크기와 대조 구역 비교도 포함된다. 구역끼리 겹치므로 효과를 더할 수 없다.</p>
+</section>
+<aside>
+<article><h2>2. 키와 값을 다른 곳에서 가져오면?</h2>
+<p>행은 키를 바꾼 곳, 열은 값을 바꾼 곳이다. 두 구역을 지정해 함께 바꾸고 측정한 결합 효과의 변화량이다.</p>
+<div id="matrix" class="matrix"></div>
+<p>청록은 양수, 주황은 음수다. 색의 농도는 표 안의 최대 절댓값에 맞췄다.</p></article>
+<article><h2>3. 같은 문제에서 답도 돌아왔을까?</h2>
+<p id="answers"></p><div class="note" id="restored"></div>
+<p id="coincide"></p>
+</article>
+</aside>
+</div>
+<section>
+<div class="inline"><div><div class="tag">663 · 탐색 분석</div><h2>4. 위치 하나씩 바꿔서 확인하기</h2></div>
+<label>국소 투영 단계<select id="phase"><option value="post">게이트 후</option><option value="pre">게이트 전</option></select></label></div>
+<p>질문 단어부터 마지막 토큰까지 41곳을 따로 시험했다. 각 칸의 색은 선택한 요소를 그 한 곳에 이식했을 때의 국소 효과다. 숫자는 0부터 시작하는 위치다. 문자 내용은 예시이며 ‘표시’는 모델이 읽는 서식 토큰이다.</p>
+<p>34·38·58·61번은 모두 같은 줄바꿈 토큰(ID 198)이다. 네 위치를 눌러 앞뒤 문맥에 따라 효과가 어떻게 달라지는지 비교해 보자. 두 위치를 동시에 바꾼 실험은 아직 하지 않았다.</p>
+<div id="sites" class="chart" aria-label="위치별 이식 효과"></div>
+<div class="pair">
+<div><h3 id="picked"></h3><p id="single"></p><p id="lookup"></p><p id="signal"></p></div>
+<div class="note"><h3>첫 묶음에서 고른 위치의 재현성</h3><p id="transfer"></p><button id="winner" type="button"></button></div>
+</div>
+<h3>읽은 비중과 전달한 값으로 개입 효과를 설명할 수 있을까?</h3>
+<p>위치마다 서로 다른 표식을 값 자리에 넣어 읽은 비중을 측정했다. 질의와 키를 바꿔서 생긴 비중 차이에 그 위치가 전달한 값의 차이를 곱하고, 모든 위치를 합쳐 실제 결과와 대조했다.</p>
+<div class="triple"><div class="note" id="model"></div><div class="note" id="controls"></div><div class="note" id="checks"></div></div>
+<p>상대 오차는 평균 절대 오차를 실측한 효과의 절댓값 평균으로 나눈 값이다. 이 단계는 35층 한 헤드를 정답 방향으로 투영한 수치다. 뒤쪽 층을 거친 최종 점수나 정답률로 해석할 수 없다.</p>
+</section>
+<details><summary>측정 기준과 한계</summary>
+<p>한 패널은 새 목록 두 묶음 × 두 문구 × 양끝 배치 두 가지 × 질문 두 방향이다. 각 조건은 목록 96개다. 같은 목록의 변형은 한데 묶어 10,000회 재표집했다. 95% 구간은 목록 간 변동을 나타낸다.</p>
+<p>결합 효과 I는 질의와 값을 함께 바꿨을 때 줄어든 정답 우위에서 각각을 바꿀 때 줄어든 양을 뺀 값이다. J는 반대 질문의 키에서 얻은 I에서 원래 키의 I를 뺀 값이다. 원래 게이트와 교체 게이트 각각에서 평균 I가 음수에서 양수로 바뀌고 J 검정을 통과해야 반전으로 센다. 게이트 전 측정은 두 게이트에서 동일하다.</p>
+<p>위치별 비교는 원래 게이트를 사용한다. 키만 한정하면 값은 전부 교체하고, 값만 한정하면 키를 전부 교체한다. 두 요소를 모두 한정할 때는 같은 구역을 바꾼다. 이식과 복원 각각에서 상위 효과의 절반을 넘고 지정 대조군을 이겨야 우세로 판정한다. 경로가 통과하려면 상위 구역부터 모두 통과해야 한다.</p>
+<p>위치 하나를 고른 기준은 B 한 개 패널 첫 96개 목록에서 이식과 복원의 평균 중 작은 쪽이 최대인 위치다. 동점이면 앞 위치를 고른다. 663은 같은 입력을 다시 분석하는 탐색 단계다. 658~662의 판정을 바꾸지 않는다.</p>
+</details>
+<footer>Qwen4-35B-A3B · 35층 · 4,608개 입력 · 455개 경로 · 두 가지 최종 측정 · 오프라인 보고서</footer>
+</main>
+<script>
+'use strict';
+const data=__DATA__;
+const el=id=>document.getElementById(id), val=id=>el(id).value, put=(id,t)=>el(id).textContent=t;
+const meta={
+ active:["질문 뒤 후보","34곳"],intro:["지시문 등","24~39"],sep:["구분자","10곳"],border:["응답 경계","56~63"],
+ close:["목록·발화 끝","56~57"],start:["다음 발화 시작","58~59"],speaker:["응답자","60~61"],
+ tail:["마지막 두 표시","62~63"],prev:["시작 표시","62"],last:["닫는 표시","63"]};
+const groups=["intro","sep","border"], order=["key","value","both"];
+const fmt=(x,d=3)=>Math.abs(x)<.5*Math.pow(.1,d)?(0).toFixed(d):(x>0?"+":"")+x.toFixed(d);
+const pct=x=>x==null?"계산 불가":(100*x).toFixed(2)+"%";
+const fill=(x,m)=>"rgba("+(x>=0?"0,139,116":"211,103,47")+","+(0.04+0.46*Math.abs(x)/(m||1))+")";
+let focus="border",position=61;
+function token(i){
+ if(i===23)return ["질문","first 또는 last"];
+ if(i<=33)return ["지시","대상과 응답 형식"];
+ if(i===34||i===38)return ["개행","목록 앞 줄바꿈"];
+ if(i<40)return ["도입","목록 시작"];
+ if(i<=55)return (i-40)%3===0?["글자","목록의 "+(1+(i-40)/3)+"번째 글자"]:["구분","쉼표·따옴표 등"];
+ return [["닫기","목록 끝"],["표시","사용자 발화 끝"],["개행","줄바꿈"],["표시","다음 발화 시작"],["역할","assistant"],["개행","줄바꿈"],["표시","<think>"],["표시","</think>"]][i-56];
+}
+function region(s,mode){
+ const ci=s.ci, v=s.verdict, names=Object.keys(meta);
+ const values=names.map(z=>ci[mode+".put."+z][1]);
+ const max=Math.max(1e-9,...values.map(Math.abs));
+ el("effects").innerHTML=names.map((z,i)=>{
+    const x=values[i],width=48*Math.abs(x)/max,y=ci[mode+".back."+z][1];
+    return '<tr><td><button type="button" data-region="'+z+'" aria-pressed="'+(z===focus)+'">'+meta[z][0]+' <span>'+meta[z][1]+'</span></button></td>'+
+    '<td class="plot"><i style="width:'+width+'%;left:'+(x>=0?50:50-width)+'%;background:'+(x<0?"#c56a40":"#158475")+'"></i></td>'+
+    '<td class="'+(x<0?"neg":"pos")+'">'+fmt(x)+'</td><td class="'+(y<0?"neg":"pos")+'">'+fmt(y)+'</td><td>'+v[mode+"."+z]+'/16</td></tr>';
+ }).join("");
+ const bounds=k=>{const a=ci[mode+"."+k+"."+focus];return fmt(a[0])+" ~ "+fmt(a[2])};
+ const path=v[mode+".path."+focus];
+ put("detail",meta[focus][0]+" · 평균의 95% 구간은 이식 "+bounds("put")+", 복원 "+bounds("back")+"이다. 다른 헤드보다 두 효과가 모두 크다는 검정을 통과한 조건은 "+v[mode+".peer."+focus]+"/16이다."+(path==null?"":" 상위 구역을 포함한 검증은 "+path+"/16에서 통과했다."));
+ const cells=groups.flatMap(k=>groups.map(z=>ci["map."+k+"."+z][1]));
+ const m=Math.max(...cells.map(Math.abs));
+ el("matrix").innerHTML='<b>K ↓ V →</b>'+groups.map(z=>'<b>'+meta[z][0]+'</b>').join("")+groups.map((k,i)=>'<b>'+meta[k][0]+'</b>'+groups.map((v,j)=>{
+   const x=cells[i*3+j];return '<span style="background:'+fill(x,m)+'">'+fmt(x)+'</span>';
+ }).join("")).join("");
+}
+function projection(c,h,mode){
+ const screen=data.screen[h+val("phase")],p=screen.panels[c];
+ const r=order.indexOf(mode), [ins,undo]=p.effects[r],max=Math.max(...ins.map(Math.abs));
+ el("sites").innerHTML=data.positions.map((i,j)=>{
+    const x=ins[j],label=token(i)[0];
+    return '<button type="button" data-pos="'+i+'" aria-pressed="'+(position===i)+'" title="'+i+'번 '+label+' · '+fmt(x,4)+'">'+i+'<i style="background:'+fill(x,max)+'">'+(x>0?"+":x<0?"−":"·")+'</i><span>'+label+'</span></button>';
+ }).join("");
+ const i=position,j=i-23,t=screen.transfer[mode],a=t.groups[c];
+ put("picked",i+"번 · "+token(i)[1]);
+ put("single","한 위치 이식 "+fmt(ins[j],4)+" / 복원 "+fmt(undo[j],4));
+ const y=p.mass.map(v=>pct(v[i]));
+ put("lookup","이 위치를 읽은 평균 비중은 원래 키에서 질의 교체 전후 "+y[0]+" → "+y[1]+", 키 전체 교체 후 "+y[2]+" → "+y[3]+"였다.");
+ put("signal","평균 비중 차이의 변화 "+fmt(p.change[i],5)+" · 평균 값 차이의 투영 "+fmt(p.value[i],4)+" · 입력별로 두 수를 곱한 뒤 평균한 기여 "+fmt(p.terms[i],5));
+ put("transfer","선정된 "+t.position+"번의 평균 이식 / 복원은 선택한 패널의 첫 묶음에서 "+a.blocks[0].map(x=>fmt(x)).join(" / ")+", 두 번째 묶음에서 "+a.blocks[1].map(x=>fmt(x)).join(" / ")+"였다. 전체 효과가 양수이고 두 평균이 모두 그 절반을 넘는 조건은 각각 "+a.aboveHalf[0]+"/8, "+a.aboveHalf[1]+"/8이다.");
+ put("winner",t.position+"번 위치 보기");
+ put("model","전체의 평균 효과　실측 "+fmt(p.whole.observed)+" · 계산 "+fmt(p.whole.predicted)+" · 상대 오차 "+pct(p.whole.relative));
+ put("controls","같은 입력의 평균 절대 오차 "+p.alignment.matched.toFixed(4)+" · 다른 목록을 연결한 대조군의 중앙값 "+p.alignment.otherMedian.toFixed(4)+" · 대조군보다 오차가 작았던 비교 "+p.alignment.lower+"/95");
+ put("checks","110가지 조합의 상대 오차 "+pct(p.all.relative)+" · 41곳의 V 단일 이식에 대한 상대 오차 "+pct(p.valueSingles.relative));
+}
+function render(){
+ const c=Number(val("panel")),r=val("stage"),h=val("head"),mode=val("role"),g=data.groups[c],s=g[r][h];
+ put("sign",fmt(s.ci.wholeBefore[1])+" → "+fmt(s.ci.wholeAfter[1]));
+ put("diff","평균 변화 J "+fmt(s.ci.whole[1])+" · 원래 게이트");
+ put("passes",s.verdict.reversal+" / 16");
+ put("flips","원래 게이트에서 개별 반전 "+s.flips.flip+" / 1,536");
+ put("dominance",s.verdict[mode+".path.border"]+" / 16");
+ put("tail","마지막 두 자리까지 통과 "+s.verdict[mode+".path.tail"]+" / 16");
+ put("remark",(c===1?"양끝이 같아 순서에 따른 답의 변화가 없는 대조군이다. ":c===0?"B가 한쪽 끝에만 있는 주 검증이다. ":"양끝에 B가 없는 재현 검증이다. ")+"원본 적격 "+g.eligible+"/16. "+(s.answers?"최종 어휘 점수에서 정답과 비교 글자의 로짓 차이를 사용한다.":"선택한 헤드의 국소 투영이며 정답률을 측정하지 않는다."));
+ region(s,mode);
+ if(s.answers){
+  const [base,swap]=s.answers,d=s.recovery[mode+"."+focus];
+  put("answers","단독 정답 "+base.wins+"개 → "+swap.wins+"개. 원래 게이트를 유지하고 질의·키·값을 모두 교체한 뒤 "+swap.lost+"개를 잃고 "+swap.gained+"개를 새로 맞혔다.");
+  put("restored",meta[focus][0]+" 복원으로 "+d.lost+"개 중 "+d.back+"개 회복 · 새로운 손실 "+d.newLoss+"개");
+ }else{
+  put("answers","최종 점수를 선택하면 실제로 잃은 정답과 되찾은 정답을 볼 수 있다.");
+  put("restored","게이트 전후의 변화가 실제 정답을 바꿨다고 단정할 수 없다.");
+ }
+ put("coincide","게이트 전후와 최종 재계산에서 모두 반전된 입력은 이 헤드 "+g.paired[h+".through"]+"개, 두 헤드 공통 "+g.paired.shared+"개다.");
+ projection(c,h,mode);
+}
+for(const [k,v] of Object.entries({panel:"0",stage:"live",head:"7",role:"both",phase:"post"})){
+ el(k).value=v;
+ el(k).addEventListener("change",()=>{
+    if(k==="stage"&&["pre","post"].includes(val(k)))el("phase").value=val(k);
+    render();
+ });
+}
+function select(group,field,fn){
+ el(group).addEventListener("click",e=>{
+    const b=e.target.closest("[data-"+field+"]");if(!b)return;
+    fn(b.dataset[field]); render(); el(group).querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+ });
+}
+select("effects","region",i=>{focus=i});
+select("sites","pos",i=>{position=Number(i)});
+el("winner").addEventListener("click",()=>{
+ position=data.screen[val("head")+val("phase")].transfer[val("role")].position;
+ render();el("sites").querySelector('[aria-pressed="true"]').focus();
+});
+render();
+</script>
+</html>

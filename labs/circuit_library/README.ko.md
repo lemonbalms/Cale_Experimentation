@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[658~663번 실험](experiments/cale/PIVOT_LITTORAL.md) · [재현 절차](REPRODUCE.md#nested-token-interventions). 첫 글자와 끝 글자를 구분할 때 35층 7번 헤드의 키와 값 34곳은 양쪽 모두 16/16에서 효과가 재현됐다. 응답 경계 8곳은 12/16과 15/16이었다. 두 줄바꿈은 다음에 함께 검증할 후보다.
+
 [653~657번 실험](experiments/cale/PIVOT_STRAIT.md) · [재현 절차](REPRODUCE.md#token-level-key-and-value-replay). 35층 7번 헤드에서 키에 따라 질의와 값의 결합 효과가 뒤집혔다. 양끝이 다른 두 패널에서 각각 16/16, 같은 패널에서 0/16이었다. 양끝 글자 위치는 이식과 복원 기준을 통과하지 못했다.
 
 [648~652번 실험](experiments/cale/PIVOT_FJORD.md) · [재현 절차](REPRODUCE.md#four-factor-attention-replay). 35층 7번 헤드 안의 네 요소를 모두 바꾸면 정답 우위가 평균 1.931로짓 줄었다. 전체는 16/16, 질의 벡터와 값은 각각 14/16에서 대조를 넘었다. 키를 바꿨을 때 두 요소의 결합 효과가 뒤집히는 현상은 다음 검증을 위한 가설이다.

@@ -15,9 +15,9 @@ CORNERS = {v: i for i, v in enumerate(p.CORNERS)}
 SIGNS = (("positive", 1), ("negative", -1))
 
 
-def interaction(f, k, v, gate=0):
+def interaction(f, k, v, gate=0, index=CORNERS):
     def q_cost(vs):
-        return f[CORNERS[0, gate, k, vs]] - f[CORNERS[1, gate, k, vs]]
+        return f[index[0, gate, k, vs]] - f[index[1, gate, k, vs]]
 
     return q_cost(v) - q_cost("none")
 
@@ -26,24 +26,30 @@ def positions(mode, site):
     return ("all" if mode == "value" else site, "all" if mode == "key" else site)
 
 
-def regions(mode):
-    return p.GROUPS if mode == "both" else p.REGIONS
+def regions(mode, design=p):
+    if mode != "both":
+        return design.REGIONS
+    return tuple(s for s in design.REGIONS if (s, s) in design.PAIRS)
 
 
-def measure(f):
+def measure(f, design=p):
+    p = design
+    index = {corner: i for i, corner in enumerate(p.CORNERS)}
     check(f.shape == (len(p.CORNERS), 96) and np.isfinite(f).all(), "paired grid")
     out = {}
     for g, key, flip in [(0, "whole", "flip"), (1, "gate", "gateFlip")]:
-        a, b = [interaction(f, k, "all", g) for k in p.BINARY]
+        a, b = [interaction(f, k, "all", g, index) for k in p.BINARY]
         out[key + "Before"], out[key + "After"] = a, b
         out[key] = b - a
         out[flip] = ((a < 0) & (b > 0)).astype(float) - 0.5
 
     def joint(k, v):
-        return interaction(f, k, v) - interaction(f, "none", v)
+        return interaction(f, k, v, index=index) - interaction(
+            f, "none", v, index=index
+        )
 
     for mode in p.MODES:
-        for s in regions(mode):
+        for s in regions(mode, p):
             out[f"{mode}.put.{s}"] = joint(*positions(mode, s))
             out[f"{mode}.back.{s}"] = out["whole"] - joint(*positions(mode, "no_" + s))
     for k in p.GROUPS:
@@ -67,7 +73,7 @@ def with_comparisons(d, peer):
     return result
 
 
-def decisions(tests, means):
+def reversal_verdict(tests, means):
     def yes(name):
         return tests[name]["positive"]["passed"]
 
@@ -82,6 +88,16 @@ def decisions(tests, means):
         "items": passed and yes("flip") and yes("gateFlip"),
         "exceedsSibling": passed and yes("peer") and yes("peerGate"),
     }
+    return d
+
+
+def decisions(tests, means):
+    d = reversal_verdict(tests, means)
+    passed = d["reversal"]
+
+    def yes(name):
+        return tests[name]["positive"]["passed"]
+
     for mode in p.MODES:
         for s in regions(mode):
             d[mode + "." + s] = passed and all(
@@ -99,7 +115,8 @@ def decisions(tests, means):
     return d
 
 
-def analyze(d, ready):
+def analyze(d, ready, *, design=p, judge=decisions):
+    p = design
     check(set(d) >= set(p.COMPARE), "comparisons")
     tests = {}
     for k in p.COMPARE:
@@ -119,11 +136,13 @@ def analyze(d, ready):
         "means": means,
         "tests": tests,
         "flips": flips,
-        "verdict": decisions(tests, means),
+        "verdict": judge(tests, means),
     }
 
 
-def recover(y, h):
+def recover(y, h, design=p):
+    p = design
+
     def correct(key):
         return old.metrics(y[key])[:, 3] > 0
 
@@ -132,7 +151,7 @@ def recover(y, h):
     lost = native & ~full_swap
     pairs = {}
     for mode in p.MODES:
-        for s in regions(mode):
+        for s in regions(mode, p):
             k = p.arm(h, 1, 0, *positions(mode, "no_" + s))
             restored = correct(k)
             before = correct(p.arm(h, 1, 0, *positions(mode, s)))
@@ -163,7 +182,8 @@ def baseline(jobs, i, z):
     }
 
 
-def cell(jobs, i, z):
+def cell(jobs, i, z, *, design=p, contrasts=with_comparisons, judge=decisions):
+    p = design
     b, c, w, q = p.indices(i)
     ref = baseline(jobs, i, z)
     ready = ref["ok"] and baseline(jobs, i ^ 1, z)["ok"]
@@ -195,13 +215,13 @@ def cell(jobs, i, z):
             else:
                 a = np.array([y[p.arm(h, *args)] for args in p.CORNERS])
                 grid = a[:, :, 0] - a[:, :, 1]
-            effects[h] = measure(grid)
+            effects[h] = measure(grid, p)
         for h, sibling in zip(p.HEADS, reversed(p.HEADS), strict=True):
             key = str(h)
-            d = with_comparisons(effects[h], effects[sibling])
-            slot[key] = analyze(d, ready)
+            d = contrasts(effects[h], effects[sibling])
+            slot[key] = analyze(d, ready, design=p, judge=judge)
             if not local:
-                slot[key]["recovery"] = recover(y, h)
+                slot[key]["recovery"] = recover(y, h, p)
             data[stage, key] = d
         row[stage] = slot
     return row, data
@@ -211,7 +231,8 @@ def add_fields(records):
     return {k: sum(t[k] for t in records) for k in records[0]}
 
 
-def combine(records):
+def combine(records, design=p):
+    p = design
     counts = {
         key: {
             side: sum(r["tests"][key][side]["passed"] for r in records)
@@ -231,7 +252,8 @@ def combine(records):
     return out
 
 
-def summarize(panel, weights):
+def summarize(panel, weights, design=p, *, interval=old.interval):
+    p = design
     rows = [r for r, _ in panel]
     check([r["block"] for r in rows] == [1] * 8 + [2] * 8, "cohorts")
     out = {"eligible": sum(r["eligible"] for r in rows)}
@@ -242,7 +264,7 @@ def summarize(panel, weights):
                 k: add_fields([r[stage]["events"][k] for r in rows]) for k in p.NAMES
             }
         for h in ("7", "6"):
-            stats = combine([r[stage][h] for r in rows])
+            stats = combine([r[stage][h] for r in rows], p)
             d = [v[stage, h] for _, v in panel]
             names = list(d[0])
             # All 8 variants of a stem in a block share the same bootstrap index.
@@ -254,7 +276,7 @@ def summarize(panel, weights):
                 .reshape(192, len(names))
             )
             stats["ci"] = dict(
-                zip(names, old.interval(weights, matrix).tolist(), strict=True)
+                zip(names, interval(weights, matrix).tolist(), strict=True)
             )
             out[stage][h] = stats
     return out
@@ -263,6 +285,11 @@ def summarize(panel, weights):
 def run(root=p.ROOT):
     jobs, doc = verify.load(root)
     cells = [cell(jobs, i, z) for i in range(p.CELLS) for z in (0, 1)]
+    return assemble(doc, cells, p)
+
+
+def assemble(doc, cells, design, *, interval=old.interval):
+    p = design
     doc["rows"] = [r for r, _ in cells]
     rng = np.random.default_rng(p.SEED)
     weights = (
@@ -272,7 +299,10 @@ def run(root=p.ROOT):
         / 192
     )
     doc["summary"] = [
-        summarize([v for v in cells if v[0]["context"] == c], weights) for c in range(3)
+        summarize(
+            [v for v in cells if v[0]["context"] == c], weights, p, interval=interval
+        )
+        for c in range(3)
     ]
     count = sum(
         len(t)

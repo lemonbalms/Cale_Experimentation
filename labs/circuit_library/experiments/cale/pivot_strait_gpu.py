@@ -1,5 +1,7 @@
 """Replay raw token groups before K normalization and isolate one post-gate head."""
 
+from functools import partial
+
 import torch
 
 from experiments.cale import pivot_fjord_attention as attn
@@ -11,7 +13,8 @@ from experiments.cale.causal_stats import check
 base = attn.base
 
 
-def splice(x, y, site):
+def splice(x, y, site, design=p):
+    p = design
     check(x.shape == y.shape and x.shape[1] == 64, "token layout")
     if site == "none":
         return x
@@ -32,8 +35,9 @@ def force_open(q):
     return result
 
 
-def observe(att, src, other):
+def observe(att, src, other, design=p):
     """Read pre-sigmoid-product vectors by setting the final multiplicative gate to 1."""
+    p = design
     q = [attn.query_mix(src["q"], other["q"], bit) for bit in range(4)]
     forced = {i: force_open(q[i]) for i in (0, 1)}
     origin = dict(src, off=forced)
@@ -42,8 +46,8 @@ def observe(att, src, other):
     for k, v in p.PAIRS:
         donor = {
             "q": other["q"],
-            "k": splice(src["k"], other["k"], k),
-            "v": splice(src["v"], other["v"], v),
+            "k": splice(src["k"], other["k"], k, p),
+            "v": splice(src["v"], other["v"], v, p),
         }
         for query in (0, 1):
             before = attn.replay(att, origin, donor, 12, off=query)
@@ -59,7 +63,8 @@ def observe(att, src, other):
     return records
 
 
-def outputs(att, records, original, paired, labels):
+def outputs(att, records, original, paired, labels, design=p):
+    p = design
     check(
         records[0, 0, "none", "none"][1].equal(original)
         and records[1, 1, "all", "all"][1].equal(paired),
@@ -91,7 +96,8 @@ def outputs(att, records, original, paired, labels):
     return dict(zip(projected, values, strict=True)), local
 
 
-def prepare(data, values):
+def prepare(data, values, design=p):
+    p = design
     check(
         tuple(values) == p.NAMES and values["native"].equal(data["value"].cuda()),
         "native write",
@@ -101,30 +107,33 @@ def prepare(data, values):
     return {k: x + base.pre.old.product(y, gain) for k, y in values.items()}, {}
 
 
-def readout_axis(t, job, head):
+def readout_axis(t, job, head, design=p):
+    p = design
     labels = shared.endpoint(t, job, head.weight.device, p)
     return head.weight[labels[:, 0]].double() - head.weight[labels[:, 1]].double()
 
 
-def replay_pair(layer, pair, operators, head, job):
+def replay_pair(layer, pair, operators, head, job, *, design=p, inspect_pair=None):
+    p = design
     check(pair[0]["n"] % 2 == 0 and pair[1]["n"] == pair[0]["n"] + 1, "question order")
     a, b = [t["b"][0]["x"] for t in pair]
     check((a[:, 23] != b[:, 23]).all() and (a != b).sum() == 64, "only cue changes")
     snapshots = [attn.snapshot(layer, t, operators) for t in pair]
+    details = {} if inspect_pair is None else inspect_pair(pair, snapshots)
     heads = [t["input"]["heads"].cuda() for t in pair]
     for j, t in enumerate(pair):
         src = snapshots[j]
         att = layer.self_attn
-        contrast = readout_axis(t, job, head)
-        records = observe(att, src, snapshots[1 - j])
-        values, local = outputs(att, records, heads[j], heads[1 - j], contrast)
+        contrast = readout_axis(t, job, head, p)
+        records = observe(att, src, snapshots[1 - j], p)
+        values, local = outputs(att, records, heads[j], heads[1 - j], contrast, p)
         del records
         check(
             attn.replay(att, src, snapshots[1 - j], 0).equal(heads[j]),
             "attention restoration",
         )
-        shared.bridge.layer35(layer, t, values, prepare=prepare)
-        t["out"].update(local=local, verified=len(p.CORNERS))
+        shared.bridge.layer35(layer, t, values, prepare=partial(prepare, design=p))
+        t["out"].update(local=local, verified=len(p.CORNERS), **details)
 
 
 if __name__ == "__main__":

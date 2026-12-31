@@ -14,7 +14,8 @@ TOKENS = (
 INPUTS = "pivot-strait-inputs.json"
 
 
-def validate_local(row):
+def validate_local(row, design=p):
+    p = design
     check(
         set(row["local"]) == {"6", "7"} and row["verified"] == len(p.CORNERS),
         "head coverage",
@@ -32,7 +33,8 @@ def validate_local(row):
                 )
 
 
-def validate(row, i, j):
+def validate(row, i, j, design=p):
+    p = design
     check(
         row["checked"] == len(p.NAMES)
         and not row["geometry"]
@@ -43,7 +45,7 @@ def validate(row, i, j):
         and all(k in "0123456789abcdef" for k in row["restored"]),
         "arms",
     )
-    validate_local(row)
+    validate_local(row, p)
     shared.check_scores(row, i, j, p)
 
 

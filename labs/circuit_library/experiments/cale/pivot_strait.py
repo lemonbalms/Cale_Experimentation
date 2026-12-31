@@ -112,6 +112,10 @@ PLAN = {
 
 @lru_cache(maxsize=1)
 def stems():
+    return reserve(SEED, ())
+
+
+def reserve(seed, extra):
     _, six, _ = chervil.history()
     for a in range(2):
         for b in range(2):
@@ -134,7 +138,8 @@ def stems():
         study = study.old
     six.update(frozenset(x) for panel in study.stems() for pair in panel for x in pair)
     seen = {frozenset(c.upper() for c in word) for word in six}
-    rng = random.Random(SEED)
+    seen.update(frozenset(w) for s in extra for pair in variants(s) for w in pair)
+    rng = random.Random(seed)
     out = []
     for _ in range(200000):
         w = "".join(rng.sample(string.ascii_uppercase[4:], 6))
@@ -164,7 +169,7 @@ def rival(i):
     ]
 
 
-def encode(tok, job):
+def encode(tok, job, *, cohort=words):
     task = caraway.prompts.prev.prev.prev.p.task.encode
     out = []
     for i in range(CELLS):
@@ -173,7 +178,7 @@ def encode(tok, job):
         ref = task(tok, "ABCDEF", template)[0]
         check(len(ref) == 64 and ref[23] == token, "cue")
         rows = []
-        for pair in words(i)[job::3]:
+        for pair in cohort(i)[job::3]:
             for w in pair:
                 seq = task(tok, w, template)[0]
                 expected = ref.copy()

@@ -2,6 +2,55 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Nested token interventions
+
+[Studies 658–663](experiments/cale/PIVOT_LITTORAL.md) test the next localization step after [653–657](#token-level-key-and-value-replay). Retain the measured selection, raw inputs and aggregate from [638–642](#layer-35-head-groups-and-projection-weights) and the preceding input plans. Use the same Bash environment with Python, Node.js, the original checkpoint, packed copy and tokenizer. The three workers need at least 5 GiB of scratch space each plus space for scores. Allow about 30 GiB of available host RAM per concurrent worker. Run the workers sequentially on a single device if necessary, with their original job numbers and order preserved.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_littoral*.py
+dest=experiments/cale
+data=$dest/pivot-658
+private_dir="$OUT/littoral-private"
+mkdir "$data" "$private_dir"
+run_littoral_stage() {
+  local stage=$1 pids="" j pid rc=0
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_littoral_$stage" "$data" "$PACKED" "$SOURCE" "$private_dir" "$j" &
+    pids="$pids $!"
+  done
+  for pid in $pids; do wait "$pid" || rc=1; done
+  return "$rc"
+}
+run_littoral_stage prefix
+run_littoral_stage gpu
+python -m experiments.cale.pivot_littoral_report
+run_littoral_stage probe
+python -m experiments.cale.pivot_littoral_screen
+python - "$PACKED" <<'PY'
+import sys
+from pathlib import Path
+from experiments.cale import preflight, pivot_littoral_lines
+pivot_littoral_lines.verify_tokens(preflight.check_tokenizer(Path(sys.argv[1])))
+PY
+python -m experiments.cale.pivot_littoral_lines
+python -m experiments.cale.pivot_littoral_view
+python -m pytest -q tests/test_cale_pivot_littoral*.py
+node tests/test_cale_pivot_littoral_view.cjs
+```
+
+The [frozen design](experiments/cale/pivot_littoral.py) reserves 192 new stems. The 34 sites come from removing 23 earlier positions from the previous 57. The [GPU replay](experiments/cale/pivot_littoral_gpu.py) verifies equal inputs and exact K and V splices in both directions and complements. It separately replaces each block of 256 KV coordinates to check which group affects heads 6 and 7. Leave the recipient indexer unchanged. Repeat all 228 corners per head, using a common unmodified arm, and run both complete suffixes. The [verifier](experiments/cale/pivot_littoral_verify.py) checks trace identities, the original answer candidates and coverage.
+
+The [report](experiments/cale/pivot_littoral_report.py) reuses the prior J interaction. At the original gate compare insertion at S and total minus insertion at the complement. For K use J(S,all), for V use J(all,S), and for joint edits use J(S,S). Apply all registered contrast directions. Border dominance requires successful parent and site tests, exceeding half the parent, and beating both other regions, for both insertion and restoration. Tail localization also requires all three matched pairs, then position 63 must beat position 62. The [independent calculation](tests/test_cale_pivot_littoral_audit.py) reads the original scores in stem order and checks all 147,456 one-sided tails, paired intervals and same-item outcomes.
+
+[Study 663](experiments/cale/pivot_littoral_basis.py) is exploratory. Keep the exact saved states, query rows and measured traces from the main run. The [readout probe](experiments/cale/pivot_littoral_probe.py) writes distinct basis vectors into each value position to recover attention probabilities at each Q,K setting. It repeats the identity with a channel permutation and checks unused coordinates. For each position multiply the Q-by-K difference of these weights by the original projected V difference on the same example. Average only after multiplication. The [screen](experiments/cale/pivot_littoral_screen.py) checks 110 registered key/value combinations, the native anchors, the two overlapping singleton edits and direct value edits at positions 23–63. Shift the attention pattern through all 95 other lists within a condition to check item alignment. Rank by the lower mean across insertion and restoration on the first BX/XB block alone. Transfer the position unchanged to all other blocks and panels. The screen measures two local projections. It does not estimate final logits.
+
+The [same-token comparison](experiments/cale/pivot_littoral_lines.py) is post hoc. Sum two observed single-site V effects per item and compare that prediction with the full local interaction for head 7 after gating. Contrast the late newlines (58, 61) with earlier copies (34, 38) and adjacent markers (59, 60). These sums are predictions. Testing simultaneous two-site interventions requires fresh data.
+
+Keep prefix tensors, score files, probe arrays, generated JSON and the [offline reader](experiments/cale/pivot_littoral_view.py) output local. The public tests use analytic controls and skip measurement-dependent checks when the corresponding artifacts are absent.
+
 ## Token-level key and value replay
 
 [Studies 653–657](experiments/cale/PIVOT_STRAIT.md) test the exploratory interaction from [648–652](#four-factor-attention-replay) on reserved lists. Keep the measured selection, raw inputs and aggregate from [638–642](#layer-35-head-groups-and-projection-weights), as well as all preceding plan files. Use the same Bash environment, source, pack, tokenizer and three logical workers. Each processes 24 batches of 64. Allocate fresh directories, at least 5 GiB per worker for private prefix states, and host memory for two sets of 303 last-token states per batch. Preserve the input and worker order.

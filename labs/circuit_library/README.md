@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 658–663](experiments/cale/PIVOT_LITTORAL.md) · [Reproduce](REPRODUCE.md#nested-token-interventions). For first versus last letters, 34 key/value sites in layer 35 head 7 passed all 16 conditions in each unequal-endpoint panel. The eight boundary sites passed 12 and 15. Two newline positions emerged in a post hoc screen. Their joint effect remains untested.
+
 [Studies 653–657](experiments/cale/PIVOT_STRAIT.md) · [Reproduce](REPRODUCE.md#token-level-key-and-value-replay). Swapping keys reversed the query–value interaction at layer 35 head 7 in all 16 conditions of each unequal-end panel and none of the equal-end controls. The endpoint positions failed the insertion and restoration test.
 
 [Studies 648–652](experiments/cale/PIVOT_FJORD.md) · [Reproduce](REPRODUCE.md#four-factor-attention-replay). Replaying all four components of head 7 at layer 35 reduced the target gap by 1.931 logits and cleared controls in 16/16 primary conditions. Query and value each passed 14/16. The key-dependent reversal of their interaction is exploratory.
