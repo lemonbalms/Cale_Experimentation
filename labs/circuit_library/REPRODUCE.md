@@ -2,6 +2,31 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Matched attention transfers and additive replay
+
+[Studies 720–725](experiments/cale/PIVOT_FUNNEL.md) use the checkpoint, prefix audits and all three chain files and the aggregated report from [studies 713–719](#head-complements-and-parameter-dependence). Preserve the previous working tree and the local output directories of the earlier stages. Use a fresh destination. The [registered design](experiments/cale/pivot_funnel.py) fixes 192 new six-letter sets, two sources of intervention, 139 conditions and a separate 31-condition historical replay.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_funnel*.py
+data=experiments/cale/pivot-720
+save="$OUT/funnel"
+mkdir "$data" "$save"
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=0 python -um experiments.cale.pivot_funnel_gpu "$data" "$PACKED" "$SOURCE" "$save" "$j"
+done
+python -m experiments.cale.pivot_funnel_report
+python -m experiments.cale.pivot_funnel_view
+python -m experiments.cale.pivot_funnel_tables
+git diff --exit-code -- experiments/cale/PIVOT_FUNNEL_TABLES.md
+python -m pytest -q tests/test_cale_pivot_funnel*.py
+node tests/test_cale_pivot_funnel_view.cjs
+```
+
+The [runner](experiments/cale/pivot_funnel_gpu.py) recomputes all downstream layers after each temporary intervention. The [verifier](experiments/cale/pivot_funnel_verify.py) requires identical native vocabulary hashes and the same 11 fields for each of six shared conditions on all 1,536 historical inputs. The [analysis](experiments/cale/pivot_funnel_report.py) uses only the 6,144 new inputs in the 920 directional tests. The [independent audit](tests/test_cale_pivot_funnel_audit.py) recomputes them in raw job order. Check the regenerated [counts](experiments/cale/PIVOT_FUNNEL_TABLES.md) against the committed table. Save chain files, individual examples, scores and the offline reader locally.
+
 ## Head complements and parameter dependence
 
 [Studies 713–719](experiments/cale/PIVOT_CROSSROADS.md) follow [the serial test](#two-serial-cuts-at-layers-35-and-38). Retain the data from studies 706–709 including both trace sets, original prefix files and direct scores. Keep the previous manifests, checkpoint, expert files and packed skeleton. The [frozen plan](experiments/cale/pivot_crossroads.py) fixes fresh six-letter sets, input order, 96 conditions and the two source swaps at layer index 34. The [factorial test](experiments/cale/pivot_crossroads_factor.py) separately compares a sum of two isolated effects to the unrestricted swap.

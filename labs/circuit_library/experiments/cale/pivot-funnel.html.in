@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>35층에서 마지막 답까지 · Cale</title>
+<style>
+*{box-sizing:border-box}
+:root{--green:#076859;--ink:#142f35;--muted:#48616a;--line:#dae4e0;--tan:#985123}
+body{margin:0;background:#f5f7f3;color:var(--ink);font:15px/1.55 system-ui,sans-serif;word-break:keep-all}
+main{max-width:1160px;margin:auto;padding:32px 24px 60px}header,nav,.row,.filters{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding-bottom:20px;border-bottom:2px solid var(--ink)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.045em}
+h2{font-size:19px;letter-spacing:-.02em}h3{font-size:15px}
+p,small,footer{color:var(--muted)}small,footer{font-size:13px}p{margin-top:4px}
+nav,.filters{justify-content:flex-start;gap:18px;margin:18px 0}
+label{display:inline-flex;gap:8px;align-items:center;max-width:100%;flex-wrap:wrap}
+select{max-width:100%;background:white;border:1px solid #a3b8b5;color:inherit;border-radius:6px;padding:8px 10px;font:inherit}
+select:focus-visible{outline:3px solid #da863b}section{border:1px solid var(--line);border-radius:12px;background:white;margin-bottom:16px;padding:20px;min-width:0}
+header b,.tag{font-size:12px;font-weight:700;color:var(--green);letter-spacing:.08em}
+.tag{letter-spacing:0;background:#e7f4ee;padding:5px 10px;border-radius:6px}
+.tag.wait{background:#fbf0e4;color:var(--tan)}
+.grid{display:grid;grid-template-columns:1.22fr 1fr;gap:16px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:#f1f5f3;border-radius:9px;padding:15px}
+.card b{font-size:30px;letter-spacing:-.04em;line-height:1.45;font-variant-numeric:tabular-nums}
+.card:first-child{background:#e4f3ed;color:#035f4e}
+.card:last-child{background:#f9f0e5;color:#874012}
+table{border-collapse:collapse;width:100%;margin:12px 0;text-align:right;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid #e4ece8;font-size:14px;padding:9px 5px}
+th{color:var(--muted);font-weight:550}td:first-child,th:first-child{text-align:left}
+tr.mark{background:#edf7f3;color:#075746;font-weight:650}td.wrong{color:#993d19}
+#head td:not(:first-child){border:2px solid white;text-align:center;border-radius:6px}
+#head th{text-align:center}#head th:first-child{text-align:left}
+#duelText{font-size:16px;font-weight:650;color:var(--ink);margin:18px 0}
+.bar{display:grid;grid-template-columns:94px 1fr 63px;gap:10px;font-size:14px;align-items:center;margin:10px 0}
+.bar b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.bar i{height:12px;background:var(--green);border-radius:3px;display:block}
+.track{background:#eff4f2;border-radius:3px}
+#errors{margin:16px 0}#positionNote{border-left:3px solid #b2682d;padding:8px 12px;margin-top:12px;background:#fbf5ec;color:#5c4128}
+#detail{border-top:1px solid var(--line);margin-top:20px;padding-top:12px}
+#caseTable tr.mark td,#caseTable tr.submit td{font-weight:650}
+#caseTable tr.submit{background:#fbf1e6}
+#caseArea{max-width:860px;margin:0 auto}
+[hidden]{display:none!important}
+footer{padding-top:4px}
+@media(max-width:970px){.grid{grid-template-columns:1fr;gap:0}}
+@media(max-width:690px){
+main{padding:20px 10px 34px}section{padding:13px}.kpis{grid-template-columns:1fr;gap:6px}
+.card{display:grid;grid-template-columns:1fr auto;align-items:center;padding:10px 14px}.card b{font-size:23px}
+.card small{grid-column:1/-1}body{font-size:14px}h2{font-size:17px}td,th{font-size:12px;padding:8px 2px}
+select{padding:6px 8px}nav,.filters{gap:8px}.bar{gap:4px;grid-template-columns:84px 1fr 58px}
+}
+</style>
+<main>
+<header>
+<div><b>CALE　/　720–725</b>
+<h1>어디에서 답이 바뀌었나</h1>
+<p>여섯 글자를 list 또는 sequence로 부르면 첫 글자나 끝 글자의 순위가 달라질까?</p></div>
+<small>Qwen4-35B-A3B　·　새 192세트　·　139조건</small>
+</header>
+<nav>
+<label>34층 출발점<select id="origin"><option value="late">두 줄바꿈 · 58, 61</option><option value="markers">이웃 기호 · 59, 60</option></select></label>
+<label>문맥<select id="context"><option value="0">① From … state</option><option value="1">② In … print</option></select></label>
+<label>점수 차이 비교<select id="metric"><option value="near">바로 안쪽 글자</option><option value="far">반대쪽 끝 글자</option><option value="rival">원래 가장 강한 오답</option></select></label>
+</nav>
+<section aria-live="polite">
+<div class="row"><h2>38층 마지막 토큰의 어텐션을 통해 전달됐나</h2><span class="tag" id="status"></span></div>
+<p id="lead"></p>
+<div id="kpis" class="kpis"></div>
+<small>원래 한쪽만 맞은 문항에서 두 표현의 정오가 서로 바뀌면 역전으로 셉니다. 아래 수치는 같은 문항에서 일어난 일만 보여 줍니다. 공동 1위는 단독 정답에서 제외합니다.</small>
+</section>
+<div class="grid">
+<section><h2>37·38·39층에서 같은 개입을 하면</h2>
+<p>34층 교체로 역전한 쌍 중 각 조건에서 다시 역전한 쌍 수입니다.</p>
+<table><thead><tr><th>층 · 출력</th><th>단독 전달</th><th>원본 고정</th><th>둘 다 충족</th></tr></thead><tbody id="counts"></tbody></table>
+<small>둘 다 충족은 단독 전달로 역전하고 원본 고정으로 역전이 사라진 경우입니다. 원본 고정은 마지막 토큰의 해당 출력에만 적용했습니다.</small>
+</section>
+<section><h2>같은 개입으로 점수는 얼마나 옮겨갔나</h2>
+<p id="control"></p>
+<table><thead><tr><th>층 · 출력</th><th>단독 전달</th><th>원본 고정</th></tr></thead><tbody id="writes"></tbody></table>
+<small>점수 이동 지수는 1이면 상대 표현과 일치하고 0이면 거리를 유지합니다. 음수는 거리가 더 멀어진 경우입니다. 정답률과 단위가 다릅니다.</small>
+</section>
+</div>
+<div class="grid">
+<section><h2>35층에서 어느 위치가 중요했나</h2>
+<p>위치 조합과 헤드를 바꿔 전달한 점수 이동 지수입니다.</p>
+<table><thead><tr><th>위치</th><th>6번</th><th>7번</th><th>6+7번</th><th>14+15번</th></tr></thead><tbody id="head"></tbody></table>
+<small>빈칸은 해당 조건을 측정하지 않은 경우입니다. 초록색은 양수, 주황색은 음수입니다. 별표는 두 문맥에서 안쪽 글자와 반대 끝 글자 모두에 대해 사전 기준을 넘은 위치 조합입니다.</small>
+<p id="positionNote"></p>
+</section>
+<section><h2>두 경로를 더하면 얼마나 가까운가</h2>
+<p>각 지점에서 헤드 경로와 나머지 경로를 합쳐 다시 실행했습니다. 실제 교체 결과와의 차이를 봅니다.</p>
+<div id="errors"></div>
+<small>원본과 실제 교체의 제곱거리를 100%로 둡니다. 짧을수록 교체 결과에 가깝습니다. 층 번호는 층 출력, 중간은 MLP 입력 직전입니다. 점수 합산은 출력을 더한 계산값입니다.</small>
+</section>
+</div>
+<section>
+<div class="row"><h2>문항별로 점수가 갈린 지점 찾기</h2><span class="tag" id="caseTag"></span></div>
+<div class="filters">
+<label>자료<select id="cohort"><option value="fresh">현재 선택한 새 문항</option><option value="old">과거 713번 재실행</option></select></label>
+<label>문항<select id="item"></select></label>
+<label>출력 점수<select id="unit"><option value="nativeGap">모델 원래 정밀도</option><option value="highGap">마지막 내적만 FP64</option></select></label>
+</div>
+<p id="caseSource"></p>
+<div id="caseArea">
+<div id="duelText"></div>
+<table><thead><tr><th>1위 글자</th><th>list</th><th>sequence</th></tr></thead><tbody id="winners"></tbody></table>
+<div id="detail">
+<p id="contrast"></p>
+<table><thead><tr><th>합산 지점</th><th>list</th><th>sequence</th></tr></thead><tbody id="caseTable"></tbody></table>
+<small>정답 점수에서 원래 이긴 오답 점수를 뺀 값입니다. 양수면 정답이 앞섭니다. 두 글자 사이의 동점은 0입니다. 마지막 내적만 FP64로 계산해도 원래의 모델 순위는 그대로 표시합니다.</small>
+</div>
+</div>
+</section>
+<footer>새 6,144개 입력과 과거 1,536개 입력은 분리했습니다. 판정은 새 입력에서만 계산합니다. 이전 사례는 ② 문맥에서 끝 글자를 물은 경우에 한합니다.</footer>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id);
+const val=id=>el(id).value;
+const label=id=>id>=32&&id<=57?String.fromCharCode(id+33):"#"+id;
+const fmt=x=>x.toFixed(3);
+const signed=x=>x===0?"0":(x>0?"+":"−")+Number(Math.abs(x).toPrecision(5));
+const stages=[
+  ["sum35","35층"],["sum36","36층"],["sum37","37층"],["38Mid","38층 중간"],
+  ["sum38","38층"],["39Mid","39층 중간"],["sum39","39층"],["sumMix","최종 혼합"],["arithmetic","점수 합산"]
+];
+function row(name,values,selected=false){
+  return '<tr'+(selected?' class="mark"':'')+'><td>'+name+'</td>'+values.map(x=>'<td>'+x+'</td>').join("")+'</tr>';
+}
+function draw(){
+  const s=val("origin"), g=data.groups[+val("context")], part=g[s], events=part.events;
+  const result=data.results[s], metric=part[val("metric")], v=metric.v;
+  const n=events.source.reverse;
+  el("status").textContent=result.mediatesDecisions?"두 문맥 모두 판정 통과":"두 문맥 공통 판정 보류";
+  el("status").className="tag"+(result.mediatesDecisions?"":" wait");
+  el("lead").textContent=(g.eligible?"":"원본 적격성 미달. ")+"두 표현 중 한쪽만 단독 정답인 "+g.asymmetric+"쌍에서 출발합니다. "+(n?"38층 어텐션 단독 전달과 원본 고정의 두 조건을 함께 충족한 쌍은 "+events["38AttOnly"].mediated+"개입니다.":"선택한 출발점에서는 역전이 없습니다.");
+  el("kpis").innerHTML=[
+    ["34층 교체",n,"두 표현에서 정오가 뒤바뀜"],
+    ["38층 어텐션만 전달",events["38AttOnly"].shared,"34층 교체와 같은 역전"],
+    ["38층 어텐션을 원본에 고정",events["38AttStop"].shared,"고정 후에도 남은 역전"]
+  ].map(([a,b,c])=>'<div class="card"><h3>'+a+'</h3><b>'+b+'쌍</b><small>'+c+'</small></div>').join("");
+  const cuts=[37,38,39].flatMap(i=>[[i+"Att",i+"층 어텐션"],[i+"Mlp",i+"층 MLP"]]);
+  el("counts").innerHTML=cuts.map(([k,n])=>row(n,[events[k+"Only"].shared,events[k+"Stop"].shared,events[k+"Only"].mediated],k==="38Att")).join("");
+  el("writes").innerHTML=cuts.map(([k,n])=>row(n,[fmt(v[k+"Only"]),fmt(v[k+"Stop"])],k==="38Att")).join("");
+  el("control").textContent="34층 교체 지수는 "+fmt(v.source)+"입니다. "+(val("metric")==="rival"?"원래 오답 중 1위와 비교한 보조 지표입니다.":"출력별로 단독 전달과 고정 결과를 비교합니다.");
+  el("head").innerHTML=Object.entries(data.sets).map(([k,loc])=>{
+    const cells=["a","b","p","c"].map(h=>{
+      const x=v[h+k];
+      if(x==null)return '<td>–</td>';
+      const col=x>=0?"0,145,110":"211,116,30";
+      return '<td style="background:rgba('+col+','+Math.min(.45,Math.abs(x))+')">'+fmt(x)+'</td>';
+    });
+    return "<tr><td>"+loc.join("·")+(result.common.includes("p"+k)?" ★":"")+"</td>"+cells.join("")+"</tr>";
+  }).join("");
+  el("positionNote").textContent="세 위치에서 0~7번을 함께 옮기면 "+fmt(v.rest)+", 0~5번만 옮기면 "+fmt(v.residue)+"입니다. 34층 교체 중 6·7번을 원본에 고정하면 "+fmt(v.pOff)+"입니다.";
+  const max=Math.max(1,...stages.map(([k])=>metric.e[k]));
+  el("errors").innerHTML=stages.map(([k,name])=>{
+    const x=metric.e[k];
+    return '<div class="bar"><span>'+name+'</span><div class="track"><i style="width:'+x/max*100+'%"></i></div><b>'+(x*100).toFixed(2)+'%</b></div>';
+  }).join("");
+}
+function examples(){
+  return val("cohort")==="old"?data.replay:data.groups[+val("context")].cases.filter(c=>c.source===val("origin"));
+}
+function selectCases(){
+  const cases=examples();
+  el("caseSource").textContent=val("cohort")==="old"?"과거 문항은 두 줄바꿈과 둘째 문맥으로 고정됩니다. 위의 집계에서 제외했습니다.":"현재 문맥과 출발점에서 역전한 문항 전체입니다.";
+  el("item").innerHTML=cases.length?cases.map((t,i)=>'<option value="'+i+'">'+(i+1)+' · '+t.letters+(t.indices[2]?' 끝':' 첫')+'</option>').join(""):'<option value="0">역전 없음</option>';
+  el("item").disabled=!cases.length;
+  el("item").value="0";
+  showCase();
+}
+function showCase(){
+  const cases=examples(), t=cases[+val("item")];
+  el("caseTag").textContent=cases.length+"쌍";
+  el("caseArea").hidden=!t;
+  el("unit").disabled=!t||!t.exact;
+  el("detail").hidden=el("unit").disabled;
+  el("caseTable").innerHTML=el("winners").innerHTML="";
+  if(!t)return;
+  el("duelText").textContent=t.letters+"  ·  "+(t.indices[2]?"끝":"첫")+" 글자 "+t.target+(t.exact?"  ·  두 1위가 정확히 교환됨":"  ·  동점이나 제3의 글자가 있어 두 후보 비교에서 제외");
+  const bases=[["native","원본"],["source","34층 교체"]];
+  el("winners").innerHTML=[...bases,["38AttOnly","어텐션 전달"],["38AttStop","어텐션 고정"],["38MlpOnly","MLP 전달"],["38MlpStop","MLP 고정"]].map(([k,n])=>row(n,t.winners[k].map((id,j)=>label(id)+(t.ties[k][j]?" 공동":"")),k==="source")).join("");
+  if(!t.exact)return;
+  el("contrast").textContent=t.target+" 점수 − "+label(t.competitor)+" 점수";
+  const score=t[val("unit")];
+  el("caseTable").innerHTML=[...bases,...stages].map(([k,n])=>row(n,score[k].map(signed),k==="source")).join("");
+}
+for(const k of ["context","origin"])el(k).addEventListener("change",()=>{draw();selectCases()});
+el("cohort").addEventListener("change",selectCases);
+el("metric").addEventListener("change",draw);
+for(const k of ["item","unit"])el(k).addEventListener("change",showCase);
+draw();selectCases();
+</script>
+</html>

@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 720–725](experiments/cale/PIVOT_FUNNEL.md) · [Outcome counts](experiments/cale/PIVOT_FUNNEL_TABLES.md) · [Reproduction](REPRODUCE.md#matched-attention-transfers-and-additive-replay). Layer 35 head 7 at the assistant token shifted margins in both contexts. Its isolated transfer reproduced none of eight reciprocal switches. Recombining the full head and complementary paths at layer 35 reproduced both unique winners on all eight pairs from six independent sets.
+
 [Studies 713–719](experiments/cale/PIVOT_CROSSROADS.md) · [Reproduce](REPRODUCE.md#head-complements-and-parameter-dependence). Clamping the final attention output at layer 38 eliminated all 11 original paired reversals. Clamping the MLP output retained all 11. Adding the two isolated layer 35 effects predicted the ordering of two fixed candidates in both directions for 8 of 10 exact exchanges. Full-vocabulary prediction and permanent storage remain open.
 
 [Studies 710–712](experiments/cale/PIVOT_TRANSIT.md) · [Reproduce](REPRODUCE.md#two-serial-cuts-at-layers-35-and-38). On 192 fresh sets, transferring heads 0–7 at the five positions before the final token in layer 35, then the final state after layer 38, moved both letter margins in both contexts. This restricted route reproduced none of the 16 paired reversals from the layer 34 newline swap. The swap beat the neighboring marker control in only one of four comparisons.
