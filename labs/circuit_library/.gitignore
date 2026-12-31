@@ -246,3 +246,7 @@
 /experiments/cale/pivot-readsplit.json
 /experiments/cale/pivot-readsplit.html
 kv-lag1.bf16
+/experiments/cale/pivot-781/
+/experiments/cale/pivot-readpair.json
+/experiments/cale/pivot-readpair.html
+p2-*.bf16

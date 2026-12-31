@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>38층의 마지막 읽기 · Cale 781–785</title>
+<style>
+:root{font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:#173441;background:#f3f6f6;--sea:#116c62;--gold:#99400f}
+body{margin:0 auto;padding:3vw;max-width:990px}h1,h2,p{margin:0 0 .6em}h1{font-size:clamp(1.65rem,4vw,2.65rem);letter-spacing:-.04em}
+small{font-weight:700;color:var(--sea);letter-spacing:.08em}section{padding:clamp(15px,3vw,30px);background:white;border:1px solid #d0deda;border-radius:14px;margin-top:24px}
+.controls{display:flex;gap:16px;flex-wrap:wrap;margin:20px 0 10px}
+select{font:inherit;color:inherit;border:1px solid #9aacad;padding:.3em;border-radius:6px;background:white}
+.scroll{overflow:auto}table{border-spacing:0;width:100%;font-variant-numeric:tabular-nums;font-size:.95em;white-space:nowrap}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid #dde6e7}th:first-child{text-align:left}
+th{font-weight:600}thead{background:#e7efee;color:#31515b}tr.target{background:#fff3e6;color:var(--gold)}
+.track{width:31%;min-width:110px}.track i{display:block;background:var(--sea);height:11px;border-radius:2px}
+.target i{background:var(--gold)}.note{margin-top:12px;font-size:.9rem;color:#496166}
+output{display:block;color:var(--sea);font-weight:600;margin:.6rem 0}input{accent-color:var(--sea);width:min(90%,420px);vertical-align:middle}
+</style>
+<main>
+<small>CALE　/　QWEN4-35B-A3B　/　781–785</small>
+<h1>마지막 위치에서 어떤 신호가 답을 바꾸나</h1>
+<p>첫 글자를 고르는 과제다. 34층의 한 위치를 바꿔 A가 선택지에 없을 때도 A가 답으로 나오는지 봤다. 같은 글자 목록 192개를 세 가지 형태로 물었다.</p>
+<section>
+<h2>헤드를 바꿨을 때와 끊었을 때</h2>
+<p>교체는 38층의 마지막 입력과 39층 앞부분을 바꾼 상태에서 선택한 헤드의 읽기만 추가한다. 차단은 선택한 헤드가 마지막 위치의 출력에 미치는 영향을 양쪽에서 끊는다.</p>
+<div class="controls">
+<label>지시문 <select id="lang"><option>한국어</option><option>영어</option></select></label>
+<label>목록 <select id="role"><option>A·U 없음</option><option>U가 처음</option><option>U가 끝</option></select></label>
+<label>점수 <select id="metric"><option>A와 B·C·D 평균 차이</option><option>A와 정답 차이</option></select></label>
+</div>
+<output id="original"></output>
+<div class="scroll">
+<table><thead><tr><th>헤드</th><th class="track">복원율 R</th><th>R</th><th>감소율 D</th><th>교체 일치 / 추가</th><th>차단 일치 / 추가</th><th>기존 정답 손실</th></tr></thead><tbody id="heads"></tbody></table>
+</div>
+<p class="note">R과 D는 선택한 형태의 점수 변화로 계산했다. R 막대 범위는 0~1이다. 음수는 기준보다 오차가 커졌다는 뜻이다. 오른쪽 세 열은 세 형태 576문항 합계로, 일치는 같은 A 오답, 추가는 새 A 오답이다. 마지막 열은 34층을 그대로 두고 헤드만 끊은 결과다. 주황색은 실험 전 지목한 쌍이다.</p>
+</section>
+<section>
+<h2>두 지시문의 초기 점수 차이를 같게 만들면</h2>
+<p id="description"></p>
+<label for="level">정답이 A보다 앞서는 점수</label>　<input type="range" min="2" max="6" value="4" id="level" step="1">
+<output id="gap"></output>
+<div class="scroll"><table><thead><tr><th>경로</th><th class="track">한국어</th><th>A 단독 1위</th><th class="track">영어</th><th>A 단독 1위</th></tr></thead><tbody id="bias"></tbody></table></div>
+<p class="note">여기서 바꾸는 것은 최종 출력의 A 점수뿐이다. 보정량은 같은 문항의 모든 실행에 동일하다. 동점은 제외했다. 이 가상 실험으로 언어 자체의 효과를 특정할 수 없다.</p>
+</section>
+</main>
+<script>
+"use strict";
+const data=__RESULTS__;
+const el=id=>document.getElementById(id);
+const col=x=>"<td>"+x+"</td>";
+const bar=(x,n=1)=>'<td class="track"><i style="width:'+Math.min(100,Math.max(0,100*x/n))+'%"></i></td>';
+function update(){
+  const [lost,rows]=data.heads[el("lang").selectedIndex];
+  const j=2*el("role").selectedIndex+el("metric").selectedIndex;
+  el("original").textContent="전체 개입으로 원래 맞던 답이 A로 바뀐 문항　"+lost+"건 / 세 형태 576문항";
+  el("heads").innerHTML=rows.map(([name,add,drop,harm,stats])=>{
+    const [r,d]=stats[j];
+    return '<tr'+(name==="2–3"?' class="target"':'')+'><th>'+name+'</th>'+bar(r)+[r.toFixed(3),d.toFixed(3),add.join(" / "),drop.join(" / "),harm].map(col).join("")+'</tr>';
+  }).join("");
+}
+function calibrate(){
+  const [g,...rows]=data.gaps[Number(el("level").value)-2];
+  el("gap").textContent="목표 점수 차이 "+g+"　·　한 지시문당 "+data.common+"문항";
+  const labels=["전체 개입","두 잔차 경로 (48)","48 + 헤드 2·3","48 + 헤드 0–7","헤드 2·3 차단","헤드 0–7 차단"];
+  el("bias").innerHTML=rows.map(([ko,en],j)=>"<tr><th>"+labels[j]+"</th>"+bar(ko,data.common)+col(ko)+bar(en,data.common)+col(en)+"</tr>").join("");
+}
+el("description").textContent="양쪽에서 모두 정답을 맞힌 같은 목록·형태 "+data.common+"문항만 비교했다. 아래 조절 막대를 움직이면 가상 보정 후 A가 다른 모든 토큰을 이긴 횟수가 바뀐다.";
+for(const id of ["lang","role","metric"])el(id).addEventListener("change",update);
+el("level").addEventListener("input",calibrate);
+update();
+calibrate();
+</script>
+</html>

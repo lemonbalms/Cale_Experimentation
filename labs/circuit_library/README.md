@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Paired reads](experiments/cale/PIVOT_READPAIR.md) · [Choice thresholds](experiments/cale/PIVOT_READPAIR_BOUNDARY.md) · [Reproduction](REPRODUCE.md#paired-reads-and-matched-margins). Suppressing layer 38 heads 2 and 3 at the last token reversed all eleven induced A errors on Korean prompts. Adding their reads to two residual paths reproduced only six. The pair did not meet the full score criteria.
+
 [Filter coefficients](experiments/cale/PIVOT_LAGTAP.md) · [Final reads](experiments/cale/PIVOT_READSPLIT.md) · [Reproduction](REPRODUCE.md#filter-taps-and-final-reads). Reinstalling a private 24 KiB lag-one slice restored all 94 top-choice changes. Deleting it at row 62 also damaged baseline accuracy. In a separate Korean task, suppressing layer 38 heads 0–7 at the last position reduced A errors from twelve to two. The effect failed the prespecified majority test.
 
 [Studies 757–760](experiments/cale/PIVOT_ALPHASHIFT.md) · [State updates](experiments/cale/PIVOT_SCANWRITES.md) · [Head groups and weights](experiments/cale/PIVOT_LETTERGATE.md) · [Reproduction](REPRODUCE.md#a-errors-and-recurrent-writes). Transferring key and value changes at two positions recovered 101 of 123 top-choice changes. Matched rotations recovered nine. In a separate study, the Korean excess of losses to A did not replicate at the prespecified threshold on the second panel (3/192 sets versus 0/192). Several combinations of paths through layer 38 recovered the score shift. No proper subset reproduced the exact set of errors.

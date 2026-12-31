@@ -2,6 +2,29 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Paired reads and matched margins
+
+[Studies 781–785](experiments/cale/PIVOT_READPAIR.md) use new stems after [776–780](#filter-taps-and-final-reads). Reproduce the same Qwen4 checkpoint, environment, 706 anchor files and 745 intervention first. Run from this directory with absolute paths to the original model, packed model and a private writable folder. Use a fresh output directory. This example runs the shards sequentially.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+dest=experiments/cale/pivot-781
+scratch="$OUT/interventions-781"
+mkdir "$dest" "$scratch"
+for job in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=0 python -um experiments.cale.pivot_readpair_gpu "$dest" "$PACKED" "$SOURCE" "$scratch" "$job"
+done
+python -m experiments.cale.pivot_readpair_report
+python -m experiments.cale.pivot_readpair_view
+python -m experiments.cale.pivot_readpair_boundary
+python -m pytest -q tests/test_cale_pivot_readpair*.py
+git diff --exit-code -- experiments/cale/PIVOT_READPAIR_TABLES.md experiments/cale/PIVOT_READPAIR_BOUNDARY.md
+```
+
+The [runner](experiments/cale/pivot_readpair_gpu.py) writes three private 1 MiB BF16 copies of layer 38 output projection columns 256 through 511. Each shard reloads its own copy. Check that the SHA-256 digests agree. The [report](experiments/cale/pivot_readpair_report.py) tests the 16 disjoint even–odd pairs, the individual heads 2 and 3, and the 8-head block. The [audit](tests/test_cale_pivot_readpair_report.py) rechecks the original and biased readouts from the score files. Install Node.js for the additional interactive control checks. The generated HTML works offline. Keep all generated weights, per-item outputs, HTML and the full report JSON private. The [aggregate tables](experiments/cale/PIVOT_READPAIR_TABLES.md) and [exploratory threshold analysis](experiments/cale/PIVOT_READPAIR_BOUNDARY.md) contain no per-item data.
+
 ## Filter taps and final reads
 
 [Studies 771–775](experiments/cale/PIVOT_LAGTAP.md) and [776–780](experiments/cale/PIVOT_READSPLIT.md) use two new panels after [757–770](#a-errors-and-recurrent-writes). Keep the 706 anchor files, 745 direction and 766 score shards from the preceding runs. The code verifies the frozen 766 row means against those shards. Use the same checkpoint, BF16 environment, tokenizer and prerequisites. The shards can run sequentially on one available GPU. Run from this directory with a fresh private output folder as in the preceding instructions.
