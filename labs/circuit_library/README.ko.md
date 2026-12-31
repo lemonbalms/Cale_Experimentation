@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[726~731번 실험](experiments/cale/PIVOT_SLUICE.md) · [조건별 집계](experiments/cale/PIVOT_SLUICE_TABLES.md) · [재현 절차](REPRODUCE.md#isolating-a-single-assistant-token-read). 첫 줄바꿈의 키와 값을 함께 옮겨 35층 7번 헤드의 벡터 오차를 99.92~99.95% 줄였다. 이 헤드만으로는 13쌍의 정오 역전을 재현하지 못했다. 나머지 경로와 합쳐 13쌍 모두에서 두 답이 일치했다.
+
 [720~725번 실험](experiments/cale/PIVOT_FUNNEL.md) · [정오 집계](experiments/cale/PIVOT_FUNNEL_TABLES.md) · [재현 절차](REPRODUCE.md#matched-attention-transfers-and-additive-replay). 35층 `assistant` 위치의 7번 헤드 출력은 두 문맥에서 점수 차이를 옮겼다. 단독 전달은 역전 8쌍 중 0쌍을 재현했다. 전체 헤드와 나머지 경로를 35층에서 합쳐 다시 실행하면 8쌍 모두 양쪽 1위가 일치했다. 독립 세트는 6개였다.
 
 [713~719번 실험](experiments/cale/PIVOT_CROSSROADS.md) · [재현 절차](REPRODUCE.md#head-complements-and-parameter-dependence). 두 줄바꿈을 바꿔 역전된 11쌍은 38층 마지막 어텐션 출력을 원본에 고정하면 모두 사라졌다. MLP 출력을 고정하면 11쌍 모두 유지됐다. 35층 두 경로의 점수 변화를 더하면 1위가 정확히 맞바뀐 10쌍 중 8쌍에서 두 후보의 순서가 일치했다. 전체 어휘 순위와 가중치의 역할에는 한계가 남는다.

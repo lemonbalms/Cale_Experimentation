@@ -2,6 +2,33 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Isolating a single assistant token read
+
+[Studies 726–731](experiments/cale/PIVOT_SLUICE.md) follow [the position and write comparisons](#matched-attention-transfers-and-additive-replay). Keep the packed model, BF16 source checkpoint and original 706 prefix files with the corresponding direct analysis. The [registered design](experiments/cale/pivot_sluice.py) fixes the new inputs, intervention order, cross-block donors, matched weight edits and criteria. Use the same tokenizer and attention implementation. Supply a fresh destination.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_sluice*.py
+data=experiments/cale/pivot-726
+save="$OUT/sluice"
+mkdir "$data" "$save"
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=0 python -um experiments.cale.pivot_sluice_gpu "$data" "$PACKED" "$SOURCE" "$save" "$j"
+done
+python -m experiments.cale.pivot_sluice_report
+python -m experiments.cale.pivot_sluice_view
+python -m experiments.cale.pivot_sluice_axis
+git diff --exit-code -- experiments/cale/PIVOT_SLUICE_TABLES.md
+python -m pytest -q tests/test_cale_pivot_sluice*.py
+node tests/test_cale_pivot_sluice_view.cjs
+```
+
+The [runner](experiments/cale/pivot_sluice_gpu.py) intervenes on the raw linear projections and restricts the read to one 256-channel head output. A separate weight intervention changes all positions and restores the affected rows from a fresh checkpoint copy. The [verifier](experiments/cale/pivot_sluice_verify.py) validates exact endpoints, the rank accounting and input digests. The [report](experiments/cale/pivot_sluice_report.py) groups all variants by stem. The [second implementation](tests/test_cale_pivot_sluice_audit.py) independently counts changes and tests 1,140 contrasts from the original job layout. Check the [aggregate counts](experiments/cale/PIVOT_SLUICE_TABLES.md) against the committed table. Keep individual prompts, activations, scores and the HTML viewer local.
+
+The [separate direction check](experiments/cale/pivot_sluice_axis.py) aligns edits by wording and estimates one vector on all 96 training stems for each held-out block. Compare the constant-vector fit to the projection that uses each recipient's measured change. This additional check is descriptive and does not modify the registered tests or apply the pooled vector to the model.
+
 ## Matched attention transfers and additive replay
 
 [Studies 720–725](experiments/cale/PIVOT_FUNNEL.md) use the checkpoint, prefix audits and all three chain files and the aggregated report from [studies 713–719](#head-complements-and-parameter-dependence). Preserve the previous working tree and the local output directories of the earlier stages. Use a fresh destination. The [registered design](experiments/cale/pivot_funnel.py) fixes 192 new six-letter sets, two sources of intervention, 139 conditions and a separate 31-condition historical replay.
