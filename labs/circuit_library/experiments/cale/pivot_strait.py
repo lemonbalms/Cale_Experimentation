@@ -115,7 +115,7 @@ def stems():
     return reserve(SEED, ())
 
 
-def reserve(seed, extra):
+def reserve(seed, extra, *, width=6, layouts=variants, expected=4):
     _, six, _ = chervil.history()
     for a in range(2):
         for b in range(2):
@@ -142,9 +142,9 @@ def reserve(seed, extra):
     rng = random.Random(seed)
     out = []
     for _ in range(200000):
-        w = "".join(rng.sample(string.ascii_uppercase[4:], 6))
-        fresh = {frozenset(x) for pair in variants(w) for x in pair}
-        if len(fresh) == 4 and seen.isdisjoint(fresh):
+        w = "".join(rng.sample(string.ascii_uppercase[4:], width))
+        fresh = {frozenset(x) for pair in layouts(w) for x in pair}
+        if len(fresh) == expected and seen.isdisjoint(fresh):
             out.append(w)
             seen.update(fresh)
             if len(out) == 192:
@@ -169,12 +169,12 @@ def rival(i):
     ]
 
 
-def encode(tok, job, *, cohort=words):
+def encode(tok, job, *, cohort=words, cells=CELLS, indexer=indices):
     task = caraway.prompts.prev.prev.prev.p.task.encode
     out = []
-    for i in range(CELLS):
+    for i in range(cells):
         cue, token = CUE[position(i)]
-        template = ((FRAMES[indices(i)[2]], (cue, "last")),)
+        template = ((FRAMES[indexer(i)[2]], (cue, "last")),)
         ref = task(tok, "ABCDEF", template)[0]
         check(len(ref) == 64 and ref[23] == token, "cue")
         rows = []
@@ -187,7 +187,7 @@ def encode(tok, job, *, cohort=words):
                 rows.append(seq)
         check(len(rows) == 64, "coverage")
         out.append(rows)
-    for i in range(0, CELLS, 2):
+    for i in range(0, cells, 2):
         for a, b in zip(out[i], out[i + 1], strict=True):
             check(
                 [n for n, (x, y) in enumerate(zip(a, b, strict=True)) if x != y]

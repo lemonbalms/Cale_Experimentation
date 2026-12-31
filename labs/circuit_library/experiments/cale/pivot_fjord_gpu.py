@@ -35,9 +35,9 @@ def endpoint(t, job, device, design=p):
     return torch.stack([tokens[:, p.position(i)].long(), rival], 1)
 
 
-def suffix(layer, lm, head, t, i, job, design=p):
+def suffix(layer, lm, head, t, i, job, design=p, measure=None):
     p = design
-    keys = p.NAMES
+    keys = p.row_names(t["n"]) if hasattr(p, "row_names") else p.NAMES
     b, rb = t["b"]
     x = t.pop("y").cuda()
     points = t.pop("last")
@@ -69,6 +69,8 @@ def suffix(layer, lm, head, t, i, job, design=p):
     ids = endpoint(t, job, raw.device, p)
     for read, grid in after.items():
         t["out"][read] = {k: score(lm, head, grid[k].cuda(), ids) for k in keys}
+        if measure is not None:
+            measure(lm, head, t, job, read, grid)
     check(t["out"]["live"]["native"] == t["out"]["fixed"]["native"], "shared native")
     t["out"]["restored"] = pre.digest(raw)
 
@@ -85,6 +87,7 @@ def run(
     inputs="pivot-fjord-inputs.json",
     tokens=verify.TOKENS,
     replay_pair=None,
+    measure=None,
 ):
     p = design
     path = dest / f"trace-{job}.json"
@@ -143,7 +146,7 @@ def run(
                     else:
                         replay_pair(layer, pair, operators, head, job)
             else:
-                suffix(layer, lm, head, t, i, job, p)
+                suffix(layer, lm, head, t, i, job, p, measure)
             if n % 4 == 3:
                 print("replayed", i, n + 1, flush=True)
         if i == 35:

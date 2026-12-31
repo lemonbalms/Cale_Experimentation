@@ -43,7 +43,7 @@ def validate(row, i, j):
 
 def check_scores(row, i, j, design):
     p = design
-    names = p.NAMES
+    names = p.row_names(i) if hasattr(p, "row_names") else p.NAMES
     y = np.array([row[r][k] for r in p.READS for k in names])
     check(
         y.shape == (2 * len(names), 64, 8)
@@ -124,6 +124,8 @@ def load(
             json.loads((folder / f"{key}-{j}.json").read_bytes())
             for key in ("prefix", "trace")
         ]
+        # Original and rolled prompts, with one extra audited prefix per layer.
+        runs = 2 * p.CELLS
         check(
             pre["job"] == t["job"] == j
             and pre["tokens"] == tokens[j]
@@ -133,7 +135,7 @@ def load(
             and pre["permutation_layers"] == len(pre["fold"]) == 36
             and pre["undo_layers"] == 0
             and all(
-                a == 48 and 0 <= c <= 48 and 174 - 64 * c <= b <= 174
+                a == runs and 0 <= c <= runs and runs + 126 - 64 * c <= b <= runs + 126
                 for a, b, c in pre["fold"]
             )
             and len(pre["rows"]) == len(set(pre["rows"])) == len(t["rows"]) == p.CELLS

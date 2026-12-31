@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>목록을 건너는 글자 신호 · Cale</title>
+<style>
+:root{--ink:#182f3e;--muted:#566973;--line:#dbe2e5;--teal:#016c61;--berry:#9f3e58;--blue:#2456a1;--tint:#e7f4ef}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f5;color:var(--ink);font:15px/1.6 system-ui,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+header{background:#102e41;color:white;border-top:5px solid #62cfb2}
+header>div,main{width:min(1120px,93%);margin:auto}
+header>div{padding:30px 0}h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.05em;line-height:1.26;margin:8px 0}
+header p{color:#d1e2eb;max-width:760px}
+.tag,header b{color:var(--teal);font-size:12px;font-weight:750;letter-spacing:.07em}
+header b{color:#8debd1}
+section,.filters,.stats>div{background:white;border:1px solid var(--line);border-radius:14px;min-width:0}
+section,.filters{padding:clamp(15px,2.8vw,30px);margin:17px 0}
+h2{font-size:clamp(20px,2.5vw,27px);line-height:1.35;letter-spacing:-.04em;margin:5px 0}
+h3{font-size:16px;margin:18px 0 6px}
+small,label,.note,footer{color:var(--muted);font-size:13px}
+label{font-weight:650;min-width:0;display:block}
+select,button{cursor:pointer;color:var(--ink);background:white;padding:10px;border:1px solid #adbdc4;width:100%;font:inherit;font-size:14px;border-radius:7px;margin-top:4px;min-width:0;text-overflow:ellipsis}
+button:hover{border-color:var(--teal);background:#f5fcf9}
+:focus-visible{outline:3px solid #b97b22;outline-offset:2px}
+.filters,.grid,.stats,.examples,.inputs,.split,.buttons{display:grid;gap:14px}
+.filters,.split{grid-template-columns:1fr 1fr}.filters{padding:16px}
+.grid,.stats,.examples{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats>div{padding:14px 18px;border-top:3px solid var(--teal)}
+.stats strong{display:block;font-size:clamp(24px,3.5vw,34px);letter-spacing:-.05em}
+.stats span{font-weight:700;color:var(--teal)}
+.inputs{grid-template-columns:1.15fr 1fr 1fr 1fr;gap:10px;margin:14px 0}
+.examples>div{background:#f3f6f7;border-radius:10px;padding:13px 6px;text-align:center;min-width:0}
+.letters{display:flex;justify-content:center;gap:3px;align-items:center;margin-top:8px}
+.letters span{background:white;border:1px solid var(--line);border-radius:5px;font:600 17px/2 ui-monospace,monospace;flex:1;max-width:33px}
+.letters .end{color:var(--teal);background:var(--tint);border-color:#98cfc0}
+.letters .absent{background:#eaf0ff;color:var(--blue);border-color:#a1bae9}
+.letters .answer{background:var(--teal);border-color:var(--teal);color:white}
+.letters .answer.absent{background:var(--blue);border-color:var(--blue)}
+.buttons{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:13px}
+.buttons button{font-size:13px;font-weight:650;padding:8px}
+.buttons button:disabled{opacity:.5;cursor:default}
+.msg{padding:13px 15px;background:var(--tint);color:#16574d;margin:14px 0 8px;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:8px 4px}
+th{font-size:12px;color:var(--muted)}th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:600}tr.sel{background:#e9f7f1}
+table span{font-size:12px;color:var(--muted)}
+.plus{color:var(--teal)}.minus{color:var(--berry)}
+.bars{margin:10px 0}
+.bars>div{display:grid;grid-template-columns:110px 1fr 75px;gap:8px;align-items:center;padding:6px 0;font-size:14px}
+.bars b{text-align:right}.track{background:#eef1f3;height:20px;border-radius:4px;position:relative}
+.track:after{content:"";width:1px;background:#91a4b2;height:100%;position:absolute;left:50%}
+.track i{position:absolute;height:65%;top:17%;background:var(--teal);border-radius:3px}
+.track i.neg{background:var(--berry)}
+.flags{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:12px 0}
+.flags button{font-size:13px;font-weight:650}
+.flags .fail{color:var(--berry);background:#fff1f3;border-color:#e4b9c3}
+.flags .pass{color:var(--teal);background:var(--tint);border-color:#aadacd}
+.flags [aria-pressed=true]{outline:2px solid #203848;outline-offset:1px}
+details{margin:15px 0 0}summary{cursor:pointer;font-weight:650}
+footer{padding:10px 4px 45px}.split{gap:24px}
+@media(max-width:820px){
+.split{grid-template-columns:1fr;gap:6px}.flags{grid-template-columns:repeat(4,1fr)}
+.examples{gap:6px}.letters span{font-size:14px}.stats>div{padding:11px}
+}
+@media(max-width:620px){
+.stats,.examples{grid-template-columns:1fr}.inputs{grid-template-columns:1fr 1fr;gap:9px}.filters{grid-template-columns:1fr;gap:8px}
+.stats{gap:7px}.stats>div{display:grid;grid-template-columns:1fr auto;gap:0 8px;border-top:1px solid var(--line);border-left:3px solid var(--teal)}
+.stats strong{font-size:20px;grid-row:span 2;align-self:center}.stats small{grid-column:1}
+.examples>div{display:grid;grid-template-columns:1fr 1.7fr;text-align:left;gap:5px;align-items:center;padding:9px}
+.letters{margin:0}.letters span{text-align:center}
+table{font-size:12px}th,td{padding:7px 2px}th{font-size:11px}
+td:not(:first-child){white-space:nowrap}.bars>div{grid-template-columns:88px 1fr 58px;gap:4px;font-size:12px}
+.flags button{font-size:12px;padding:8px 2px}.buttons{gap:8px}.buttons button{font-size:12px}
+}
+</style></head>
+<body>
+<header><div><b>CALE　 /　 QWEN4-35B-A3B　 /　 688–693</b>
+<h1>목록을 건너는 글자 신호</h1>
+<p>가운데 글자가 달라져도 처음과 끝을 고르는 신호가 통할까요? 35층 7번 헤드의 출력에서 질문과 배치가 함께 작용하는 부분 D를 옮겨 보고, 모델의 다음 토큰이 어떻게 달라지는지 확인합니다.</p>
+</div></header>
+<main>
+<div class="filters">
+<label>양끝 글자 배치<select id="panel"><option value="0">BX · XB　한쪽에 B</option><option value="2">XY · YX　B 없음</option><option value="1">BB · XX　양끝 같음</option></select></label>
+<label>이후 계산<select id="stage"><option value="live">전체 재계산　주 결과</option><option value="fixed">35층 MLP만 고정　대조</option></select></label></div>
+<div class="stats">
+<div><span>같은 끝 글자 이식</span><strong id="raw"></strong><small>방향과 양쪽 부호 통과</small></div>
+<div><span>변화량 대조 포함</span><strong id="portable"></strong><small>원래 D 반전 대조 포함</small></div>
+<div><span>새 글자의 점수 이동</span><strong id="novel"></strong><small>새 글자의 두 방향과 대조 통과</small></div>
+</div>
+<section>
+<div class="tag">01　 /　 한 입력에서의 개입</div>
+<h2>글자를 바꿔도 같은 답을 가리킬까</h2>
+<p class="note">문항 선택은 이 단락에만 적용됩니다. 글자 양끝에 색을 표시하고 질문에서 고른 쪽은 진하게 표시했습니다.</p>
+<div class="inputs">
+<label>목록 번호<select id="sample"></select></label>
+<label>원래 문구<select id="word"><option value="0">list / state</option><option value="1">sequence / print</option></select></label>
+<label>배치<select id="layout"><option value="0">첫 배치</option><option value="1">둘째 배치</option></select></label>
+<label>질문<select id="cue"><option value="0">첫 글자</option><option value="1">끝 글자</option></select></label>
+</div>
+<div id="lists" class="examples"></div>
+<div class="buttons"><button id="find">다음 정답 손실 보기</button><button id="back">다음 복원 사례 보기</button></div>
+<div id="story" class="msg" aria-live="polite"></div>
+<table><thead><tr><th>7번 헤드</th><th id="target"></th><th id="extra"></th><th>1위</th><th>2위</th><th>차이</th></tr></thead><tbody id="cases"></tbody></table>
+<p class="note">두 글자 열은 왼쪽 글자의 로짓에서 오른쪽 글자의 로짓을 뺀 값입니다. 1·2위는 전체 어휘 기준입니다. 두 점수가 같으면 표시된 토큰의 순서에는 의미가 없습니다. #은 토큰 번호입니다.</p>
+<details><summary>어떻게 옮겼나요?</summary><p id="method"></p>
+<p>마지막 입력 토큰에서 7번 헤드의 D만 제거했습니다. 나머지를 유지하고 다른 목록에서 얻은 D를 그대로 넣거나 부호를 뒤집었습니다. D는 같은 목록의 질문과 배치를 바꿔 네 번 계산한 출력에서 구합니다. 한 입력으로 D를 얻을 수 있는지는 확인하지 않았습니다.</p></details></section>
+<section>
+<div class="tag">02　 /　 전체 목록의 평균</div><h2>어떤 글자 쌍의 점수가 움직였나</h2>
+<p class="note">수신 목록에는 원래 양끝 글자만 있고, 새 글자 두 개는 없습니다. 이식한 신호를 양수와 음수로 각각 넣은 결과의 차이를 반으로 나눴습니다. 단위는 로짓입니다.</p>
+<div class="split">
+<div><h3>원래 글자 쌍의 점수 변화</h3><div class="bars" id="homeBars"></div></div>
+<div><h3>새 글자 쌍의 점수 변화</h3><div class="bars" id="novelBars"></div></div></div>
+<label>대조군의 길이<select id="match"><option value="size_">출력 변화량 맞춤</option><option value="">원래 신호 크기</option></select></label>
+<p class="msg" id="meaning"></p><p class="note">두 그래프는 같은 눈금입니다. 0보다 크면 양의 방향에서 지정한 쪽 글자가 상대적으로 유리했습니다. 새 글자의 점수 상승과 그 글자가 1위로 선택되는 것은 따로 확인합니다.</p>
+</section>
+<section><div class="tag">03　 /　 대문자 판별 부분공간</div>
+<h2>전체를 지우면 왜 효과가 달라질까</h2><p>대문자를 판별하는 25개 방향에서 성분을 하나씩 지웁니다. 24가지 순서에서 각 제거 단계의 점수 하락을 평균했습니다.</p>
+<div class="split"><div><h3>성분별 평균 기여도</h3><div class="bars" id="shapley"></div><p class="note">양수이면 제거할 때 정답 우위가 줄었고, 음수이면 커졌습니다. 네 기여도를 합하면 전체 제거 손실입니다.</p></div>
+<div><h3>원래 정답 우위의 감소량</h3><table><thead><tr><th>제거 범위</th><th>평균</th><th>95% 구간</th></tr></thead><tbody id="offset"></tbody></table></div></div>
+<details><summary>16개 조합 직접 비교</summary><table><thead><tr><th>제거한 성분</th><th>남은 정답 우위</th><th>원본과 차이</th></tr></thead><tbody id="masks"></tbody></table></details>
+</section>
+<section><div class="tag">04　 /　 문항별 변화와 조건 검정</div>
+<h2>어떤 정답이 흔들리고 돌아왔나</h2>
+<label>손실과 복원을 비교할 개입<select id="edit"><option value="flip">D 반전 → 다른 목록의 D 이식</option><option value="cut">D 제거 → 다른 목록의 D 이식</option><option value="sameN">다른 목록의 D 반전 → 같은 방향 이식</option><option value="crossN">다른 문구와 목록의 D 반전 → 같은 방향 이식</option></select></label>
+<table><thead><tr><th>원래 1·2위 차이와 2위</th><th>정답</th><th>손실</th><th>동점</th><th>2위 승리</th><th>복원</th><th>새 손실</th></tr></thead><tbody id="repair"></tbody></table>
+<p class="note">원래 정답만 추적합니다. 2위 승리는 원래 2위 토큰의 단독 승리입니다. 지정한 경쟁 글자는 양끝이 다르면 반대쪽 끝 글자이고 양끝이 같으면 다른 배치의 글자입니다.</p>
+<h3>16개 조건별 판정</h3><label>검증할 가설<select id="gate"></select></label><div class="flags" id="conditions"></div>
+<p id="why" class="msg"></p><p class="note">조건을 누르면 위의 문항 선택에도 반영됩니다. 2개 묶음 × 문구 2개 × 질문 2개 × 배치 2개입니다. 한 조건은 96개 입력입니다. 같은 목록에서 나온 변형은 묶음 안에서 함께 재표집했습니다. 양끝이 다른 두 패널에서 각각 16/16이어야 전체 가설을 지지합니다.</p>
+</section>
+<footer>Qwen4-35B-A3B　·　영어 대문자 여섯 개의 첫 글자와 끝 글자를 고르는 과제　·　오프라인 분석</footer>
+</main><script>
+const data=__PAYLOAD__;
+const by=id=>document.getElementById(id), val=id=>by(id).value, num=id=>Number(val(id));
+const text=(id,v)=>by(id).textContent=v, html=(id,v)=>by(id).innerHTML=v;
+const fmt=x=>Math.abs(x)<.0005?"0.000":(x<0?"−":"+")+Math.abs(x).toFixed(3);
+const ink=x=>'<b class="'+(x<0?"minus":"plus")+'">'+fmt(x)+'</b>';
+const row=(v,c="")=>'<tr class="'+c+'">'+v.map(t=>'<td>'+t+'</td>').join("")+'</tr>';
+const gateNames={home:"원본의 D 제거와 반전",same:"같은 끝 글자 이식",matched:"이식 변화량을 맞춘 대조",portable:"같은 끝 글자 이식과 전체 대조",wording:"문구와 가운데 글자 동시 변경",novel:"새 글자 두 개의 이식",specific:"원래 글자와 새 글자의 선택성",offset:"다른 세 성분의 과반 상쇄"};
+const tests={remove:"D 제거",reverse:"D 반전",homeQ:"질문 반전 대조",homeL:"배치 반전 대조",sameAdd:"이식",sameLoss:"역이식",sameSign:"양방향 차이",crossAdd:"다른 문구 이식",crossLoss:"다른 문구 역이식",crossSign:"문구 간 양방향",sizeSameAdd:"길이 보정 이식",sizeSameLoss:"길이 보정 역이식",sizeCrossAdd:"다른 문구 보정 이식",sizeCrossLoss:"다른 문구 보정 역이식",beyondAll:"질문·배치·새 글자 대조",crossBeyondAll:"다른 문구의 세 대조",novelAdd:"새 글자 이식",novelLoss:"새 글자 반전",novelSign:"새 글자 양방향",novelOverSame:"기존 글자 대조",novelMatched:"새 글자 변화량 보정",novelBeyond:"새 글자의 세 대조",specificity:"두 글자 쌍의 선택성",onlyD:"D 판독 성분 제거",smaller:"전체 손실 감소",phiD:"D 평균 기여",halfOffset:"과반 상쇄"};
+const arms=["원본","D 제거","D 반전","같은 끝 +","같은 끝 −","다른 문구 +","다른 문구 −","새 글자 +","새 글자 −"];
+const token=id=>id>=32&&id<=57?String.fromCharCode(id+33):"#"+id;
+const options=(id,items)=>html(id,items.map(([k,s])=>'<option value="'+k+'">'+s+'</option>').join(""));
+options("sample",Array.from({length:192},(_,i)=>[i,i+1]));
+options("gate",Object.entries(gateNames));by("gate").value="portable";
+function selected(){
+ const sample=num("sample");
+ const i=12*Math.floor(sample/96)+4*num("panel")+2*num("word")+num("cue");
+ return [i*2+num("layout"),sample%96];
+}
+function choose(idx,n){
+ const r=data.rows[idx];
+ by("sample").value=String((r.block-1)*96+n);
+ by("cue").value=String(idx>>1&1);
+ by("word").value=String(idx>>2&1);
+ by("layout").value=String(r.placement);
+ update();
+}
+function navigation(name,restore,cells,idx,n,stage){
+ const list=[];
+ cells.forEach(([i,r])=>r[stage].scores.forEach((t,j)=>{
+   if(t[0][5]&&!t[2][5]&&(!restore||t[3][5]))list.push([i,j]);
+ }));
+ const target=list.find(([i,j])=>i>idx||(i===idx&&j>n))||list[0];
+ const button=by(name);
+ button.textContent=(restore?"다음 복원 사례":"다음 D 반전 손실")+" · "+list.length+"건";
+ button.disabled=!target;
+ button.onclick=()=>{if(target)choose(...target);};
+}
+function example(idx,n,cells,stage){
+ const r=data.rows[idx], words=r.lists[n], scores=r[stage].scores[n], pos=num("cue")*5;
+ const home=words[0][pos],other=num("panel")===1?data.rows[idx^1].lists[n][0][pos]:words[0][5-pos];
+ const uv=words[2][pos],vu=words[2][5-pos];
+ html("lists",words.map((w,i)=>'<div><small>'+["수신 목록","가운데만 변경","양끝도 변경"][i]+'</small><div class="letters">'+[...w].map((letter,j)=>'<span class="'+(j===pos?'answer ':'')+((j===0||j===5)?(i===2?'absent':'end'):'')+'">'+letter+'</span>').join("")+'</div></div>').join(""));
+ text("target",home+" − "+other);text("extra",uv+" − "+vu);
+ html("cases",scores.map(([x,y,a,b,d],j)=>row([arms[j],ink(x),ink(y),token(a),token(b),d?d.toFixed(3):"동점"],j===3?"sel":"")).join(""));
+ const change=scores[3][0]-scores[1][0], novel=scores[7][1]-scores[1][1];
+ text("story","정답 "+home+"의 우위는 같은 끝 글자의 D를 넣자 제거 상태보다 "+fmt(change)+"로짓 변했습니다. 새 글자의 D를 넣었을 때 "+uv+"와 "+vu+"의 점수 차이는 "+fmt(novel)+"로짓 변했습니다.");
+ text("method","원래 문구는 "+r.word+"이고 다른 문구는 "+data.rows[idx^4].word+"입니다. ‘다른 문구’는 가운데 글자까지 바꿨습니다. −는 같은 신호의 반대 부호입니다."+(num("panel")===1?" 이 패널은 양끝이 같아서 두 배치에서 각각 정답인 글자를 비교합니다.":""));
+ navigation("find",false,cells,idx,n,stage);navigation("back",true,cells,idx,n,stage);
+}
+function bars(id,names,vs,max){
+ html(id,names.map((s,i)=>{const v=vs[i],w=Math.abs(v)*49/(max||1);
+ return '<div><span>'+s+'</span><div class="track"><i class="'+(v<0?"neg":"")+'" style="'+(v<0?"right":"left")+':50%;width:'+w+'%"></i></div>'+ink(v)+'</div>';
+ }).join(""));
+}
+function aggregate(group,s){
+ const m=k=>s.ci[k][1],k=val("match");
+ for(const [id,key] of [["raw","same"],["portable","portable"],["novel","novel"]])text(id,s.gates[key]+" / 16");
+ const source=["같은 끝","다른 문구","새 글자","질문 Q","배치 L"];
+ const ys=["gap.","uv."].map(t=>["same","cross","novel","query","order"].map(n=>(m(t+k+n+"P")-m(t+k+n+"N"))/2));
+ const max=Math.max(...ys.flat().map(Math.abs));
+ bars("homeBars",source,ys[0],max);bars("novelBars",source,ys[1],max);
+ text("meaning","새 글자 신호를 넣었을 때 두 새 글자 중 하나가 전체 어휘에서 단독 1위가 된 입력은 "+s.novelTop[k+"novelP"]+" / 1,536개입니다. 원래 입력에서는 "+s.novelTop.native+"개였습니다."+(num("panel")===1?" 양끝이 같아 질문을 바꿔도 답이 유지되는 대조군입니다.":""));
+ const phi=["M","Q","L","D"].map(v=>m("phi"+v));
+ bars("shapley",["평균 M","질문 Q","배치 L","결합 D"],phi,Math.max(...phi.map(Math.abs)));
+ html("offset",[["D 전체","remove"],["D 판독 부분","onlyD"],["네 성분 판독 부분","full"],["출력 가중치","weight"]].map(([name,field])=>{const [lo,x,hi]=s.ci[field];return row([name,ink(x),fmt(lo)+" ~ "+fmt(hi)]);}).join(""));
+ html("masks",data.masks.map((key,j)=>row([["M","Q","L","D"].filter((_,b)=>j>>b&1).join(" + ")||"없음",fmt(m("gap."+key)),ink(m("gap.native")-m("gap."+key))])).join(""));
+ html("repair",["nearRival","nearOther","farRival","farOther"].map((tag,j)=>{
+  const a=s.strata[tag][val("edit")];return row([(j<2?"≤1":" >1")+" · "+(j%2?"기타":"경쟁 글자"),a.eligibleWins,a.lost,a.targetTied+a.othersTied,a.runnerWon,a.back,a.newLoss]);
+ }).join(""));
+}
+function update(){
+ const stage=val("stage"),c=num("panel"),gate=val("gate"),group=data.panels[c],s=group[stage];
+ const cells=data.rows.map((r,i)=>[i,r]).filter(([,r])=>r.context===c);
+ const [idx,n]=selected(),r=data.rows[idx];
+ example(idx,n,cells,stage);
+ aggregate(group,s);
+ html("conditions",cells.map(([i,t])=>'<button data-i="'+i+'" class="'+(t[stage].gates[gate]?"pass":"fail")+'" aria-pressed="'+(i===idx)+'">'+t.block+" · "+(t.word.startsWith("list")?"L":"S")+(t.placement+1)+"<br>"+(t.cue==="first"?"첫":"끝")+" · "+(t[stage].gates[gate]?"통과":"보류")+"</button>").join(""));
+ by("conditions").querySelectorAll("button").forEach(b=>b.onclick=()=>choose(Number(b.dataset.i),n));
+ const bad=data.groups[gate].filter(k=>r[stage].failed.includes(k));
+ const eligible=(gate==="home"||gate==="offset")?r.home:r.transfer;
+ text("why",s.gates[gate]+" / 16 통과　·　선택한 조건은 "+r.block+"번 묶음, "+r.word+", "+(r.placement+1)+"번 배치, "+(r.cue==="first"?"첫":"끝")+" 글자입니다. "+(!eligible?"원본 정답 기준 미달입니다.":bad.length?"미통과 항목은 "+bad.map(k=>tests[k]||k).join(", ")+"입니다.":"선택한 검정을 통과했습니다.")+" L은 list/state, S는 sequence/print입니다.");
+}
+for(const id of ["panel","stage","sample","cue","word","layout","match","edit","gate"])by(id).addEventListener("change",update);
+update();
+</script></body></html>

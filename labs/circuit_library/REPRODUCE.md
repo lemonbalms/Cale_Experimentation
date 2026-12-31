@@ -2,6 +2,39 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Cross-list letter transfer
+
+[Studies 688–693](experiments/cale/PIVOT_GRAFT.md) move the question-by-order interaction of head 7 into prompts with different middle letters. The [frozen plan](experiments/cale/pivot_graft.py) reserves 192 disjoint bundles with three receiver and four donor panels. Use the same private model, packed checkpoint, tokenizer and measured selection from [the paired head runs](#paired-head-interventions). Use Bash from the circuit library root. Set `SOURCE`, `PACKED` and a private scratch directory `OUT` as in those instructions. Allocate about 6 GiB of scratch space per logical job. Keep all generated files private.
+
+The three job IDs partition the same 96 lists in each block. Each input batch has 64 prompts for 32 lists in both orders. To use one device, run the three commands within each stage sequentially on that device, retaining all job IDs. Only start the second stage when the entire first stage has finished.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+data=experiments/cale/pivot-688
+save="$OUT/graft-private"
+python -m pytest -q tests/test_cale_pivot_graft*.py
+mkdir "$data" "$save"
+run_graft_jobs() {
+  local stage=$1 j pid pids="" rc=0
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_graft_$stage" "$data" "$PACKED" "$SOURCE" "$save" "$j" &
+    pids="$pids $!"
+  done
+  for pid in $pids; do wait "$pid" || rc=1; done
+  return "$rc"
+}
+run_graft_jobs prefix
+run_graft_jobs gpu
+python -m experiments.cale.pivot_graft_report
+python -m experiments.cale.pivot_graft_view
+python -m pytest -q tests/test_cale_pivot_graft*.py
+node tests/test_cale_pivot_graft_view.cjs
+```
+
+[Replay](experiments/cale/pivot_graft_gpu.py) uses the same frozen output columns for every recipient and donor. The extra logits always score the absent letters on the original recipient. Read the [verifier](experiments/cale/pivot_graft_verify.py), [decision rules](experiments/cale/pivot_graft_report.py) and [independent audit](tests/test_cale_pivot_graft_audit.py) together. The audit follows every strict win, checks 8,448 directional tests and recomputes contributions in all 24 removal orders. Open `experiments/cale/pivot-graft.html` offline to inspect 4,608 recipient prompts under both suffixes, including ties and loss recovery. The absent-letter score contrast is separate from the generated top token.
+
 ## Paired head interventions
 
 [Studies 673–681](experiments/cale/PIVOT_CONCORD.md) test the overlapping uppercase directions of layer 35 heads 7 and 6 on a new cohort. [Studies 682–687](experiments/cale/PIVOT_PARITY.md) intervene on the interaction of question and layout in a second, disjoint cohort. Use the same model, tokenizer, packed copy, precision and CUDA environment as [664–672](#joint-newline-interventions) and preserve the measured files required by [638–642](#layer-35-head-groups-and-projection-weights). Save each study's prefix tensors and repair packs in its own private directory. The previous study's generated reports are optional for these runs. Keep all run artifacts out of the public repository.
