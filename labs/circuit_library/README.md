@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 732–737](experiments/cale/PIVOT_LAST_READS.md) · [Counts](experiments/cale/PIVOT_LAST_READS_TABLES.md) · [Reproduction](REPRODUCE.md#routing-the-last-query-across-six-layers). Direct reads from the second newline reduced squared margin error by 89.7–97.4%. When selecting layers to read both changed positions, the minimal passing sets were {36, 38} and {34, 35, 38}. Layer 38 alone passed one of eight comparisons.
+
 [Studies 726–731](experiments/cale/PIVOT_SLUICE.md) · [Counts](experiments/cale/PIVOT_SLUICE_TABLES.md) · [Reproduction](REPRODUCE.md#isolating-a-single-assistant-token-read). Transferring both key and value at position 58 reduced squared error at layer 35 head 7 on the assistant token by 99.92–99.95%. That read alone reproduced 0/13 reciprocal switches. Recombining it with the complementary path reproduced both winners for all 13 pairs across 12 independent sets.
 
 [Studies 720–725](experiments/cale/PIVOT_FUNNEL.md) · [Outcome counts](experiments/cale/PIVOT_FUNNEL_TABLES.md) · [Reproduction](REPRODUCE.md#matched-attention-transfers-and-additive-replay). Layer 35 head 7 at the assistant token shifted margins in both contexts. Its isolated transfer reproduced none of eight reciprocal switches. Recombining the full head and complementary paths at layer 35 reproduced both unique winners on all eight pairs from six independent sets.

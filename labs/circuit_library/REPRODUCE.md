@@ -2,6 +2,33 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Routing the last query across six layers
+
+[Studies 732–737](experiments/cale/PIVOT_LAST_READS.md) use the same BF16 checkpoint, packed model, tokenizer, attention kernels and 706 prefix records with their direct reports as in [the single-token read](#isolating-a-single-assistant-token-read). Keep the three chain files and corresponding reports for each of 713, 720 and 726 as well. The [design](experiments/cale/pivot_last_reads.py) locks 192 fresh stems, 198 conditions and the recovery tests. Use a new destination.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_last_reads*.py
+data=experiments/cale/pivot-732
+save="$OUT/last-reads"
+mkdir "$data" "$save"
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=0 python -um experiments.cale.pivot_last_reads_gpu "$data" "$PACKED" "$SOURCE" "$save" "$j"
+done
+python -m experiments.cale.pivot_last_reads_report
+python -m experiments.cale.pivot_last_reads_view
+python -m experiments.cale.pivot_last_reads_outside
+git diff --exit-code -- experiments/cale/PIVOT_LAST_READS_TABLES.md experiments/cale/PIVOT_LAST_READS_OUTSIDE.md
+python -m pytest -q tests/test_cale_pivot_last_reads*.py
+node tests/test_cale_pivot_last_reads_view.cjs
+```
+
+The [runner](experiments/cale/pivot_last_reads_gpu.py) preserves the evolving last state and chooses sources for positions 61 and 62 at each layer. All-open and all-closed trajectories must reproduce their actual reference passes at each layer. The weight intervention zeros a matched key and value group for all positions, then restores checkpoint rows and replays the layer. The [validator](experiments/cale/pivot_last_reads_verify.py) checks both endpoints against vocabulary scores. The [report](experiments/cale/pivot_last_reads_report.py) and [independent audit](tests/test_cale_pivot_last_reads_audit.py) check 2,152 contrasts and count strict decisions. Publish only [aggregate tables](experiments/cale/PIVOT_LAST_READS_TABLES.md) with this code. Keep the individual examples, results and interactive file local.
+
+The [outside-letter check](experiments/cale/pivot_last_reads_outside.py) is a separate descriptive follow-up. It verifies the saved job digests and omits historical replay rows when it counts [out-of-list choices](experiments/cale/PIVOT_LAST_READS_OUTSIDE.md).
+
 ## Isolating a single assistant token read
 
 [Studies 726–731](experiments/cale/PIVOT_SLUICE.md) follow [the position and write comparisons](#matched-attention-transfers-and-additive-replay). Keep the packed model, BF16 source checkpoint and original 706 prefix files with the corresponding direct analysis. The [registered design](experiments/cale/pivot_sluice.py) fixes the new inputs, intervention order, cross-block donors, matched weight edits and criteria. Use the same tokenizer and attention implementation. Supply a fresh destination.

@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[732~737번 실험](experiments/cale/PIVOT_LAST_READS.md) · [조건별 집계](experiments/cale/PIVOT_LAST_READS_TABLES.md) · [재현 절차](REPRODUCE.md#routing-the-last-query-across-six-layers). 마지막 위치가 두 번째 줄바꿈을 직접 읽으면 점수 차이의 복원 지수는 0.897~0.974였다. 두 위치를 함께 읽는 최소 조합은 36·38층과 34·35·38층이다. 38층만 택하면 8개 중 1개 조건만 통과했다.
+
 [726~731번 실험](experiments/cale/PIVOT_SLUICE.md) · [조건별 집계](experiments/cale/PIVOT_SLUICE_TABLES.md) · [재현 절차](REPRODUCE.md#isolating-a-single-assistant-token-read). 첫 줄바꿈의 키와 값을 함께 옮겨 35층 7번 헤드의 벡터 오차를 99.92~99.95% 줄였다. 이 헤드만으로는 13쌍의 정오 역전을 재현하지 못했다. 나머지 경로와 합쳐 13쌍 모두에서 두 답이 일치했다.
 
 [720~725번 실험](experiments/cale/PIVOT_FUNNEL.md) · [정오 집계](experiments/cale/PIVOT_FUNNEL_TABLES.md) · [재현 절차](REPRODUCE.md#matched-attention-transfers-and-additive-replay). 35층 `assistant` 위치의 7번 헤드 출력은 두 문맥에서 점수 차이를 옮겼다. 단독 전달은 역전 8쌍 중 0쌍을 재현했다. 전체 헤드와 나머지 경로를 35층에서 합쳐 다시 실행하면 8쌍 모두 양쪽 1위가 일치했다. 독립 세트는 6개였다.
