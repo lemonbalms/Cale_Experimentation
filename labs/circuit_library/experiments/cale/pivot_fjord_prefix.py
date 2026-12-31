@@ -37,7 +37,15 @@ def check_weights(layer, source, index):
 
 @torch.inference_mode()
 def run(
-    dest, packed, source, folder, job, *, design=p, inputs="pivot-fjord-inputs.json"
+    dest,
+    packed,
+    source,
+    folder,
+    job,
+    *,
+    design=p,
+    inputs="pivot-fjord-inputs.json",
+    observer=None,
 ):
     p = design
     path = dest / f"prefix-{job}.json"
@@ -53,8 +61,13 @@ def run(
     counters = [[0, 0, 0] for _ in range(36)]
     seals = []
     model = []
+    position = 0
 
     def step(layer, lm, head, i, t):
+        nonlocal position
+        if observer is not None and i <= 35:
+            observer(i, position % p.CELLS, t["states"]["clean"])
+            position += 1
         if i == 0 and not model:
             idx = preflight.check_index(
                 preflight.read(source / "model.safetensors.index.json")
@@ -132,6 +145,9 @@ def run(
         ranking=seal,
         factors=weights,
     )
+    if observer is not None:
+        check(position == 36 * p.CELLS, "observer coverage")
+        out["probe"] = observer.finish()
     full.atomic(path, json.dumps(out, separators=(",", ":"), allow_nan=False) + "\n")
     print("prefix complete", job, flush=True)
 

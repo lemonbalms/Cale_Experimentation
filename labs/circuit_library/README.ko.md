@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[698~701번 실험](experiments/cale/PIVOT_DICTION.md) · [재현 절차](REPRODUCE.md#reciprocal-single-token-transfers). 35층 7번 헤드의 두 줄바꿈에서 키와 값을 함께 교체·복원하자 `list`와 `sequence`에 따른 위치별 기여 차이의 부호가 뒤집혔다가 돌아왔다. 반대편 글자와 비교하면 16/16, 배치를 나누면 30/32다. 원래 2위와의 비교는 원본부터 0/16이었다.
+
 [694~697번 실험](experiments/cale/PIVOT_PHRASING.md) · [재현 절차](REPRODUCE.md#reciprocal-wording-interventions). `list` 한 단어를 `sequence`로 바꾸자 35층 7번 헤드에서 더 크게 기여한 줄바꿈이 58번에서 61번으로 바뀌었다. 이 방향의 변화는 첫 글자와 끝 글자 질문 모두 8/8로 재현됐다. Q·K·V를 교체해 잃은 단독 정답 67건 중 원본의 질문·배치 결합 성분 D만 되돌리면 59건, 두 줄바꿈의 V를 되돌리면 44건이 돌아왔다. 52건은 틀린 뒤에도 정답 글자가 반대편 글자보다 앞섰다.
 
 [688~693번 실험](experiments/cale/PIVOT_GRAFT.md) · [재현 절차](REPRODUCE.md#cross-list-letter-transfer). Qwen4의 35층 7번 헤드에서 질문과 양끝 배치가 함께 만드는 신호를 분리했다. 가운데 글자가 다른 목록에서 신호를 가져오자 반전으로 잃은 단독 정답 12개가 모두 돌아왔다. 같은 크기의 배치 대조까지 포함하면 두 패널 각각 13/16에서 통과했다. 원문에 없던 글자 쌍의 점수도 양쪽 16/16에서 움직였지만 그 글자가 새로 단독 1위가 된 것은 3,072건 중 1건이었다.

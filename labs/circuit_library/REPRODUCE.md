@@ -2,6 +2,41 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Reciprocal single-token transfers
+
+[Studies 698–701](experiments/cale/PIVOT_DICTION.md) use 192 new letter sets to isolate token 18 in two backgrounds. Study directories 698 and 699 store data for the first and second background. Both provide inputs to the [factor and rank analyses](experiments/cale/pivot_diction_report.py) of 700 and 701. [The design](experiments/cale/pivot_diction.py) locks trial order, references, all 285 states and 263,520 one-sided decisions across both directions. Each of three job IDs processes the same 32 out of 96 sets in each block for both wordings, both questions and both placements. Use the [paired head setup](#paired-head-interventions) for `SOURCE`, `PACKED` and a private directory `OUT`. Run Bash from this lab root. Reserve about 5 GiB per background for captures plus room for replay and outputs. Keep generated files private.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_diction*.py
+run_diction_jobs() {
+  local stage=$1 j pid pids="" rc=0
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_diction_$stage" "$data" "$PACKED" "$SOURCE" "$save" "$j" &
+    pids="$pids $!"
+  done
+  for pid in $pids; do wait "$pid" || rc=1; done
+  return "$rc"
+}
+for stage in prefix gpu; do
+  for num in 698 699; do
+    data="experiments/cale/pivot-$num"
+    save="$OUT/diction-$num"
+    if [ "$stage" = prefix ]; then mkdir "$data" "$save"; fi
+    run_diction_jobs "$stage"
+  done
+done
+python -m experiments.cale.pivot_diction_report
+python -m experiments.cale.pivot_diction_view
+python -m experiments.cale.pivot_diction_runners
+python -m pytest -q tests/test_cale_pivot_diction*.py
+node tests/test_cale_pivot_diction_view.cjs
+```
+
+The three parallel processes need separate devices and ample host memory. To run one device, process the three logical jobs serially on that device, keeping their original IDs. Finish all captures before replay. The [prefix observer](experiments/cale/pivot_diction_prefix.py) records only counts and sums of squares for selected positions at layers 0 through 35. [Wording edits](experiments/cale/pivot_diction_gpu.py) exchange factors before [attention replay](experiments/cale/pivot_fjord_attention.py), then apply only the post-gate output of head 7 at the final position. [Verification](experiments/cale/pivot_diction_verify.py) checks the original runners and complementary wordings. [The independent audit](tests/test_cale_pivot_diction_audit.py) reconstructs position contrasts, recomputes contributions from all 24 orders, and checks signs and individual recoveries. The [post hoc analysis](experiments/cale/pivot_diction_runners.py) partitions original paired wins by identity of the second-place token. It bootstraps the paired sums and their denominators jointly, and checks cancellation of common logit changes. It contributes no new decision gates. Inspect the results in `experiments/cale/pivot-diction.html` without a network connection.
+
 ## Reciprocal wording interventions
 
 [Studies 694–697](experiments/cale/PIVOT_PHRASING.md) use the same 192 new six-letter list sets for all sixteen prompts. The [design](experiments/cale/pivot_phrasing.py) partitions the prompts into four shards. Each shard contains both independent blocks of 96 sets. The three logical jobs split each block into groups of 32 sets, each evaluated in two orders. Never pool repeated prompts as independent sets.

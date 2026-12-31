@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 698–701](experiments/cale/PIVOT_DICTION.md) · [Reproduce](REPRODUCE.md#reciprocal-single-token-transfers). Exchanging and restoring keys and values at two newlines in layer 35, head 7 reversed and recovered the `list` versus `sequence` effect on relative site contributions. The opposite-endpoint test passed 16/16 pooled comparisons and 30/32 by placement. Against the original runner-up, the baseline effect passed 0/16.
+
 [Studies 694–697](experiments/cale/PIVOT_PHRASING.md) · [Reproduce](REPRODUCE.md#reciprocal-wording-interventions). Changing only `list` to `sequence` reversed the average ordering of two newline contributions in layer 35 head 7. The shift toward position 61 over 58 passed all eight comparisons for each question. Among 67 strict wins lost to QKV swaps in unequal-end lists, returning the original question-by-order interaction alone rescued 59. Returning both newline values rescued 44. The target still outscored the other endpoint in 52 losses.
 
 [Studies 688–693](experiments/cale/PIVOT_GRAFT.md) · [Reproduce](REPRODUCE.md#cross-list-letter-transfer). Transplanting the question-by-order interaction of layer 35 head 7 from lists with different middle letters restored all 12 strict wins lost to sign reversal. The full path including matched controls passed 13/16 conditions per unequal-end panel. Signals from absent letters shifted the corresponding scores in 16/16 conditions per panel. Only one of 3,072 prompts acquired an absent letter as the new unique winner.
