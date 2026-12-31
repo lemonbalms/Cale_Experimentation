@@ -2,6 +2,48 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Frozen runner and final mixer
+
+[Studies 609–612](experiments/cale/PIVOT_LOVAGE.md) test the direct residual effect against a competitor chosen before any intervention. First reproduce [605–608](#four-residual-writes) and retain its report and inputs. Use the same environment and a fresh private folder for the new activation files. Copy only the fixed axes into it from the earlier run. Allow at least 4.5 GiB free and choose three idle GPU indices.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_lovage*.py
+dest=experiments/cale
+data=$dest/pivot-609
+mkdir "$data"
+OO="$OUT/lovage-private"
+mkdir "$OO"
+OLD="$OUT/private"
+cp "$OLD/axes.safetensors" "$OO/"
+echo "e1301b7d43186155fe758b549f7bc09b034e12aeb45fcb81c11620aaad828d6a  $OO/axes.safetensors" | sha256sum -c -
+run_lovage_stage() {
+  local stage=$1 pids="" j pid rc=0
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_lovage_$stage" "$data" "$PACKED" "$SOURCE" "$OO" "$j" &
+    pids="$pids $!"
+  done
+  for pid in $pids; do wait "$pid" || rc=1; done
+  return "$rc"
+}
+run_lovage_stage prefix
+run_lovage_stage gpu
+python -m experiments.cale.pivot_lovage_report > "$dest/pivot-lovage.json"
+python -m pytest -q tests/test_cale_pivot_lovage*.py
+python -m experiments.cale.pivot_lovage_cases > "$data/cases.json"
+python -m experiments.cale.pivot_lovage_geometry "$SOURCE" > "$data/geometry.json"
+python -m experiments.cale.pivot_lovage_view > "$dest/pivot-lovage.html"
+node tests/test_cale_pivot_lovage_view.cjs
+```
+
+The [design](experiments/cale/pivot_lovage.py) fixes 192 fresh stems. Verify the [prefix](experiments/cale/pivot_lovage_prefix.py) and [suffix](experiments/cale/pivot_lovage_gpu.py) separately. Change the last residual A before the layer 38 MLP. Hold the layer 39 shared product 140 fixed on every branch. Keep native MLP and attention writes in the first comparison (p0 to p7). Use changed writes in the second (d0 to d7). The change d7 minus p0 includes every altered write. Each cell has 96 stems. Score all five directions and all 55 paired comparisons. Keep original second-place multiplicity and the ID of the highest scoring non-target from each native run.
+
+The [detached calculation](experiments/cale/pivot_lovage_mixer.py) crosses value, inverse RMS and mixing gate, using bit weights 1, 2 and 4. Switch one raw stream while holding normalization and gate at the source, or one whole gated contribution before averaging. Alternate between inserting the change alone and removing it from the target condition. For raw streams the reference change is value only. Project the mixed difference onto the B vocabulary weight row and cast back to BF16. Separately switch the B logit alone between the two actual head outputs, which implements a row-specific input intervention because the head is linear. Compare final states and all vocabulary scores after undoing the original edit.
+
+Use the [report](experiments/cale/pivot_lovage_report.py) and [audit](tests/test_cale_pivot_lovage_audit.py) for 126,720 directional tests and paired bootstrap intervals. Replicate the B loss and runner-up rule in each panel separately. Count strict hits with margin at most two logits separately from larger margins. Exclude new ties and tied native runners from the identity comparison. Keep the [distinct stem counts](experiments/cale/pivot_lovage_cases.py) descriptive. The [output geometry check](experiments/cale/pivot_lovage_geometry.py) is a post hoc diagnostic. Use the actual dot product of the other letter row with the B row divided by the squared norm of the B row. Multiply this ratio by the observed direct change in the B logit to predict the other endpoint change for the projected vector. Compare with the BF16 observation and a zero-change reference. The private raw files, activations and model parameters stay outside the published study.
+
 ## Four residual writes
 
 [Studies 605–608](experiments/cale/PIVOT_CLARY.md) trace a previously observed negative change in the difference between two endpoint scores. Run [601–604](#live-residual-test) first. Keep its report and worker files and the earlier frozen axes in place. Use Bash in the same model environment, with the same source checkpoint and packed skeleton. The private folder needs at least 4.5 GiB free for 72 activation files. Use a fresh folder for a new run. The examples use GPU indices 0, 1 and 2. Map these to three idle GPUs on your system.
