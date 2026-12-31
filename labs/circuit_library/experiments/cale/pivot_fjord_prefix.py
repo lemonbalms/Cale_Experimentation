@@ -36,12 +36,15 @@ def check_weights(layer, source, index):
 
 
 @torch.inference_mode()
-def run(dest, packed, source, folder, job):
+def run(
+    dest, packed, source, folder, job, *, design=p, inputs="pivot-fjord-inputs.json"
+):
+    p = design
     path = dest / f"prefix-{job}.json"
     check(
-        dest.name == "pivot-648"
+        dest.name == f"pivot-{p.PLAN['study']}"
         and not path.exists()
-        and p.spec() == preflight.read(p.ROOT / "pivot-fjord-inputs.json"),
+        and p.spec() == preflight.read(p.ROOT / inputs),
         "inputs",
     )
     prev = preflight.read(p.ROOT / f"pivot-638/prefix-{job}.json")

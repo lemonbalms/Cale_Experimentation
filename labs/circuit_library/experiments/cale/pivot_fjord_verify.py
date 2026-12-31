@@ -38,6 +38,12 @@ def validate(row, i, j):
             and np.linalg.eigvalsh(v).min() >= -1e-7,
             "geometry",
         )
+    check_scores(row, i, j, p)
+
+
+def check_scores(row, i, j, design):
+    p = design
+    names = p.NAMES
     y = np.array([row[r][k] for r in p.READS for k in names])
     check(
         y.shape == (2 * len(names), 64, 8)
@@ -81,7 +87,15 @@ def geometry(rows, z):
     return data
 
 
-def load(root):
+def load(
+    root,
+    *,
+    design=p,
+    inputs="pivot-fjord-inputs.json",
+    tokens=TOKENS,
+    validate_row=validate,
+):
+    p = design
     old = json.loads((root / "pivot-tributary.json").read_bytes())
     prev = root / "pivot-638"
     order = prior.rank.selection(root)
@@ -90,10 +104,10 @@ def load(root):
         json.loads(frozen) == order
         and order["order"][:2] == list(p.HEADS)
         and old["hashes"]["selection.json"] == sha(frozen)
-        and p.spec() == json.loads((root / "pivot-fjord-inputs.json").read_bytes()),
+        and p.spec() == json.loads((root / inputs).read_bytes()),
         "ranking",
     )
-    folder = root / "pivot-648"
+    folder = root / f"pivot-{p.PLAN['study']}"
     hashes = {}
     jobs = []
     for j in range(3):
@@ -112,7 +126,7 @@ def load(root):
         ]
         check(
             pre["job"] == t["job"] == j
-            and pre["tokens"] == TOKENS[j]
+            and pre["tokens"] == tokens[j]
             and pre["spec"] == t["spec"] == p.spec()
             and pre["ranking"] == t["selection"] == sha(frozen)
             and pre["projection"] == t["projection"] == order["projection"]
@@ -145,7 +159,7 @@ def load(root):
             factors = t["factors"]
         check(packs == t["packs"] and factors == t["factors"], "replicated weights")
         for i, row in enumerate(t["rows"]):
-            validate(row, i, j)
+            validate_row(row, i, j)
         jobs.append(t["rows"])
     return jobs, {
         "hashes": hashes,

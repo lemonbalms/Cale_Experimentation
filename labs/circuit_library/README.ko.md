@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[653~657번 실험](experiments/cale/PIVOT_STRAIT.md) · [재현 절차](REPRODUCE.md#token-level-key-and-value-replay). 35층 7번 헤드에서 키에 따라 질의와 값의 결합 효과가 뒤집혔다. 양끝이 다른 두 패널에서 각각 16/16, 같은 패널에서 0/16이었다. 양끝 글자 위치는 이식과 복원 기준을 통과하지 못했다.
+
 [648~652번 실험](experiments/cale/PIVOT_FJORD.md) · [재현 절차](REPRODUCE.md#four-factor-attention-replay). 35층 7번 헤드 안의 네 요소를 모두 바꾸면 정답 우위가 평균 1.931로짓 줄었다. 전체는 16/16, 질의 벡터와 값은 각각 14/16에서 대조를 넘었다. 키를 바꿨을 때 두 요소의 결합 효과가 뒤집히는 현상은 다음 검증을 위한 가설이다.
 
 [643~647번 실험](experiments/cale/PIVOT_ESTUARY.md) · [재현 절차](REPRODUCE.md#centered-head-transfer). 35층 7번 헤드에서 가운데 네 글자를 바꿔도 양끝 순서가 같으면 이식 효과가 +1.939로짓, 뒤집으면 −1.965로짓이었다. 순서에 따른 효과가 두 패널 각각 16/16에서 재현됐다. 갈래 사이 회전까지 넘은 조건은 6/16과 4/16이었다.

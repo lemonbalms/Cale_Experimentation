@@ -2,6 +2,80 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Token-level key and value replay
+
+[Studies 653–657](experiments/cale/PIVOT_STRAIT.md) test the exploratory interaction from [648–652](#four-factor-attention-replay) on reserved lists. Keep the measured selection, raw inputs and aggregate from [638–642](#layer-35-head-groups-and-projection-weights), as well as all preceding plan files. Use the same Bash environment, source, pack, tokenizer and three logical workers. Each processes 24 batches of 64. Allocate fresh directories, at least 5 GiB per worker for private prefix states, and host memory for two sets of 303 last-token states per batch. Preserve the input and worker order.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_strait*.py
+dest=experiments/cale
+data=$dest/pivot-653
+mkdir "$data"
+OO="$OUT/strait-private"
+mkdir "$OO"
+run_strait_stage() {
+  local stage=$1 pids="" j pid rc=0
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_strait_$stage" "$data" "$PACKED" "$SOURCE" "$OO" "$j" &
+    pids="$pids $!"
+  done
+  for pid in $pids; do wait "$pid" || rc=1; done
+  return "$rc"
+}
+run_strait_stage prefix
+run_strait_stage gpu
+python -m experiments.cale.pivot_strait_report
+python -m experiments.cale.pivot_strait_view
+python -m experiments.cale.pivot_strait_partition > "$dest/pivot-strait-partition.json"
+python -m experiments.cale.pivot_strait_chain > "$dest/pivot-strait-chain.json"
+python -m pytest -q tests/test_cale_pivot_strait*.py
+node tests/test_cale_pivot_strait_view.cjs
+```
+
+Inspect the [sealed grid](experiments/cale/pivot_strait.py) and [prefix adapter](experiments/cale/pivot_strait_prefix.py). Both questions share a 64-token sequence except at position 23. Partition K and V before head grouping into that position, endpoints 40 and 55, interior letters 43, 46, 49 and 52, and the complement. Compare the inner pair and the two tokens immediately following the endpoints as separate size controls. Replay each group alone and restore it by taking all other positions from the opposite question. Measure each of the 16 K by V group pairs too. Keep the original indexer and insert a single post-gate head. Heads 7 and 6 share K and V. Their score contributions need not be independent.
+
+The [replay](experiments/cale/pivot_strait_gpu.py) checks that a unit-gate read multiplied by the native sigmoid exactly recovers each ordinary post-gate observation. For local diagnostics project each side onto the selected output columns and the same target-minus-rival unembedding difference. These linear measurements omit later transformations. Only the two suffix replays measure the final vocabulary. Check both the unmodified and all-swapped corners. Require the [input identities](experiments/cale/pivot_strait_verify.py), worker permutation, prefix checks and undo.
+
+At each fixed gate and key setting, subtract the separate Q and V drops from their joint gap drop. Test how that interaction changes with K. The [report](experiments/cale/pivot_strait_report.py) checks both signs of 52 contrasts per condition, head and readout. The [independent audit](tests/test_cale_pivot_strait_report.py) expands eight corners directly from the original scores, checks all 39,936 tails and recomputes paired intervals. The [synthetic fixture](tests/test_cale_pivot_strait_synthetic.py) checks item order before resampling. The [reader](experiments/cale/pivot_strait_view.py) separates observed flips, comparisons, losses and exact restorations. Keep raw logits, traces, model data and generated output files local.
+
+The [partition diagnostic](experiments/cale/pivot_strait_partition.py) is descriptive. It was added before reading the new measurements and is separate from the registered tests. For each item subtract the sum of four disjoint site effects from the entire effect. Divide mean absolute error by the mean absolute entire effect only when the latter is nonzero. Report pre-gate, post-gate and both final readouts separately. The groups must never be treated as four independent samples.
+
+The [paired audit](experiments/cale/pivot_strait_chain.py) is post hoc. Align the worker, row and placement of each example across stages and compare the counts with each original condition. For a restricted site S, test the signs of I(none,S) and I(S,S) with the recipient gate. Report whether the complementary sites also reverse. These counts do not test accuracy or causal mediation.
+
+After scoring, use this optional CPU check to distinguish unchanged positions from candidates in the complement. It verifies the saved state hashes and compares BF16 bits at the input to layer 35. A changed vector does not prove a change in its projected key, value or attention weight.
+
+```sh
+CUDA_VISIBLE_DEVICES='' python - "$PACKED" "$OO" <<'PY'
+from pathlib import Path
+import json, sys, torch
+from experiments.cale import pivot_strait as p, pivot_strait_verify as v
+from experiments.cale import pivot_tributary_prefix as pre, preflight
+
+tok = preflight.check_tokenizer(Path(sys.argv[1]))
+folder = Path(sys.argv[2])
+_, info = v.load()
+changed = torch.zeros(64, dtype=torch.int64)
+for job in range(3):
+    name = f"prefix-{job}.json"
+    raw = (p.ROOT / "pivot-653" / name).read_bytes()
+    assert v.shared.sha(raw) == info["hashes"][name]
+    seals = json.loads(raw)["rows"]
+    assert len(seals) == p.CELLS == 24
+    for n in range(0, p.CELLS, 2):
+        x, y = [pre.restore(folder, job, i, seals[i])["x"] for i in (n, n+1)]
+        changed += (x.view(torch.int16) != y.view(torch.int16)).any(-1).sum(0)
+print("Pairs with a changed vector at each position", changed.tolist())
+print("Remaining sites", [i for i in p.SUBSETS["rest"] if changed[i]])
+task = p.caraway.prompts.prev.prev.prev.p.task.encode
+for frame in p.FRAMES:
+    seq = task(tok, "ABCDEF", ((frame, ("first", "last")),))[0]
+    print(tok.decode(seq[23:40]), tok.decode(seq[56:]))
+PY
+```
+
 ## Four-factor attention replay
 
 [Studies 648–652](experiments/cale/PIVOT_FJORD.md) exclude every recipient and donor list from [643–647](#centered-head-transfer). They use its list generator and the ranking and measured inputs from [638–642](#layer-35-head-groups-and-projection-weights). Use the same environment, keep the sealed selection, and create fresh data and private directories. Each worker processes 24 batches.

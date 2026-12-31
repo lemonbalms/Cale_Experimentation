@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>키가 바꾸는 질의와 값의 결합 · Cale 653–657</title>
+<style>
+:root{--ink:#142e38;--muted:#53666e;--a:#00675e;--b:#a4401c;--rule:#d4deda}
+*{box-sizing:border-box}
+body{background:#f6f5ef;color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;margin:0}
+main{width:min(100% - 42px,1010px);margin:38px auto 64px}
+small,p{color:var(--muted)}p{margin:10px 0}
+small,.note{font-size:14px;line-height:1.6}
+h1,h2,h3{line-height:1.32;margin:.24em 0 .52em;letter-spacing:-.03em}
+h1{font-size:clamp(26px,4vw,39px)}h2{font-size:21px}h3{font-size:16px;margin-top:19px}
+.over{font:600 13px monospace;color:var(--a);letter-spacing:.1em}
+nav,.grid,.scores{display:grid;gap:14px}
+nav{grid-template-columns:1fr 1.2fr 1fr; margin:22px 0 16px}
+section,header{border-radius:13px;padding:22px 24px;margin-bottom:14px;min-width:0}
+section{background:white;border:1px solid var(--rule)}
+header{background:#143945;color:white}
+header p{color:#cbe6e5;margin-bottom:0}
+header strong{font-size:23px;display:block;line-height:1.3;margin-top:4px}
+.scores{grid-template-columns:repeat(3,1fr)}
+.scores div{border-left:2px solid #63cabe;padding-left:14px;font-size:14px}
+.grid{grid-template-columns:1fr 1fr;gap:14px}
+label{min-width:0;font-size:14px;font-weight:600}
+select{display:block;width:100%;margin-top:6px;background:white;border:1px solid #99acaf;color:inherit;font:inherit;border-radius:6px;padding:9px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+td,th{text-align:right;padding:9px 3px;border-bottom:1px solid var(--rule)}
+th{font-size:13px}th:first-child{text-align:left}
+.heat td{padding:2px;border:none}.heat th{text-align:center;border:none}
+.heat button{cursor:pointer;width:100%;padding:13px 2px;font:600 14px monospace;border:1px solid #d6dfdc;color:var(--ink);border-radius:5px}
+.heat button[aria-pressed=true]{outline:2px solid #005851;outline-offset:0}
+.pos{color:var(--a)}.neg{color:var(--b)}
+.aside{padding:11px 14px;background:#f1f6f4;border-radius:7px;font-size:14px}
+#detail{margin:15px 0 4px}
+[hidden]{display:none}
+@media(max-width:870px){.grid{grid-template-columns:1fr;gap:0}}
+@media(max-width:680px){nav,.scores{grid-template-columns:1fr;gap:10px}
+main{width:calc(100% - 22px);margin-top:18px}section,header{padding:14px}
+h2{font-size:19px}header strong{font-size:18px;display:inline;margin-left:10px}
+td,th{font-size:13px;padding:8px 1px}.heat button{font-size:12px}.heat th{font-size:12px}}
+</style></head>
+<body><main><div class="over">CALE　/　QWEN4　·　653–657</div>
+<h1>어느 위치의 키가 글자 선택을 바꿀까?</h1>
+<p>목록 하나를 놓고 첫 글자와 마지막 글자를 각각 묻는다. 질의 벡터 Q와 값 V를 함께 바꿀 때의 효과에서 각각 바꾼 효과의 합을 뺐다. 키 K만 교체하면 이 차이가 음수에서 양수로 바뀌는지 살핀다.</p>
+<nav aria-label="실험 조건">
+<label>목록의 양끝<select id="context"><option value="0">B 한 개 · BX / XB</option><option value="2">B 없이 다름 · XY / YX</option><option value="1">양끝 같음 · BB / XX</option></select></label>
+<label>측정 지점<select id="stage"><option value="live">최종 점수 · 35층 MLP 재계산</option><option value="fixed">최종 점수 · 35층 MLP 고정</option><option value="pre">35층 · 게이트 직전</option><option value="post">35층 · 게이트 직후</option></select></label>
+<label>어텐션 헤드<select id="head"><option value="7">7번 · 검증 대상</option><option value="6">6번 · 비교 대상</option></select></label>
+</nav>
+<header aria-live="polite"><div class="scores"><div>원래 키<strong id="before"></strong></div><div>반대 질문의 키<strong id="after"></strong></div><div>두 게이트 모두 통과<strong id="count"></strong></div></div>
+<p id="interpret"></p></header>
+<div class="grid">
+<section>
+<h2>1 · 조건 평균과 개별 입력</h2>
+<p class="note">표의 양쪽 값은 키 교체 전후의 결합 효과다. 맨 오른쪽은 1,536개 입력 중 실제로 부호가 음수에서 양수로 바뀐 개수다.</p>
+<table><thead><tr><th>게이트</th><th>교체 전</th><th>교체 후</th><th>통과</th><th>개별 입력</th></tr></thead><tbody id="gate"></tbody></table>
+<p id="ci" class="aside"></p>
+<small>각 96개 목록으로 만든 독립 묶음 두 개를 사용했다. 16조건 전부에서 평균 부호가 바뀌고, 같은 입력에서 측정한 변화가 사전 부호검정 기준을 넘어야 한다. 두 게이트는 원래 질문과 반대 질문에서 가져왔다.</small>
+</section>
+<section>
+<h2>2 · 키의 위치와 값의 위치</h2>
+<p class="note">행의 키만 바꾸고 열의 값만 교환 대상에 넣었다. 원래 게이트에서 결합 효과가 얼마나 바뀌는지 나타낸다. 색이 진할수록 절댓값이 크다.</p>
+<table class="heat" aria-label="키와 값의 위치별 결합 효과"><thead><tr><th>K ↓ V →</th><th>질문</th><th>양끝</th><th>가운데</th><th>나머지</th></tr></thead><tbody id="matrix"></tbody></table>
+<label>세부 조건<select id="cell"></select></label>
+<p id="detail" class="aside" aria-live="polite"></p>
+<small>행과 열을 선택하면 해당 칸의 전체 평균과 선택한 조건을 비교한다. 이 표의 16칸은 상호작용을 탐색하는 용도다.</small>
+</section>
+</div>
+<section>
+<h2>3 · 위치 하나만 바꾸고, 그 위치만 되돌리기</h2>
+<label>나눠서 바꿀 요소<select id="role"><option value="key">키 K · 값은 전체</option><option value="value">값 V · 키는 전체</option><option value="both">키와 값 · 같은 위치</option></select></label>
+<p class="note">단독은 해당 위치만 교환했을 때의 효과다. 복원은 모든 위치의 교환으로 생긴 효과 중 해당 위치를 돌려놓으면 사라지는 양이다. 두 열 모두 양수일 때 그 위치가 관여한다는 가설과 방향이 맞는다.</p>
+<table><thead><tr><th>위치</th><th>단독</th><th>복원</th><th>둘 다 통과</th></tr></thead><tbody id="roles"></tbody></table>
+<p id="match" class="aside"></p>
+<small>질문 23번, 양끝 40·55번, 가운데 43·46·49·52번과 나머지 57개 위치로 나눴다. 단일 요소의 두 자리 대조는 안쪽 43·52번과 양끝 직후 41·56번이다. 번호는 0부터 센다.</small>
+</section>
+<section id="answerSection">
+<h2>4 · 실제 정답이 돌아왔는가?</h2>
+<p id="answers"></p>
+<table><thead><tr><th>복원 위치</th><th>되찾은 답</th><th>새로 잃은 답</th></tr></thead><tbody id="loss"></tbody></table>
+<small>원래 게이트를 유지하고 Q·K·V를 반대 질문에서 가져온 다음, 위에서 선택한 요소의 해당 위치만 돌려놓았다. 회복한 문항은 위치별로 겹칠 수 있다. 단독 1위만 정답으로 센다.</small>
+</section>
+<small>35층 · BF16 · 16조건 × 96개 · 두 묶음 안에서 각각 목록 단위로 10,000회 재표집 · 95% 구간 · 같은 질문 쌍과 같은 목록에서 나온 입력은 독립 표본으로 세지 않았다.</small>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id),val=id=>el(id).value;
+const names={cue:"질문",ends:"양끝",middle:"가운데",rest:"나머지",inner:"안쪽 두 자리",next:"양끝 직후"};
+const groups=Object.keys(names).slice(0,4);
+const fmt=x=>Math.abs(x)<.0005?"0.000":x.toFixed(3);
+const tr=(s,...vals)=>'<tr><th scope="row">'+s+"</th>"+vals.map(v=>"<td>"+v+"</td>").join("")+"</tr>";
+const title=x=>"묶음 "+x.block+" · "+x.word+" · "+x.code+" · "+(x.cue==="first"?"처음":"마지막");
+let selection="ends.ends";
+function draw(reset){
+ const p=data[+val("context")],r=val("stage"),h=val("head"),role=val("role");
+ const s=p[r][h],v=s.verdict,mean=k=>s.effects[k][1];
+ const local=r==="pre"||r==="post";
+ const scope=val("context")==="0"&&h==="7"&&r==="live"?"주 검증":"보조 분석";
+ el("before").textContent=fmt(mean("wholeBefore"));
+ el("after").textContent=fmt(mean("wholeAfter"));
+ el("count").textContent=v.reversal+" / 16";
+ el("interpret").textContent=scope+" · 원본 적격 "+p.eligible+" / 16. "+(local?"출력 가중치와 정답·경쟁 글자 방향에 투영한 35층 내부 값이다. 최종 로짓과 단위가 다르다.":"정답과 경쟁 글자의 최종 로짓 차이를 사용했다. 위 두 수치는 원래 게이트에서 측정했다.");
+ el("gate").innerHTML=[["원래","whole","originalGate","flip"],["교환","gate","oppositeGate","gateFlip"]].map(([label,k,m,f])=>tr(label,fmt(mean(k+"Before")),fmt(mean(k+"After")),v[m]+"/16",s.flips[f])).join("");
+ const [l,m,u]=s.effects.whole;
+ el("ci").textContent="원래 게이트에서의 변화 "+fmt(m)+" · 95% 구간 "+fmt(l)+" ~ "+fmt(u)+". 두 게이트에서 상대 헤드까지 넘고 부호가 바뀐 조건은 "+v.exceedsSibling+"/16이다.";
+ const max=Math.max(.000001,...groups.flatMap(a=>groups.map(b=>Math.abs(mean("map."+a+"."+b)))));
+ el("matrix").innerHTML=groups.map(a=>tr(names[a],...groups.map(b=>{
+    const id=a+"."+b,value=mean("map."+id);
+    const color=value>=0?"43,165,145":"227,120,69";
+    return '<button type="button" aria-pressed="'+(selection===id)+'" data-site="'+id+'" aria-label="키 '+names[a]+' 값 '+names[b]+' '+fmt(value)+'" style="background:rgba('+color+','+(.48*Math.abs(value)/max)+')">'+fmt(value)+'</button>';
+ }))).join("");
+ if(reset){
+    el("cell").innerHTML=p.cells.map((x,i)=>'<option value="'+i+'">'+title(x)+'</option>').join("");
+    el("cell").value="0";
+ }
+ const i=+val("cell"),key="map."+selection,[k,t]=selection.split(".");
+ el("detail").textContent="키 "+names[k]+" · 값 "+names[t]+"　평균 "+fmt(mean(key))+" / 선택 조건 "+fmt(s.cells[i].effects[key])+" · 원본 "+(p.cells[i].eligible?"적격":"미달");
+ const paired=role==="both";
+ el("roles").innerHTML=(paired?groups:Object.keys(names)).map(a=>tr(names[a],fmt(mean(role+".put."+a)),fmt(mean(role+".back."+a)),v[role+"."+a]+"/16")).join("");
+ el("match").textContent=(paired?"양끝 동시 교환과 복원":"양끝의 단독·복원 모두 두 자리 대조를 넘은 조건")+" "+v[role+".matched"]+"/16 · 상대 헤드까지 넘은 조건 "+v[role+".sibling"]+"/16. 각 판정에는 전체 부호 반전도 필요하다.";
+ el("answerSection").hidden=local;
+ el("answers").textContent=local?"":"단독 정답 "+s.answers[0].wins+"개 → Q·K·V 교환 후 "+s.answers[1].wins+"개. 원래 맞혔다가 잃은 답은 "+s.answers[1].lost+"개, 새로 맞힌 답은 "+s.answers[1].gained+"개다.";
+ el("loss").innerHTML=local?"":groups.map(a=>{const u=s.recovery[role+"."+a];return tr(names[a],u.lost?u.back+" / "+u.lost:"상실 없음",u.newLoss)}).join("");
+}
+for(const [k,x] of Object.entries({context:"0",stage:"live",head:"7",cell:"0",role:"key"})){
+ el(k).value=x;el(k).addEventListener("change",()=>draw(k==="context"));
+}
+el("matrix").addEventListener("click",e=>{const b=e.target.closest("button");if(b){selection=b.dataset.site;draw(false);el("matrix").querySelector('[aria-pressed="true"]').focus({preventScroll:true});}});
+draw(true);
+</script></body></html>

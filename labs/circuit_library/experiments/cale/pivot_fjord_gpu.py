@@ -20,7 +20,8 @@ br = bridge.br
 score = shared.score
 
 
-def endpoint(t, job, device):
+def endpoint(t, job, device, design=p):
+    p = design
     i = t["n"]
     tokens = t["b"][0]["x"][:, 40:56:3]
     check(
@@ -34,7 +35,8 @@ def endpoint(t, job, device):
     return torch.stack([tokens[:, p.position(i)].long(), rival], 1)
 
 
-def suffix(layer, lm, head, t, i, job):
+def suffix(layer, lm, head, t, i, job, design=p):
+    p = design
     keys = p.NAMES
     b, rb = t["b"]
     x = t.pop("y").cuda()
@@ -64,7 +66,7 @@ def suffix(layer, lm, head, t, i, job):
         and raw.roll(17, 0).equal(prev.f.raw(lm, head, perm[:, -1])),
         "vocabulary recovery",
     )
-    ids = endpoint(t, job, raw.device)
+    ids = endpoint(t, job, raw.device, p)
     for read, grid in after.items():
         t["out"][read] = {k: score(lm, head, grid[k].cuda(), ids) for k in keys}
     check(t["out"]["live"]["native"] == t["out"]["fixed"]["native"], "shared native")
@@ -72,18 +74,28 @@ def suffix(layer, lm, head, t, i, job):
 
 
 @torch.inference_mode()
-def run(dest, packed, source, folder, job):
+def run(
+    dest,
+    packed,
+    source,
+    folder,
+    job,
+    *,
+    design=p,
+    inputs="pivot-fjord-inputs.json",
+    tokens=verify.TOKENS,
+    replay_pair=None,
+):
+    p = design
     path = dest / f"trace-{job}.json"
     name = dest / f"prefix-{job}.json"
     start = preflight.read(name)
     check(
-        dest.name == "pivot-648"
+        dest.name == f"pivot-{p.PLAN['study']}"
         and not path.exists()
-        and start["spec"]
-        == p.spec()
-        == preflight.read(p.ROOT / "pivot-fjord-inputs.json")
+        and start["spec"] == p.spec() == preflight.read(p.ROOT / inputs)
         and start["job"] == job
-        and start["tokens"] == verify.TOKENS[job]
+        and start["tokens"] == tokens[job]
         and len(start["rows"]) == p.CELLS,
         "design",
     )
@@ -125,9 +137,13 @@ def run(dest, packed, source, folder, job):
         for n, t in enumerate(trials):
             if i == 35:
                 if n % 2:
-                    bridge.replay(layer, trials[n - 1 : n + 1], operators)
+                    pair = trials[n - 1 : n + 1]
+                    if replay_pair is None:
+                        bridge.replay(layer, pair, operators)
+                    else:
+                        replay_pair(layer, pair, operators, head, job)
             else:
-                suffix(layer, lm, head, t, i, job)
+                suffix(layer, lm, head, t, i, job, p)
             if n % 4 == 3:
                 print("replayed", i, n + 1, flush=True)
         if i == 35:

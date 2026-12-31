@@ -49,10 +49,10 @@ def writes(d, values):
     return starts, geometry
 
 
-def layer35(layer, t, values):
+def layer35(layer, t, values, *, prepare=writes):
     d = t.pop("input")
     b, rb = t["b"]
-    starts, geometry = writes(d, values)
+    starts, geometry = prepare(d, values)
     x = d["x"].cuda()
     h = d["heads"].cuda()
     fixed = {k: (v + d["mlp"].cuda()).cpu() for k, v in starts.items()}
