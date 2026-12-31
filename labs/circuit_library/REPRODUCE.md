@@ -2,6 +2,39 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## A errors and recurrent writes
+
+[Studies 757–760](experiments/cale/PIVOT_ALPHASHIFT.md), [761–765](experiments/cale/PIVOT_SCANWRITES.md) and [766–770](experiments/cale/PIVOT_LETTERGATE.md) use three disjoint panels. Start from [745–756](#role-tokens-and-scan-history), including their prerequisites and the exported 745 mean. The same checkpoint, environment, tokenizer and BF16 operations are required. Positions and layers start at zero. Each job owns one third of each ordered 96-set block. Run from this directory on a free GPU. Use a new destination per run.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_alphashift*.py tests/test_cale_pivot_scanwrites*.py tests/test_cale_pivot_lettergate*.py
+for item in 757:alphashift 761:scanwrites 766:lettergate; do
+  study="${item%:*}"
+  name="${item#*:}"
+  dest="experiments/cale/pivot-$study"
+  scratch="$OUT/route-$study"
+  mkdir "$dest" "$scratch"
+  for job in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=0 python -um "experiments.cale.pivot_${name}_gpu" "$dest" "$PACKED" "$SOURCE" "$scratch" "$job"
+  done
+  python -m "experiments.cale.pivot_${name}_report"
+done
+python -m experiments.cale.pivot_lettergate_view
+git diff --exit-code -- experiments/cale/PIVOT_ALPHASHIFT_TABLES.md experiments/cale/PIVOT_SCANWRITES_TABLES.md experiments/cale/PIVOT_LETTERGATE_TABLES.md
+python -m pytest -q tests/test_cale_pivot_alphashift*.py tests/test_cale_pivot_scanwrites*.py tests/test_cale_pivot_lettergate*.py
+```
+
+The [first audit](tests/test_cale_pivot_alphashift_report.py) counts unique stems with a previously correct answer lost to A. It verifies 8 paired choice tests and 756 score tests. The A-minus-reference score uses thirds of a logit to avoid rounding away exact ties. The tables express that difference in logits. The primary contrast uses the three roles where the six letters exclude A.
+
+The [write audit](tests/test_cale_pivot_scanwrites_report.py) reorders all three shards by explicit panel indices and compares 1,968 contrasts. It enumerates all 24 permutations of each four-factor grid. The GPU procedure restores the original six fields in the actual chunked delta rule and checks the previous convolution-only splice for each unrestricted history endpoint. Include mask 3 (both K and V at 61 without either rate), its complement and the matching rotation. Input digests remain independent of this additional comparison.
+
+The [projection audit](tests/test_cale_pivot_lettergate_report.py) checks a second paired A-loss test, 3,636 additional score contrasts, all 720 permutations, choice changes and damage to the unshifted model. Each deletion zeroes 1,024 columns in memory. The [runner](experiments/cale/pivot_lettergate_gpu.py) restores the original weight from the checkpoint in a finally block and recomputes both unmasked residuals. No checkpoint is edited on disk.
+
+Keep the generated reader, raw trajectories, score JSON files and direction on the local machine. Only the templates, reproducible code, fixed input digests and aggregate tables belong in this branch. Tests that depend on generated artifacts run after the second invocation.
+
 ## Role tokens and scan history
 
 [Studies 745–748](experiments/cale/PIVOT_RELAYS.md), [749–752](experiments/cale/PIVOT_SCANWAYS.md) and [753–756](experiments/cale/PIVOT_PORTAGE.md) use the same model, prefix files, source weights, tokenizer and environment as [738–744](#swapping-an-instruction-and-reusing-a-direction). Reproduce the earlier 738 shards and their directions first. Run the following in a fresh checkout with those prerequisites. All positions, layers and masks start at zero.

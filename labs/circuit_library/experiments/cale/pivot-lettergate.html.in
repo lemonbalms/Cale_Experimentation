@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>개입과 복원 · Cale</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#182e33;font:16px/1.65 system-ui,sans-serif;word-break:keep-all;margin:0}
+main{width:min(1080px,93%);margin:auto;padding:38px 0}
+header{display:flex;align-items:center;justify-content:space-between;font:700 12px monospace;letter-spacing:.08em;color:#086558;border-bottom:1px solid #ccd5cf;padding-bottom:15px}
+h1{font-size:clamp(24px,4vw,41px);letter-spacing:-.045em;line-height:1.3;margin:23px 0 12px}h2{font-size:18px;letter-spacing:-.02em;margin:0 0 10px}p{margin:6px 0 16px}p,small,footer{color:#445e60}
+small,footer{font-size:14px}nav,.toggles,.selects,.quick{display:flex;gap:8px;flex-wrap:wrap}button,select{font:inherit;border:1px solid #b1bfbb;color:inherit;background:#fff;padding:9px 13px;border-radius:9px;max-width:100%;cursor:pointer}button:hover{border-color:#0b6a5a}button[aria-pressed=true]{background:#075c52;color:white;border-color:#075c52}
+button:focus-visible,select:focus-visible{outline:3px solid #c98322;outline-offset:2px}nav button{flex:1;font-weight:650}nav{margin:21px 0 24px}
+article,section{border:1px solid #d5dfd9;border-radius:16px;background:#fff;padding:clamp(14px,3vw,26px);margin:16px 0}
+.selects label{flex:1;min-width:min(220px,100%);font-size:14px;color:#4a5b57}select{width:100%;color:#162b2d;font-weight:600;margin-top:4px}
+#caption{margin-top:12px}#lead{font-size:17px;max-width:850px}.toggles button{flex:1;min-width:120px;font-size:14px}
+.quick{margin-top:8px}.quick button{font-size:14px;background:#f1f6f4}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 18px}
+.stat{border-radius:12px;background:#edf5f2;padding:15px;font-size:13px;color:#365753}
+.stat b{display:block;font-size:clamp(18px,2.8vw,30px);font-variant-numeric:tabular-nums;color:#10574e;line-height:1.4}
+.stat.loss{background:#fff2e6}.loss b{color:#993d18}#warn{display:block;background:#fff0de;color:#8c390b;padding:10px 16px;margin-top:12px;border-radius:10px}#warn:empty{display:none}
+.tracks{display:grid;gap:9px}.track{display:grid;grid-template-columns:134px 1fr 72px;align-items:center;gap:10px;font-size:14px}
+.track>div{position:relative;background:#eff3f1;height:15px;border-radius:4px;overflow:hidden}
+.track i,.track em{position:absolute;top:0;height:100%}.track em{width:1px;background:#a9b5b4}.track i{background:#158275}
+.track span{text-align:right;font:14px monospace}.track b{font-weight:500}#note{margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:8px 5px;border-bottom:1px solid #e3e7e3}th:first-child,td:first-child{text-align:left}
+th{font-weight:500;color:#48635d}tr.chosen{background:#e8f3ee}footer{padding:8px}#calc{font-size:13px}
+@media(max-width:630px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.track{grid-template-columns:80px 1fr 60px;gap:4px;font-size:12px}.stat{padding:11px}nav button{font-size:14px;padding:8px 4px}th,td{padding:7px 2px;font-size:12px}main{padding-top:22px}header{font-size:10px}p{font-size:14px}.track span{font-size:12px}}
+</style>
+<main>
+<header><span>CALE / 개입 실험 757–770</span><span>QWEN4 · 35B-A3B</span></header>
+<h1>답이 바뀌는 경로를 따라가세요</h1>
+<p id="lead">입력에 없던 A를 고르는 부작용과 두 번째 줄바꿈의 전달 경로를 서로 다른 문항에서 시험했습니다. 버튼으로 이미 측정한 조건을 비교할 수 있습니다.</p>
+<nav id="tabs"><button>01　A 오답</button><button>02　누적 상태</button><button>03　38층 헤드</button></nav>
+<h2 id="title"></h2><p id="intro"></p>
+<div class="selects"><label>입력 조건<select id="group"></select></label><label>개입 조건<select id="arm"></select></label></div>
+<div id="warn"></div><div id="opts"></div>
+<article aria-live="polite">
+<h2 id="summary"></h2><div class="grid" id="stats"></div>
+<div class="tracks" id="bars"></div><p id="note"></p><p id="status"></p><small id="caption"></small>
+</article>
+<section id="details"></section>
+<footer>R은 기준에서 목표로 이동해 줄어든 제곱오차의 비율입니다. 1이면 목표와 같고, 0이면 개선이 없으며, 음수면 오차가 커졌습니다. 가로선은 −1부터 1까지 표시하며 범위를 벗어난 수치도 숫자로 확인할 수 있습니다. 단독 1위만 정답으로 집계했습니다.</footer>
+<footer id="calc">조건 간 효과의 유의성과 적용 범위는 연구 보고서의 대응 검정 결과를 참조하세요. 이 화면에는 집계만 포함되며 네트워크를 사용하지 않습니다.</footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const data=JSON.parse(document.getElementById("data").textContent)
+const $=name=>document.getElementById(name)
+const fmt=v=>v==null?"–":v.toFixed(3)
+const put=(key,v)=>$(key).textContent=v
+const ratio=(a,b)=>b?a+"/"+b:"해당 없음"
+const rows=(head,items,selected=-1)=>"<table><thead><tr>"+head.map(x=>"<th>"+x+"</th>").join("")+"</tr></thead><tbody>"+items.map((r,i)=>'<tr class="'+(selected===i?'chosen':'')+'">'+r.map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("")+"</tbody></table>"
+const tabs=[...$("tabs").children]
+const heads=["0~7번","8~15번","16~23번","24~31번","38층 입구 63번","39층 앞부분"]
+const fields=["61 키","61 값","61 감쇠","61 쓰기율","62 키","62 값"]
+const titles=["영어에서 추출한 방향을 한국어에 적용하면","61·62번의 쓰기 중 어느 쪽이 중요할까","앞부분을 읽은 헤드와 이미 도착한 신호"]
+const intro=[
+"목록의 첫 글자를 묻습니다. 34층 59·60번에 평균을 더하거나 60번만 바꾼 뒤, 표시한 층의 마지막 위치 또는 그 앞부분만 전달합니다.",
+"34층에서 두 번째 줄바꿈을 바꿉니다. 36층과 38층에서 선택한 키·값·감쇠·쓰기율만 보내고 마지막 위치를 다시 계산합니다. N은 첫 줄바꿈을 유지하고 F는 먼저 교체합니다.",
+"34층 60번에 같은 방향을 더했습니다. 38층에서 마지막 위치가 앞부분을 읽는 4개 헤드 묶음, 이미 도착한 63번과 다음 층으로 가는 앞부분을 독립적으로 선택하세요."
+]
+let mode=0
+function select(el,a,idx=0){el.replaceChildren(...a.map((s,i)=>new Option(s,i)));el.selectedIndex=idx}
+function show(i){
+ mode=i; tabs.forEach((t,j)=>t.setAttribute("aria-pressed",j===i))
+ put("title",titles[i]);put("intro",intro[i]);select($("group"),data[i].map(x=>x.name))
+ const a=data[i][0].items
+ select($("arm"),a.map(x=>i===1?scanLabel(x):i===2?"마스크 "+x[0]:x[0]),[1,a.length-1,15][i])
+ if(i===1)$("arm").selectedIndex=a.findIndex(x=>x[0]===63&&x[1]===63)
+ render()
+}
+function scanLabel([a,b]){
+ const name=n=>n===0?"없음":n===63?"전체":n===15?"61번":n===48?"62번":n===17?"키":n===34?"값":n===4?"감쇠":n===8?"쓰기율":String(n)
+ return a<0?"회전 대조 "+(-a):"36층 "+name(a)+" · 38층 "+name(b)
+}
+function jump(i){$("arm").selectedIndex=i;render()}
+function choose(s,i){const b=document.createElement("button");b.textContent=s;b.onclick=()=>jump(i);return b}
+function label(n){return n===0?"없음":fields.filter((_,i)=>Math.abs(n)&(1<<i)).join(", ")}
+function action(a,k){
+ let d=$("opts");d.replaceChildren()
+ if(mode===2){
+  const box=document.createElement("div");box.className="toggles"
+  heads.forEach((s,i)=>{const b=choose(s,k^(1<<i));b.setAttribute("aria-pressed",Boolean(k&(1<<i)));box.append(b)})
+  const q=document.createElement("div");q.className="quick"
+  q.append(choose("모두 끄기",0),choose("헤드만",15),choose("나머지",63-k),choose("모두 켜기",63))
+  d.append(box,q)
+ } else if(mode===1){
+  const q=document.createElement("div");q.className="quick"
+  for(const [name,v] of [["61번만",15],["62번만",48],["키만",17],["값만",34],["전체",63]])q.append(choose(name,a.findIndex(y=>y[0]===v&&y[1]===v)))
+  if(a[k][0]>=0)q.append(choose("나머지",a.findIndex(y=>y[0]===63-a[k][0]&&y[1]===63-a[k][1])))
+  d.append(q)
+ }
+}
+function figures(a,b){
+ $("stats").innerHTML=a.map(([label,v,cls])=>'<div class="stat '+(cls||"")+'">'+label+'<b>'+v+'</b></div>').join("")
+ $("bars").innerHTML=b.map(([s,n])=>{
+  const x=50*Math.max(-1,Math.min(n||0,1))
+  return '<div class="track"><b>'+s+'</b><div><i style="left:'+Math.min(50,50+x)+'%;width:'+Math.abs(x)+'%;background:'+(x<0?'#bb5428':'#138478')+'"></i><em style="left:50%"></em></div><span>'+fmt(n)+'</span></div>'
+ }).join("")
+}
+function render(){
+ const group=data[mode][$("group").selectedIndex],a=group.items,k=$("arm").selectedIndex,z=a[k]
+ put("warn",group.eligible?"":"원본 성적 기준에 미달했습니다. 수치는 관찰용입니다.")
+ action(a,k)
+ let status=""
+ if(group.eligible){
+  if(mode===0){
+   const id=k===1?"mean":k===3?"only60":k>=10?(k%2?"prefix":"last")+z[0].slice(-2):""
+   if(id)status=(k>=10?"이 조건의 경로 우세 검정":"대조군 대비 A 점수 증가 검정")+(group.passed.includes(id)?" 통과":" 미통과")
+  }else if(mode===1){
+   const key=z[0]+"."+z[1]
+   if(z[0]<0)status="같은 크기의 직교 회전 대조입니다."
+   else if(key!=="0.0"&&key!=="63.63"){
+    const yes=["일반","누적"].filter((_,j)=>group.passed[j?"history":"natural"].passed.includes(key))
+    status=yes.length?"여덟 조건에서 우세 검정을 통과한 목표는 "+yes.join("과 ")+"입니다.":"여덟 조건 모두에서 우세한 경로로 확인되지는 않았습니다."
+   }
+  }else if(k>0&&k<63)status="이 입력 조건의 경로 우세 검정"+(group.passed.includes(k)?" 통과":" 미통과")
+ }
+ put("status",status)
+ put("summary",group.name+" / "+$("arm").selectedOptions[0].text)
+ let panel
+ if(mode===1){
+  figures([["정답 / 3,072",z[6]],["손실 / 획득",z[9]+" / "+z[8],"loss"],["1위 변화 재현",ratio(z[10],z[12])],["역전 쌍 재현",ratio(z[11],z[13])]],[["일반 · 안쪽",z[2]],["일반 · 반대",z[3]],["누적 · 안쪽",z[4]],["누적 · 반대",z[5]]])
+  put("note",(z[0]<0?"회전 대조 · ":"")+"36층 "+label(z[0])+" / 38층 "+label(z[1]))
+  put("caption","일반 목표는 줄바꿈 교체 후 제약을 풀고, 누적 목표는 두 층의 누적 경로만 엽니다. 안쪽과 반대는 정답과 비교할 글자입니다. 1위 변화와 역전은 일반 목표 기준입니다.")
+  panel="<h2>두 층에서 같은 조건을 열었을 때</h2>"+rows(["전달","안쪽 R","반대 R","정답","손실"],[0,15,48,17,34,4,8,63].map(n=>{
+   const r=a.find(v=>v[0]===n&&v[1]===n)
+   return [n===63?"전체":n===0?"기준":n===15?"61번":n===48?"62번":n===17?"키":n===34?"값":n===4?"감쇠":"쓰기율",fmt(r[2]),fmt(r[3]),r[6],r[9]]
+  }))
+ } else {
+  const full=a[mode===0?3:63]
+  figures([["정답 / 192",z[1]],["손실 / 획득",z[3]+" / "+z[2]],["A 손실",z[5],"loss"],["A 손실 재현",ratio(z[6],full[5])]], [["A 기준 R",z[9]],["A−정답 R",z[10]]])
+  put("note","원본 정답 "+a[0][1]+"개 · 현재 동점 "+z[4]+"개 · A 기준 변화 "+fmt(z[7])+" · A−정답 변화 "+fmt(z[8]))
+  put("caption","A 기준은 A와 B·C·D 평균의 점수 차이입니다. A 손실은 맞던 문제가 A 오답으로 바뀐 수입니다. 재현은 60번만 바꾼 실행의 A 손실 중 같은 문제가 다시 A 오답이 된 수입니다.")
+  if(mode===0){
+   panel="<h2>마지막 위치와 앞부분 비교</h2>"+rows(["층","마지막 R","앞부분 R","A 손실 수"],[0,1,2,3,4].map(i=>{
+    const x=a[10+2*i],y=a[11+2*i]
+    return [35+i,fmt(x[10]),fmt(y[10]),x[5]+" / "+y[5]]
+   }),Math.floor((k-10)/2))+"<small>R은 A−정답 기준입니다. 마지막 열은 63번만 전달한 경우와 앞부분만 전달한 경우의 A 손실 수입니다.</small>"
+  } else {
+   panel="<h2>출력 가중치를 직접 제거한 별도 시험</h2>"+rows(["헤드","기준 정답","개입 정답","A 손실","제거율 D"],group.drops.map((v,i)=>[heads[i],v[0]+(v[6]?"":"*"),v[2],v[3],fmt(v[5])]))+"<small>각 묶음의 열 1,024개를 모든 위치에서 지웠다가 원본으로 복원했습니다. D는 A−정답 변화의 제곱합이 줄어든 비율입니다. *는 차단 후 기준 성적이나 정답 보존 조건 미달입니다.</small>"
+  }
+ }
+ $("details").innerHTML=panel
+}
+tabs.forEach((b,i)=>b.onclick=()=>show(i))
+$("arm").onchange=$("group").onchange=render
+show(0)
+</script>
+</html>
