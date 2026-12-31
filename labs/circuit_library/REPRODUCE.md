@@ -2,6 +2,62 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Paired head interventions
+
+[Studies 673–681](experiments/cale/PIVOT_CONCORD.md) test the overlapping uppercase directions of layer 35 heads 7 and 6 on a new cohort. [Studies 682–687](experiments/cale/PIVOT_PARITY.md) intervene on the interaction of question and layout in a second, disjoint cohort. Use the same model, tokenizer, packed copy, precision and CUDA environment as [664–672](#joint-newline-interventions) and preserve the measured files required by [638–642](#layer-35-head-groups-and-projection-weights). Save each study's prefix tensors and repair packs in its own private directory. The previous study's generated reports are optional for these runs. Keep all run artifacts out of the public repository.
+
+Run these two stages in Bash from the circuit library root. Set `SOURCE`, `PACKED` and an existing private `OUT` directory. The following example uses three available devices. If using one device, use that device for each job sequentially. Keep the logical job numbers and do not start a replay before all three prefix jobs have finished. Allow about 5 GiB of scratch storage for each logical job and headroom for CPU offload.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+run_head_jobs() {
+  local stage=$1 j pid pids="" rc=0
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_${study}_$stage" "$data" "$PACKED" "$SOURCE" "$save" "$j" &
+    pids="$pids $!"
+  done
+  for pid in $pids; do wait "$pid" || rc=1; done
+  return "$rc"
+}
+study=concord
+data=experiments/cale/pivot-673
+save="$OUT/concord-private"
+python -m pytest -q tests/test_cale_pivot_concord*.py
+mkdir "$data" "$save"
+run_head_jobs prefix
+run_head_jobs gpu
+python -m experiments.cale.pivot_concord_capture "$SOURCE" "$save"
+python -m experiments.cale.pivot_concord_report
+python -m experiments.cale.pivot_concord_decode
+python -m pytest -q tests/test_cale_pivot_concord*.py
+```
+
+The [frozen comparisons](experiments/cale/pivot_concord.py) distinguish fixed BF16 operators, edited head activations and matched output displacements. The [operator checks](experiments/cale/pivot_concord_weights.py) verify exact repairs for both heads. The [score audit](tests/test_cale_pivot_concord_audit.py) reconstructs 29,184 one-sided tests, grouped intervals and answer transitions directly. The [natural capture](experiments/cale/pivot_concord_capture.py) uses the saved intervention bases after checking their projectors. The [decoding plan](experiments/cale/pivot_concord_coding.py) is conditional on the first cohort, which motivated the fresh test below.
+
+## Layout and question interaction
+
+Use the same shell and job function. The [independent plan](experiments/cale/pivot_parity.py) reserves another 192 lists. For each input, separate the contributions of the question, endpoint order, and their interaction. The [intervention code](experiments/cale/pivot_parity_gpu.py) checks exact recombination of the four natural corners, transfers the interaction from the other wording, and restricts edits to the selected head outputs at the final token. The [audit](tests/test_cale_pivot_parity_audit.py) recomputes 13,824 one-sided tests and checks answer loss, rescue and new errors on the same prompts. A [descriptive audit](experiments/cale/pivot_parity_losses.py) partitions lost strict wins into wins by the designated rival or another token and two kinds of ties. It also tracks the original runner-up and the original top-two margin within one logit. These post hoc counts do not alter the registered decisions.
+
+```sh
+study=parity
+data=experiments/cale/pivot-682
+save="$OUT/parity-private"
+python -m pytest -q tests/test_cale_pivot_parity*.py
+mkdir "$data" "$save"
+run_head_jobs prefix
+run_head_jobs gpu
+python -m experiments.cale.pivot_parity_report
+python -m experiments.cale.pivot_parity_losses
+python -m pytest -q tests/test_cale_pivot_parity*.py
+python -m experiments.cale.pivot_concord_view
+python -m pytest -q tests/test_cale_pivot_concord_view.py
+node tests/test_cale_pivot_concord_view.cjs
+```
+
+Open `experiments/cale/pivot-concord.html` offline. The first two sections use the first cohort. The last section uses only the independent intervention cohort. The selectors change the panel, head group, and suffix. Changing the wording or the example list only changes the four natural prompts displayed. A correct four-input decoding result alone does not establish that the model needs that component to produce a single answer.
+
 ## Joint newline interventions
 
 [Studies 664–669](experiments/cale/PIVOT_NEWLINE.md) test the candidate from [658–663](#nested-token-interventions) on 192 new stems. Keep the same CUDA environment, model, packed copy, tokenizer, all earlier input fingerprints, and measured artifacts from [638–642](#layer-35-head-groups-and-projection-weights). Set `OUT` to a private scratch directory. Each logical job needs 5 GiB of scratch space and about 30 GiB of available host RAM. The commands below use three available devices. On one device, execute the three job IDs sequentially within each stage. Preserve the job IDs and order.

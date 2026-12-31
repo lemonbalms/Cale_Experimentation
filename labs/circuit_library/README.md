@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 673–687](experiments/cale/PIVOT_CONCORD.md) · [Direct interventions](experiments/cale/PIVOT_PARITY.md) · [Reproduce](REPRODUCE.md#paired-head-interventions). In layer 35 head 7, the interaction of question and endpoint order recovered both letters in 384/384 four-prompt sets per unequal-end panel on fresh lists. Reversing it cost nine strict wins. The opposite endpoint won none of those nine. Transferring the interaction from another wording restored eight. The full test including displacement controls passed in 14/16 and 15/16 conditions.
+
 [Studies 664–672](experiments/cale/PIVOT_NEWLINE.md) · [Weight edits](experiments/cale/PIVOT_ALPHABET.md) · [Reproduce](REPRODUCE.md#joint-newline-interventions). On 192 new lists, restoring the value at position 61 alone rescued the same 12 answers as restoring both late newlines in layer 35 head 7. Removing 25 uppercase readout directions reduced the mean two-site interaction by 93–95% across the unequal-end panels. The native target–rival gap fell by less than 1% in each. Neither panel passed every predeclared condition.
 
 [Studies 658–663](experiments/cale/PIVOT_LITTORAL.md) · [Reproduce](REPRODUCE.md#nested-token-interventions). For first versus last letters, 34 key/value sites in layer 35 head 7 passed all 16 conditions in each unequal-endpoint panel. The eight boundary sites passed 12 and 15. Two newline positions emerged in a post hoc screen. Studies 664–669 tested their joint effect on new lists.

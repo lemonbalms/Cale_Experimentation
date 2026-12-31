@@ -1,5 +1,7 @@
 # 회로 도서관 실험
 
+[673~687번 실험](experiments/cale/PIVOT_CONCORD.md) · [직접 개입](experiments/cale/PIVOT_PARITY.md) · [재현 절차](REPRODUCE.md#paired-head-interventions). 독립 목록에서 35층 7번 헤드의 네 입력을 대조하자 양끝이 다른 두 패널에서 각각 384/384로 두 글자를 복원했다. 그 성분을 뒤집어 단독 1위를 잃은 정답 9개 중 8개가 다른 문구의 신호로 돌아왔다. 반대쪽 끝 글자가 단독 1위를 차지한 경우는 없었다. 배치 대조를 포함한 전체 판정은 각각 14/16과 15/16이었다.
+
 [664~672번 실험](experiments/cale/PIVOT_NEWLINE.md) · [가중치 검사](experiments/cale/PIVOT_ALPHABET.md) · [재현 절차](REPRODUCE.md#joint-newline-interventions). 새 목록 192개에서 35층 7번 헤드의 61번 위치만 복원해도 두 줄바꿈을 함께 복원한 것과 같은 12개 정답이 돌아왔다. 대문자 판별 방향을 제거하면 질문 교체에 따른 결합 효과는 평균 93~95% 감소했지만 원래 질문의 정답과 경쟁 글자 간 평균 점수 차이는 양끝이 다른 두 패널에서 각각 1% 미만 줄었다. 사전 기준은 두 패널 모두 일부 조건에서 실패했다.
 
 [658~663번 실험](experiments/cale/PIVOT_LITTORAL.md) · [재현 절차](REPRODUCE.md#nested-token-interventions). 첫 글자와 끝 글자를 구분할 때 35층 7번 헤드의 키와 값 34곳은 양쪽 모두 16/16에서 효과가 재현됐다. 응답 경계 8곳은 12/16과 15/16이었다. 후보로 찾은 두 줄바꿈은 664~669번에서 함께 검증했다.
