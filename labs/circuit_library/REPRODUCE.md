@@ -2,6 +2,29 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Two serial cuts at layers 35 and 38
+
+[Studies 710–712](experiments/cale/PIVOT_TRANSIT.md) test two consecutive interventions on another 192 disjoint sets. First reproduce the [paired decision study](#paired-decisions-and-inward-competitors) including its prefix manifests and the first direct report. Retain the same checkpoint, original experts and packed skeleton. The [new design](experiments/cale/pivot_transit.py) uses both unequal-end panels, covers both prompt contexts and changes neither token length nor candidate identity.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_transit*.py
+data=experiments/cale/pivot-710
+save="$OUT/transit"
+mkdir "$data" "$save"
+for j in 0 1 2; do
+  CUDA_VISIBLE_DEVICES=0 python -um experiments.cale.pivot_transit_gpu "$data" "$PACKED" "$SOURCE" "$save" "$j"
+done
+python -m experiments.cale.pivot_transit_report
+python -m experiments.cale.pivot_transit_view
+python -m pytest -q tests/test_cale_pivot_transit*.py
+node tests/test_cale_pivot_transit_view.cjs
+```
+
+The [GPU replay](experiments/cale/pivot_transit_gpu.py) compares original and joint swaps at layer 34. For the primary serial intervention, transfer only the changed layer 35 head outputs 0–7 at positions 58–62 into the original pass. Then inject only the resulting final state after layer 38 into a fresh native continuation, or clamp it to native in the first transfer. Rerun the remaining network in each branch. Preserve unhooking, permutation, expert checks, and the matched bank, token and layer controls. The [report](experiments/cale/pivot_transit_report.py) checks each predeclared comparison in each context and margin. The [audit](tests/test_cale_pivot_transit_audit.py) independently recomputes the signs and paired reversals. These are next-token scores. Keep the private chain files, local JSON and generated HTML offline.
+
 ## Paired decisions and inward competitors
 
 [Studies 706–709](experiments/cale/PIVOT_NEIGHBOR.md) start from 192 new six-letter sets. Fix the same checkpoint and tokenizer as in [paired head interventions](#paired-head-interventions). Use the original experts, a packed skeleton, private workspace `OUT` and the sealed 638 ranking. Keep the earlier prefix manifests, scores and selection files used to verify it. Allow at least 12 GiB of free disk for both sets of private input states. The commands below run one shard at a time in Bash. Each shard needs a single free device with at least 13.25 GiB available at load. To run the three shards concurrently, assign each its own GPU and wait for all three before starting the next stage. Keep job numbers 0, 1 and 2.
