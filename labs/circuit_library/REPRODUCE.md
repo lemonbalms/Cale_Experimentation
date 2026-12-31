@@ -2,6 +2,44 @@
 
 Use the [CPU quick start](README.md) to verify the published artifacts. This checks file hashes, question IDs, the per-item totals, paired comparisons, overlap statistics and retained bits. It cannot independently grade raw generations or recover activation traces from the published scores. The fork excludes model weights, transcripts and the original machine's service orchestration. Historical plan hashes identify the runs that produced the evidence. The public copy has a different source fingerprint after removing host references.
 
+## Isolating a layer 36 mediator
+
+[Studies 628–631](experiments/cale/PIVOT_CHICORY.md) use 192 fresh stems and two wordings. Complete [625–627](#early-writer-interventions) first. Keep their native model, calibrated axes, precision files and report. Retain working space for 72 batches of BF16 operands. Use the same three accelerators and Bash environment.
+
+```sh
+set -euC
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cale_pivot_chicory*.py
+dest=experiments/cale
+data=$dest/pivot-628
+mkdir "$data"
+OO="$OUT/chicory-private"
+mkdir "$OO"
+OLD="$OUT/senna-private"
+cp "$OLD/axes.safetensors" "$OO/"
+echo "e1301b7d43186155fe758b549f7bc09b034e12aeb45fcb81c11620aaad828d6a  $OO/axes.safetensors" | sha256sum -c -
+run_chicory_stage() {
+  local stage=$1 pids="" j pid rc=0
+  for j in 0 1 2; do
+    CUDA_VISIBLE_DEVICES=$j python -um "experiments.cale.pivot_chicory_$stage" "$data" "$PACKED" "$SOURCE" "$OO" "$j" &
+    pids="$pids $!"
+  done
+  for pid in $pids; do wait "$pid" || rc=1; done
+  return "$rc"
+}
+run_chicory_stage prefix
+run_chicory_stage gpu
+python -m experiments.cale.pivot_chicory_report
+python -m experiments.cale.pivot_chicory_view
+python -m pytest -q tests/test_cale_pivot_chicory*.py
+node tests/test_cale_pivot_chicory_view.cjs
+```
+
+The [plan](experiments/cale/pivot_chicory.py) pairs opposite queries at fixed letters. The [prefix pass](experiments/cale/pivot_chicory_prefix.py) seals the operands through layer 35. The [interventions](experiments/cale/pivot_chicory_bridge.py) separate the changed residual from the induced layer 36 writes, then insert and restore head 22 before the output projection. Include adjacent heads and matched rotations. The [suffix run](experiments/cale/pivot_chicory_gpu.py) scores each arm with both frozen and recomputed successors. Recovery must restore the exact reference logits. The primary decision uses native BF16. Keep the two-row FP64 score diagnostic separate.
+
+The [audit](experiments/cale/pivot_chicory_report.py) checks both signs in all 48 cells, pairing the whole stem across questions, placements and wordings for the block-stratified bootstrap. The [independent test](tests/test_cale_pivot_chicory_report.py) reconstructs the signed tests, paired effects and strict outcomes. Use the [viewer](experiments/cale/pivot_chicory_view.py) to inspect failed cells as well as passing ones. Keep all raw, derived and rendered outputs private.
+
 ## Early writer interventions
 
 [Studies 625–626](experiments/cale/PIVOT_SENNA.md) rank 73 residual writes on 192 new lists and test a single winner on 192 other lists. Run [621–624](#layer-36-head-and-carry-tests) first. Keep the prefix records, report and calibrated axes. Use Bash and the same three-accelerator environment. Each worker holds 24 batches of hidden states, permuted copies and the last-position operands in host memory.

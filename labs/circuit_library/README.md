@@ -1,5 +1,7 @@
 # Circuit library · Qwen4
 
+[Studies 628–631](experiments/cale/PIVOT_CHICORY.md) · [Reproduce](REPRODUCE.md#isolating-a-layer-36-mediator). With B at one end, swapping layer 35 attention reduced the mean target gap by 1.771 logits after recomputing layers 36–39. Restoring only head 22 at layer 36 left a 1.754-logit reduction. Mediation passed in 0 of 16 conditions under each readout.
+
 [Studies 625–627](experiments/cale/PIVOT_SENNA.md) · [Reproduce](REPRODUCE.md#early-writer-interventions). Among 73 writes, layer 35 attention ranked first. Its isolated exchange reduced the gap by 0.216 logits across eight held-out single-B cells, with strict hits unchanged at 762/768. The previous head 22 near miss passed in two new blocks. A direct connection between these sites remains untested.
 
 [Studies 621–624](experiments/cale/PIVOT_ROOIBOS.md) · [Reproduce](REPRODUCE.md#layer-36-head-and-carry-tests). On single-B lists the layer 35 output accounted for about 70% of the layer 36 gap effect. Restoring final streams 1 and 4 recovered 61 of 63 lost wins after the layer 37 swap. Layer 36 head 22 passed the projection-weight tests but missed one of 32 cells in the isolated final-stream test.
