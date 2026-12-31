@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>마지막 위치에 무엇이 도착했나 · Cale 821–825</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ed;color:#152b30;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1140px;margin:auto;padding:3.3rem 4.5vw}header{border-bottom:1px solid #acbcb5;padding-bottom:1rem;margin-bottom:1.7rem}
+h1,h2,p{margin:0 0 .6em}h1{font-size:clamp(1.7rem,4vw,2.7rem);letter-spacing:-.055em;line-height:1.22}
+h2{font-size:1.15rem;letter-spacing:-.025em}small,.note{color:#426166;font-size:.88rem}
+.kicker{font:700 .78rem ui-monospace,monospace;color:#0e6055;letter-spacing:.1em;margin-bottom:1em}
+section{margin:1.3rem 0;padding:1.4rem;background:white;border:1px solid #d2dbd5;border-radius:14px}
+.group,.metrics,.heads,.flow{display:grid;gap:.7rem}.group,.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.heads,.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+button,select{font:inherit;min-width:0;max-width:100%;border-radius:8px;color:inherit;background:#f4f6f1;padding:.65rem .8rem;border:1px solid #b1c3be;cursor:pointer}
+button[aria-pressed=true]{background:#105448;color:#fff;border-color:#105448}
+button:hover,select:hover{border-color:#007d6c}button:focus-visible,select:focus-visible{outline:3px solid #e59319;outline-offset:3px}
+label{display:flex;flex-direction:column;gap:.3em;font-size:.85rem;color:#3a565a}select{font-size:.98rem;color:#122e32}
+.heads{margin:.9rem 0}.heads span{display:block;font-size:.78rem}strong,b{font-variant-numeric:tabular-nums}
+.metrics div{background:#edf4f1;padding:.8rem;border-radius:9px}
+.metrics b{display:block;font-size:1.6rem;color:#105448}
+.metrics div:nth-child(2) b{color:#a43d23}
+.flow>div{border-left:3px solid #9bbcb3;padding:0 1em}
+.values{margin-top:1rem;padding:.8rem 0;border-top:1px solid #d2dbd5}
+.axis{display:grid;grid-template-columns:5rem 1fr 5rem;align-items:center;gap:.4rem;margin:.35em 0;font-size:.9rem}
+.track{height:.7rem;background:#edf1ef;position:relative;border-radius:2px}
+.track:before{content:"";position:absolute;left:50%;width:1px;height:1.15rem;top:-.225rem;background:#637976;z-index:2}
+.bar{position:absolute;top:0;height:100%;background:#167567}
+.axis b{text-align:right}.hint{color:#7c321c;background:#ffeed3;padding:.65rem}
+#testResult,#selection{font-weight:650;margin-top:1em}
+@media(max-width:700px){main{padding:1.6rem .9rem}.heads,.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.group,.flow{grid-template-columns:1fr}section{padding:1rem}.flow>div{padding:0 .65rem}button{padding:.55rem .3rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">CALE / QWEN4-35B-A3B · 821–825</div>
+<h1>마지막 위치에 무엇이 도착했나</h1>
+<p>영어 질문에서 <b>list</b>와 <b>sequence</b> 한 단어만 달라집니다. 34층에서 61번 줄바꿈의 상태를 교환한 뒤, 마지막 63번이 받은 정보를 추적했습니다.</p>
+<div id="overview"></div>
+</header>
+<p id="warning" class="hint" hidden>원본의 사전 적격 기준이 충족되지 않았습니다. 아래 결과는 탐색용입니다.</p>
+<section>
+<h2>1. 두 위치 사이의 경로</h2>
+<div class="flow">
+<div><strong>34·35층 → 36층 입구</strong><br>이미 63번에 쌓인 네 출력을 각각 바꿀 수 있습니다.</div>
+<div><strong>36·38층 → 최종 선택</strong><br>61번이 직접 보내는 키·값과 뒤쪽 값 필터 신호를 함께 보냅니다.</div>
+</div>
+<div class="heads" id="buttons"></div>
+<p class="note">버튼을 누르면 해당 출력만 상대 실행에서 가져옵니다. 네 버튼으로 교환할 항목을 선택하세요. 나머지 항목은 출발값을 유지합니다.</p>
+<div class="group">
+<label>개입 방식<select id="path"></select></label>
+<label>집계 범위<select id="scope"><option value="all">네 조건 전체</option><option value="1n">문맥 1 · 58번 그대로</option><option value="1f">문맥 1 · 58번 교환</option><option value="2n">문맥 2 · 58번 그대로</option><option value="2f">문맥 2 · 58번 교환</option></select></label>
+</div>
+<p id="selection"></p>
+<div class="metrics" id="counts" aria-live="polite"></div>
+<p id="errors" class="note"></p>
+<p class="note">두 방향 모두 달라진 1위를 재현하면 일치입니다. 원래 단독 1위 변화가 없었는데 어느 한 방향에서든 새 변화가 생기면 추가로 셉니다.</p>
+</section>
+<section>
+<h2>2. 점수 차이도 재현했나</h2>
+<label>정답의 경쟁 글자<select id="rival"><option value="near">해당 끝에서 한 칸 안쪽</option><option value="far">반대쪽 끝</option></select></label>
+<div id="plots"></div>
+<p class="note">1이면 점수 차이를 모두 복원했고, 0이면 제곱 오차가 출발점과 같습니다. 음수는 오차가 더 커진 경우입니다. 막대 범위는 −1부터 1까지입니다. 숫자에는 범위 밖의 값도 표시합니다. 대괄호는 목록별로 재표집한 95% 구간입니다.</p>
+</section>
+<section>
+<h2>3. 같은 목록에서 비교한 결과</h2>
+<label>사전 지정 비교 · 네 조건 전체<select id="contrast"></select></label>
+<div id="testResult" aria-live="polite"></div>
+<div id="detail" class="note"></div>
+</section>
+<footer class="note">오프라인 집계 · 개별 문항 및 가중치 미포함 · 이 실험의 결과만으로 영구 저장 위치를 확정할 수 없습니다.</footer>
+</main>
+<script>
+const D=__SUMMARY__;
+const el=id=>document.getElementById(id);
+const names=["34층 어텐션","34층 MLP","35층 어텐션","35층 MLP"];
+const codes=["1n","1f","2n","2f"];
+const txt=(id,s)=>{el(id).textContent=s};
+const fmt=x=>x.toLocaleString("ko-KR");
+const desc=k=>k+" · "+D.conditions[k].name;
+const opt=(node,k,v)=>node.add(new Option(v,k));
+el("warning").hidden=D.eligible;
+txt("overview","768개 목록 중 "+D.moves[1]+"개에서 단독 1위 변화 "+D.moves[0]+"건을 관측했습니다.");
+for(const k of Object.keys(D.conditions)) opt(el("path"),k,desc(k));
+for(const k of Object.keys(D.comparisons)) opt(el("contrast"),k,k.split(">").map(desc).join("  vs  "));
+let mask=15;
+const controls=names.map((name,i)=>{
+ const b=document.createElement("button");
+ b.type="button";
+ b.addEventListener("click",()=>{mask^=1<<i; el("path").value="w"+mask; show()});
+ el("buttons").append(b); return b;
+});
+function show(){
+ const k=el("path").value,q=D.conditions[k],s=el("scope").value;
+ const frozen=k.startsWith("w");
+ mask=frozen?Number(k.slice(1)):0;
+ controls.forEach((b,i)=>{
+ const active=!!(mask&(1<<i));
+ b.setAttribute("aria-pressed",String(active));
+ b.textContent=names[i];
+ const a=document.createElement("span");a.textContent=frozen?(active?"교환":"유지"):"개별 조합 선택";b.append(a);
+ });
+ txt("selection",frozen?"직접 두 경로 + "+q.name:desc(k));
+ const [total,hit,extra,tie,strict,et,es,diff]=s==="all"?q.all:q[s].counts;
+ el("counts").replaceChildren();
+ for(const [title,num] of [["공통 일치",hit+" / "+total],["추가 변화",extra],["동점으로 누락",tie],["단독 1위 누락",strict]]){
+ const box=document.createElement("div"), a=document.createElement("small"), v=document.createElement("b");
+ a.textContent=title; v.textContent=num;box.append(a,v);el("counts").append(box)
+ }
+ txt("errors","추가 중 원래 동점 "+et+"건, 원래 같은 단독 1위 "+es+"건 · 동점까지 포함한 전체 불일치 "+fmt(diff)+"건");
+ el("plots").replaceChildren();
+ for(const key of (s==="all"?codes:[s])){
+ const box=document.createElement("div");box.className="values";
+ const h=document.createElement("strong");h.textContent=el("scope").options[codes.indexOf(key)+1].text;box.append(h);
+ q[key].scores[el("rival").value].forEach(({value:x,interval:ci},i)=>{
+  const row=document.createElement("div"),axis=document.createElement("div"),bar=document.createElement("div"),num=document.createElement("b");
+  row.className="axis";row.textContent=["정방향 R","역방향 R","양방향 T"][i];axis.className="track";bar.className="bar";
+  const width=Math.min(1,Math.abs(x))*50;
+  bar.style.width=width+"%";bar.style.left=(x<0?50-width:50)+"%";
+  if(x<0)bar.style.background="#b95232";
+  num.textContent=x.toFixed(3);axis.append(bar);row.append(axis,num);box.append(row);
+  const d=document.createElement("small"); d.textContent="["+ci.map(v=>v.toFixed(3)).join(", ")+"]";box.append(d);
+ });
+ el("plots").append(box);
+ }
+}
+function test(){
+ const key=el("contrast").value,[f,r,c,delta,gain,loss,result,p]=D.comparisons[key];
+ txt("testResult","선택 검정 "+(D.eligible?result:"판정 보류")+" · 앞 조건의 순이득 차이 "+(delta>0?"+":"")+delta+"건");
+ txt("detail","목록별 공통 일치에서 추가를 뺀 수가 개선된 목록 "+gain+"개, 악화된 목록 "+loss+"개입니다. 단측 p = "+p.toPrecision(4)+". 개별 선택 검정 "+c+"/4, 점수 오차 감소 검정 정방향 "+f+"/8, 역방향 "+r+"/8을 통과했습니다.");
+}
+for(const id of ["path","scope","rival"])el(id).addEventListener("change",show);
+el("contrast").addEventListener("change",test);
+el("path").value="w15";el("contrast").value="m11>m7";show();test();
+</script>
+</body>
+</html>

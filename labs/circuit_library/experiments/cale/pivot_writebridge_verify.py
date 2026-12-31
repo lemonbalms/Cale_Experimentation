@@ -11,13 +11,22 @@ from experiments.cale.causal_stats import check
 verify = v.base.verify
 
 
-def validate(root, j, p=p, tag="writebridge", num=796, rotations=24):
-    raw = (root / f"pivot-{num}/chain-{j}.json").read_bytes()
+def validate(root, j, p=p, tag="writebridge", num=796, rotations=24, cohort=None):
+    label = "" if cohort is None else f"{cohort}-"
+    raw = (root / f"pivot-{num}/chain-{label}{j}.json").read_bytes()
     x = json.loads(raw)
     prior = (root / f"pivot-706/prefix-{j}.json").read_bytes()
     doc = json.loads((root / "pivot-neighbor-0-direct.json").read_bytes())
     earlier = json.loads(prior)
     tokens = json.loads((root / f"pivot-{tag}-tokens.json").read_bytes())
+    if cohort is not None:
+        check(
+            len(tokens) == p.COHORTS
+            and all(len(r) == 3 for r in tokens)
+            and len({t for r in tokens for t in r}) == 3 * p.COHORTS,
+            "cohort tokens",
+        )
+        tokens = tokens[cohort]
     check(
         verify.old.sha(prior) == doc["sources"]["hashes"][f"prefix-{j}.json"]
         and x["job"] == j
@@ -40,7 +49,8 @@ def validate(root, j, p=p, tag="writebridge", num=796, rotations=24):
             "coverage",
         )
     for row, (part, n) in zip(x["rows"], p.ROWS, strict=True):
-        ids = verify.labels(p.Panel(part), n, j)
+        panel = p.Panel(part) if cohort is None else p.Panel(part, cohort)
+        ids = verify.labels(panel, n, j)
         check(
             row["ids"] == ids.tolist() and verify.old.valid(row["nativeHash"]), "labels"
         )
