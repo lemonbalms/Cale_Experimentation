@@ -139,7 +139,7 @@ def complement(mode):
     raise ValueError(mode)
 
 
-def default_tail(a, donor, mode, edges, log):
+def default_tail(a, donor, mode, edges, log, *, arm=None):
     return (donor if mode != "undo" and "early" in edges else a)[:, 62:]
 
 
@@ -164,7 +164,7 @@ def suffix(
             name = f"{mode}.{arm}"
             donor = sources[partner[arm]]
             if i == 36:
-                tail = initial(a, donor, mode, edges, t)
+                tail = initial(a, donor, mode, edges, t, arm=arm)
             else:
                 tail = prior.pop(name).cuda()
             prefix = (
@@ -199,7 +199,20 @@ def suffix(
                 out[k] = out[k][:, -1].clone()
 
 
-def advance(layer, b, x, other, t, i, native, ref, saved, p=p, initial=default_tail):
+def advance(
+    layer,
+    b,
+    x,
+    other,
+    t,
+    i,
+    native,
+    ref,
+    saved,
+    p=p,
+    initial=default_tail,
+    observe=None,
+):
     prior = t.pop("paths", {})
     sources = {"native": x}
     outputs = {"native": native}
@@ -214,6 +227,8 @@ def advance(layer, b, x, other, t, i, native, ref, saved, p=p, initial=default_t
         check(y[:, : min(sites)].equal(native[:, : min(sites)]), "natural prefix")
         sources[arm], outputs[arm] = z, y
         out[arm] = (y[:, 58:] if i < 39 else y[:, -1]).contiguous().cpu()
+    if observe is not None and i in (34, 35):
+        observe(layer, b, i, t, sources, outputs)
     if i >= 36:
         suffix(layer, b, t, i, ref, saved, sources, outputs, prior, out, p, initial)
     check(not prior, "consumed")
@@ -241,7 +256,9 @@ def emit(lm, head, t, job, p=p):
     }
 
 
-def evolve(layer, lm, head, i, pair, job, ref, saved, p=p, initial=default_tail):
+def evolve(
+    layer, lm, head, i, pair, job, ref, saved, p=p, initial=default_tail, observe=None
+):
     sources = [t["states"]["clean"].cuda() for t in pair]
     a, h = sources
     check(a[:, :18].equal(h[:, :18]) and (a[:, 18] != h[:, 18]).any(-1).all(), "word")
@@ -256,7 +273,7 @@ def evolve(layer, lm, head, i, pair, job, ref, saved, p=p, initial=default_tail)
         t["states"]["clean"] = native.cpu()
         t["roll"] = roll.cpu()
         if i >= 34:
-            advance(layer, b, x, other, t, i, native, ref, saved, p, initial)
+            advance(layer, b, x, other, t, i, native, ref, saved, p, initial, observe)
         check(st.forward(layer, b, x).equal(native), "restored")
         if i == 39:
             emit(lm, head, t, job, p)
@@ -272,15 +289,20 @@ def run(
     *,
     p=p,
     initial=default_tail,
+    observe=None,
+    cohort=None,
     number=796,
     tag="writebridge",
 ):
     check(set(p.BASE) == set(partner), "same four endpoints")
     check(
-        p.PAIRS == refgpu.p.PAIRS and p.LEVELS == (36, 38) and len(p.GRID) == 32,
+        p.PAIRS == refgpu.p.PAIRS
+        and p.LEVELS == (36, 38)
+        and {"m0", "m31"} <= p.GRID.keys(),
         "shared cut",
     )
-    path = dest / f"chain-{job}.json"
+    label = "" if cohort is None else f"{cohort}-"
+    path = dest / f"chain-{label}{job}.json"
     check(
         dest.name == f"pivot-{number}"
         and not path.exists()
@@ -288,7 +310,8 @@ def run(
         and p.spec() == preflight.read(p.ROOT / f"pivot-{tag}-inputs.json"),
         "new inputs",
     )
-    token = preflight.read(p.ROOT / f"pivot-{tag}-tokens.json")[job]
+    tokens = preflight.read(p.ROOT / f"pivot-{tag}-tokens.json")
+    token = (tokens if cohort is None else tokens[cohort])[job]
     reference = preflight.read(p.ROOT / f"pivot-706/prefix-{job}.json")
     index = preflight.check_index(
         preflight.read(source / "model.safetensors.index.json")
@@ -330,7 +353,7 @@ def run(
             peer = buf.pop(row - 2)
             diff = peer["b"][0]["x"] != t["b"][0]["x"]
             check(diff[:, 18].all() and int(diff.sum()) == 64, "one word")
-            evolve(layer, lm, head, i, [peer, t], job, ref, saved, p, initial)
+            evolve(layer, lm, head, i, [peer, t], job, ref, saved, p, initial, observe)
         if row == len(p.ROWS) - 1:
             ex = layer.mlp.experts
             check(

@@ -7,7 +7,7 @@ from experiments.cale import pivot_writebridge_gpu as w
 from experiments.cale.causal_stats import check
 
 
-def initial(a, donor, mode, edges, log):
+def initial(a, donor, mode, edges, log, *, arm=None):
     check(
         a.shape == donor.shape and a.shape[1] == 64 and a[:, :61].equal(donor[:, :61]),
         "common prefix",
